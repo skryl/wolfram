@@ -33,6 +33,7 @@ LEADER = Rule(
         "registers",
         "relays",
         "siblings",
+        "chords",
     ],
 )
 def test_balanced_rules_are_deterministic_across_worker_counts(policy):
@@ -241,3 +242,18 @@ def test_rotations_are_fixed_width_and_keep_distinct_inputs():
             assert p.lhs[0] != p.lhs[1] and len(p.rhs) == 3
             assert len({len(x) for x in p.lhs + p.rhs}) == 1
             assert prior == ([LEADER.id] if parents else [])
+
+
+def test_secondary_registers_follow_their_pilot_ids():
+    from wolfram_explorer import chords
+
+    examples = chords.examples()
+    assert [r.id[:10] for r, _ in examples] == [
+        "864179195c",
+        "bd733b6efa",
+        "5da3054b5a",
+        "5a332770ab",
+    ]
+    for p, _ in examples:
+        assert len(p.rhs) == 12
+        assert all(len(row) == len(p.lhs[0]) <= 32 for row in p.lhs + p.rhs)

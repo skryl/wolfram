@@ -15,6 +15,7 @@ from . import (
     braids,
     bridges,
     cascades,
+    chords,
     crossings,
     cycles,
     echoes,
@@ -57,6 +58,7 @@ POLICIES = {
     "registers": registers.sample,
     "relays": relays.sample,
     "siblings": siblings.sample,
+    "chords": chords.sample,
 }
 
 
@@ -66,6 +68,7 @@ def _examples(archive, policy):
         "registers": registers,
         "relays": relays,
         "siblings": siblings,
+        "chords": chords,
     }.get(policy)
     if source is not None:
         return tuple((rule, "new", op, []) for rule, op in source.examples())
@@ -88,6 +91,8 @@ def cohort(archive, n, seed, workers, policy):
         donors = echoes.parents
     elif policy in ("registers", "relays", "siblings"):
         donors = registers.parents
+    elif policy == "chords":
+        donors = chords.parents
     pilots = _examples(archive, policy)
     for fraction, parents, stream in (
         ((n + 1) // 2, donors(archive), 0),
@@ -127,6 +132,7 @@ def cohort(archive, n, seed, workers, policy):
                     "registers",
                     "relays",
                     "siblings",
+                    "chords",
                 )
                 else 384,
             ),
@@ -244,7 +250,14 @@ def select(archive, stage, n, workers, policy=None):
     if len(candidates) < n:
         raise ValueError(f"Only {len(candidates)} eligible candidates for {stage}")
     forecast = horizon._estimate if deep else prospect._lookahead
-    if deep and policy in ("echoes", "feedback", "registers", "relays", "siblings"):
+    if deep and policy in (
+        "echoes",
+        "feedback",
+        "registers",
+        "relays",
+        "siblings",
+        "chords",
+    ):
         forecast = horizon.long_estimate
     with ProcessPoolExecutor(workers, initializer=_init_history_worker) as pool:
         predictions = pool.map(

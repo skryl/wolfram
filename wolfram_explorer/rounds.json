@@ -37,5 +37,6 @@
   {"policy": "relays", "screening": 2200, "refinement": 200, "validation": 24, "seed": 1774},
   {"policy": "siblings", "screening": 1800, "refinement": 180, "validation": 24, "seed": 1775},
   {"policy": "cycles", "screening": 6040, "refinement": 360, "validation": 32, "seed": 1776},
-  {"policy": "bridges", "screening": 6000, "refinement": 360, "validation": 32, "seed": 1777}
+  {"policy": "bridges", "screening": 6000, "refinement": 360, "validation": 32, "seed": 1777},
+  {"policy": "chords", "screening": 1440, "refinement": 180, "validation": 26, "seed": 1778}
 ]
