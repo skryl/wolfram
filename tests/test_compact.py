@@ -75,3 +75,42 @@ def test_trace_conversion_handles_variable_event_width_and_live_slot_order():
     assert h.consumed == [[2], [1], [4, 3]]
     assert h.edge_array.tolist() == h.edges == [[0, 1], [12, 13], [14, 15]]
     check_prefixes(h, 3)
+
+
+@pytest.mark.parametrize("budget", [0, 1, 2048, 5000])
+def test_parent_view_borrows_immutable_storage_and_slices(budget):
+    rule = Rule([[1, 2, 1], [3, 1, 4]], [[4, 5, 4], [4, 6, 5], [6, 5, 6]])
+    history = Simulator(rule).run(max_events=budget, seed=70, order="random")
+    data = history.parents
+    parents = history.parent_rows
+    del history
+    gc.collect()
+    assert len(parents) == len(data)
+    assert list(parents) == data
+    for key in (slice(1024), slice(5, 50, 3), slice(None, None, -1), slice(-6, -2)):
+        assert parents[key] == data[key]
+    with pytest.raises(IndexError):
+        _ = parents[len(data)]
+    with pytest.raises(IndexError):
+        _ = parents[-len(data) - 1]
+    with pytest.raises(ValueError):
+        _ = parents[::0]
+    if data:
+        parents[-1].append(-1)
+        assert parents[-1] == data[-1]
+        with pytest.raises(TypeError):
+            parents[0] = [1]
+
+
+def test_packed_ancestors_match_list_in_both_probes():
+    from wolfram_explorer import field, geometry
+
+    rule = Rule([[1, 2, 1], [3, 1, 4]], [[4, 5, 4], [4, 6, 5], [6, 5, 6]])
+    history = Simulator(rule).run(max_events=4096, seed=91, order="random")
+    assert history.event_count == 4096
+    rows, data = history.parent_rows, history.parents
+    for seed in (0, 9137):
+        a, b = np.random.default_rng(seed), np.random.default_rng(seed)
+        assert geometry._causal(rows, 32, a) == geometry._causal(data, 32, b)
+        assert a.bit_generator.state == b.bit_generator.state
+        assert field.evaluate(rows, 64, seed) == field.evaluate(data, 64, seed)

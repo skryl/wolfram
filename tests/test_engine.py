@@ -109,3 +109,32 @@ def test_limits_are_atomic():
         sim.run(max_events=-1)
     with pytest.raises(ValueError):
         sim.run([[]])
+
+
+@pytest.mark.parametrize("order", ["oldest", "random", "least_recent"])
+def test_repeated_shared_key_matches_generic_index(order):
+    # Raising only the vertex cap forces the generic hashed index. Ties
+    # between left and right inputs must still consume the same occurrences.
+    rule = Rule([[1, 2, 1], [3, 1, 4]], [[4, 5, 4], [4, 6, 5], [6, 5, 6]])
+    sim = Simulator(rule)
+    opts = {"max_events": 1024, "seed": 761, "order": order}
+    initial = [[0, 0, 0]] * 4 + [[1, 0, 2], [3, 1, 3], [0, 2, 0]]
+    a = sim.run(initial, **opts)
+    b = sim.run(initial, **opts, max_vertices=2_000_001)
+    assert a.event_count == 1024
+    for key in (
+        "generations",
+        "parents",
+        "consumed",
+        "created",
+        "all_edges",
+        "edges",
+        "probes",
+        "status",
+    ):
+        assert getattr(a, key) == getattr(b, key)
+
+
+def test_two_distinct_keys_with_repeated_variable():
+    rule = Rule.ordered([[1, 2, 1], [2, 1, 3]], [[2, 4, 2], [4, 2, 3], [2, 1, 1]])
+    assert_same(rule, [[1, 2, 1], [2, 1, 0], [3, 1, 1], [1, 3, 4]], 150)

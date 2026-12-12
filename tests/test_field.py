@@ -77,3 +77,22 @@ def test_held_out_reference_controls():
     assert result["passed"]
     assert result["flat"]["correlation"] > result["chain"]["correlation"]
     assert result["flat"]["spectrum"] > result["chain"]["spectrum"]
+
+
+def test_field_memoization_includes_order_and_sampled_regions():
+    # Tied counts can draw different subdiamonds from the same interval.
+    rng = np.random.default_rng(182)
+    flat = field.sprinkle(64, rng)
+    orders = [flat, np.zeros_like(flat), np.tri(64, k=-1, dtype=bool), flat.copy()]
+    field._cached.cache_clear()
+    for order in orders:
+        for seed in range(6):
+            a, b = np.random.default_rng(seed), np.random.default_rng(seed)
+            expected = field._compare(order, a)
+            actual = field._compare(order, b, cache=True)
+            assert actual == expected
+            assert a.bit_generator.state == b.bit_generator.state
+            # Mutating a caller's exported list must not affect later measurements.
+            actual[1]["curve"].append(13)
+    stats = field._cached.cache_info()
+    assert stats.hits > 6 and stats.misses > 3

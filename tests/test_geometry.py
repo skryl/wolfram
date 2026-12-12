@@ -91,3 +91,47 @@ def test_tree_not_rewarded_for_short_power_law_fit():
     metrics, details = g.evaluate(tree, 32, 11)
     assert details["exponential_growth"]
     assert metrics["spatial"] == 0
+
+
+@pytest.mark.parametrize("arity", range(2, 9))
+def test_native_projection_matches_sorted_scipy_csr(arity):
+    """Neighbor order affects the reproducible spectral walk."""
+    rng = np.random.default_rng(506 + arity)
+    for n, labels in [(1, 1), (14, 2), (41, 33), (200, 420)]:
+        edges = rng.integers(labels, size=(n, arity), dtype=np.int32)
+        edges[0, :] = 0
+        if n > 2:
+            edges[-1, :] = edges[1, :]
+        edges.setflags(write=False)
+        assert g._native.project_edges(edges) is not None
+        projected = g._projection(edges)
+        reference = g._projection(edges, backend="reference")
+        assert projected.has_canonical_format
+        assert projected.shape == reference.shape
+        for key in ("indptr", "indices", "data"):
+            assert np.array_equal(getattr(projected, key), getattr(reference, key))
+
+
+@pytest.mark.parametrize(
+    "edges",
+    [
+        np.empty((0, 2), dtype=np.int32),
+        np.array([[-1, 2], [2, 3]], dtype=np.int32),
+        np.array([[1, 2**30]], dtype=np.int32),
+        np.arange(9, dtype=np.int32).reshape((1, 9)),
+        np.ones((5, 1), dtype=np.int32),
+    ],
+)
+def test_native_projection_routes_external_labels_and_limits_to_reference(edges):
+    assert g._native.project_edges(edges) is None
+    assert np.array_equal(
+        g._projection(edges).toarray(), g._projection_reference(edges).toarray()
+    )
+
+
+def test_projection_reference_for_foreign_array_layouts():
+    edges = np.arange(10, dtype=np.int32).reshape((-1, 2))
+    for other in (edges[:, ::-1], edges.astype(np.int64), edges.tolist()):
+        assert np.array_equal(
+            g._projection(other).toarray(), g._projection_reference(edges).toarray()
+        )

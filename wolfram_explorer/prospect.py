@@ -231,8 +231,7 @@ def scout_pool(archive, n, seed, workers=4):
     )
 
 
-def _lookahead(r):
-    p = r["rule"]
+def _lookahead(p):
     outcome = branch(p, depth=10, channels=2450, matches=120000)
     code, events, _states, width, _root, norm, visibility, balance, orthogonal = outcome
     if code:
@@ -272,7 +271,7 @@ def forecast_refine(archive, n, workers=4):
         key=lambda r: r["id"],
     )
     with ProcessPoolExecutor(workers) as pool:
-        look = list(pool.map(_lookahead, candidates, chunksize=8))
+        look = list(pool.map(_lookahead, (r["rule"] for r in candidates), chunksize=8))
     rows = []
     for r, info in zip(candidates, look, strict=True):
         if info is None:

@@ -6,7 +6,7 @@ import random
 import sqlite3
 import time
 import zlib
-from collections import Counter
+from collections import Counter, deque
 from concurrent import futures
 from hashlib import sha256
 from itertools import groupby
@@ -24,28 +24,63 @@ def encoded(x):
 
 def _worker(task, fast=False, backend="auto", pool=None):
     rule, stage, seed, folder = task
-    try:
-        ev = Evaluator(stage, seed, trace_dir=folder, fast=fast, backend=backend)
-        row = ev._evaluate(rule, pool=pool).as_dict()
-        return row["status"], zlib.compress(encoded(row).encode(), 3)
-    except Exception as e:
-        import traceback
 
-        traceback.print_exc()
-        row = dict(
-            id=rule.id,
-            **rule.as_dict(),
-            stage=stage,
-            status="error",
-            metrics={},
-            lower=None,
-            upper=None,
-            potential=0,
-            scores=score({}),
-            details=dict(error=repr(e), seconds=0, events=0),
-            pareto=False,
-        )
-        return "error", zlib.compress(encoded(row).encode())
+    def run():
+        ev = Evaluator(stage, seed, trace_dir=folder, fast=fast, backend=backend)
+        return ev._evaluate(rule, pool=pool)
+
+    return _pack(task, run)
+
+
+def _pack(task, collect):
+    try:
+        row = collect().as_dict()
+        return row["status"], zlib.compress(encoded(row).encode(), 3)
+    except Exception as exc:
+        return _failure(task, exc)
+
+
+def _failure(task, exc):
+    import traceback
+
+    traceback.print_exception(exc)
+    rule, stage, *_ = task
+    row = {
+        "id": rule.id,
+        **rule.as_dict(),
+        "stage": stage,
+        "status": "error",
+        "metrics": {},
+        "lower": None,
+        "upper": None,
+        "potential": 0,
+        "scores": score({}),
+        "details": {"error": repr(exc), "seconds": 0, "events": 0},
+        "pareto": False,
+    }
+    return "error", zlib.compress(encoded(row).encode())
+
+
+def _validation_tasks(pool, tasks, backend):
+    """Let idle workers start the next rule while preserving ledger order."""
+    pending = deque()
+    while True:
+        while len(pending) < 2:
+            task = next(tasks, None)
+            if task is None:
+                break
+            rule, stage, seed, folder = task
+            try:
+                ev = Evaluator(stage, seed, trace_dir=folder, backend=backend)
+                collect = ev._submit(rule, ev._start(rule), pool)
+            except Exception as exc:
+                pending.append((task, None, _failure(task, exc)))
+            else:
+                pending.append((task, collect, None))
+        if not pending:
+            return
+        task, collect, error = pending.popleft()
+        yield task, error if error is not None else _pack(task, collect)
 
 
 def _tasks(tasks, workers, *, fast=False, backend="auto"):
@@ -60,6 +95,9 @@ def _tasks(tasks, workers, *, fast=False, backend="auto"):
             workers, initializer=_init_history_worker
         ) as pool:
             for validation, group in groupby(tasks, lambda t: t[1] == "validation"):
+                if validation and not fast:
+                    yield from _validation_tasks(pool, group, backend)
+                    continue
                 if validation:
                     for task in group:
                         yield task, _worker(task, fast, backend, pool)

@@ -276,7 +276,12 @@ class Evaluator:
 
     def _multiway(self, rule, seed):
         return multiway.evaluate(
-            rule, rule.initial(), self.b.depth, self.b.states, seed
+            rule,
+            rule.initial(),
+            self.b.depth,
+            self.b.states,
+            seed,
+            reference=self.backend == "reference",
         )
 
     def _evaluate(self, rule, *, pool=None):
@@ -286,27 +291,33 @@ class Evaluator:
         if probe is not None and probe[1]["truncated"]:
             return self._finish(rule, context, ())
         if pool is not None:
-            return self._parallel(rule, context, pool)
+            return self._submit(rule, context, pool)()
         if self.history_workers > 1:
             count = min(self.history_workers, self.b.histories + int(probe is None))
             with ProcessPoolExecutor(
                 count, initializer=_init_history_worker
             ) as workers:
-                return self._parallel(rule, context, workers)
+                return self._submit(rule, context, workers)()
         rows = (self._history(rule, seed, i) for i in range(self.b.histories))
         return self._finish(rule, context, rows)
 
-    def _parallel(self, rule, context, pool):
+    def _submit(self, rule, context, pool):
+        """Return a deferred collector so another rule can queue behind these jobs."""
         start, seed, probe = context
         # Run the independent multiway probe concurrently in full mode.
         future = pool.submit(self._multiway, rule, seed) if probe is None else None
         jobs = [
             pool.submit(self._history, rule, seed, i) for i in range(self.b.histories)
         ]
-        if future is not None:
-            probe = future.result()
-        # Preserve history order even when workers finish out of sequence.
-        return self._finish(rule, (start, seed, probe), (j.result() for j in jobs))
+
+        def collect():
+            # Preserve history order even when workers finish out of sequence.
+            measured = future.result() if future is not None else probe
+            return self._finish(
+                rule, (start, seed, measured), (j.result() for j in jobs)
+            )
+
+        return collect
 
     def _history(self, rule, seed, i):
         """Run one isolated history, passing only bounded diagnostics back."""
@@ -320,7 +331,7 @@ class Evaluator:
             order="oldest" if i == 0 else "random",
             max_matches=max(100000, b.events * 200),
         )
-        parents = sim.parents
+        parents = sim.parents if self.backend == "reference" else sim.parent_rows
         generations = sim.generations
         n = len(parents)
         # causal_comparison never examines generation endpoints above 256.
@@ -332,7 +343,9 @@ class Evaluator:
         gm, gd = geometry.evaluate(
             sim, b.origins, rseed, parents=parents, backend=self.backend
         )
-        fm, fd = field.evaluate(parents, b.interval, rseed)
+        fm, fd = field.evaluate(
+            parents, b.interval, rseed, cache=self.backend != "reference"
+        )
         report = dict(
             group=group,
             status=sim.status,

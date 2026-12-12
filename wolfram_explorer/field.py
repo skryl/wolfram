@@ -110,7 +110,37 @@ def _entropy(w, pauli, cut):
     return float(np.sum(x * np.log(abs(x))))
 
 
-def _diagnostics(order, rng):
+def _tops(order, rng):
+    """Choose past subdiamonds afresh for each history, even on a cache hit."""
+    counts = order.sum(axis=1)
+    # A subdiamond needs a timelike pair before truncation. Applying the
+    # global cut first can spuriously lift a zero mode.
+    choices = np.nonzero(order[:, counts > 0].any(axis=1))[0]
+    if not choices.size:
+        return ()
+    choices = rng.permutation(choices)
+    return tuple(
+        int(choices[np.argmin(abs(counts[choices] - max(2, f * len(order))))])
+        for f in (0.125, 0.25)
+    )
+
+
+def _diagnostics(order, rng, *, cache=False):
+    tops = _tops(order, rng)
+    if cache and len(order) <= 512 and order.dtype == bool:
+        return _cached(len(order), order.tobytes(), tops)
+    return _solve(order, tops)
+
+
+@lru_cache(maxsize=64)
+def _cached(size, matrix, tops):
+    # Exact keys include the entire thinned causal order and both sampled
+    # regions. Hold only the small result vectors, never the eigenbases.
+    order = np.frombuffer(matrix, dtype=bool).reshape(size, size)
+    return _solve(order, tops)
+
+
+def _solve(order, tops):
     n = len(order)
     between, vals, vecs, _ = _operators(order)
     if vals[-1] <= 1e-12:
@@ -123,18 +153,9 @@ def _diagnostics(order, rng):
     bins = np.searchsorted([1, 2, 4], between[order], side="right")
     curve = np.bincount(bins, weights=w.real[order], minlength=4) / s.sum()
     spectrum = np.quantile(vals[n // 2 :], [0.1, 0.25, 0.5, 0.75, 0.9, 1.0])
-    counts = order.sum(axis=1)
-    # A subdiamond must contain at least one timelike pair before the
-    # global spectral cut. Truncating first can spuriously lift a zero mode.
-    choices = np.nonzero(order[:, counts > 0].any(axis=1))[0]
-    if not choices.size:
+    if not tops:
         return curve, spectrum, None, None
-    # Select two past subdiamonds, before examining any field values.
-    choices = rng.permutation(choices)
-    regions = []
-    for f in (0.125, 0.25):
-        top = choices[np.argmin(abs(counts[choices] - max(2, f * n)))]
-        regions.append(np.flatnonzero(order[top]))
+    regions = [np.flatnonzero(order[top]) for top in tops]
     samples = []
     for cut in _CUTOFFS:
         keep = s > cut * s[-1]
@@ -174,8 +195,8 @@ def _reference(size):
     return mean, scales
 
 
-def _compare(order, rng):
-    values = _diagnostics(order, rng)
+def _compare(order, rng, *, cache=False):
+    values = _diagnostics(order, rng, cache=cache)
     if values is None:
         return dict.fromkeys(_KEYS, 0.0), dict(
             status="no_links", curve=[], reference=[]
@@ -201,7 +222,7 @@ def _compare(order, rng):
     return scores, details
 
 
-def evaluate(parents, max_size, seed):
+def evaluate(parents, max_size, seed, *, cache=True):
     """Score one history. None indicates insufficient or numerically invalid data."""
     rng = np.random.default_rng(seed)
     chosen = interval(parents, max_size, rng)
@@ -209,7 +230,7 @@ def evaluate(parents, max_size, seed):
         return dict.fromkeys(_KEYS), dict(status="no_interval", curve=[], reference=[])
     order, population = chosen
     try:
-        metrics, details = _compare(order, rng)
+        metrics, details = _compare(order, rng, cache=cache)
     except (ArithmeticError, np.linalg.LinAlgError):
         return dict.fromkeys(_KEYS), dict(
             status="numerical_failure", curve=[], reference=[]

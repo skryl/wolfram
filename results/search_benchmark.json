@@ -1,0 +1,128 @@
+{
+  "baseline": "bea9a896b0cf903ee70c60bbe586d46f5b3f185b",
+  "machine": "AMD EPYC 9V74, four CPU cores of quota, 16 GiB RAM",
+  "config": {
+    "protocol": {
+      "version": "1.0",
+      "weights": {
+        "space": {
+          "spatial": 12,
+          "causal": 10,
+          "invariance": 8,
+          "homogeneity": 6,
+          "locality": 5,
+          "curvature": 4,
+          "stability": 5
+        },
+        "field": {
+          "correlation": 12,
+          "spectrum": 6,
+          "entropy": 4,
+          "cutoff": 3
+        },
+        "interference": {
+          "norm": 7,
+          "interference": 7,
+          "complementary": 5,
+          "inner_product": 4,
+          "phase_stability": 2
+        }
+      },
+      "budgets": {
+        "screening": {
+          "events": 1024,
+          "histories": 3,
+          "depth": 5,
+          "states": 256,
+          "interval": 64,
+          "origins": 16
+        },
+        "refinement": {
+          "events": 16384,
+          "histories": 12,
+          "depth": 9,
+          "states": 4096,
+          "interval": 256,
+          "origins": 64
+        },
+        "validation": {
+          "events": 131072,
+          "histories": 32,
+          "depth": 14,
+          "states": 32768,
+          "interval": 512,
+          "origins": 256
+        }
+      }
+    },
+    "workload": "2b17babd771d19306631a722cc065f63e2c797fcba5732974974e6358c5a4b5a",
+    "workers": 4,
+    "seed": 0
+  },
+  "cpu": {
+    "avx512": true,
+    "compiled_simd": true,
+    "native_build": false,
+    "auto": "avx512"
+  },
+  "verification": "SHA-256 of the sorted ID to full result digest map, excluding only elapsed time. Three trials of each installation.",
+  "measurements": {
+    "screening": {
+      "count": 256,
+      "complete": 54,
+      "digest": "c6c4a83af1acfc5fdaaffda72d75a1295f92017e5bea04bd778085d92bc60ca8",
+      "baseline": [
+        1.8081861929999832,
+        1.450367986999936,
+        1.4058364810000512
+      ],
+      "optimized": [
+        1.3458800170001268,
+        1.4507795029999215,
+        1.4307258619999175
+      ],
+      "baselineMedian": 1.450367986999936,
+      "optimizedMedian": 1.4307258619999175,
+      "speedup": 1.0137287830755797
+    },
+    "refinement": {
+      "count": 32,
+      "complete": 30,
+      "digest": "d142352cdc05cb77f6a830d50174d8c710d1b73b6517925815a91ec420d50b96",
+      "baseline": [
+        7.1982246640000085,
+        7.053997565999907,
+        6.549847749000037
+      ],
+      "optimized": [
+        4.87965151100002,
+        5.2323766229999364,
+        4.783611746999895
+      ],
+      "baselineMedian": 7.053997565999907,
+      "optimizedMedian": 4.87965151100002,
+      "speedup": 1.4455945368431204
+    },
+    "validation": {
+      "count": 8,
+      "complete": 7,
+      "digest": "219d78a544fa2b8bb3f79e0df0a75e99bc6b014296f7f8449e15bc7d6de30321",
+      "baseline": [
+        58.027273325000124,
+        55.24135023100007,
+        54.59893507399988
+      ],
+      "optimized": [
+        33.30308597699991,
+        33.15454529699991,
+        30.595639092000056
+      ],
+      "baselineMedian": 55.24135023100007,
+      "optimizedMedian": 33.15454529699991,
+      "speedup": 1.6661772838730122
+    }
+  },
+  "baselineMedianSeconds": 63.74571578399991,
+  "optimizedMedianSeconds": 39.52861750500006,
+  "overallSpeedup": 1.6126472365479665
+}

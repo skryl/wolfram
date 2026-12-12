@@ -14,6 +14,7 @@
 #include <vector>
 
 #include "dispatch.hpp"
+#include "engine.hpp"
 #if WOLFRAM_X86_TARGETS
 #include <immintrin.h>
 #endif
@@ -23,7 +24,7 @@ namespace py = pybind11;
 namespace {
 constexpr int max_nodes = 2048;
 using Word = std::uint64_t;
-using Graph = std::vector<std::vector<int>>;
+
 
 struct alignas(64) Bits {
     Word words[max_nodes / 64]{};
@@ -82,8 +83,16 @@ std::vector<int> read_row(const py::sequence& parents, int v) {
     return row;
 }
 
+std::vector<int> read_row(const PackedRows& parents, int v) {
+    const auto row = parents[v];
+    // Only History can construct parent_rows. Its producers are guaranteed
+    // to precede the consuming event.
+    return {row.begin(), row.end()};
+}
+
 // Only convert sampled rows, even when the complete input spans 131,072 events.
-Graph sample(const py::sequence& parents, int& tip) {
+template<class Parents>
+Graph sample(const Parents& parents, int& tip) {
     const auto n = parents.size();
     if (n > static_cast<size_t>(std::numeric_limits<int>::max()) ||
         tip < 0 || static_cast<size_t>(tip) >= n)
@@ -181,7 +190,9 @@ public:
     int width, tip;
     CausalClosure(const py::sequence& parents, int sampled, const std::string& backend)
         : vectorized(wolfram_cpu::use_avx512(backend)), tip(sampled) {
-        Graph local = sample(parents, tip);
+        Graph local = py::isinstance<PackedRows>(parents)
+            ? sample(parents.cast<const PackedRows&>(), tip)
+            : sample(parents, tip);
         py::gil_scoped_release unlock;
         width = static_cast<int>(local.size());
         // Pad to full ZMM vectors. All unused bits stay zero in both paths.

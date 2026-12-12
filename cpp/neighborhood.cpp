@@ -32,21 +32,28 @@ template<class I> struct CSR {
 // flags between origins, important on long paths and for small radii.
 template<class I>
 std::size_t scalar_ball(CSR<I> g, Vertex root, int radius, Count* out,
-                        Vertex epoch, Vertex* visited, Vertex* queue) {
+                        std::uint8_t epoch, std::uint8_t* visited, Vertex* queue) {
     std::size_t head = 0, tail = 1;
     queue[0] = root;
     visited[root] = epoch;
     for (int depth = 0; depth < radius; ++depth) {
         const auto end = tail;
         for (; head < end; ++head) {
+#if defined(__GNUC__) || defined(__clang__)
+            // Random CSR rows often miss in cache on wide spatial shells.
+            // Only read initialized entries of the current breadth-first layer.
+            if (head + 16 < end)
+                __builtin_prefetch(g.neighbors + g.offsets[queue[head + 16]]);
+#endif
             const auto u = queue[head];
             const auto stop = g.offsets[u + 1];
             for (auto j = g.offsets[u]; j < stop; ++j) {
                 const auto v = g.neighbors[j];
-                if (visited[v] != epoch) {
-                    visited[v] = epoch;
-                    queue[tail++] = static_cast<Vertex>(v);
-                }
+                // Speculate into the next free slot. A duplicate does not
+                // advance the tail. One spare slot handles a full queue.
+                queue[tail] = static_cast<Vertex>(v);
+                tail += visited[v] != epoch;
+                visited[v] = epoch;
             }
         }
         out[depth] = static_cast<Count>(tail);
@@ -154,12 +161,12 @@ void compute(CSR<I> g, const Count* starts, std::size_t count, int radius, Count
              bool vector_enabled, bool automatic) {
     if (!radius || !count) return;
     std::size_t first = 0;
-    std::vector<Vertex> visited;
+    std::vector<std::uint8_t> visited;
     std::unique_ptr<Vertex[]> queue;
-    Vertex epoch = 0;
+    std::uint8_t epoch = 0;
     auto one = [&]() {
         if (!queue) {
-            queue.reset(new Vertex[g.n]);
+            queue.reset(new Vertex[g.n + 1]);
             visited.resize(g.n);
         }
         if (++epoch == 0) {
@@ -253,9 +260,84 @@ py::array_t<Count> ball_volumes(py::array indptr, py::array indices, Input<Count
         return run<std::int32_t>(indptr, indices, starts, radius, backend);
     return run<Count>(indptr, indices, starts, radius, backend);
 }
+
+// Build the simple undirected clique projection in sorted vertex order.
+// Keep just an incidence index during construction. Repeated atoms and
+// duplicate hyperedges never require a temporary list of all vertex pairs.
+py::object project(const py::array_t<std::int32_t, py::array::c_style>& edges) {
+    if (edges.ndim() != 2)
+        throw std::invalid_argument("Expected a rectangular edge matrix");
+    const auto count = edges.size();
+    const auto width = edges.shape(1);
+    if (!count || width < 2 || width > 8 ||
+        count > std::numeric_limits<std::int32_t>::max() / (width - 1))
+        return py::none();
+    const auto* cells = edges.data();
+    if (reinterpret_cast<std::uintptr_t>(cells) % alignof(std::int32_t)) return py::none();
+    // Native History views are immutable. Snapshot writable caller arrays
+    // before validating subscripts and releasing the GIL.
+    std::vector<std::int32_t> owned;
+    if (edges.writeable()) {
+        owned.assign(cells, cells + count);
+        cells = owned.data();
+    }
+    const auto [low, high] = std::minmax_element(cells, cells + count);
+    // Sparse labels take the reference path, without allocating by maximum ID.
+    if (*low < 0 || *high >= 2 * count || *high >= 8000000)
+        return py::none();
+
+    std::vector<std::int32_t> neighbors;
+    std::vector<std::int32_t> pointers;
+    {
+        py::gil_scoped_release release;
+        std::vector<std::int32_t> offset(*high + 2, 0);
+        for (py::ssize_t i = 0; i < count; ++i)
+            ++offset[cells[i]];
+        std::vector<std::int32_t> index(offset.size());
+        std::int32_t n = 0, end = 0;
+        for (std::size_t v = 0; v < offset.size(); ++v) {
+            if (offset[v]) index[v] = n++;
+            end += offset[v];
+            offset[v] = end;
+        }
+        // After filling, offset[v] is the inclusive start of vertex v's slice.
+        std::vector<std::int32_t> incident(count);
+        for (py::ssize_t i = 0; i < count; i += width)
+            for (py::ssize_t j = 0; j < width; ++j)
+                incident[--offset[cells[i + j]]] = static_cast<std::int32_t>(i);
+
+        std::vector<std::int32_t> stamp(n, -1);
+        pointers.reserve(n + 1);
+        pointers.push_back(0);
+        neighbors.reserve(std::min<py::ssize_t>(count * (width - 1), 3 * count));
+        for (std::size_t v = 0; v + 1 < offset.size(); ++v) {
+            if (offset[v] == offset[v + 1]) continue;
+            const auto source = index[v];
+            stamp[source] = source;
+            std::int32_t last = -1;
+            for (auto pos = offset[v]; pos < offset[v + 1]; ++pos) {
+                if (incident[pos] == last) continue;
+                last = incident[pos];
+                for (py::ssize_t j = 0; j < width; ++j) {
+                    const auto target = index[cells[last + j]];
+                    if (stamp[target] == source) continue;
+                    stamp[target] = source;
+                    neighbors.push_back(target);
+                }
+            }
+            // The spectral walk indexes neighbors by position, so the order
+            // here must agree exactly with the SciPy CSR projection.
+            std::sort(neighbors.begin() + pointers.back(), neighbors.end());
+            pointers.push_back(static_cast<std::int32_t>(neighbors.size()));
+        }
+    }
+    return py::make_tuple(py::array_t<std::int32_t>(pointers.size(), pointers.data()),
+                          py::array_t<std::int32_t>(neighbors.size(), neighbors.data()));
+}
 }  // namespace
 
 void bind_neighborhood(py::module_& m) {
+    m.def("project_edges", &project, py::arg("edges").noconvert());
     m.def("ball_volumes", &ball_volumes, py::arg("indptr"), py::arg("indices"),
           py::arg("starts"), py::arg("radius") = 32, py::arg("backend") = "auto",
           "Count vertices at directed distance <=r, including the origin, for r=1..radius.");

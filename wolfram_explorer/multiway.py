@@ -18,6 +18,8 @@ from typing import NamedTuple
 import numpy as np
 from igraph import Graph
 
+from . import _native
+
 # igraph 1 changed the permutation direction. Detect it with a colored 3-cycle.
 _NEW_TO_OLD = Graph(3).canonical_permutation(color=[2, 0, 1]) == [1, 2, 0]
 State = tuple[tuple[int, ...], ...]
@@ -25,8 +27,21 @@ _KEYS = ("norm", "interference", "complementary", "inner_product", "phase_stabil
 _PHASE = np.exp(2j * np.pi * np.arange(16) / 16)
 
 
+def _label(colors, links):
+    order = Graph(len(colors), links, directed=True).canonical_permutation(color=colors)
+    if not _NEW_TO_OLD:
+        return sorted(range(len(order)), key=order.__getitem__)
+    return order
+
+
 @lru_cache(maxsize=8192)
 def _canon(raw: State, fixed=0):
+    fast = _native.canonical_incidence(raw, fixed, _label)
+    return _canon_reference(raw, fixed) if fast is None else fast
+
+
+@lru_cache(maxsize=8192)
+def _canon_reference(raw: State, fixed=0):
     """Canonicalize with colored incidence nodes, preserving argument order."""
     vertices = sorted({v for edge in raw for v in edge})
     numbers = dict(zip(vertices, range(len(vertices))))
@@ -44,9 +59,7 @@ def _canon(raw: State, fixed=0):
                 slot = len(colors)
                 colors.append(fixed + 2 + j)
                 links.extend(((i, slot), (slot, numbers[v])))
-    order = Graph(len(colors), links, directed=True).canonical_permutation(color=colors)
-    if not _NEW_TO_OLD:
-        order = sorted(range(len(order)), key=order.__getitem__)
+    order = _label(colors, links)
     mapping = {v: v for v in vertices if fixed and v < fixed}
     for k, i in enumerate(
         (i for i in order if i < m and (not fixed or vertices[i] >= fixed)), fixed
@@ -136,7 +149,7 @@ def _matches(lhs, state, budget):
     yield from step(0, (), {})
 
 
-def _successors(rule, state, fresh, budget):
+def _successors(rule, state, fresh, budget, canon=_canon):
     # Use fresh names >= n; the canonical parent has vertices 0,...,n-1.
     degrees = Counter(v for e in state for v in e)
     n = len(degrees)
@@ -159,13 +172,13 @@ def _successors(rule, state, fresh, budget):
             outputs = min(alternatives)
         else:
             values.update(zip(fresh, range(n, n + len(fresh))))
-            outputs = _canon(tuple(tuple(values[x] for x in e) for e in rule.rhs), n)[0]
+            outputs = canon(tuple(tuple(values[x] for x in e) for e in rule.rhs), n)[0]
         key = inputs, outputs
         if key in seen:
             continue
         seen.add(key)
         raw = tuple(e for i, e in enumerate(state) if i not in inputs) + outputs
-        child, perm = _canon(raw)
+        child, perm = canon(raw)
         atoms = [v for i in inputs for v in state[i]]
         yield (
             child,
@@ -176,13 +189,16 @@ def _successors(rule, state, fresh, budget):
         )
 
 
-def expand(rule, initial_state, depth=5, max_states=256, *, max_channels=None):
+def expand(
+    rule, initial_state, depth=5, max_states=256, *, max_channels=None, reference=False
+):
     """Breadth-first search. Commit whole layers only, never a partial frontier."""
     if depth < 0 or max_states < 1:
         raise ValueError("Need nonnegative depth and positive max_states")
     if max_channels is None:
         max_channels = min(40000, 3 * max_states + 256)
-    graph = Multiway([canonical_state(initial_state)])
+    canon = _canon_reference if reference else _canon
+    graph = Multiway([canon(tuple(tuple(e) for e in initial_state))[0]])
     fresh = tuple(
         sorted({v for e in rule.rhs for v in e} - {v for e in rule.lhs for v in e})
     )
@@ -194,7 +210,7 @@ def expand(rule, initial_state, depth=5, max_states=256, *, max_channels=None):
             for parent in graph.layers[-1]:
                 events = arcs[parent] = []
                 for child, inputs, order, repeats, degree in _successors(
-                    rule, graph.states[parent], fresh, remaining
+                    rule, graph.states[parent], fresh, remaining, canon
                 ):
                     max_channels -= 1
                     if max_channels < 0:
@@ -330,7 +346,7 @@ def _measure(graph, seed):
     return dict(zip(_KEYS, np.mean(raw, axis=0).clip(0, 1).tolist())), data
 
 
-def _sample_frontier(rule, graph, seed, horizon):
+def _sample_frontier(rule, graph, seed, horizon, canon):
     """Uniform local event walks past the last complete layer. Diagnostic only."""
     rng = Random(int(seed))
     frontier = graph.layers[-1]
@@ -343,7 +359,7 @@ def _sample_frontier(rule, graph, seed, horizon):
         for _ in range(4):
             state = graph.states[rng.choice(frontier)]
             for _ in range(horizon):
-                possibilities = list(_successors(rule, state, fresh, budget))
+                possibilities = list(_successors(rule, state, fresh, budget, canon))
                 if not possibilities:
                     terminated += 1
                     break
@@ -358,8 +374,8 @@ def _sample_frontier(rule, graph, seed, horizon):
     )
 
 
-def evaluate(rule, initial_state, depth, max_states, seed):
-    graph = expand(rule, initial_state, depth, max_states)
+def evaluate(rule, initial_state, depth, max_states, seed, *, reference=False):
+    graph = expand(rule, initial_state, depth, max_states, reference=reference)
     scores, details = _measure(graph, seed)
     counts = defaultdict(int, {0: 1})
     for node, events in graph.events.items():
@@ -387,7 +403,11 @@ def evaluate(rule, initial_state, depth, max_states, seed):
         details["confluence"] = "undetermined"
     if graph.truncated:
         details["sample"] = _sample_frontier(
-            rule, graph, seed, depth - details["depth"]
+            rule,
+            graph,
+            seed,
+            depth - details["depth"],
+            _canon_reference if reference else _canon,
         )
         details["prefix_metrics"] = scores
         scores = dict.fromkeys(_KEYS)

@@ -17,7 +17,27 @@ def _score(z):
     return math.exp(-0.5 * min(abs(z), 30) ** 2)
 
 
-def _projection(edges):
+def _projection(edges, backend="auto"):
+    """Native uniform projection, with independent SciPy construction for parity."""
+    if (
+        backend != "reference"
+        and isinstance(edges, np.ndarray)
+        and edges.ndim == 2
+        and edges.dtype == np.int32
+        and edges.flags.c_contiguous
+    ):
+        data = _native.project_edges(edges)
+        if data is not None:
+            offsets, columns = data
+            n = len(offsets) - 1
+            graph = csr_matrix((np.ones(len(columns)), columns, offsets), shape=(n, n))
+            graph.has_sorted_indices = True
+            graph.has_canonical_format = True
+            return graph
+    return _projection_reference(edges)
+
+
+def _projection_reference(edges):
     # Dense compact IDs, excluding vertices absent from the live slice.
     try:
         e = np.asarray(edges, dtype=np.int64)
@@ -363,7 +383,7 @@ def evaluate(sim, origins=16, seed=0, *, parents=None, backend="auto"):
     # The pybind properties materialize Python lists on access. Prefer the
     # read-only view, while supporting callers supplying a plain namespace.
     edges = getattr(sim, "edge_array", None)
-    g = _projection(sim.edges if edges is None else edges)
+    g = _projection(sim.edges if edges is None else edges, backend)
     n = g.shape[0]
     details["vertices"] = n
     if n < 2:

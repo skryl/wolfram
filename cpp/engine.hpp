@@ -90,8 +90,14 @@ struct Hash {
         return h;
     }
 };
+// Most keys occur only once on each side of the join. Starting two
+// separately allocated heaps per key is expensive on expanding graphs.
+struct Slot {
+    int single = -1;
+    int heap = -1;
+};
 struct Bucket {
-    std::array<MinHeap<Rank>, 2> sides;
+    std::array<Slot, 2> sides;
     bool dirty = false;
 };
 struct Candidate {
@@ -122,6 +128,7 @@ class Simulation {
     bool scalar_key = false;
     Edge bucket_ids;
     std::deque<Bucket> scalar_buckets;
+    std::vector<MinHeap<Rank>> overflow;
     MinHeap<Candidate> ready;
     int boundary = 0;
     Edge active; // only needed for the generic join
@@ -150,18 +157,43 @@ class Simulation {
     // with the other slot. The matches in a bucket form a complete bipartite
     // product minus pairs reusing the same occurrence. Only the first two
     // live members on each side can be needed for the optimal pair.
+    void insert(Slot& slot, int id) {
+        if (slot.heap < 0) {
+            if (slot.single < 0 || !live[slot.single]) {
+                slot.single = id;
+                return;
+            }
+            slot.heap = static_cast<int>(overflow.size());
+            overflow.emplace_back();
+            overflow.back().push(rank(slot.single));
+            slot.single = -1;
+        }
+        overflow[slot.heap].push(rank(id));
+    }
+
+    void pop(Slot& slot) {
+        if (slot.heap < 0) slot.single = -1;
+        else overflow[slot.heap].pop();
+    }
+
+    Rank top(const Slot& slot) {
+        constexpr Rank none{UINT64_MAX, INT_MAX};
+        if (slot.heap < 0) {
+            return slot.single < 0 || !live[slot.single] ? none : rank(slot.single);
+        }
+        auto& q = overflow[slot.heap];
+        while (!q.empty() && !live[q.top().second]) q.pop();
+        return q.empty() ? none : q.top();
+    }
+
     void schedule(Bucket* b) {
-        auto top = [this](auto& q) -> Rank {
-            while (!q.empty() && !live[q.top().second]) q.pop();
-            return q.empty() ? Rank{UINT64_MAX, INT_MAX} : q.top();
-        };
         auto& [x,y] = b->sides;
         auto a = top(x), c = top(y);
         if (a.second == INT_MAX || c.second == INT_MAX) return;
         if (a == c) {
-            x.pop(); y.pop();
+            pop(x); pop(y);
             auto ax = top(x), cy = top(y);
-            x.push(a); y.push(c);
+            insert(x, a.second); insert(y, c.second);
             if (cy <= ax) c = cy;
             else a = ax;
             if (a.second == INT_MAX || c.second == INT_MAX) return;
@@ -250,7 +282,7 @@ class Simulation {
             for (int slot=0; slot<2; ++slot) {
                 if (!accepts(slot,e)) continue;
                 auto& b = lookup(e,slot,key);
-                b.sides[slot].push(rank(id));
+                insert(b.sides[slot], id);
                 if (!b.dirty) { b.dirty = true; changed.push_back(&b); }
             }
         }
@@ -413,11 +445,18 @@ public:
             }
         }
         if (lhs.size()==2) {
-            for (int var : lhs[0]) {
-                auto q = std::find(lhs[1].begin(),lhs[1].end(),var);
+            // Internal equalities are already checked by accepts(). Reusing
+            // a shared variable does not add another constraint to the join.
+            // Keep the first occurrence in each input in LHS traversal order.
+            std::vector<bool> seen(bound);
+            for (size_t j = 0; j < lhs[0].size(); ++j) {
+                const int var = lhs[0][j];
+                if (seen[var]) continue;
+                seen[var] = true;
+                auto q = std::find(lhs[1].begin(), lhs[1].end(), var);
                 if (q != lhs[1].end()) {
-                    key_positions[0].push_back(int(std::find(lhs[0].begin(),lhs[0].end(),var)-lhs[0].begin()));
-                    key_positions[1].push_back(int(q-lhs[1].begin()));
+                    key_positions[0].push_back(static_cast<int>(j));
+                    key_positions[1].push_back(static_cast<int>(q - lhs[1].begin()));
                 }
             }
         }

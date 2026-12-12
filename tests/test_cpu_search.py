@@ -93,3 +93,23 @@ def test_cpu_cli_matches_reference(monkeypatch, capsys):
     for item in (row, actual):
         del item["details"]["seconds"]
     assert row == json.loads(json.dumps(actual))
+
+
+def test_overlapping_validations_preserve_every_record_in_order(monkeypatch):
+    import zlib
+
+    from wolfram_explorer.search import _tasks
+
+    monkeypatch.setitem(STAGES, "validation", Budget(128, 6, 5, 256, 32, 16))
+    other = Rule([[1, 2, 1], [3, 1, 4]], [[4, 5, 4], [4, 6, 5], [6, 5, 6]])
+    queue = [(p, "validation", i, None) for i, p in enumerate([RULE, other] * 3)]
+    for workers in (1, 2, 4):
+        results = list(_tasks(iter(queue), workers))
+        assert [task for task, _ in results] == queue
+        for (p, stage, seed, _), (status, blob) in results:
+            assert status != "error"
+            actual = json.loads(zlib.decompress(blob))
+            expected = Evaluator(stage, seed, backend="reference").evaluate(p).as_dict()
+            for row in (actual, expected):
+                del row["details"]["seconds"]
+            assert actual == json.loads(json.dumps(expected))

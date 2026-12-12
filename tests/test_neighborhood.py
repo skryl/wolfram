@@ -93,3 +93,16 @@ def test_invalid_options():
         _native.ball_volumes(np.array([0]), np.array([], int), [], -1)
     with pytest.raises(ValueError):
         _native.ball_volumes(np.array([0]), np.array([], int), [], backend="invalid")
+
+
+def test_full_queue_with_duplicates_and_epoch_wrap():
+    # The last row in the first layer rediscovers vertices after the queue
+    # filled. Repeated origins cross multiple 8-bit epoch boundaries.
+    n = 47
+    offsets = np.arange(n + 1, dtype=np.int32) * (2 * n)
+    indices = np.tile(np.arange(n, dtype=np.int32), 2 * n)
+    starts = np.arange(1029, dtype=np.int64) % n
+    expected = np.full((len(starts), 3), n)
+    for backend in ("auto", "scalar"):
+        actual = _native.ball_volumes(offsets, indices, starts, 3, backend)
+        np.testing.assert_array_equal(actual, expected)

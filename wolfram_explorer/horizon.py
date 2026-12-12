@@ -150,7 +150,7 @@ def _estimate(rule):
     )
     if sim.status != "limit":
         return None
-    parents = sim.parents
+    parents = sim.parent_rows
     chosen = field.interval(parents, b.interval, np.random.default_rng(seed))
     if chosen is None:
         return None

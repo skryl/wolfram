@@ -98,3 +98,36 @@ def test_analytic_controls():
     assert r["balanced"] == pytest.approx([1.0, 1.0, 1.0, 1.0])
     assert r["disjoint"] == [1.0, 0.0, 0.0, 1.0]
     assert r["nonunitary"] == pytest.approx([np.exp(-1), 1.0, 0.0, 0.0])
+
+
+def test_native_incidence_preserves_canonical_labels_and_occurrence_permutation():
+    from wolfram_explorer import _native, multiway
+
+    rng = np.random.default_rng(1729)
+    for arity in (None, 2, 3, 4, 5, 6):
+        for fixed in (0, 1, 10, 40):
+            for _ in range(20):
+                raw = tuple(
+                    tuple(
+                        rng.integers(0, 23, size=arity or rng.integers(1, 7)).tolist()
+                    )
+                    for _ in range(7)
+                )
+                raw += (raw[1], raw[1])
+                actual = _native.canonical_incidence(raw, fixed, multiway._label)
+                assert actual == multiway._canon_reference(raw, fixed)
+    for raw in ((), ((-1, 1),), ((1, 2**80),), ((2**16, 2),)):
+        assert _native.canonical_incidence(raw, 0, multiway._label) is None
+        assert multiway._canon(raw) == multiway._canon_reference(raw)
+
+
+@pytest.mark.parametrize("states", [2, 256])
+def test_native_and_reference_multisets_and_diagnostics(states):
+    for rule in (
+        WM3467,
+        Rule([[1, 2, 1], [3, 1, 4]], [[4, 5, 4], [4, 6, 5], [6, 5, 6]]),
+        Rule([[1, 2], [3, 1]], [[4, 5], [5, 6], [6, 7], [4, 7]]),
+    ):
+        args = rule, rule.initial(), 7, states
+        assert expand(*args) == expand(*args, reference=True)
+        assert evaluate(*args, 57) == evaluate(*args, 57, reference=True)

@@ -2,6 +2,32 @@
 
 Use the default portable build for full evaluation. The previous evaluator needed 403.92 seconds for five validation attempts. The new evaluator needed **74.62 seconds with one worker** and **29.74 seconds with four**. The [machine-readable results](../results/cpu_benchmark.json) include per-rule timings and result digests. Elapsed times depend strongly on rule structure.
 
+## Continued search benchmark
+
+The next CPU pass reduced the median time for 296 full-protocol evaluations from **63.746 to 39.529 seconds** with four workers. The [measurements and result hashes](../results/search_benchmark.json) compare the previous accelerated version [bea9a89](https://github.com/skryl/wolfram/commit/bea9a896b0cf903ee70c60bbe586d46f5b3f185b) with the current implementation on an AMD EPYC 9V74 with four cores of quota and 16 GiB RAM. The earlier benchmarks below use a different workload and baseline.
+
+| Adaptive workload | Previous median | New median | Speedup |
+|---|---:|---:|---:|
+| 256 screens | 1.450 s | 1.431 s | 1.01× |
+| 32 refinements | 7.054 s | 4.880 s | 1.45× |
+| 8 validations | 55.241 s | 33.155 s | 1.67× |
+| Entire queue | 63.746 s | 39.529 s | 1.61× |
+
+Each median uses three trials. The total uses per-trial sums, so it can differ from the sum of stage medians. The screening difference is within the observed run-to-run variation. All six runs produced identical per-stage digests of the full records, including inconclusive results, after deleting only elapsed seconds. The timer includes pool startup and result compression. It excludes proposal generation, selection, ledger writes and report export.
+
+The [workload](../scripts/search_workload.json) takes the first 32 screen and four refinement IDs in each round from 14 to 21, plus eight selected validation cases covering repeated variables, large spatial neighborhoods, multiple input counts and an incomplete result. Reproduce with two isolated installations of the project. Use the same current benchmark script and data in both runs.
+
+```sh
+/path/to/baseline/bin/python scripts/benchmark_search.py --output baseline.json
+/path/to/current/bin/python scripts/benchmark_search.py --compare baseline.json --output current.json
+```
+
+- The two-input matcher indexes each shared variable once. It checks repeated positions separately and allocates a priority queue only when a slot has competing occurrences.
+- A native incidence index constructs the sorted spatial projection. Single-origin traversal uses byte stamps and prefetches upcoming adjacency rows. Automatic dispatch retains AVX-512 for dense overlapping waves.
+- Causal sampling reads immutable parent rows directly. The field solver reuses small output vectors only for an identical induced order and identical sampled regions. Each history still draws its regions independently.
+- Multiway states use the same igraph canonical labelling. C++ packs the incidence graph and preserves occurrence order for ties. The Python reference path remains available for differential tests.
+- The full campaign scheduler queues up to two validations to keep workers busy during uneven probes. It commits in rule order and aggregates in history order. Promotion workers receive only the rule when that is all a forecast needs.
+
 ## Running the accelerated code
 
 Reinstall after changing C++ sources. The following commands assume a Python environment with the project dependencies.

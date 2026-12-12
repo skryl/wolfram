@@ -11,6 +11,7 @@ namespace py = pybind11;
 void bind_cpu(py::module_& m);
 void bind_scout(py::module_& m);
 void bind_branches(py::module_& m);
+void bind_incidence(py::module_& m);
 
 // Keep the historical nested-list API. Materialize only on explicit access.
 static py::list as_list(Row values) {
@@ -100,7 +101,32 @@ PYBIND11_MODULE(_native, m) {
     bind_cpu(m);
     bind_scout(m);
     bind_branches(m);
+    bind_incidence(m);
+    // History owns these immutable packed rows. A slice copies just the
+    // requested rows, so the field sampler can inspect a few ancestors and
+    // the invariance check can request its small prefix independently.
+    py::class_<PackedRows>(m, "_ParentRows")
+        .def("__len__", &PackedRows::size)
+        .def("__getitem__", [](const PackedRows& rows, py::ssize_t i) {
+            const auto n = static_cast<py::ssize_t>(rows.size());
+            if (i < 0) i += n;
+            if (i < 0 || i >= n) throw py::index_error();
+            return as_list(rows[static_cast<size_t>(i)]);
+        })
+        .def("__getitem__", [](const PackedRows& rows, const py::slice& slice) {
+            py::ssize_t first, stop, step, length;
+            if (!slice.compute(static_cast<py::ssize_t>(rows.size()), &first,
+                               &stop, &step, &length))
+                throw py::error_already_set();
+            py::list result(length);
+            for (py::ssize_t i = 0; i < length; ++i)
+                result[i] = as_list(rows[static_cast<size_t>(first + i * step)]);
+            return result;
+        });
     py::class_<History>(m,"History")
+        .def_property_readonly("parent_rows", [](const History& h) -> const PackedRows& {
+            return h.parents;
+        }, py::return_value_policy::reference_internal)
         .def_property_readonly("edges", [](const History& h){ return as_lists(h.edges); })
         .def_property_readonly("all_edges", [](const History& h){ return as_lists(h.all_edges); })
         .def_property_readonly("consumed", [](const History& h){ return as_lists(h.consumed); })
