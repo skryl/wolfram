@@ -149,6 +149,30 @@ def _matches(lhs, state, budget):
     yield from step(0, (), {})
 
 
+@lru_cache(maxsize=1024)
+def _pair_matcher(lhs):
+    return _native._PairMatcher(lhs)
+
+
+def _fast_matches(lhs, state, budget):
+    """Retain the Python stream order, occurrence identity and probe limits."""
+    if len(lhs) == 2 and max(map(len, lhs)) <= 32 and budget[0] < 2**63:
+        batch = _pair_matcher(lhs).matches(state, budget[0])
+        if batch is not None:
+            remaining, pairs = batch
+            a, b = lhs
+            for i, j, after in pairs:
+                budget[0] = after
+                values = dict(zip(a, state[i], strict=True))
+                values.update(zip(b, state[j], strict=True))
+                yield (i, j) if i < j else (j, i), values
+            budget[0] = remaining
+            if remaining < 0:
+                raise _Limit("matches")
+            return
+    yield from _matches(lhs, state, budget)
+
+
 def _successors(rule, state, fresh, budget, canon=_canon):
     # Use fresh names >= n; the canonical parent has vertices 0,...,n-1.
     degrees = Counter(v for e in state for v in e)
@@ -157,7 +181,8 @@ def _successors(rule, state, fresh, budget, canon=_canon):
     assignments = (
         tuple(permutations(range(n, n + len(fresh)))) if len(fresh) <= 3 else ()
     )
-    for inputs, values in _matches(rule.lhs, state, budget):
+    match = _matches if canon is _canon_reference else _fast_matches
+    for inputs, values in match(rule.lhs, state, budget):
         # Event identity ignores permutations of fresh atoms only.
         if len(assignments) == 1:
             values.update(zip(fresh, assignments[0]))

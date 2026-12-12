@@ -56,3 +56,44 @@ All outputs contribute to the scores. Define $A=\|a\|^2$, $B=\|b\|^2$, $M=(A+B)/
 Zero-denominator cases earn zero for the affected metric. If no two distinct arms can be prepared within the fully computed horizon, only the root norm test earns credit. Disjoint outputs receive zero interference and complementarity credit. Even a successful pair test covers only these preparations and outcomes. It does not establish a unitary evolution on the full state space.
 
 The analytic controls compare an ideal balanced two-port transfer, disjoint paths, and two identical output columns that violate norm conservation for superposed inputs. They exercise the scoring algebra independently of the candidate generator.
+
+## How sensitive is the diagnostic to depth?
+
+At round 42, the combined-score leader was `2e4dbcbfbc`. Its interference
+score declined as more alternatives became available. The pilot
+`990185f048` kept a unit root norm for one additional step. It did not
+qualify for validation, since only four of its twelve refinement histories
+supported a locality measurement.
+
+| Rule | Depth 5 | Depth 13 | Depth 14 | Depth 15 | Depth 16 | Depth 17 | Depth 18 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `2885971a45` | 35.44 | 44.04 | 45.98 | 47.59 | 48.84 | 49.66 | — |
+| `f81db0d146` | 83.37 | 88.06 | 79.10 | — | — | — | — |
+| `660ca637e3` | 100.00 | 100.00 | 89.80 | 75.59 | — | — | — |
+| `2e4dbcbfbc` | 100.00 | 100.00 | 89.80 | 75.59 | 65.85* | 64.02* | 64.00* |
+| `990185f048` | 100.00 | 100.00 | 100.00 | 90.72 | 76.05 | 65.71* | 64.01* |
+| `a7a3700cc8` | 100.00 | 100.00 | 100.00 | 89.80 | 75.59 | 65.85* | 64.02* |
+
+All entries use the loop input and a fixed validation detector seed per
+rule. This checks the stopping depth alone. The [first run](../results/depth.json)
+retains 32,768 states, 40,000 channels and 1.2 million match probes as
+limits. Dashes indicate incomplete layers. Asterisks indicate values
+available only in a [second run](../results/extended_depth.json) with
+6,000 states, 3 million channels and 90 million probes. Complete layers
+shared by both runs agree. These post-selection checks leave validation
+scores and the Pareto set unchanged.
+
+The first complete validation to reach 100 for interference within
+rounding error was `a7a3700cc8` in round 43. Its combined score was
+49.96. It also lost norm preservation at larger depths.
+
+At depth 18 the root norms for `2e4dbcbfbc` and `990185f048` were 20.30
+and 9.06. The three terms for overlap, complementarity and orthogonality
+can together earn 64 points even with severe norm drift. A high
+finite-depth score does not establish unitarity or agreement with a
+physical experiment.
+
+```bash
+python scripts/depth_sweep.py --output depth.json
+python scripts/depth_sweep.py 990185f048 2e4dbcbfbc a7a3700cc8 --max-channels 3000000 --max-states 6000 --output extended_depth.json
+```

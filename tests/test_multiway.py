@@ -131,3 +131,60 @@ def test_native_and_reference_multisets_and_diagnostics(states):
         args = rule, rule.initial(), 7, states
         assert expand(*args) == expand(*args, reference=True)
         assert evaluate(*args, 57) == evaluate(*args, 57, reference=True)
+
+
+def test_pair_matcher_keeps_partial_budget_and_binding_order():
+    from random import Random
+
+    from wolfram_explorer import multiway as m
+
+    def collect(match, lhs, state, limit):
+        budget = [limit]
+        result = []
+        try:
+            for ids, values in match(lhs, state, budget):
+                result.append((ids, list(values.items()), budget[0]))
+        except m._Limit as exc:
+            return result, str(exc), budget[0]
+        return result, None, budget[0]
+
+    rng = Random(257)
+    cases = [
+        (((1,), (1,)), ((0,),) * 14),
+        (((1,), (2,)), ((1,),) * 257),
+        (((1,) * 33, (1,)), ((0,) * 33, (0,))),
+        (((1, 1, 2), (2, 2)), ((1, 1, 0), (1, 1, 1), (1, 1), (0, 0))),
+    ]
+    for _ in range(300):
+        widths = (rng.randint(1, 6), rng.randint(1, 6))
+        lhs = tuple(tuple(rng.randrange(7) for _ in range(w)) for w in widths)
+        state = tuple(
+            tuple(rng.randrange(3) for _ in range(rng.choice(widths)))
+            for _ in range(13)
+        )
+        cases.append((lhs, state))
+    for lhs, state in cases:
+        for limit in (0, 2, 12, 13, 14, 37, 1200):
+            args = lhs, state, limit
+            assert collect(m._fast_matches, *args) == collect(m._matches, *args)
+
+
+def test_sweep_matches_direct_expansion_and_marks_truncation():
+    from scripts.depth_sweep import sweep
+    from wolfram_explorer.evaluation import score
+
+    for states in (3, 256):
+        readings = list(sweep(WM3467, 123, 1, 6, states))
+        assert len(readings) == 6
+        for row in readings:
+            data, details = evaluate(
+                WM3467, WM3467.initial(), row["depth"], states, 123
+            )
+            if details["truncated"]:
+                assert row["status"] == "truncated" and row["score"] is None
+                assert row["limit"] == details["limit"]
+            else:
+                assert row["score"] == score(data)["interference"]
+                assert row["metrics"] == data
+                assert row["rootNorm"] == details["root_norm"]
+                assert row["channels"] == details["channels"]

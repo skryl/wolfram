@@ -103,8 +103,91 @@ py::object canonical_incidence(py::tuple raw, int fixed, const py::function& lab
     }
     return py::make_tuple(state, positions);
 }
+
+// Compile equality tests once for a two-input rule. The match budget counts
+// even rejected probes, including attempts to consume one occurrence twice.
+// Return the exact remaining budget at each yield so callers can stop early.
+class PairMatcher {
+    using Guard = std::pair<int, int>;
+    int widths[2];
+    std::vector<Guard> within[2], shared;
+
+    static bool equal(PyObject* a, PyObject* b) {
+        if (a == b) return true;
+        int result = PyObject_RichCompareBool(a, b, Py_EQ);
+        if (result < 0) throw py::error_already_set();
+        return result != 0;
+    }
+
+    static bool passes(PyObject* a, PyObject* b, const std::vector<Guard>& tests) {
+        for (auto [x, y] : tests)
+            if (!equal(PyTuple_GET_ITEM(a, x), PyTuple_GET_ITEM(b, y))) return false;
+        return true;
+    }
+
+public:
+    explicit PairMatcher(const py::tuple& lhs) {
+        if (lhs.size() != 2) throw std::invalid_argument("Expected two inputs");
+        PyObject* sides[2] = {PyTuple_GET_ITEM(lhs.ptr(), 0), PyTuple_GET_ITEM(lhs.ptr(), 1)};
+        for (int side = 0; side < 2; ++side) {
+            auto row = sides[side];
+            if (!PyTuple_CheckExact(row) || PyTuple_GET_SIZE(row) > 32)
+                throw std::invalid_argument("Expected pattern tuples with at most 32 slots");
+            widths[side] = int(PyTuple_GET_SIZE(row));
+            for (int j = 0; j < widths[side]; ++j) {
+                auto symbol = PyTuple_GET_ITEM(row, j);
+                int i = 0;
+                while (i < j && !equal(PyTuple_GET_ITEM(row, i), symbol)) ++i;
+                if (i < j) {
+                    within[side].emplace_back(i, j);
+                } else if (side == 1) {
+                    for (int k = 0; k < widths[0]; ++k) {
+                        if (!equal(PyTuple_GET_ITEM(sides[0], k), symbol)) continue;
+                        shared.emplace_back(k, j);
+                        break;
+                    }
+                }
+            }
+        }
+    }
+
+    py::object matches(const py::tuple& state, int64_t left) const {
+        // Bound scratch storage on large or dense states. In those cases
+        // Python streams the matches without collecting all pairs.
+        if (state.size() > 256 || left < 0) return py::none();
+        int ids[2][256], count[2] = {};
+        bool viable[2][256];
+        PyObject* inputs[256];
+        for (int i = 0; i < int(state.size()); ++i) {
+            auto edge = inputs[i] = PyTuple_GET_ITEM(state.ptr(), i);
+            if (!PyTuple_CheckExact(edge)) return py::none();
+            for (int side = 0; side < 2; ++side) {
+                if (PyTuple_GET_SIZE(edge) != widths[side]) continue;
+                ids[side][count[side]++] = i;
+                viable[side][i] = passes(edge, edge, within[side]);
+            }
+        }
+        py::list pairs;
+        for (int a = 0; a < count[0]; ++a) {
+            if (--left < 0) break;
+            int i = ids[0][a];
+            if (!viable[0][i]) continue;
+            for (int b = 0; b < count[1]; ++b) {
+                if (--left < 0) return py::make_tuple(left, pairs);
+                int j = ids[1][b];
+                if (i == j || !viable[1][j] || !passes(inputs[i], inputs[j], shared)) continue;
+                if (pairs.size() == 128) return py::none();
+                pairs.append(py::make_tuple(i, j, left));
+            }
+        }
+        return py::make_tuple(left, pairs);
+    }
+};
 }  // namespace
 
 void bind_incidence(py::module_& m) {
+    py::class_<PairMatcher>(m, "_PairMatcher")
+        .def(py::init<const py::tuple&>())
+        .def("matches", &PairMatcher::matches);
     m.def("canonical_incidence", &canonical_incidence);
 }

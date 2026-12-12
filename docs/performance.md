@@ -321,3 +321,29 @@ python tests/scheduler_parity.py
 python scripts/benchmark_pairs.py --output after.json --repeat 5 --compare before.json
 python scripts/benchmark_wide.py --observables --baseline ../old/bin/python --output paired.json
 ```
+
+### Matching two inputs in the multiway evaluator
+
+The default implementation precomputes equality constraints within and
+between the input patterns. It checks distinct occurrences in native code
+before allocating Python bindings. Each match carries the exact remaining
+probe count so an incomplete layer still stops at the same limit. States
+larger than 256 edges, input arities above 32 and batches exceeding 128
+matches fall back to the streaming implementation. The reference path
+always uses the Python matcher.
+
+The [baseline](../results/multiway_before.json) and
+[updated results](../results/multiway_after.json) include canonical labeling,
+full multiway expansion and transfer on five rules. They use the same
+seeds and a cold successor cache. All 15 complete diagnostic payloads
+had matching SHA-256 hashes. Median single-worker CPU seconds across
+three trials were 0.100 to 0.068 for screening (1.47×), 0.685 to 0.468
+for refinement (1.46×) and 13.329 to 12.246 for validation (1.09×).
+The latter includes a 36,559-channel case. These runs used the 8395e1b
+kernel as the baseline. A separate [depth sweep](multiway.md#how-sensitive-is-the-diagnostic-to-depth)
+examines behavior beyond the ranking budget.
+
+```bash
+../old/bin/python scripts/benchmark_multiway.py --output before.json
+python scripts/benchmark_multiway.py --compare before.json --output after.json
+```
