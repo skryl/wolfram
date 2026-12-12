@@ -165,7 +165,6 @@ def catalog(page: Page):
 
 def published_results(page: Page):
     """Check shortlisted scores and per-schedule replays on the complete export."""
-    expect(page.locator(".ui-catalog-count")).to_have_text("45,264")
     page.get_by_role("link", name="Leaderboards").click()
     stage = page.get_by_label("Score stage")
     stage.select_option("validation")
@@ -279,6 +278,8 @@ def main():
             if phone:
                 mobile(page)
             else:
+                if args.published:
+                    expect(page.locator(".ui-catalog-count")).to_have_text("45,264")
                 playback(page)
                 catalog(page)
                 leaderboards(page)
