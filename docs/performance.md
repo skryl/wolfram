@@ -209,3 +209,20 @@ samples include all timings and digests of the final edges, generation
 boundaries and status. A separate comparison of 27,780 short histories,
 including occurrence and event provenance, gave identical digests across
 builds. The browser parity test also passed all 10,720 standard cases.
+
+### Projection for wider rules
+
+Uniform hyperedges with 9–16 positions now use the same native incidence
+index as smaller edges. Previously these fell back to SciPy, constructing
+every pair of positions before eliminating duplicates. For a 16-position
+trial with 917,506 live edges, median process CPU time for projection fell
+from 3.365 to 0.407 seconds (8.27×). This is a single kernel in a
+131,072-event history. The two narrower controls already used native
+projection. Their reference ratios describe the difference between backends.
+
+Run `python scripts/benchmark_projection.py` from the repository root.
+The three alternating-order repetitions check the complete CSR pointers,
+neighbor order and values against SciPy. The [raw timings and inputs](../results/projection_benchmark.json)
+include an experimental rule used to exercise the wider matrix. Its timing
+does not confer a physics rank. The reference calculation for this case
+requires about 3 GiB of memory.

@@ -269,7 +269,7 @@ py::object project(const py::array_t<std::int32_t, py::array::c_style>& edges) {
         throw std::invalid_argument("Expected a rectangular edge matrix");
     const auto count = edges.size();
     const auto width = edges.shape(1);
-    if (!count || width < 2 || width > 8 ||
+    if (!count || width < 2 || width > 16 ||
         count > std::numeric_limits<std::int32_t>::max() / (width - 1))
         return py::none();
     const auto* cells = edges.data();
