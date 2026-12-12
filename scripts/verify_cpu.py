@@ -16,7 +16,7 @@ from wolfram_explorer.pareto import front, hypervolume
 from wolfram_explorer.search import _worker, encoded
 
 
-def load_jobs(root, name):
+def load_jobs(root, name, *, through=None):
     url = (root / f"{name}.sqlite").resolve().as_uri() + "?mode=ro"
     with closing(sqlite3.connect(url, uri=True)) as db:
         cfg = json.loads(
@@ -27,10 +27,12 @@ def load_jobs(root, name):
         if cfg.get("fast") or any(cfg[k] != v for k, v in CONFIG.items()):
             raise ValueError(f"Incompatible protocol in {name}")
         jobs = []
-        for ident, raw, blob in db.execute(
-            "SELECT id,rule,result FROM jobs WHERE stage='validation' AND name=?",
-            (name,),
-        ):
+        sql = "SELECT id,rule,result FROM jobs WHERE stage='validation' AND name=?"
+        params = [name]
+        if through is not None and name == "frontier":
+            sql += " AND id IN (SELECT id FROM batches WHERE stage='validation' AND generation<=?)"
+            params.append(through)
+        for ident, raw, blob in db.execute(sql, params):
             rule = Rule(**json.loads(raw))
             row = json.loads(zlib.decompress(blob))
             if rule.id != ident or row["id"] != ident or row["status"] == "error":
@@ -73,12 +75,17 @@ def main():
     p.add_argument("--results", type=Path, default=Path("results"))
     p.add_argument("--workers", type=int, default=4)
     p.add_argument("--output", type=Path, required=True)
+    p.add_argument("--through", type=int, help="Last completed frontier generation")
+    p.add_argument("--min-arity", type=int, default=1, help="Only replay wider rules")
     args = p.parse_args()
     jobs = [
         job
         for name in ("reference", "frontier")
-        for job in load_jobs(args.results, name)
+        for job in load_jobs(args.results, name, through=args.through)
+        if len(job[0][0].lhs[0]) >= args.min_arity
     ]
+    if not jobs:
+        p.error("No matching validation attempts")
     # Start expensive rules early. Each job replays all histories serially.
     jobs.sort(key=lambda job: -job[1]["details"]["seconds"])
     rows = []
@@ -97,6 +104,8 @@ def main():
             )
     result = summary(sorted(rows, key=lambda r: r["id"]))
     result["features"] = cpu_features()
+    if args.min_arity > 1 or args.through is not None:
+        result["selection"] = {"through": args.through, "min_arity": args.min_arity}
     result["comparison"] = "Exact full validation records excluding elapsed seconds"
     args.output.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
 

@@ -51,7 +51,7 @@ public:
         // Don't eagerly allocate arbitrary user-requested event budgets.
         reserved_rows_ = count;
         size_t width = width_hint ? width_hint : width_;
-        if (width && count <= 16'777'216 / width) data_.reserve(count * width);
+        if (width && count <= 48'000'000 / width) data_.reserve(count * width);
         if (!uniform()) offsets_.reserve(count + 1);
     }
     std::span<int> append(size_t width) {
@@ -224,7 +224,7 @@ class Simulation {
         // Avoid repeated reallocation of metadata for sustained evolutions.
         // Cap the reservation at the validation budget even for larger API runs.
         size_t max = std::min(262144, max_events);
-        size_t edge_count = std::min({size_t(262144*4 + 4096), size_t(max_edges),
+        size_t edge_count = std::min({size_t(2'000'000), size_t(max_edges),
                                       h.all_edges.size() + (max - events()) * rhs.size()});
         h.all_edges.reserve(edge_count);
         creator.reserve(edge_count);

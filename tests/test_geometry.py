@@ -135,3 +135,24 @@ def test_projection_reference_for_foreign_array_layouts():
         assert np.array_equal(
             g._projection(other).toarray(), g._projection_reference(edges).toarray()
         )
+
+
+@pytest.mark.parametrize("width", [2, 8, 9, 12, 21, 24])
+def test_components_and_sorted_giant(width):
+    rng = np.random.default_rng(82341 + width)
+    for base in [
+        [[2], [4], [5], [9]],
+        [[5, 1], [0, 9], [1, 7], [9, 4], [1, 7], [8]],
+        [[9, 3, 9, 3, 8], [4], [8, 3, 9], [5, 4], [1, 1]],
+        rng.integers(0, 56, (64, width)).tolist(),
+    ]:
+        edges = np.array([(row * width)[:width] for row in base], dtype=np.int32)
+        projected, count, ids = g._projection(edges, with_component=True)
+        reference = g._projection_reference(edges)
+        k, labels = g.csgraph.connected_components(reference, directed=False)
+        assert count == k
+        expected = np.flatnonzero(labels == np.bincount(labels).argmax())
+        assert ids.dtype == expected.dtype
+        assert np.array_equal(ids, expected)
+        assert np.array_equal(projected.indptr, reference.indptr)
+        assert np.array_equal(projected.indices, reference.indices)

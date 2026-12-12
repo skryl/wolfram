@@ -261,10 +261,126 @@ py::array_t<Count> ball_volumes(py::array indptr, py::array indices, Input<Count
     return run<Count>(indptr, indices, starts, radius, backend);
 }
 
+// Remove repeated atoms once per occurrence on wide hyperedges. While
+// joining their vertices, retain singleton components and SciPy's tie break.
+struct Components {
+    std::vector<int> parent;
+    int count;
+    explicit Components(int n) : parent(n, -1), count(n) {}
+    int root(int v) {
+        while (parent[v] >= 0) {
+            int p = parent[v];
+            if (parent[p] >= 0) parent[v] = parent[p];
+            v = p;
+        }
+        return v;
+    }
+    void join(int a, int b) {
+        int u = root(a), v = root(b);
+        if (u == v) return;
+        if (parent[u] > parent[v]) std::swap(u, v);
+        parent[u] += parent[v];
+        parent[v] = u;
+        --count;
+    }
+    std::vector<Count> largest() {
+        int best = -1, size = 0;
+        // SciPy numbers components by the first vertex encountered.
+        for (int i = 0; i < int(parent.size()); ++i) {
+            int r = root(i);
+            if (-parent[r] > size) {
+                size = -parent[r];
+                best = r;
+            }
+        }
+        std::vector<Count> members;
+        members.reserve(size);
+        for (int i = 0; i < int(parent.size()); ++i)
+            if (root(i) == best) members.push_back(i);
+        return members;
+    }
+};
+
+py::object compact_projection(const int* cells, int count, int width, int high,
+                              bool with_component) {
+    std::vector<int> neighbors, pointers;
+    std::vector<Count> largest;
+    int components = 0;
+    {
+        py::gil_scoped_release release;
+        std::vector<int> offset(high + 2, 0), index(high + 1, -1), rows;
+        rows.reserve(count / 2);
+        for (int i = 0; i < count; i += width) {
+            int unique[24], n = 0;
+            for (int j = 0; j < width; ++j) {
+                int v = cells[i + j];
+                if (index[v] == i) continue;
+                index[v] = i;
+                unique[n++] = v;
+            }
+            if (n < 2) continue;
+            rows.push_back(n);
+            for (int j = 0; j < n; ++j) {
+                ++offset[unique[j]];
+                rows.push_back(unique[j]);
+            }
+        }
+        int n = 0, total = 0;
+        for (int v = 0; v <= high; ++v) {
+            if (index[v] >= 0) index[v] = n++;
+            total += offset[v];
+            offset[v] = total;
+        }
+        offset[high + 1] = total;
+        std::vector<int> incident(total);
+        Components sets(with_component ? n : 0);
+        for (int i = 0; i < int(rows.size()); i += rows[i] + 1) {
+            for (int j = i + 1; j <= i + rows[i]; ++j) {
+                int v = rows[j];
+                incident[--offset[v]] = i;
+                rows[j] = index[v];
+                if (with_component && j > i + 1)
+                    sets.join(rows[i + 1], rows[j]);
+            }
+        }
+        std::vector<int> stamp(n, -1);
+        pointers.reserve(n + 1);
+        pointers.push_back(0);
+        neighbors.reserve(total * 2);
+        for (int v = 0; v <= high; ++v) {
+            int source = index[v];
+            if (source < 0) continue;
+            stamp[source] = source;
+            for (auto pos = offset[v]; pos < offset[v + 1]; ++pos) {
+                int i = incident[pos];
+                for (int j = i + 1; j <= i + rows[i]; ++j) {
+                    int target = rows[j];
+                    if (stamp[target] == source) continue;
+                    stamp[target] = source;
+                    neighbors.push_back(target);
+                }
+            }
+            std::sort(neighbors.begin() + pointers.back(), neighbors.end());
+            pointers.push_back(static_cast<int>(neighbors.size()));
+        }
+        if (with_component) {
+            components = sets.count;
+            largest = sets.largest();
+        }
+    }
+    auto indptr = py::array_t<std::int32_t>(pointers.size(), pointers.data());
+    auto indices = py::array_t<std::int32_t>(neighbors.size(), neighbors.data());
+    if (with_component)
+        return py::make_tuple(indptr, indices, components,
+                              py::array_t<Count>(largest.size(), largest.data()));
+    return py::make_tuple(indptr, indices);
+}
+
 // Build the simple undirected clique projection in sorted vertex order.
 // Keep just an incidence index during construction. Repeated atoms and
 // duplicate hyperedges never require a temporary list of all vertex pairs.
-py::object project(const py::array_t<std::int32_t, py::array::c_style>& edges) {
+py::object project(const py::array_t<std::int32_t, py::array::c_style>& edges,
+                   bool with_component) {
     if (edges.ndim() != 2)
         throw std::invalid_argument("Expected a rectangular edge matrix");
     const auto count = edges.size();
@@ -286,6 +402,8 @@ py::object project(const py::array_t<std::int32_t, py::array::c_style>& edges) {
     if (*low < 0 || *high >= 2 * count || *high >= 8000000)
         return py::none();
 
+    if (width >= 9)
+        return compact_projection(cells, int(count), int(width), *high, with_component);
     std::vector<std::int32_t> neighbors;
     std::vector<std::int32_t> pointers;
     {
@@ -337,7 +455,8 @@ py::object project(const py::array_t<std::int32_t, py::array::c_style>& edges) {
 }  // namespace
 
 void bind_neighborhood(py::module_& m) {
-    m.def("project_edges", &project, py::arg("edges").noconvert());
+    m.def("project_edges", &project, py::arg("edges").noconvert(),
+          py::arg("with_component") = false);
     m.def("ball_volumes", &ball_volumes, py::arg("indptr"), py::arg("indices"),
           py::arg("starts"), py::arg("radius") = 32, py::arg("backend") = "auto",
           "Count vertices at directed distance <=r, including the origin, for r=1..radius.");

@@ -17,8 +17,9 @@ def _score(z):
     return math.exp(-0.5 * min(abs(z), 30) ** 2)
 
 
-def _projection(edges, backend="auto"):
-    """Native uniform projection, with independent SciPy construction for parity."""
+def _projection(edges, backend="auto", *, with_component=False):
+    """Optionally return the component count and largest component with the CSR."""
+    graph = None
     if (
         backend != "reference"
         and isinstance(edges, np.ndarray)
@@ -26,15 +27,22 @@ def _projection(edges, backend="auto"):
         and edges.dtype == np.int32
         and edges.flags.c_contiguous
     ):
-        data = _native.project_edges(edges)
+        data = _native.project_edges(edges, with_component)
         if data is not None:
-            offsets, columns = data
+            offsets, columns = data[:2]
             n = len(offsets) - 1
             graph = csr_matrix((np.ones(len(columns)), columns, offsets), shape=(n, n))
             graph.has_sorted_indices = True
             graph.has_canonical_format = True
-            return graph
-    return _projection_reference(edges)
+            if len(data) == 4:
+                return graph, data[2], data[3]
+    if graph is None:
+        graph = _projection_reference(edges)
+    if not with_component:
+        return graph
+    k, labels = csgraph.connected_components(graph, directed=False)
+    largest = np.flatnonzero(labels == np.argmax(np.bincount(labels))) if k else labels
+    return graph, k, largest
 
 
 def _projection_reference(edges):
@@ -383,13 +391,13 @@ def evaluate(sim, origins=16, seed=0, *, parents=None, backend="auto"):
     # The pybind properties materialize Python lists on access. Prefer the
     # read-only view, while supporting callers supplying a plain namespace.
     edges = getattr(sim, "edge_array", None)
-    g = _projection(sim.edges if edges is None else edges, backend)
+    g, k, largest = _projection(
+        sim.edges if edges is None else edges, backend, with_component=True
+    )
     n = g.shape[0]
     details["vertices"] = n
     if n < 2:
         return metrics, details
-    k, labels = csgraph.connected_components(g, directed=False)
-    largest = np.flatnonzero(labels == np.argmax(np.bincount(labels)))
     fraction = len(largest) / n
     details.update(components=int(k), giant_fraction=fraction)
     if len(largest) < 6:
