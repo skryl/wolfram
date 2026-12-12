@@ -30,6 +30,7 @@ from . import (
     registers,
     relays,
     rendezvous,
+    shuttles,
     siblings,
     signals,
     strands,
@@ -61,6 +62,7 @@ POLICIES = {
     "siblings": siblings.sample,
     "chords": chords.sample,
     "counterflow": counterflow.sample,
+    "shuttles": shuttles.sample,
 }
 
 
@@ -97,7 +99,7 @@ def cohort(archive, n, seed, workers, policy):
         donors = registers.parents
     elif policy == "chords":
         donors = chords.parents
-    elif policy == "counterflow":
+    elif policy in ("counterflow", "shuttles"):
         donors = counterflow.parents
     pilots = _examples(archive, policy)
     for fraction, parents, stream in (
@@ -140,6 +142,7 @@ def cohort(archive, n, seed, workers, policy):
                     "siblings",
                     "chords",
                     "counterflow",
+                    "shuttles",
                 )
                 else 384,
             ),
@@ -265,6 +268,7 @@ def select(archive, stage, n, workers, policy=None):
         "siblings",
         "chords",
         "counterflow",
+        "shuttles",
     ):
         forecast = horizon.long_estimate
     with ProcessPoolExecutor(workers, initializer=_init_history_worker) as pool:

@@ -35,6 +35,7 @@ LEADER = Rule(
         "siblings",
         "chords",
         "counterflow",
+        "shuttles",
     ],
 )
 def test_balanced_rules_are_deterministic_across_worker_counts(policy):
