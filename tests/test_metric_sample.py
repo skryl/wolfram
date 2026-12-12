@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from wolfram_explorer import Rule, _native, geometry, signals
+from wolfram_explorer import Rule, _native, geometry, siblings, signals
 from wolfram_explorer.evaluation import _state
 from wolfram_explorer.metric_sample import _metric_history
 
@@ -67,8 +67,27 @@ def test_limits_and_foreign_labels():
 
 
 def test_reject_unsupported_samples():
-    for n in (0, 1, 3):
+    for n in (0, 1, 4):
         with pytest.raises(ValueError):
             _native.metric_sample([[0]] * n, [], [[0]], 1, 1, 4, 4, 8, 8, 16)
     with pytest.raises(ValueError):
         _native.metric_sample([[0]] * 2, [], [[0] * 33], 1, 1, 4, 4, 8, 8, 16)
+
+
+@pytest.mark.parametrize("mode", [0, 1])
+def test_three_input_bindings(mode):
+    r = next(r for r, _ in siblings.examples() if len(r.lhs) == 3)
+    for i in (0, 3):
+        state, _ = _state(r, "validation", i)
+        check_sample(r, state, mode, 93, (4103, 200, 100000, 90000, 2500000))
+        check_sample(r, state, mode, 93, (4103, 200, 100000, 90000, 318))
+    assert not hasattr(_metric_history(r, None, 12, 100), "edge_array")
+    assert hasattr(_metric_history(r, None, 12, 100, full=True), "edge_array")
+    with pytest.raises(ValueError, match="least_recent"):
+        _metric_history(r, None, 12, 100, order="least_recent")
+    # Sparse labels and mixed arities exercise the hash-index path.
+    sparse = Rule([[1, 2], [2], [2, 3]], [[2], [1, 4], [4], [4, 3], [4, 4], [4]])
+    check_sample(
+        sparse, [[2, 711], [711], [711, 6]], mode, 1, (120, 16, 500, 1024, 18000)
+    )
+    check_sample(Rule([[1], [1], [1]], []), [[8]] * 9, mode, 77, (8, 8, 6, 12, 100))

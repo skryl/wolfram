@@ -412,19 +412,34 @@ class Simulation {
 
     // General arities with three or more input edges. An index on each
     // (arity, position, vertex) provides selective lists for bound joins.
+    template<bool sample>
     void general_generation(int end) {
         size_t prior = active.size();
         for (int i=boundary; i<end; ++i) active.push_back(i);
         auto less = [this](int a, int b) { return rank(a) < rank(b); };
         if (random) {
-            std::sort(active.begin()+prior, active.end(), less);
+            if (end-boundary >= 8192) {
+                // Group the newly arrived occurrence IDs by their high
+                // priority bits. Within a group compare the complete rank
+                // including the occurrence-ID tie break, as in the merge.
+                int bits = (end-boundary >= 131072 ? 15 : 10);
+                auto bin = [&](int id) { return priorities[id] >> (64-bits); };
+                Edge offsets(1<<bits);
+                for (int id=boundary; id<end; ++id) ++offsets[bin(id)];
+                std::partial_sum(offsets.begin(), offsets.end(), offsets.begin());
+                for (int id=boundary; id<end; ++id) active[prior+--offsets[bin(id)]] = id;
+                offsets.push_back(end-boundary);
+                auto first = active.begin()+prior;
+                for (size_t j=1; j<offsets.size(); ++j)
+                    std::sort(first+offsets[j-1], first+offsets[j], less);
+            } else std::sort(active.begin()+prior, active.end(), less);
             if (prior) std::inplace_merge(active.begin(), active.begin()+prior, active.end(), less);
         }
         if (lhs.size() == 1) {
             for (int id : active) {
-                if (!accepts(0,h.all_edges[id])) continue;
+                if (!accepts(0,occurrence<sample>(id))) continue;
                 if (events() >= max_events) { h.status = "limit"; return; }
-                if (!probe() || !apply(std::array{id})) return;
+                if (!probe() || !apply<sample>(std::array{id})) return;
             }
             active.clear();
             return;
@@ -441,24 +456,68 @@ class Simulation {
             && std::count(index_column.begin(), index_column.end(), true) <= 8
             && size_t(next_id) <= 4*active.size()+256
             && std::all_of(lhs.begin(), lhs.end(), [arity](auto& e){ return e.size()==arity; })
-            && std::all_of(active.begin(), active.end(), [this,arity](int id){ return h.all_edges[id].size()==arity; });
+            && std::all_of(active.begin(), active.end(), [this,arity](int id){ return occurrence<sample>(id).size()==arity; });
+        // Index scheduler ranks. Each posting list is
+        // sorted by rank. All its prefixes can use integer comparisons.
+        Edge all(active.size());
+        std::iota(all.begin(), all.end(), 0);
+        // Only a few columns constrain matches on a wide edge. Project
+        // them once in scheduler order for all joins in this generation.
+        std::array<int,max_indexed_arity> col;
+        col.fill(-1);
+        int width = 0;
+        if (dense) {
+            for (const auto& slot : constraints) for (int j : slot)
+                if (col[j] == -1) col[j] = width++;
+        }
+        constexpr int max_cached = 8;
+        Edge projected;
+        if (dense && width && width <= max_cached && arity >= 9) {
+            Edge source(width);
+            for (size_t j=0; j<arity; ++j) if (col[j] >= 0) source[col[j]] = j;
+            projected.reserve(active.size()*width);
+#if defined(__GNUC__) || defined(__clang__)
+            // Priority order scatters the reads. Fetch the storage for
+            // upcoming rows while copying the current constrained values.
+            const bool packed = random && active.size() >= 8192;
+            auto prefetch = [&](int id) {
+                if constexpr(sample) {
+                    if (int event = creator[id]; event >= 0) {
+                        __builtin_prefetch(substitutions[event].data(),0,1);
+                    }
+                } else {
+                    __builtin_prefetch(h.all_edges[id].data(),0,1);
+                }
+            };
+#endif
+            for (int k : all) {
+#if defined(__GNUC__) || defined(__clang__)
+                if (packed && size_t(k)+48 < active.size()) prefetch(active[k+48]);
+#endif
+                auto edge = occurrence<sample>(active[k]);
+                for (int j : source) projected.push_back(edge[j]);
+            }
+        }
+        auto at = [&](int k, int j) {
+            return !projected.empty() ? projected[size_t(k)*width + col[j]] : occurrence<sample>(active[k])[j];
+        };
         if (dense) {
             for (size_t j=0; j<arity; ++j) {
                 if (!index_column[j]) continue;
                 auto& ranges = offsets[j];
                 ranges.resize(size_t(next_id)+2);
-                for (int id : active) ++ranges[h.all_edges[id][j]];
+                for (int k : all) ++ranges[at(k,j)];
                 std::partial_sum(ranges.begin(), ranges.end(), ranges.begin());
                 ids[j].resize(active.size());
-                for (auto it=active.rbegin(); it!=active.rend(); ++it)
-                    ids[j][--ranges[h.all_edges[*it][j]]] = *it;
+                for (int k=int(active.size())-1; k>=0; --k)
+                    ids[j][--ranges[at(k,j)]] = k;
             }
-        } else for (int id : active) {
-            const auto& e = h.all_edges[id];
+        } else for (int k : all) {
+            const auto e = occurrence<sample>(active[k]);
             int n = int(e.size());
-            index[{n}].push_back(id);
+            index[{n}].push_back(k);
             for (int j=0; j<std::min(n,int(index_column.size())); ++j)
-                if (index_column[j]) index[{n,j,e[j]}].push_back(id);
+                if (index_column[j]) index[{n,j,e[j]}].push_back(k);
         }
         Edge choice(lhs.size(), -1), binding(bound, -1);
         Edge trail; trail.reserve(bound);
@@ -469,7 +528,7 @@ class Simulation {
             int slot = depth == 0 ? forced : (depth <= forced ? depth-1 : depth);
             const auto& pattern = lhs[slot];
             int n = int(pattern.size());
-            std::span<const int> options = active;
+            std::span<const int> options = all;
             if (!dense) {
                 auto where = index.find({n});
                 if (where == index.end()) return false;
@@ -493,20 +552,21 @@ class Simulation {
             }
             // Edges earlier than the anchor are either gone or already
             // proved unusable. Don't probe that prefix on every recursive call.
-            auto start = depth == 0 ? options.begin()
-                : std::upper_bound(options.begin(), options.end(), anchor, less);
+            if (depth && (options.empty() || options.back() <= anchor)) return false;
+            auto start = (depth == 0 || options.front() > anchor) ? options.begin()
+                : std::upper_bound(options.begin(), options.end(), anchor);
             for (auto it=start; it!=options.end(); ++it) {
-                int id = *it;
+                int id = active[*it];
                 if (!probe()) return false;
                 if (!live[id] || std::find(choice.begin(),choice.end(),id)!=choice.end()) continue;
-                Row e = h.all_edges[id];
-                if (e.size() != pattern.size()) continue;
+                if (!dense && occurrence<sample>(id).size() != pattern.size()) continue;
                 size_t checkpoint = trail.size();
                 bool valid = true;
                 for (int j : constraints[slot]) {
                     int v = pattern[j];
-                    if (binding[v] < 0) { binding[v] = e[j]; trail.push_back(v); }
-                    else if (binding[v] != e[j]) { valid = false; break; }
+                    int x = at(*it, j);
+                    if (binding[v] < 0) { binding[v] = x; trail.push_back(v); }
+                    else if (binding[v] != x) { valid = false; break; }
                 }
                 choice[slot] = id;
                 bool found = valid && self(self,depth+1,anchor,forced);
@@ -519,12 +579,12 @@ class Simulation {
             }
             return false;
         };
-        for (int id : active) {
-            if (!live[id]) continue;
+        for (int k : all) {
+            if (!live[active[k]]) continue;
             for (int slot=0; slot<int(lhs.size()); ++slot) {
-                if (join(join,0,id,slot)) {
+                if (join(join,0,k,slot)) {
                     if (events() >= max_events) { h.status = "limit"; return; }
-                    if (!apply(choice)) return;
+                    if (!apply<sample>(choice)) return;
                     std::fill(choice.begin(), choice.end(), -1);
                     break;
                 }
@@ -626,7 +686,7 @@ private:
             if (h.generations.size() >= size_t(max_generations)) { h.status = "generation_limit"; break; }
             int end = count(), before = events();
             if (lhs.size()==2) pair_generation<sample>(end);
-            else general_generation(end);
+            else general_generation<sample>(end);
             boundary = end;
             if (!h.status.empty()) break;
             if (events() == before) { h.status = "terminated"; break; }
@@ -637,7 +697,7 @@ public:
     MetricSample sample() {
         // The simple clique projection uses int32 offsets, a direct index on
         // vertex IDs, and at most 32*31 arcs per surviving edge.
-        if (lhs.size()!=2 || max_edges>2'000'000 || max_vertices>2'000'000 ||
+        if ((lhs.size()!=2 && lhs.size()!=3) || max_edges>2'000'000 || max_vertices>2'000'000 ||
             next_id>=6'000'000)
             throw std::invalid_argument("Metric sample exceeds supported limits");
         for (const auto* side : {&lhs,&rhs})

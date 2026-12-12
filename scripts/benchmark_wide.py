@@ -17,10 +17,17 @@ import time
 from pathlib import Path
 
 
-def cases(overlap=False):
+def cases(overlap=False, triples=False):
     from wolfram_explorer import Rule
 
     root = Path(__file__).resolve().parents[1] / "results"
+    if triples:
+        from wolfram_explorer import siblings
+
+        for rule, _ in siblings.examples():
+            if len(rule.lhs) == 3:
+                yield rule
+        return
     if overlap:
         from wolfram_explorer import feedback
 
@@ -40,7 +47,7 @@ def cases(overlap=False):
             yield Rule(**item["rule"])
 
 
-def sample(observables, overlap, origins):
+def sample(observables, overlap, origins, triples=False):
     from wolfram_explorer import Simulator, cpu_features, geometry, simulator
     from wolfram_explorer.evaluation import clean
     from wolfram_explorer.search import encoded
@@ -56,14 +63,24 @@ def sample(observables, overlap, origins):
 
             measure = _metric_history
     results = {}
-    for rule in cases(overlap):
+    for rule in cases(overlap, triples):
+        state = None
+        if triples:
+            from wolfram_explorer.evaluation import _state
+
+            state, _ = _state(rule, "validation", 3)
+
         gc.collect()
         start = time.process_time()
         if observables and measure is not None:
-            history = measure(rule, None, 4921, 131072)
+            history = measure(rule, state, 4921, 131072)
         else:
             history = Simulator(rule).run(
-                max_events=131072, order="random", seed=4921, max_matches=200 * 131072
+                state,
+                max_events=131072,
+                order="random",
+                seed=4921,
+                max_matches=200 * 131072,
             )
         simulated = time.process_time()
         metrics = geometry.evaluate(history, origins, 4921, parents=history.parent_rows)
@@ -88,7 +105,7 @@ def sample(observables, overlap, origins):
     print(json.dumps({"results": results, "cpu": cpu_features()}))
 
 
-def compare(before, after, repeat, observables, overlap, origins):
+def compare(before, after, repeat, observables, overlap, origins, triples=False):
     path = Path(__file__).resolve()
     reference = None
     times = {"baseline": [], "current": []}
@@ -101,6 +118,8 @@ def compare(before, after, repeat, observables, overlap, origins):
                 command.append("--observables")
             if overlap:
                 command.append("--overlap")
+            if triples:
+                command.append("--triples")
             run = json.loads(subprocess.check_output(command))
             hashes = {k: r.pop("sha256") for k, r in run["results"].items()}
             item = {"cpu": run["cpu"], "sha256": hashes}
@@ -143,7 +162,13 @@ def main():
         action="store_true",
         help="Compare the internal measurement path, checking causal parents instead of stored edges",
     )
-    p.add_argument(
+    group = p.add_mutually_exclusive_group()
+    group.add_argument(
+        "--triples",
+        action="store_true",
+        help="Compare wide three-input rules on perturbed starting graphs",
+    )
+    group.add_argument(
         "--overlap",
         action="store_true",
         help="Compare two dense and two sparse distance workloads",
@@ -157,7 +182,7 @@ def main():
     for name in ("OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "OMP_NUM_THREADS"):
         os.environ[name] = "1"
     if args.sample:
-        sample(args.observables, args.overlap, args.origins)
+        sample(args.observables, args.overlap, args.origins, args.triples)
         return
     if args.repeat < 1 or not args.baseline or not args.output:
         p.error("Provide --baseline, --output and a positive repetition count")
@@ -168,6 +193,7 @@ def main():
         args.observables,
         args.overlap,
         args.origins,
+        args.triples,
     )
     args.output.write_text(json.dumps(data, indent=2, allow_nan=False) + "\n")
     print(data["speedup"])

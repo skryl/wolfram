@@ -429,3 +429,35 @@ timings and digests.
 ../old/bin/python scripts/benchmark_triples.py --output before.json
 python scripts/benchmark_triples.py --compare before.json --output after.json
 ```
+
+### Wide three-input histories with and without full traces
+
+Each posting list now stores the rank of an occurrence in the current
+generation. This keeps the match order and budget accounting while reducing
+the cost of searching priority-ordered lists. A small projection of the
+constrained columns avoids repeatedly fetching large rows. Large batches of
+new random priorities are grouped by high bits and sorted within each group
+by the full key, including the occurrence ID. The internal measurement path
+can also store one substitution per event for three-input rules. The first
+history and all public traces still store each occurrence.
+
+In a comparison with commit `0e64eab` on the shared AVX-512 CPU, four
+32,768-event cases took [0.806](../results/triple_ranks_before.json) and
+[0.629](../results/triple_ranks_after.json) CPU seconds, summed over the
+median of three trials per case (1.28×). The full history digests match.
+
+A [second experiment](../results/triple_observables.json) ran the two
+witness rules from round 47 for 131,072 events on the mesh input with
+random priorities. Median CPU time for scheduling fell from 4.099 to
+2.642 seconds (1.55×). Including 64-origin geometry it fell from 9.449 to
+7.836 seconds (1.21×). Parents, termination, probes, generation boundaries
+and geometry matched on every repetition. Geometry time was effectively
+unchanged. These are kernel measurements on selected rules, excluding
+multiway expansion and the field calculation.
+
+```bash
+../old/bin/python scripts/benchmark_triples.py --events 32768 --output before.json
+python scripts/benchmark_triples.py --events 32768 --compare before.json --output after.json
+python scripts/benchmark_wide.py --baseline ../old/bin/python --observables \
+  --triples --origins 64 --repeat 3 --output observable.json
+```
