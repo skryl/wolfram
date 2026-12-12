@@ -15,5 +15,6 @@
   {"policy": "strands", "screening": 4000, "refinement": 600, "validation": 40, "seed": 1752},
   {"policy": "braids", "screening": 4000, "refinement": 600, "validation": 40, "seed": 1753},
   {"policy": "markers", "screening": 4000, "refinement": 600, "validation": 40, "seed": 1754},
-  {"policy": "braids", "screening": 4000, "refinement": 600, "validation": 40, "seed": 1755}
+  {"policy": "braids", "screening": 4000, "refinement": 600, "validation": 40, "seed": 1755},
+  {"policy": "crossings", "screening": 4000, "refinement": 600, "validation": 40, "seed": 1756}
 ]
