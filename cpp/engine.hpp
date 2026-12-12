@@ -131,6 +131,10 @@ class Simulation {
     std::vector<Candidate> initial, pending;
     int boundary = 0;
     Edge active; // only needed for the generic join
+    // For three or more inputs, only repeated variables constrain a
+    // match. Only those shared across rows can drive an index lookup.
+    Graph constraints, join_positions;
+    std::vector<char> index_column;
 
     int events() const { return static_cast<int>(h.parents.size()); }
     int count() const { return static_cast<int>(h.all_edges.size()); }
@@ -361,6 +365,7 @@ class Simulation {
             && std::all_of(active.begin(), active.end(), [this,arity](int id){ return h.all_edges[id].size()==arity; });
         if (dense) {
             for (size_t j=0; j<arity; ++j) {
+                if (!index_column[j]) continue;
                 auto& ranges = offsets[j];
                 ranges.resize(size_t(next_id)+2);
                 for (int id : active) ++ranges[h.all_edges[id][j]];
@@ -373,7 +378,8 @@ class Simulation {
             const auto& e = h.all_edges[id];
             int n = int(e.size());
             index[{n}].push_back(id);
-            for (int j=0; j<n; ++j) index[{n,j,e[j]}].push_back(id);
+            for (int j=0; j<std::min(n,int(index_column.size())); ++j)
+                if (index_column[j]) index[{n,j,e[j]}].push_back(id);
         }
         Edge choice(lhs.size(), -1), binding(bound, -1);
         Edge trail; trail.reserve(bound);
@@ -391,7 +397,7 @@ class Simulation {
                 options = where->second;
             }
             if (depth == 0) options = {&anchor, 1};
-            else for (int j=0; j<n; ++j) {
+            else for (int j : join_positions[slot]) {
                 int val = binding[pattern[j]];
                 if (val == -1) continue;
                 std::span<const int> matches;
@@ -418,7 +424,7 @@ class Simulation {
                 if (e.size() != pattern.size()) continue;
                 size_t checkpoint = trail.size();
                 bool valid = true;
-                for (int j=0; j<n; ++j) {
+                for (int j : constraints[slot]) {
                     int v = pattern[j];
                     if (binding[v] < 0) { binding[v] = e[j]; trail.push_back(v); }
                     else if (binding[v] != e[j]) { valid = false; break; }
@@ -471,6 +477,30 @@ public:
             for (int j=0; j<int(lhs[i].size()); ++j) {
                 auto [it,added] = first.emplace(lhs[i][j],j);
                 if (!added) equal_positions[i].emplace_back(it->second,j);
+            }
+        }
+        if (lhs.size() > 2) {
+            Edge uses(bound), first_row(bound,-1);
+            std::vector<char> shared(bound);
+            constraints.resize(lhs.size());
+            join_positions.resize(lhs.size());
+            for (size_t i=0; i<lhs.size(); ++i) {
+                if (index_column.size() < lhs[i].size()) index_column.resize(lhs[i].size());
+                for (int v : lhs[i]) {
+                    ++uses[v];
+                    if (first_row[v] == -1) first_row[v] = int(i);
+                    else if (first_row[v] != int(i)) shared[v] = true;
+                }
+            }
+            for (size_t i=0; i<lhs.size(); ++i) {
+                for (int j=0; j<int(lhs[i].size()); ++j) {
+                    int v = lhs[i][j];
+                    if (uses[v] > 1) constraints[i].push_back(j);
+                    if (shared[v]) {
+                        join_positions[i].push_back(j);
+                        index_column[j] = true;
+                    }
+                }
             }
         }
         if (lhs.size()==2) {

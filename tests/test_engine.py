@@ -168,3 +168,18 @@ def test_pending_pairs_compete_with_sorted_keys(order, cap):
             expected.append([a, b])
             used.update((a, b))
     assert result.consumed == expected[:cap]
+
+
+@pytest.mark.parametrize("sparse", [False, True])
+def test_join_only_indexes_shared_columns(sparse):
+    # Input 2 has no bound positions when input 1 is the anchor.
+    # Its private repeated label still constrains the match. Unconstrained
+    # positions must remain available when building the outputs.
+    p = Rule.ordered(
+        [[1, 2, 3, 4], [5, 6, 6, 7], [2, 8, 5, 9]],
+        [[2, 3, 8, 10], [10, 9, 7, 1], [4, 6, 2, 10], [1, 2, 3, 4]],
+    )
+    state = [[4, 7, 1, 8], [5, 0, 1, 0], [5, 6, 6, 0], [7, 1, 5, 10]] * 2
+    if sparse:
+        state.extend([[1000000], [8, 4, 1, 1, 2, 0]])
+    assert_same(p, state, 12)

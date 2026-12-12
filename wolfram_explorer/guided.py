@@ -11,7 +11,17 @@ from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from itertools import chain
 
-from . import braids, crossings, horizon, lags, markers, pareto, prospect, strands
+from . import (
+    braids,
+    bridges,
+    crossings,
+    horizon,
+    lags,
+    markers,
+    pareto,
+    prospect,
+    strands,
+)
 from .evaluation import _init_history_worker
 
 POLICIES = {
@@ -20,6 +30,7 @@ POLICIES = {
     "braids": braids.sample,
     "markers": markers.sample,
     "crossings": crossings.sample,
+    "bridges": bridges.sample,
 }
 
 
@@ -28,7 +39,7 @@ def cohort(archive, n, seed, workers, policy):
     selected = {}
     donors = (
         braids.parents
-        if policy in ("braids", "markers", "crossings")
+        if policy in ("braids", "markers", "crossings", "bridges")
         else strands.parents
     )
     for fraction, parents, stream in (
