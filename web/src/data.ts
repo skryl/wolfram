@@ -1,10 +1,10 @@
 import type { Rule, Detail, Graph, Seed } from './types'
 
-import { fetchUpdates, validUpdates, mergeRules, type Updates } from './live'
+import { fetchUpdates, validUpdates, repositoryUpdates, mergeRules, type Updates } from './live'
 
 let updates: Updates | null = null
 let releaseSize = 0
-const upstream = 'https://raw.githubusercontent.com/skryl/wolfram/main/results/live.json'
+let initialRefresh = true
 const base = import.meta.env.BASE_URL + 'data/'
 async function read<T>(file: string): Promise<T> {
   const r = await fetch(base + file + '.bin')
@@ -48,10 +48,11 @@ export async function loadRules(): Promise<Rule[]> {
 
 export async function refreshRules(fresh = false): Promise<Updates | null> {
   if (location.hostname !== 'skryl.github.io') return null
-  const revision = fresh ? Date.now() : Math.floor(Date.now() / 60000)
-  const latest = await fetchUpdates(upstream + '?v=' + revision, 7000)
+  const direct = fresh || initialRefresh
+  initialRefresh = false
+  const latest = await repositoryUpdates(releaseSize, direct)
   if (
-    !validUpdates(latest, releaseSize) ||
+    !latest ||
     (updates && latest.validation.history.at(-1)!.attempted <= updates.validation.history.at(-1)!.attempted)
   )
     return null

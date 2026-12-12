@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { validUpdates, mergeRules } from './live.ts'
+import { validUpdates, mergeRules, repositoryUpdates } from './live.ts'
 
 const id = 'a'.repeat(64)
 const rule = {
@@ -40,4 +40,25 @@ test('appending discoveries preserves playback identity and never duplicates a r
   assert.equal(updated[0], index[0])
   assert.equal(updated[1], rule)
   assert.equal(mergeRules(updated, structuredClone(feed)), updated)
+})
+
+
+test('shared links use the branch contents and fall back on API limits', async (t) => {
+  const calls = []
+  let limited = false
+  t.mock.method(globalThis, 'fetch', async (url, init) => {
+    const host = new URL(url).hostname
+    calls.push(host)
+    assert.equal(init.credentials, 'omit')
+    if (host === 'api.github.com') {
+      assert.equal(init.headers.Accept, 'application/vnd.github.raw+json')
+      if (limited) return new Response('', { status: 403 })
+    }
+    return Response.json(feed)
+  })
+  assert.deepEqual(await repositoryUpdates(2, true), feed)
+  limited = true
+  assert.deepEqual(await repositoryUpdates(2, true), feed)
+  assert.equal(await repositoryUpdates(3, false), null)
+  assert.deepEqual(calls, ['api.github.com', 'api.github.com', 'raw.githubusercontent.com', 'raw.githubusercontent.com'])
 })

@@ -8,7 +8,7 @@ Open [Discoveries](https://skryl.github.io/wolfram/#/leaderboards/discoveries) t
 
 In Explore, click **New discoveries** at the top of the rule catalog or the adjacent best score to play the validation leader. On a phone, open the catalog with the panel icon at top left. You can also use a link of the form `#/explore/<unique ID prefix>` with at least eight digits.
 
-The site bundles the checked feed at build time. On GitHub Pages it checks the [repository feed](../results/live.json) again when the page opens, every 90 seconds while visible and on return to the tab. GitHub caching can add a delay. An unavailable or incompatible feed leaves the bundled snapshot usable. Live discoveries include full physics diagnostics, behavioral screening and an unverified proof status until the next Lean audit. The release ZIP and stage-wide screening and refinement plots cover the last full release. The live validation chart includes experiments through the indicated checkpoint.
+The site bundles the checked feed at build time. On GitHub Pages it reads the [repository feed](../results/live.json) through the GitHub contents API on arrival and when a shared ID is missing. The raw CDN provides a fallback, a refresh every 90 seconds while visible and an update on return to the tab. GitHub caching can add a delay. An unavailable or incompatible feed leaves the bundled snapshot usable. Live discoveries include full physics diagnostics, behavioral screening and an unverified proof status until the next Lean audit. The release ZIP and stage-wide screening and refinement plots cover the last full release. The live validation chart includes experiments through the indicated checkpoint.
 
 ## Compare physics results
 

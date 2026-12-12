@@ -60,11 +60,16 @@ export function mergeRules(rules: Rule[], updates: Updates): Rule[] {
   return pending.size ? [...rules, ...Array.from(pending.values(), (item) => item.rule)] : rules
 }
 
-export async function fetchUpdates(url: string, timeout: number): Promise<Updates | null> {
+export async function fetchUpdates(url: string, timeout: number, raw = false): Promise<Updates | null> {
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), timeout)
   try {
-    const response = await fetch(url, { cache: 'no-store', signal: controller.signal, credentials: 'omit' })
+    const response = await fetch(url, {
+      cache: 'no-store',
+      signal: controller.signal,
+      credentials: 'omit',
+      headers: raw ? { Accept: 'application/vnd.github.raw+json' } : undefined,
+    })
     if (response.ok) return await response.json()
   } catch {
     /* The versioned catalog also works when the feed is offline. */
@@ -72,4 +77,19 @@ export async function fetchUpdates(url: string, timeout: number): Promise<Update
     clearTimeout(timer)
   }
   return null
+}
+
+// The raw CDN can return an older branch tip for minutes even with distinct
+// query strings. Use the contents API on entry and for missing shared IDs.
+// Ordinary polling stays on the CDN to conserve anonymous API requests.
+export async function repositoryUpdates(release: number, direct: boolean): Promise<Updates | null> {
+  if (direct) {
+    const url = 'https://api.github.com/repos/skryl/wolfram/contents/results/live.json?ref=main'
+    const current = await fetchUpdates(url, 5000, true)
+    if (validUpdates(current, release)) return current
+  }
+  const revision = direct ? Date.now() : Math.floor(Date.now() / 60000)
+  const url = 'https://raw.githubusercontent.com/skryl/wolfram/refs/heads/main/results/live.json'
+  const fallback = await fetchUpdates(url + '?v=' + revision, 7000)
+  return validUpdates(fallback, release) ? fallback : null
 }

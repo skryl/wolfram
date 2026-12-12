@@ -191,7 +191,7 @@ export default function App() {
   const retryId = missing && checked && ready ? nav.id : ''
   useEffect(() => {
     // A link shared immediately after a push can precede the CDN update.
-    // Try distinct URLs while that specific rule remains unresolved.
+    // Recheck the repository while that specific rule remains unresolved.
     if (!retryId || location.hostname !== 'skryl.github.io') return
     let current = true
     const refresh = async () => {
