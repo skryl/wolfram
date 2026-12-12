@@ -8,5 +8,6 @@
   {"policy": "triples", "screening": 1200, "refinement": 200, "validation": 14, "seed": 1745},
   {"policy": "wider", "screening": 4200, "refinement": 640, "validation": 38, "seed": 1746},
   {"policy": "circuits", "screening": 3600, "refinement": 520, "validation": 34, "seed": 1747},
-  {"policy": "pulses", "screening": 2100, "refinement": 420, "validation": 36, "seed": 1748}
+  {"policy": "pulses", "screening": 2100, "refinement": 420, "validation": 36, "seed": 1748},
+  {"policy": "arcs", "screening": 4800, "refinement": 720, "validation": 44, "seed": 1749}
 ]

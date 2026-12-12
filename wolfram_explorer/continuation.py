@@ -8,6 +8,7 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 
 from . import (
+    arcs,
     circuits,
     expansion,
     forks,
@@ -30,6 +31,7 @@ _STREAMS = {
     "triples": triples.cohort,
     "circuits": circuits.cohort,
     "pulses": pulses.cohort,
+    "arcs": arcs.cohort,
 }
 
 
