@@ -30,6 +30,7 @@ LEADER = Rule(
         "echoes",
         "feedback",
         "registers",
+        "relays",
     ],
 )
 def test_balanced_rules_are_deterministic_across_worker_counts(policy):
@@ -196,3 +197,11 @@ def test_register_subdivision_candidates():
         "b2f2d8a458",
     ]
     assert all(len(r.rhs) == 5 for r, _ in examples)
+
+
+def test_relay_pilots():
+    from wolfram_explorer import relays
+
+    examples = relays.examples()
+    assert [r.id[:10] for r, _ in examples] == ["e47734c9dd", "12bb7285a1"]
+    assert all(len(r.rhs) == 8 for r, _ in examples)
