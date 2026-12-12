@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { ArrowRight, Download, Pin, PinOff, Play, X } from 'lucide-react'
 import FormalProof from './FormalProof'
+import PhysicsTests from './PhysicsTests'
 import { ProofBadge } from './ProofBadge'
 import type { Complexity, Detail, DetailsProps, Panel, Physics, Rule, Stage } from './types'
 import { loadDetail } from './data'
@@ -39,24 +40,6 @@ const families: Record<string, string> = {
   space: 'Spacetime',
   field: 'Quantum field',
   interference: 'Interference',
-}
-const pm: Record<string, string> = {
-  spatial: 'Spatial dimension',
-  causal: 'Causal dimension',
-  invariance: 'Schedule agreement',
-  homogeneity: 'Homogeneity',
-  locality: 'Locality',
-  curvature: 'Curvature',
-  stability: 'Stability',
-  correlation: 'Field correlations',
-  spectrum: 'Spectrum',
-  entropy: 'Entropy',
-  cutoff: 'Cutoff stability',
-  norm: 'Norm conservation',
-  interference: 'Coherent overlap',
-  complementary: 'Complementary response',
-  inner_product: 'Inner products',
-  phase_stability: 'Phase stability',
 }
 type Sample = { rule: Rule; detail: Detail }
 type Score = number | null | undefined
@@ -605,14 +588,7 @@ function Breakdown({
           )}
         </details>
       )}
-      <details className="dash-collapsible">
-        <summary>Physics component scores</summary>
-        <MetricRows names={pm} values={physics.map((row) => row?.metrics)} />
-        <p>
-          The bootstrap interval resamples histories and holds the multiway run fixed. Scores are conditional
-          on the protocol. Strong scores in one component can offset poor agreement in another.
-        </p>
-      </details>
+      <PhysicsTests physics={physics} names={samples.map((s) => ruleLabel(s.rule))} />
       <h3>Observed dynamics</h3>
       <p>
         First history at the selected physics stage. Hover or touch to read values. Dashed curves show

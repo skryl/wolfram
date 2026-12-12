@@ -752,3 +752,47 @@ select.dash-btn {
   line-height: 1.55;
   overflow-wrap: anywhere;
 }
+
+.dash-tests h4 {
+  font-size: 14px;
+  color: var(--cyan);
+  margin: 22px 0 8px;
+}
+.dash-tests .dash-test-head {
+  border-top: 0;
+  font-size: 11px;
+  color: var(--muted);
+}
+.dash-tests .dash-test-row > span:first-child {
+  font: 12px/1.4 Inter, sans-serif;
+  color: #d0dfea;
+}
+.dash-tests .dash-test-head > span,
+.dash-tests .dash-test-row > span {
+  display: block;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.dash-tests .dash-test-row small,
+.dash-tests .dash-test-row em {
+  display: block;
+  font: 11px/1.5 var(--mono);
+  color: var(--muted);
+}
+.dash-tests .dash-test-row em { color: var(--amber); }
+.dash-tests .dash-test-score b { font-weight: 500; }
+.dash-tests .dash-metric > span:first-child { text-align: left; }
+.dash-tests .dash-test-score,
+.dash-tests .dash-test-head > span:not(:first-child) { text-align: right; }
+.dash-tests a { color: var(--cyan); }
+
+@media (max-width: 540px) {
+  .dash-tests .dash-metric {
+    grid-template-columns: minmax(80px, 1.12fr);
+    font-size: 11px;
+    gap: 6px;
+  }
+  .dash-tests .dash-test-row > span:first-child { font-size: 11px; }
+  .dash-tests .dash-test-row small,
+  .dash-tests .dash-test-row em { font-size: 10px; }
+}
