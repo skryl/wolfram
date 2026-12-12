@@ -11,7 +11,8 @@ LEADER = Rule(
 )
 
 
-def test_balanced_rules_are_deterministic_across_worker_counts():
+@pytest.mark.parametrize("policy", ["strands", "lags"])
+def test_balanced_rules_are_deterministic_across_worker_counts(policy):
     parent = {
         "id": LEADER.id,
         "rule": LEADER,
@@ -24,7 +25,7 @@ def test_balanced_rules_are_deterministic_across_worker_counts():
         attempts={"screening": {LEADER.id}},
         rows={"validation": {LEADER.id: parent}},
     )
-    config = Round("strands", 30, 10, 2, 1750)
+    config = Round(policy, 30, 10, 2, 1750)
     a = config.propose(archive, 1)
     b = config.propose(archive, 2)
     assert a == b and len({r.id for r, *_ in a}) == 30

@@ -11,10 +11,10 @@ from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from itertools import chain
 
-from . import horizon, pareto, prospect, strands
+from . import horizon, lags, pareto, prospect, strands
 from .evaluation import _init_history_worker
 
-POLICIES = {"strands": strands.sample}
+POLICIES = {"strands": strands.sample, "lags": lags.sample}
 
 
 def cohort(archive, n, seed, workers, policy):
