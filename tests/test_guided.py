@@ -37,6 +37,7 @@ LEADER = Rule(
         "counterflow",
         "shuttles",
         "junctions",
+        "recirculation",
     ],
 )
 def test_balanced_rules_are_deterministic_across_worker_counts(policy):
@@ -303,3 +304,24 @@ def test_delayed_join_carries_incomparable_events():
     assert history.event_count == 8192
     assert population >= len(order) >= 16
     assert 0 < order.sum() < len(order) * (len(order) - 1) // 2
+
+
+def test_recirculation_preserves_both_primary_rows():
+    from wolfram_explorer import counterflow, recirculation
+
+    base = counterflow.make()
+    assert len(recirculation._carriers(base)) == 2
+    assert [p.id[:10] for p, _ in recirculation.examples()] == [
+        "9813c29f83",
+        "9a97d7d289",
+        "f158d7bd83",
+        "efac4b225b",
+    ]
+    examples = recirculation.examples()
+    for (p, _), (q, _) in zip(examples[:2], examples[2:], strict=True):
+        assert recirculation._orient(p) == q and recirculation._orient(q) == p
+    for (p, op), j in zip(examples[:2], (15, 19), strict=True):
+        assert p.lhs == base.lhs
+        rows = recirculation._carriers(p)
+        assert len(rows) == 2
+        assert all(p.rhs[i][15] == p.lhs[1][j] for i in rows)

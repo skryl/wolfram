@@ -41,5 +41,6 @@
   {"policy": "chords", "screening": 1440, "refinement": 180, "validation": 26, "seed": 1778},
   {"policy": "counterflow", "screening": 640, "refinement": 96, "validation": 16, "seed": 1779},
   {"policy": "shuttles", "screening": 10240, "refinement": 540, "validation": 16, "seed": 1780},
-  {"policy": "junctions", "screening": 680, "refinement": 120, "validation": 16, "seed": 1781}
+  {"policy": "junctions", "screening": 680, "refinement": 120, "validation": 16, "seed": 1781},
+  {"policy": "recirculation", "screening": 1920, "refinement": 260, "validation": 36, "seed": 1782}
 ]
