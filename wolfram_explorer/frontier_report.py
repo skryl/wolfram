@@ -263,6 +263,18 @@ def export_bundle(root, payload, output):
     tmp.replace(output / "physics.zip")
 
 
+def _discoveries(rows, previous, start):
+    """Replay admissions in the same generation and ID order as the ledger."""
+    current = [rows[key] for key in sorted(previous)]
+    discoveries = {}
+    recent = [r for r in rows.values() if r["generation"] > start]
+    for row in sorted(recent, key=lambda r: (r["generation"], r["id"])):
+        current = pareto.front([*current, row])
+        if any(r["id"] == row["id"] for r in current):
+            discoveries[row["id"]] = row["generation"]
+    return discoveries
+
+
 def report(root="results", *, publish=False, export=False, workers=4):
     """Reconstruct every wave, then write a single atomic dashboard report."""
     root = Path(root)
@@ -371,6 +383,9 @@ def report(root="results", *, publish=False, export=False, workers=4):
     }
     if extra:
         result["rounds"] = [asdict(entry) for entry in extra.values()]
+        result["discoveries"] = _discoveries(
+            archive.rows["validation"], previous["validation"], cfg["generations"]
+        )
     if publish:
         if cfg.get("fast"):
             raise ValueError("Recompute in full mode before publishing a release")
@@ -386,8 +401,7 @@ def report(root="results", *, publish=False, export=False, workers=4):
             or archive.original["screening"] != release.baseline_ids()
             or len(archive.original["refinement"]) != 288
             or len(archive.original["validation"]) != 25
-            or tuple(extra.values())
-            != (read_rounds() if release.EXPANSION > 50000 else ())
+            or tuple(extra.values()) != read_rounds()[: release.PUBLISHED_ROUNDS]
         ):
             raise ValueError("Release requires the full campaign")
         if release.publish(path)["digest"] != result["digest"]:

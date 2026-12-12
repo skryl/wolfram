@@ -46,7 +46,7 @@ export async function loadRules(): Promise<Rule[]> {
   return updates ? mergeRules(rules, updates) : rules
 }
 
-export async function refreshRules(rules: Rule[]): Promise<Rule[] | null> {
+export async function refreshRules(): Promise<Updates | null> {
   if (location.hostname !== 'skryl.github.io') return null
   const latest = await fetchUpdates(upstream + '?v=' + Math.floor(Date.now() / 60000), 7000)
   if (
@@ -55,7 +55,7 @@ export async function refreshRules(rules: Rule[]): Promise<Rule[] | null> {
   )
     return null
   updates = latest
-  return mergeRules(rules, latest)
+  return latest
 }
 export async function loadFrontier(signal: AbortSignal): Promise<unknown> {
   const hash = manifest.frontierHash
@@ -69,12 +69,15 @@ export async function loadFrontier(signal: AbortSignal): Promise<unknown> {
     if (hex !== hash) throw new Error('Stale frontier data')
   }
   const report = JSON.parse(new TextDecoder().decode(bytes))
+  const releasedCount = Object.keys(manifest.discoveries ?? {}).length
+  report.discoveries = releasedCount || undefined
   if (
     updates &&
     updates.validation.history.at(-1)!.attempted > report.stages.validation.history.at(-1).attempted
   ) {
     report.stages.validation = updates.validation
-    report.discoveries = Object.keys(updates.items).length
+    report.discoveries = releasedCount + Object.keys(updates.items).length
+    report.liveCheckpoint = true
   }
   return report
 }

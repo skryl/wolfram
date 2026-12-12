@@ -3,6 +3,7 @@ import { ArrowUpRight, BookOpen, Compass, LoaderCircle, Trophy, PanelLeft } from
 import type { Panel, Rule } from './types'
 import { loadRules, featured, refreshRules } from './data'
 import { Tool } from './uiHelpers'
+import { mergeRules } from './live'
 import Catalog, { type CatalogResults } from './uiCatalog'
 import Player from './uiPlayer'
 
@@ -112,6 +113,8 @@ function readSaved(): Set<string> {
 export default function App() {
   const [rules, setRules] = useState<Rule[]>([])
   const [error, setError] = useState(false)
+  const [checked, setChecked] = useState(false)
+  const ready = rules.length > 0
   const [nav, setNav] = useState(route)
   const [selected, setSelected] = useState<Rule>()
   const [modal, setModal] = useState<{ rule: Rule; panel: Panel }>()
@@ -137,13 +140,19 @@ export default function App() {
     }
   }, [])
   useEffect(() => {
-    if (!rules.length) return
+    if (!ready) return
     let mounted = true
-    const update = () => {
-      if (document.visibilityState === 'hidden') return
-      refreshRules(rules).then((items) => {
-        if (mounted && items) setRules(items)
-      })
+    let inFlight = false
+    const update = async () => {
+      if (document.visibilityState === 'hidden' || inFlight) return
+      inFlight = true
+      try {
+        const feed = await refreshRules()
+        if (mounted && feed) setRules((current) => mergeRules(current, feed))
+      } finally {
+        inFlight = false
+        if (mounted) setChecked(true)
+      }
     }
     update()
     const timer = window.setInterval(update, 90000)
@@ -153,7 +162,7 @@ export default function App() {
       window.clearInterval(timer)
       document.removeEventListener('visibilitychange', update)
     }
-  }, [rules])
+  }, [ready])
   const byId = useMemo(() => new Map(rules.map((r) => [r.id, r])), [rules])
   useEffect(() => {
     const change = () => {
@@ -178,6 +187,7 @@ export default function App() {
     const matches = rules.filter((rule) => rule.id.startsWith(id))
     if (matches.length === 1) return matches[0]
   }, [rules, byId, nav.id])
+  const missing = nav.page === 'explore' && /^[a-f0-9]{8,64}$/i.test(nav.id) && !requested
   const active = requested ?? selected
   useEffect(() => {
     if (requested) setSelected(requested)
@@ -221,8 +231,16 @@ export default function App() {
           <div className="ui-waiting" role="alert">
             Catalog unavailable. <button onClick={() => location.reload()}>Retry</button>
           </div>
-        ) : !active ? (
+        ) : !active || (missing && !checked) ? (
           waiting
+        ) : missing ? (
+          <div className="ui-waiting ui-missing" role="status">
+            <span>
+              This catalog has no unique match for <code>{nav.id.slice(0, 12)}</code>.
+            </span>
+            <a href="#/leaderboards/discoveries">View discoveries</a>
+            <button onClick={() => location.reload()}>Retry</button>
+          </div>
         ) : (
           <>
             <div

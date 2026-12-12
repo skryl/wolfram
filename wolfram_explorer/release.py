@@ -23,7 +23,18 @@ MANIFEST = PACKAGE / "catalog.json"
 FRONTIER = PACKAGE / "frontier.json.gz"
 BASELINE = 45_264
 BASELINE_DIGEST = "e8568122112ea5901aed3dafc3c67f5efd060442271d5cbe4aa008de0a98438a"
-EXPANSION = 50_000
+# Freeze a prefix, so appending a search plan never changes the last release.
+PUBLISHED_ROUNDS = 0
+
+
+def frozen_rounds():
+    plan = json.loads((PACKAGE / "rounds.json").read_text())
+    if not 0 <= PUBLISHED_ROUNDS <= len(plan):
+        raise ValueError("Missing published search rounds")
+    return plan[:PUBLISHED_ROUNDS]
+
+
+EXPANSION = 50_000 + sum(row["screening"] for row in frozen_rounds())
 
 
 def digest(keys):

@@ -1290,3 +1290,12 @@ input:focus-visible {
 .ui-updates button:hover, .ui-updates button[aria-pressed="true"] { color: white; }
 .ui-updates i { height: 6px; width: 6px; border-radius: 50%; background: #6ce0ca; }
 .ui-updates + .ui-searchbar { margin-top: 7px; }
+
+.ui-missing {
+  flex-direction: column;
+  text-align: center;
+  padding: 0 16px;
+}
+.ui-missing a {
+  color: var(--cyan);
+}

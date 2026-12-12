@@ -49,7 +49,10 @@ STAGES = ("screening", "refinement", "validation")
 # The original follow-ups remain frozen. Adaptive promotions only add physics
 # observations, including new measurements for previously screened rules.
 BASE_PHYSICS = {"refinement": 288, "validation": 25}
-EXTRA_PHYSICS = {"refinement": 1000, "validation": 100}
+EXTRA_PHYSICS = {
+    stage: count + sum(entry[stage] for entry in release.frozen_rounds())
+    for stage, count in (("refinement", 1000), ("validation", 100))
+}
 BASE_COMPLEXITY = {"refinement": 926, "validation": 50}
 
 
@@ -80,13 +83,22 @@ def check_frontier(payload, ids, baseline):
         raise ValueError("Frontier report does not match the release manifest")
     if set(report["stages"]) != set(STAGES):
         raise ValueError("Incomplete frontier report")
+    rounds = report.get("rounds", [])
+    if manifest["baseline"] == release.BASELINE and rounds != release.frozen_rounds():
+        raise ValueError("Incorrect published search plan")
+    admissions = report.get("discoveries", {})
+    if not isinstance(admissions, dict) or any(
+        key not in ids or type(g) is not int or not 10 < g <= 10 + len(rounds)
+        for key, g in admissions.items()
+    ):
+        raise ValueError("Invalid discovery list")
     initial, final = {}, {}
     for stage, data in report["stages"].items():
         history = data["history"]
         start = BASE_PHYSICS.get(stage, len(baseline))
         end = start + EXTRA_PHYSICS.get(stage, len(ids) - len(baseline))
         if (
-            [s["generation"] for s in history] != list(range(11))
+            [s["generation"] for s in history] != list(range(11 + len(rounds)))
             or history[0]["attempted"] != start
             or history[-1]["attempted"] != end
             or any(s["bestId"] is not None and s["bestId"] not in ids for s in history)
@@ -319,6 +331,7 @@ def _export(cx, dbs, root, output, preview, featured, manifest):
         raise ValueError("No scored candidates")
     report = None
     initial_front = final = None
+    discoveries = {}
     ids = set(all_rows)
     if not preview:
         if len(ids) != manifest["total"] or ids != release.ids():
@@ -336,6 +349,7 @@ def _export(cx, dbs, root, output, preview, featured, manifest):
                 raise ValueError("Missing frontier ledger or frontier.json")
             report = (root / "frontier.json").read_bytes()
             initial_front, final = check_frontier(report, ids, baseline)
+            discoveries = json.loads(report).get("discoveries", {})
         _check_ledgers(dbs, ids, baseline, complexity)
         for stage, previous, limit in (
             ("refinement", "screening", math.ceil(len(baseline) * 0.02)),
@@ -460,6 +474,10 @@ def _export(cx, dbs, root, output, preview, featured, manifest):
                 for c in comp
             ):
                 raise ValueError(f"Incomplete complexity trials for {key}")
+            if key in discoveries and not any(
+                p["stage"] == "validation" and p["status"] == "complete" for p in phys
+            ):
+                raise ValueError(f"Missing completed validation for {key}")
             summary = _summary(key, rule, phys, comp)
             index.append(summary)
             size, arity = len(rule["lhs"]), len(rule["lhs"][0])
@@ -484,6 +502,7 @@ def _export(cx, dbs, root, output, preview, featured, manifest):
         output / ".index.tmp",
         {
             "columns": FIELDS,
+            "discoveries": discoveries,
             "initial": initial,
             "rows": index,
             "version": version,

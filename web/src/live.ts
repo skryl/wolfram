@@ -10,15 +10,21 @@ export type Updates = {
 }
 
 export function validUpdates(data: Updates | null, release: number): data is Updates {
-  const latest = data?.validation?.history?.at(-1)
+  if (!Array.isArray(data?.validation?.history)) return false
+  const latest = data.validation.history.at(-1)
   if (
     !data ||
     data.version !== 1 ||
     data.release !== release ||
     !data.items ||
+    typeof data.items !== 'object' ||
+    Array.isArray(data.items) ||
     !data.initial ||
     !latest ||
+    !Number.isInteger(latest.attempted) ||
     !Number.isFinite(latest.hypervolume) ||
+    latest.hypervolume < 0 ||
+    latest.hypervolume > 1 ||
     !Array.isArray(data.validation.members)
   )
     return false
@@ -33,10 +39,16 @@ export function validUpdates(data: Updates | null, release: number): data is Upd
       Array.isArray(r.lhs) &&
       Array.isArray(r.rhs) &&
       r.lhs.length > 0 &&
+      r.rhs.length > 0 &&
+      [...r.lhs, ...r.rhs].every(
+        (e) =>
+          Array.isArray(e) && e.length > 0 && e.length === r.lhs[0].length && e.every(Number.isSafeInteger),
+      ) &&
       !!data.initial[r.lhs.length + '-' + r.lhs[0].length] &&
       Number.isFinite(r.physics) &&
       Array.isArray(entry.detail?.complexity) &&
-      entry.detail?.physics?.at(-1)?.scores?.overall === r.physics
+      Array.isArray(entry.detail?.physics) &&
+      entry.detail.physics.at(-1)?.scores?.overall === r.physics
     )
   })
 }

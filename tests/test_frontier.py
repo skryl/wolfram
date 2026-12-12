@@ -312,3 +312,31 @@ def test_continuation_requires_finished_baseline(tmp_path, monkeypatch):
     assert not task.run(limit=7)["finished"]
     with pytest.raises(ValueError, match="Unfinished generation"):
         extend(task.root)
+
+
+def test_published_discoveries_include_later_displaced_rules():
+    from wolfram_explorer.frontier_report import _discoveries
+
+    def item(ident, generation, value):
+        return {
+            "id": ident,
+            "generation": generation,
+            "status": "complete",
+            "scores": dict.fromkeys(
+                ("space", "field", "interference", "overall"), value
+            ),
+        }
+
+    rows = {
+        x["id"]: x
+        for x in [
+            item("old", 10, 1),
+            item("b", 11, 3),
+            item("a", 11, 2),
+            item("c", 11, 2),
+            item("d", 12, 3),
+            item("e", 13, 5),
+        ]
+    }
+    # Same-generation order is ID order. b supersedes a and blocks c.
+    assert _discoveries(rows, {"old"}, 10) == {"a": 11, "b": 11, "d": 12, "e": 13}
