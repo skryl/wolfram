@@ -199,3 +199,58 @@ def test_pulse_template_phase_diagnostics():
         assert 28 * norm + 28 * vis + 20 * bal + 16 * orth == pytest.approx(
             expected, abs=0.001
         )
+
+
+@pytest.mark.parametrize("rule", [REPEATED, FOUR, TRIPLE, THIRTY_TWO])
+def test_scout_ordered_clique_volumes(rule):
+    """Check exact stratified BFS counts including repeated vertices."""
+    from collections import defaultdict
+
+    seed = 421
+    measured = _native.scout(rule.lhs, rule.rhs, seed, True, 96)
+    sim = Simulator(rule).run(
+        max_events=512,
+        order="random",
+        seed=seed,
+        max_generations=96,
+        max_matches=102400,
+    )
+    if sim.status != "limit":
+        assert measured[5:] == [0] * 5
+        return
+    adjacency = defaultdict(dict)
+    for edge in sim.edges:
+        for vertex in dict.fromkeys(edge):
+            adjacency[vertex].update(dict.fromkeys(edge))
+
+    def walk(start):
+        found = {start}
+        layer = [start]
+        while layer:
+            yield layer
+            next_layer = []
+            for vertex in layer:
+                for other in adjacency[vertex]:
+                    if other not in found:
+                        found.add(other)
+                        next_layer.append(other)
+            layer = next_layer
+
+    largest = []
+    visited = set()
+    for vertex in sorted(adjacency):
+        if vertex not in visited:
+            component = [v for layer in walk(vertex) for v in layer]
+            visited.update(component)
+            if len(component) > len(largest):
+                largest = component
+    sizes = [len(adjacency), len(largest), 0, 0, 0]
+    for i in range(8):
+        center = largest[(2 * i + 1) * len(largest) // 16]
+        for depth, layer in enumerate(walk(center)):
+            if depth > 10:
+                break
+            for j, radius in enumerate((2, 5, 10)):
+                if depth <= radius:
+                    sizes[j + 2] += len(layer)
+    assert sizes == list(measured[5:])

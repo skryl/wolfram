@@ -461,3 +461,29 @@ python scripts/benchmark_triples.py --events 32768 --compare before.json --outpu
 python scripts/benchmark_wide.py --baseline ../old/bin/python --observables \
   --triples --origins 64 --repeat 3 --output observable.json
 ```
+
+### Proposal filtering on repeated labels
+
+The 512-event scout uses the size of the largest component and volumes at
+radii 2, 5 and 10 to decide which rules to screen. Building a directed
+clique from every ordered edge allocated one entry per pair of positions,
+even when most of the positions repeated the same vertex. The new traversal
+records distinct members in first-position order and the incident rows of
+each vertex in occurrence order. A breadth-first visit expands each row
+once per traversal. Every member is discovered at that point or earlier,
+so revisiting the row could not affect the queue. This preserves even the
+order used to choose the eight origins.
+
+Across 88 wide rules, median CPU time for the native scout fell from
+4.147 to 0.185 seconds (22.41×). Across 256 smaller cases it fell from
+0.085 to 0.063 seconds (1.35×). Each figure uses three trials on the shared
+machine, comparing commit `baae928` to the new traversal.
+[Before](../results/scout_before.json) and [after](../results/scout_after.json)
+checksums cover the inputs and all ten integer measurements per rule. The
+benchmark excludes proposal construction, the multiway pilot, screening
+and validation. These factors apply to this one filter.
+
+```bash
+../old/bin/python scripts/benchmark_scout.py --output before.json
+python scripts/benchmark_scout.py --compare before.json --output after.json
+```

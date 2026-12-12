@@ -15,42 +15,54 @@ void volume(const PackedRows &edges, Stats &out) {
         for (int v : edges[i])
             maximum = std::max(maximum, v);
     const int n = maximum + 1;
-    Edge adj, offsets(n + 1), live(n);
-    for (size_t i = 0; i < edges.size(); ++i) {
-        auto e = edges[i];
-        for (int v : e) {
-            live[v] = 1;
-            offsets[v + 1] += int(e.size()) - 1;
+    // Preserve first-position order inside a row and original occurrence
+    // order at each vertex. The first time a BFS reaches any member of a
+    // hyperedge, it visits the entire row. Later visits to the same row
+    // cannot discover a new vertex. This gives exactly the queue order of
+    // the directed clique expansion without its quadratic storage or scans.
+    Edge last(n, -1), offsets(n + 1), members;
+    Edge begin_row(edges.size() + 1);
+    members.reserve(edges.first_rows(edges.size()).size());
+    for (int i = 0; i < int(edges.size()); ++i) {
+        for (int v : edges[i]) {
+            if (last[v] == i)
+                continue;
+            out[5] += last[v] == -1;
+            last[v] = i;
+            members.push_back(v);
+            ++offsets[v + 1];
         }
+        begin_row[i + 1] = int(members.size());
     }
     std::partial_sum(offsets.begin(), offsets.end(), offsets.begin());
-    adj.resize(offsets.back());
-    Edge fill = offsets;
-    for (size_t i = 0; i < edges.size(); ++i) {
-        auto e = edges[i];
-        for (size_t a = 0; a < e.size(); ++a)
-            for (size_t b = 0; b < e.size(); ++b)
-                if (a != b)
-                    adj[fill[e[a]]++] = e[b];
-    }
-    out[5] = std::accumulate(live.begin(), live.end(), 0);
-    Edge queue(n), seen(n), giant;
+    Edge incident(members.size()), fill = offsets;
+    for (int i = 0; i < int(edges.size()); ++i)
+        for (int p = begin_row[i]; p < begin_row[i + 1]; ++p)
+            incident[fill[members[p]]++] = i;
+
+    Edge queue(n), seen(n), expanded(edges.size()), giant;
     auto step = [&](int begin, int end, int stamp) {
         int next = end;
         for (int j = begin; j < end; ++j) {
             const int v = queue[j];
             for (int p = offsets[v]; p < offsets[v + 1]; ++p) {
-                const int w = adj[p];
-                if (seen[w] == stamp)
+                int i = incident[p];
+                if (expanded[i] == stamp)
                     continue;
-                seen[w] = stamp;
-                queue[next++] = w;
+                expanded[i] = stamp;
+                for (int q = begin_row[i]; q < begin_row[i + 1]; ++q) {
+                    int w = members[q];
+                    if (seen[w] == stamp)
+                        continue;
+                    seen[w] = stamp;
+                    queue[next++] = w;
+                }
             }
         }
         return next;
     };
     for (int v = 0; v < n; ++v)
-        if (live[v] && !seen[v]) {
+        if (last[v] != -1 && !seen[v]) {
             queue[0] = v;
             seen[v] = 1;
             int pos = 0, end = 1;
