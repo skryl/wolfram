@@ -4,6 +4,7 @@ import gzip
 import json
 import math
 import time
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import asdict, dataclass
 from hashlib import sha256
 from pathlib import Path
@@ -12,7 +13,7 @@ import igraph as ig
 import numpy as np
 from threadpoolctl import threadpool_limits
 
-from . import field, geometry, multiway
+from . import _native, field, geometry, multiway
 from .simulator import Simulator
 
 
@@ -161,7 +162,9 @@ def _summary(observations, multi):
     for k in (*WEIGHTS["space"], *WEIGHTS["field"]):
         vals = [m[k] for m in observations if m.get(k) is not None]
         result[k] = (
-            sum(vals) / len(vals) if len(vals) * 2 >= len(observations) else None
+            sum(vals) / len(vals)
+            if vals and len(vals) * 2 >= len(observations)
+            else None
         )
     return {k: result.get(k) for k in KEYS}
 
@@ -187,106 +190,190 @@ def _interval(observations, aggregate, seed):
     return np.quantile(100 * (s * s * f * q) ** 0.25, [0.025, 0.975]).tolist()
 
 
-def _trace(folder, rule, sim, seed):
+def _trace(folder, rule, sim, seed, generations):
+    """Write each native array once without materializing all arrays together."""
     folder = Path(folder)
     folder.mkdir(exist_ok=True, parents=True)
     path = folder / f"{rule.id}.json.gz"
     tmp = path.with_suffix(".tmp")
-    with gzip.open(tmp, "wt", compresslevel=1) as file:
-        json.dump(
-            dict(
-                rule=rule.as_dict(),
-                seed=seed,
-                edges=sim.all_edges,
-                created=sim.created,
-                consumed=sim.consumed,
-                generations=sim.generations,
-            ),
-            file,
-            separators=(",", ":"),
-        )
+    with gzip.GzipFile(tmp, "wb", compresslevel=1, mtime=0) as file:
+
+        def emit(value):
+            file.write(json.dumps(value, separators=(",", ":")).encode())
+
+        file.write(b'{"rule":')
+        emit(rule.as_dict())
+        file.write(b',"seed":')
+        emit(seed)
+        for key, attr in (
+            ("edges", "all_edges"),
+            ("created", "created"),
+            ("consumed", "consumed"),
+        ):
+            file.write(f',"{key}":'.encode())
+            emit(getattr(sim, attr))
+        file.write(b',"generations":')
+        emit(generations)
+        file.write(b"}")
     tmp.replace(path)
 
 
+def _init_history_worker():
+    # Each worker runs one history at a time. Avoid a nested BLAS pool.
+    global _thread_limit
+    _thread_limit = threadpool_limits(limits=1)
+
+
 class Evaluator:
-    def __init__(self, preset="screening", seed=0, *, budget=None, trace_dir=None):
+    """Evaluate a rule with reproducible independent history jobs.
+
+    With fast=True, skip costly histories for a truncated multiway expansion
+    in refinement or validation. Screening and requests for a trace always
+    collect all diagnostics. The default runs the full protocol serially.
+    """
+
+    def __init__(
+        self,
+        preset="screening",
+        seed=0,
+        *,
+        budget=None,
+        trace_dir=None,
+        fast=False,
+        history_workers=1,
+        backend="auto",
+    ):
+        if type(history_workers) is not int or history_workers < 1:
+            raise ValueError("history_workers must be a positive integer")
+        if backend != "reference":
+            _native.check_backend(backend)
         self.stage = preset
         self.b = budget or STAGES[preset]
+        if self.b.histories < 1:
+            raise ValueError("At least one history is required")
         self.seed = seed
         self.trace_dir = trace_dir
+        self.fast = fast
+        self.history_workers = history_workers
+        self.backend = backend
 
     def evaluate(self, rule):
         with threadpool_limits(limits=1):
             return self._evaluate(rule)
 
-    def _evaluate(self, rule):
+    def _start(self, rule):
         start = time.monotonic()
-        b, stage = self.b, self.stage
-        key = f"{PROTOCOL}/{self.seed}/{rule.id}/{stage}"
+        key = f"{PROTOCOL}/{self.seed}/{rule.id}/{self.stage}"
         seed = int(sha256(key.encode()).hexdigest()[:8], 16)
-        simulator = Simulator(rule)
+        probe = None
+        if (
+            self.fast
+            and self.stage in ("refinement", "validation")
+            and self.trace_dir is None
+        ):
+            probe = self._multiway(rule, seed)
+        return start, seed, probe
+
+    def _multiway(self, rule, seed):
+        return multiway.evaluate(
+            rule, rule.initial(), self.b.depth, self.b.states, seed
+        )
+
+    def _evaluate(self, rule, *, pool=None):
+        """Optionally reuse an external single-threaded-BLAS process pool."""
+        context = self._start(rule)
+        _, seed, probe = context
+        if probe is not None and probe[1]["truncated"]:
+            return self._finish(rule, context, ())
+        if pool is not None:
+            return self._parallel(rule, context, pool)
+        if self.history_workers > 1:
+            count = min(self.history_workers, self.b.histories + int(probe is None))
+            with ProcessPoolExecutor(
+                count, initializer=_init_history_worker
+            ) as workers:
+                return self._parallel(rule, context, workers)
+        rows = (self._history(rule, seed, i) for i in range(self.b.histories))
+        return self._finish(rule, context, rows)
+
+    def _parallel(self, rule, context, pool):
+        start, seed, probe = context
+        # Run the independent multiway probe concurrently in full mode.
+        future = pool.submit(self._multiway, rule, seed) if probe is None else None
+        jobs = [
+            pool.submit(self._history, rule, seed, i) for i in range(self.b.histories)
+        ]
+        if future is not None:
+            probe = future.result()
+        # Preserve history order even when workers finish out of sequence.
+        return self._finish(rule, (start, seed, probe), (j.result() for j in jobs))
+
+    def _history(self, rule, seed, i):
+        """Run one isolated history, passing only bounded diagnostics back."""
+        b = self.b
+        state, group = _state(rule, self.stage, i)
+        rseed = (seed + i) % (2**32)
+        sim = Simulator(rule).run(
+            state,
+            max_events=b.events,
+            seed=rseed,
+            order="oldest" if i == 0 else "random",
+            max_matches=max(100000, b.events * 200),
+        )
+        parents = sim.parents
+        generations = sim.generations
+        n = len(parents)
+        # causal_comparison never examines generation endpoints above 256.
+        boundary = (
+            parents[:1024],
+            generations[:257],
+            sim.status if n <= 1024 else "limit",
+        )
+        gm, gd = geometry.evaluate(
+            sim, b.origins, rseed, parents=parents, backend=self.backend
+        )
+        fm, fd = field.evaluate(parents, b.interval, rseed)
+        report = dict(
+            group=group,
+            status=sim.status,
+            events=n,
+            space=gd.get("dimension"),
+            time=gd.get("spacetime_dimension"),
+        )
+        representative = {}
+        if i == 0:
+            representative = dict(
+                edges=sim.prefix_edges(14), parents=parents[:36], geometry=gd, field=fd
+            )
+            if self.stage == "validation" and self.trace_dir:
+                _trace(self.trace_dir, rule, sim, rseed, generations)
+        return report, boundary, clean({**gm, **fm}), representative
+
+    def _finish(self, rule, context, rows):
+        """Compare against each group's first history before aggregation."""
+        start, seed, probe = context
+        stage = self.stage
         samples, dims, statuses, groups = [], [], [], {}
         details = dict(events=0, seed=seed, histories=[], dims=dims)
-        for i in range(b.histories):
-            state, group = _state(rule, stage, i)
-            rseed = (seed + i) % (2**32)
-            sim = simulator.run(
-                state,
-                max_events=b.events,
-                seed=rseed,
-                order="oldest" if i == 0 else "random",
-                max_matches=max(100000, b.events * 200),
-            )
-            parents = sim.parents
-            n = len(parents)
-            details["events"] += n
-            statuses.append(sim.status)
-            boundary = (
-                parents[:1024],
-                sim.generations,
-                sim.status if n <= 1024 else "limit",
-            )
-            if group not in groups:
-                groups[group] = boundary
+        for report, boundary, vals, representative in rows:
+            details["events"] += report["events"]
+            statuses.append(report["status"])
+            group = report["group"]
             invariance = (
-                causal_comparison(groups[group], boundary)
-                if groups[group] is not boundary
-                else None
+                causal_comparison(groups[group], boundary) if group in groups else None
             )
-            gm, gd = geometry.evaluate(sim, b.origins, rseed)
-            fm, fd = field.evaluate(parents, b.interval, rseed)
-            dims.append(gd.get("dimension"))
-            vals = clean({**gm, **fm, "invariance": invariance})
+            groups.setdefault(group, boundary)
+            dims.append(report["space"])
+            vals["invariance"] = report["invariance"] = invariance
             samples.append(vals)
-            details["histories"].append(
-                dict(
-                    group=group,
-                    status=sim.status,
-                    events=n,
-                    space=gd.get("dimension"),
-                    time=gd.get("spacetime_dimension"),
-                    invariance=invariance,
-                )
-            )
-            if i == 0:
-                # Keep small, interpretable graph prefixes in the report.
-                edges = list(state)
-                all_edges = sim.all_edges
-                active = set(range(len(edges)))
-                for inputs, outputs in list(zip(sim.consumed[:14], sim.created[:14])):
-                    active.difference_update(inputs)
-                    active.update(outputs)
-                details.update(
-                    edges=[all_edges[e] for e in sorted(active)[:40]],
-                    parents=parents[:36],
-                    geometry=gd,
-                    field=fd,
-                )
-                if stage == "validation" and self.trace_dir:
-                    _trace(self.trace_dir, rule, sim, rseed)
-            del parents, sim
-        mm, md = multiway.evaluate(rule, rule.initial(), b.depth, b.states, seed)
+            details["histories"].append(report)
+            details.update(representative)
+        mm, md = self._multiway(rule, seed) if probe is None else probe
         details["multiway"] = md
+        if not samples and md.get("truncated"):
+            details["skipped_histories"] = True
+        elif len(samples) != self.b.histories:
+            raise ValueError("Incomplete collection of simulation histories")
         # Dispersion across seeds and schedules; no stability credit without data.
         dimensions = [x for x in dims if x is not None and math.isfinite(x)]
         if len(dimensions) >= 2:
@@ -300,7 +387,7 @@ class Evaluator:
                 raise ValueError(f"Invalid score for {k}: {v}")
         scores = score(metrics)
         low = high = None
-        if all(s == "terminated" for s in statuses):
+        if statuses and all(s == "terminated" for s in statuses):
             status = "terminated"
         elif any(s not in ("limit", "terminated") for s in statuses) or md.get(
             "truncated"

@@ -213,3 +213,24 @@ def test_partial_screens_never_join_frontier_but_can_be_retested(tmp_path, monke
     assert candidate in archive.select("refinement", 5, 7)
     metrics["homogeneity"] = None
     assert not _locality_candidate(data)
+
+
+def test_fast_frontier_manifest_and_publication(tmp_path, monkeypatch):
+    monkeypatch.setattr(search, "_tasks", synthetic)
+    original = setup(tmp_path / "fast")
+    fast = FrontierCampaign(
+        original.root, generations=2, batch=15, refine=5, validate=3, fast=True
+    )
+
+    def discover(tasks, workers, **opts):
+        assert opts["fast"]
+        yield from synthetic(tasks, workers)
+
+    monkeypatch.setattr(search, "_tasks", discover)
+    assert not fast.run(limit=4)["finished"]
+    with pytest.raises(ValueError, match="configuration"):
+        original.run()
+    assert fast.run()["finished"]
+    assert report(fast.root)["protocol"]["fast"]
+    with pytest.raises(ValueError, match="full mode"):
+        report(fast.root, publish=True)

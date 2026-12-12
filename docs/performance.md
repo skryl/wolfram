@@ -1,0 +1,145 @@
+# CPU performance and score parity
+
+Use the default portable build for full evaluation. The previous evaluator needed 403.92 seconds for five validation attempts. The new evaluator needed **74.62 seconds with one worker** and **29.74 seconds with four**. The [machine-readable results](../results/cpu_benchmark.json) include per-rule timings and result digests. Elapsed times depend strongly on rule structure.
+
+## Running the accelerated code
+
+Reinstall after changing C++ sources. The following commands assume a Python environment with the project dependencies.
+
+```bash
+CXX=g++ python -m pip install -e '.[test]'
+wolfram-explorer cpu-info
+wolfram-explorer evaluate --stage validation --workers 4 --backend auto \
+  --rule '{"lhs":[[1,2],[1,3]],"rhs":[[1,4],[2,4],[3,4]]}'
+```
+
+In Python, `cpu_features()` reports the build and runtime capabilities. For a single rule, use `Evaluator("validation", history_workers=4, backend="auto").evaluate(rule)`. When starting processes from a Python script, put the call inside an `if __name__ == "__main__":` guard. For campaigns, use `Search(path, backend="auto")` and pass `workers=4` to `run`, `resume` or `refine`. The worker count is a total process budget for computation. Allow memory for one active history per worker.
+
+| Backend | Behavior |
+|---|---|
+| `auto` | Use CPU feature detection and choose the neighborhood algorithm for each graph. |
+| `scalar` | Use the native queue and scalar bitset operations. |
+| `avx512` | Force the vector kernels. Fail early if any required feature is missing. |
+| `reference` | Use SciPy distances and the original Python causal probe with the new simulation engine. |
+
+Use `--backend` on evaluation and search commands. For automatic callers, the environment variable `WOLFRAM_CPU_BACKEND` accepts `auto`, `scalar` or `avx512`. An explicit choice overrides the environment. The `auto` field of `cpu-info` describes the available implementation. Automatic traversal may still use the scalar queue for a particular graph.
+
+### Six implementation changes
+
+1. **Spatial measurements.** Bounded breadth-first search counts the exact volumes at radii 1 through 32 on a compressed sparse row graph. A reusable queue and visitation stamps avoid clearing a distance matrix between origins. Dense vertex IDs are compacted in ascending order.
+2. **Multiway precheck.** Optional `--fast` runs the independent multiway experiment first in refinement and validation. If it reaches a state, match or channel cap, the attempt cannot earn a combined score. The precheck can then save all the history work.
+3. **AVX-512.** Batched breadth-first search propagates one bit per origin and counts new vertices using binary addition across bit planes. For large batches, automatic selection first measures two requested origins and reuses their results. It chooses vector traversal for broad, overlapping waves. Causal closure, interval intersections and population counts use 512-bit words and VPOPCNTDQ on supported CPUs. Sampling and floating-point estimation stay in the original order.
+4. **Storage.** Packed edge and event tables use contiguous buffers, adding offsets only when row widths vary. A read-only NumPy view passes uniform live edges to geometry. The evaluator reuses parent lists, extracts short prefixes directly and emits validation trace arrays one at a time.
+5. **Parallel validation.** The search pool distributes short jobs across rules. For validation, it distributes the independent histories of a single rule and the multiway experiment. Results are reduced in their original order with one numerical thread per worker. The coordinator is the only SQLite writer.
+6. **Build and dispatch.** Portable Release builds with GCC or Clang use `-O3` and disable floating-point contraction. Only specialized functions request AVX-512F, DQ, BW, VL and VPOPCNTDQ. Automatic dispatch falls back to scalar code if compiler, CPU or operating system support is absent. No fast-math flags are needed.
+
+To build without the optional kernels, pass `-Ccmake.define.WOLFRAM_SIMD=OFF` to pip. For an installation used only on the build machine, `-Ccmake.define.WOLFRAM_NATIVE=ON` enables `-march=native -mtune=native` with GCC or Clang. That wheel can use machine-specific instructions even outside the dispatched functions. Keep the default portable build for distributing binaries. Explicitly reset the two options to `ON` and `OFF`, respectively, if reusing a configured build directory.
+
+### When to use the precheck
+
+Full mode is the default and preserves partial diagnostics, including spacetime and field values for capped multiway runs. For exploratory runs with many expensive histories and frequent caps, use `evaluate --fast`, `search --fast` or `frontier-search --fast`. Python accepts `fast=True` on `Evaluator`, `Search.run` and `FrontierCampaign`. Screening always evaluates all families.
+
+Fast campaigns record the mode in their configuration and omit automatic traces. An explicit trace directory on an evaluator requests full diagnostics. A skipped attempt records the actual multiway result, `limited` status, `details.skipped_histories=true`, and null scores and bounds. It is excluded from both leaderboards. The full run may yield additional diagnostics or establish termination. Use a new campaign for full retests and publication. See [the protocol](protocol.md#execution-and-incomplete-diagnostics).
+
+On this five-rule mix, prechecking stopped two attempts, but four-worker time rose to 33.69 seconds. The three complete records matched full mode exactly. In full mode, multiway work overlaps the histories. Waiting for it first can cost more than the savings.
+
+A second test deliberately selected two known match-limited cases with expensive spatial histories, `3eeba048` and `242c6330`. On four workers, full mode took 36.97 seconds and the precheck took 2.69 seconds. Both multiway results matched exactly and both attempts remained unranked. The savings come from omitting the space and field diagnostics. These two cases are separate from the five-rule timing above.
+
+## Measurements
+
+The baseline was [`3aaa027`](https://github.com/skryl/wolfram/commit/3aaa02764e58b002f4e087e8b71af158a6a9e90f). Both versions ran on Linux x86-64, AMD EPYC 9V74, four cores of quota and 16 GiB RAM, with GCC 14.2, Python 3.12.14, NumPy 2.3.5, SciPy 1.17.0 and igraph 1.0.0. The optimized timings use the portable build with runtime dispatch. Each end-to-end time sums one run per rule, including process startup for individual parallel calls. The timers exclude catalog loading, exports, database writes and trace I/O.
+
+| Single-worker workload | Original | Optimized | Speedup |
+|---|---:|---:|---:|
+| 128 screens | 5.261 s | 3.654 s | 1.44× |
+| 10 refinements | 19.904 s | 5.706 s | 3.49× |
+| 5 validations | 403.918 s | 74.620 s | 5.41× |
+
+The screens are a fixed sample of the 50,000 expansion rules with selection seed 145. The two deeper cohorts are deliberately selected cases. All use evaluation seed zero and unchanged [production budgets](protocol.md). The five validation attempts each schedule 32 histories of up to 131,072 events.
+
+| Rule prefix | Outcome | Original, 1 worker | Optimized, 1 worker | Optimized, 4 workers |
+|---|---|---:|---:|---:|
+| `3f05a234` | Complete | 15.773 s | 8.235 s | 3.189 s |
+| `10cdff58` | Complete | 23.626 s | 10.004 s | 3.643 s |
+| `447d3427` | Limited | 24.061 s | 9.657 s | 3.457 s |
+| `fed0c6dc` | Limited | 25.377 s | 10.869 s | 4.007 s |
+| `b7aa9b3d` | Complete | 315.080 s | 35.855 s | 15.446 s |
+
+The last rule accounted for 78% of the original wall time. The other four together improved by 2.29× on one worker. For the five sequential evaluations, using four history workers adds 2.51× over the new serial implementation, or 13.58× relative to the original serial implementation. A campaign could already run multiple rules concurrently.
+
+### Equal four-worker campaign comparison
+
+The campaign test sends the same ordered queue to each version's scheduler with a pool of four processes. It includes pool creation, worker communication and result compression. Screening and refinement use the same cohorts as above. The validation queue takes the first four rules above so that the original scheduler can run one per core. This excludes the expensive fifth rule. Every returned record also matched its serial baseline exactly.
+
+| Workload | Original, 4 workers | Optimized, 4 workers | Speedup |
+|---|---:|---:|---:|
+| 128 screens | 1.648 s | 1.425 s | 1.16× |
+| 10 refinements | 5.591 s | 2.044 s | 2.73× |
+| 4 validations | 25.951 s | 12.344 s | 2.10× |
+
+### Rewrite engine alone
+
+The existing `wolfram-explorer benchmark --workers 4` workload runs 32 independent random-priority histories of wm3467 at 16,384 events each. Median throughput over three batches increased from 1.51 to 2.51 million events per second on one thread (1.67×) and from 5.13 to 9.62 million on four threads (1.88×). Both measurements compare native C++ implementations and exclude physics probes.
+
+### Neighborhood kernels
+
+For each of four 131,072-event histories, build the same graph and sample 256 origins before timing. Compare every volume at every radius, including the origin. All 32,768 integer counts matched for each implementation.
+
+| Sum of four graph times | Seconds | Relative to original |
+|---|---:|---:|
+| SciPy distances | 35.914 | 1.00× |
+| Native scalar | 2.971 | 12.09× |
+| Native AVX-512 | 1.568 | 22.91× |
+| Automatic choice | 1.604 | 22.39× |
+
+The original kernel ran once per graph. The native columns sum per-graph medians of three runs. Forced AVX-512 was 1.90× faster than scalar in aggregate. For the very local neighborhoods of `3f05a234`, scalar took 0.45 ms and forced AVX-512 took 0.93 ms. These timings describe the isolated probe. They do not predict a full search speedup.
+
+## Checking the physics
+
+For each timed evaluation, the harness hashes canonical JSON of the entire result after removing only `details.seconds`. It separately checks scores, intervals, status, identities and multiway digests. All 143 serial comparisons and the five four-worker validations matched exactly. Tests also compare spatial counts against SciPy, causal intervals and RNG state against Python, and the packed simulator against the original occurrence semantics.
+
+The full Python suite passed 219 tests. The scalar-only and machine-tuned builds also passed targeted checks. After rebuilding the browser kernel, `python tests/wasm_parity.py --extended` compared 100,556 native and WebAssembly histories across the 95,264-rule catalog with zero differences. This checks rewrite semantics. The CPU timings above apply to the local Python and C++ evaluator.
+
+A separate replay checked **all 125 archived validation attempts** from the reference and expansion ledgers in full mode. All 60 complete, 64 limited and one partial record matched the original JSON exactly after removing elapsed time. The replay includes the five validation cases above. The [published frontier](../results/frontier.json) retained the same 11 members, hypervolume fraction of 0.02890213210876433 and leader `3f05a234` with score 32.68763316000783. The replay verifies reproducibility of the specified physics benchmarks. It does not establish physical validity.
+
+## Reproduction
+
+Use the optimized checkout as the working directory with Python 3.12 for the pinned versions below. Install the baseline and current packages in separate environments with the same dependencies. The benchmark script reads the frozen rule list from the current checkout and imports the evaluator from the selected interpreter. Check the printed native module paths. Run the timings sequentially on an otherwise idle machine. Omit the forced vector command if the build or CPU lacks AVX-512 support.
+
+```bash
+version=3aaa02764e58b002f4e087e8b71af158a6a9e90f
+d=$(mktemp -d)
+mkdir "$d/source"
+git archive "$version" | tar -x -C "$d/source"
+python3 -m venv "$d/old"
+python3 -m venv "$d/new"
+export CXX=g++ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+unset WOLFRAM_CPU_BACKEND PYTHONPATH
+old="$d/old/bin/python"
+new="$d/new/bin/python"
+"$old" -m pip install "$d/source" numpy==2.3.5 scipy==1.17.0 igraph==1.0.0
+"$new" -m pip install -e '.[test]' numpy==2.3.5 scipy==1.17.0 igraph==1.0.0
+
+"$old" scripts/benchmark_cpu.py --output "$d/before.json"
+"$new" scripts/benchmark_cpu.py --output "$d/auto.json" --repeat 3
+"$new" scripts/benchmark_cpu.py --output "$d/full4.json" --workers 4 --stages validation
+"$new" scripts/benchmark_cpu.py --output "$d/fast4.json" --workers 4 --stages validation --fast
+"$new" scripts/benchmark_cpu.py --output "$d/scalar.json" --stages balls --backend scalar --repeat 3
+"$new" scripts/benchmark_cpu.py --output "$d/avx512.json" --stages balls --backend avx512 --repeat 3
+"$old" scripts/benchmark_cpu.py --pool4 --output "$d/before_pool4.json"
+"$new" scripts/benchmark_cpu.py --pool4 --output "$d/after_pool4.json"
+"$d/old/bin/wolfram-explorer" benchmark --workers 4 > "$d/before_kernel.json"
+"$d/new/bin/wolfram-explorer" benchmark --workers 4 > "$d/after_kernel.json"
+"$new" scripts/benchmark_cpu.py --workers 4 --capped --output "$d/capped_full.json"
+"$new" scripts/benchmark_cpu.py --workers 4 --capped --fast --output "$d/capped_fast.json"
+"$new" scripts/compare_cpu.py "$d" --baseline-revision "$version" --output "$d/summary.json"
+"$d/new/bin/wolfram-explorer" validate
+"$new" -m pytest -q
+```
+
+The optional archive check reads the full-mode `reference.sqlite` and `frontier.sqlite` ledgers from a [reproduced campaign](frontier.md#reproduction). It replays every validation in full mode and fails on any difference beyond elapsed time. To verify a historical release, use its original ledgers. Run the comparison again to include this check in the summary.
+
+```bash
+"$new" scripts/verify_cpu.py --results results --workers 4 --output "$d/verify.json"
+"$new" scripts/compare_cpu.py "$d" --baseline-revision "$version" --output "$d/summary.json"
+```

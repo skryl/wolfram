@@ -10,6 +10,8 @@ from scipy.optimize import linear_sum_assignment
 from scipy.sparse import csgraph, csr_matrix
 from scipy.special import gammaln
 
+from . import _native
+
 
 def _score(z):
     return math.exp(-0.5 * min(abs(z), 30) ** 2)
@@ -19,11 +21,19 @@ def _projection(edges):
     # Dense compact IDs, excluding vertices absent from the live slice.
     try:
         e = np.asarray(edges, dtype=np.int64)
-        n = len(np.unique(e))
-        if not n:
+        if not e.size:
             return csr_matrix((0, 0))
-        if e.min() != 0 or e.max() != n - 1:
-            e = np.unique(e, return_inverse=True)[1].reshape(e.shape)
+        # Remap dense IDs in ascending order without sorting. Keep a bounded
+        # fallback for sparse, external labels with arbitrarily large gaps.
+        if e.min() >= 0 and e.max() < 2 * e.size:
+            used = np.bincount(e.ravel()) > 0
+            n = int(used.sum())
+            if n != used.size:
+                e = (used.cumsum() - 1)[e]
+        else:
+            labels, inverse = np.unique(e, return_inverse=True)
+            n = len(labels)
+            e = inverse.reshape(e.shape)
         i, j = np.triu_indices(e.shape[1], k=1)
         a, b = e[:, i].ravel(), e[:, j].ravel()
     except ValueError:
@@ -38,7 +48,13 @@ def _projection(edges):
     return g
 
 
-def _balls(g, starts, radius=32):
+def _balls(g, starts, radius=32, backend="auto"):
+    if backend != "reference":
+        graph = g.tocsr(copy=False)
+        return _native.ball_volumes(
+            graph.indptr, graph.indices, np.asarray(starts), radius, backend
+        )
+    # Keep the SciPy implementation as the independent numerical oracle.
     v = []
     chunk = max(1, 1_000_000 // g.shape[0])
     for i in range(0, len(starts), chunk):
@@ -187,7 +203,40 @@ def _bits(s):
         s ^= k
 
 
-def _causal(parents, origins, rng):
+def _causal(parents, origins, rng, backend="auto"):
+    """Sample identical endpoints in all backends, keeping RNG draws in NumPy."""
+    if backend == "reference":
+        return _causal_reference(parents, origins, rng)
+    total = len(parents)
+    if total < 16:
+        return {}, None, None
+    tip = total - 1 if total <= 2048 else int(rng.integers(total // 2, total))
+    closure = _native.CausalClosure(parents, tip, backend)
+    width = closure.width
+    mm, mid, errors = [], [], []
+    for j in rng.permutation(width)[: min(width, origins * 4)]:
+        j = int(j)
+        candidates = closure.ancestors(j)
+        if candidates is None:
+            continue
+        # Every upper endpoint occurs just once. Take the first valid lower
+        # endpoint in sorted order, as in the Python implementation.
+        chosen = sorted(rng.choice(candidates, 5, replace=False).tolist())
+        n, r, small = closure.interval(j, chosen)
+        if n:
+            d = _mm(2 * r / (n * (n - 1)))
+            m = math.log2((n + 2) / (small + 2))
+            expected, tolerance = _calibration(2 ** round(math.log2(n)))
+            errors.append(([d, m] - expected) / tolerance)
+            mm.append(d)
+            mid.append(m)
+        if len(mm) >= min(origins, 64):
+            break
+    fronts = closure.fronts(rng.permutation(width)[: min(origins, 64)].tolist())
+    return _causal_summary(mm, mid, errors, fronts, closure.tip, width)
+
+
+def _causal_reference(parents, origins, rng):
     # Descending ancestor traversal produces a causally convex sample.
     # A contiguous topological slice can silently erase every link when
     # parallel generations exceed the closure budget.
@@ -276,6 +325,10 @@ def _causal(parents, origins, rng):
             shells.append(len(layer))
         if len(shells) == 12:
             fronts.append(shells)
+    return _causal_summary(mm, mid, errors, fronts, tip, width)
+
+
+def _causal_summary(mm, mid, errors, fronts, tip, width):
     details = {"intervals": len(mm), "sample_tip": tip, "sample_events": width}
     cone = None
     if fronts:
@@ -297,15 +350,20 @@ def _causal(parents, origins, rng):
     return details, value, fronts
 
 
-def evaluate(sim, origins=16, seed=0):
+def evaluate(sim, origins=16, seed=0, *, parents=None, backend="auto"):
     rng = np.random.default_rng(seed)
     metrics = dict.fromkeys(
         ("spatial", "causal", "homogeneity", "locality", "curvature")
     )
     details = {"dimension": None, "spacetime_dimension": None, "ball_curve": []}
-    info, metrics["causal"], fronts = _causal(sim.parents, origins, rng)
+    info, metrics["causal"], fronts = _causal(
+        sim.parents if parents is None else parents, origins, rng, backend
+    )
     details.update(info)
-    g = _projection(sim.edges)
+    # The pybind properties materialize Python lists on access. Prefer the
+    # read-only view, while supporting callers supplying a plain namespace.
+    edges = getattr(sim, "edge_array", None)
+    g = _projection(sim.edges if edges is None else edges)
     n = g.shape[0]
     details["vertices"] = n
     if n < 2:
@@ -317,7 +375,7 @@ def evaluate(sim, origins=16, seed=0):
     if len(largest) < 6:
         return metrics, details
     starts = rng.choice(largest, min(len(largest), origins), replace=False)
-    volumes = _balls(g, starts)
+    volumes = _balls(g, starts, backend=backend)
     curve = volumes.mean(axis=0)
     dim, radii, residual = ball_dimension(curve, len(largest))
     details.update(

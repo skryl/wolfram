@@ -1,11 +1,55 @@
 #include <pybind11/pybind11.h>
 #include <pybind11/stl.h>
+#include <pybind11/numpy.h>
 
 #include "engine.hpp"
 #include "complexity.hpp"
 #include "pair.hpp"
 
 namespace py = pybind11;
+
+void bind_cpu(py::module_& m);
+
+// Keep the historical nested-list API. Materialize only on explicit access.
+static py::list as_list(Row values) {
+    py::list row(values.size());
+    for (size_t i=0; i<values.size(); ++i) row[i] = py::int_(values[i]);
+    return row;
+}
+
+static py::list as_lists(const PackedRows& rows) {
+    py::list result(rows.size());
+    for (size_t i=0; i<rows.size(); ++i) result[i] = as_list(rows[i]);
+    return result;
+}
+
+// Immutable storage is owned by the History object passed as array.base.
+// Mixed arities cannot be represented by a rectangular NumPy view.
+static py::object edge_array(py::object self) {
+    const auto& edges = self.cast<const History&>().edges;
+    if (!edges.uniform()) return as_lists(edges);
+    py::array_t<int> view(
+        {py::ssize_t(edges.size()), py::ssize_t(edges.width())},
+        {py::ssize_t(edges.width()*sizeof(int)), py::ssize_t(sizeof(int))},
+        edges.data(), self);
+    view.attr("setflags")(false);
+    return view;
+}
+
+// Created IDs are contiguous in allocation order. Among the first 40+k
+// occurrences at least 40 survive if only k occurrences have been consumed.
+static py::list prefix_edges(const History& h, size_t n) {
+    n = std::min(n, h.consumed.size());
+    const auto removed = h.consumed.first_rows(n);
+    const size_t initial = h.all_edges.size() - h.created.first_rows(h.created.size()).size();
+    const size_t end = std::min(initial + h.created.first_rows(n).size(), 40 + removed.size());
+    std::vector<char> deleted(end, false);
+    for (int id : removed) if (size_t(id) < end) deleted[id] = true;
+    py::list result;
+    for (size_t id=0; id<end && result.size()<40; ++id)
+        if (!deleted[id]) result.append(as_list(h.all_edges[id]));
+    return result;
+}
 
 // Calibration fixture for externally generated cellular automaton sequences.
 // Each event replaces a set of slots. Only consecutive writes to a given
@@ -18,7 +62,7 @@ static History trace(Graph initial, const std::vector<std::vector<std::vector<st
     };
     for (const auto& edge : initial) validate(edge);
     History h;
-    h.all_edges = std::move(initial);
+    h.all_edges.load(initial);
     Edge slots(h.all_edges.size()), producer(slots.size(), -1);
     std::iota(slots.begin(), slots.end(), 0);
     for (const auto& step : steps) {
@@ -39,9 +83,9 @@ static History trace(Graph initial, const std::vector<std::vector<std::vector<st
             }
             std::sort(parents.begin(), parents.end());
             parents.erase(std::unique(parents.begin(), parents.end()), parents.end());
-            h.parents.push_back(std::move(parents));
-            h.consumed.push_back(std::move(inputs));
-            h.created.push_back(std::move(outputs));
+            h.parents.push_back(parents);
+            h.consumed.push_back(inputs);
+            h.created.push_back(outputs);
         }
         h.generations.push_back(int(h.parents.size()));
     }
@@ -51,12 +95,17 @@ static History trace(Graph initial, const std::vector<std::vector<std::vector<st
 }
 
 PYBIND11_MODULE(_native, m) {
+    bind_cpu(m);
     py::class_<History>(m,"History")
-        .def_readonly("edges",&History::edges)
-        .def_readonly("all_edges",&History::all_edges)
-        .def_readonly("consumed",&History::consumed)
-        .def_readonly("created",&History::created)
-        .def_readonly("parents",&History::parents)
+        .def_property_readonly("edges", [](const History& h){ return as_lists(h.edges); })
+        .def_property_readonly("all_edges", [](const History& h){ return as_lists(h.all_edges); })
+        .def_property_readonly("consumed", [](const History& h){ return as_lists(h.consumed); })
+        .def_property_readonly("created", [](const History& h){ return as_lists(h.created); })
+        .def_property_readonly("parents", [](const History& h){ return as_lists(h.parents); })
+        .def_property_readonly("edge_array", &edge_array,
+            "Read-only live-edge matrix, or nested lists for mixed arities.")
+        .def("prefix_edges", &prefix_edges, py::arg("n"),
+             "Up to 40 live edges by occurrence ID after the first n events.")
         .def_readonly("generations",&History::generations)
         .def_readonly("status",&History::status)
         .def_readonly("probes",&History::probes)

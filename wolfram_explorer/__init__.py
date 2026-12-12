@@ -8,6 +8,7 @@ __all__ = [
     "Rule",
     "Search",
     "Simulator",
+    "cpu_features",
     "enumerate_rules",
     "mutations",
     "sample_rules",
@@ -18,6 +19,7 @@ def __getattr__(name):
     from importlib import import_module
 
     modules = {
+        "cpu_features": "_native",
         "Simulator": "simulator",
         "Evaluator": "evaluation",
         "Search": "search",

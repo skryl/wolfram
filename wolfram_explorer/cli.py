@@ -21,6 +21,7 @@ def _options():
     )
     compute = argparse.ArgumentParser(add_help=False)
     compute.add_argument("--workers", type=int, default=4)
+    cmd.add_parser("cpu-info", help="Show runtime CPU support and build options")
     cmd.add_parser("validate", help="Run calibration and rule-count checks")
     cmd.add_parser("benchmark", parents=[compute])
     one = cmd.add_parser("evaluate", help="Evaluate a single JSON rule")
@@ -31,6 +32,9 @@ def _options():
         default="screening",
     )
     one.add_argument("--seed", type=int, default=0)
+    one.add_argument(
+        "--workers", type=int, default=1, help="Parallel histories for this rule"
+    )
     search = cmd.add_parser("search", parents=[use_db, compute])
     search.add_argument(
         "--preset",
@@ -105,6 +109,19 @@ def _options():
         "--stage", choices=["refinement", "validation"], default="refinement"
     )
     refine.add_argument("--top", type=int)
+    for command in (one, search, frontier, refine, resume, evo):
+        command.add_argument(
+            "--backend",
+            choices=["auto", "scalar", "avx512", "reference"],
+            default="auto",
+            help="Geometry backend (auto dispatches on CPU capability and graph size)",
+        )
+    for command in (one, search, frontier):
+        command.add_argument(
+            "--fast",
+            action="store_true",
+            help="Precheck multiway caps before deeper histories. Persists for the campaign, omits traces.",
+        )
     cx = cmd.add_parser(
         "complexity",
         parents=[compute],
@@ -261,6 +278,11 @@ def main():
     a = p.parse_args()
     action = a.action
     try:
+        if action == "cpu-info":
+            from . import cpu_features
+
+            _print(cpu_features())
+            return
         if action == "frontier-search":
             from .frontier import FrontierCampaign
 
@@ -271,6 +293,8 @@ def main():
                 batch=a.batch_size,
                 refine=a.refinements,
                 validate=a.validations,
+                fast=a.fast,
+                backend=a.backend,
                 seed=a.seed,
             )
             _print(task.run(a.workers, (part, total), a.limit, True, a.retry_errors))
@@ -296,7 +320,13 @@ def main():
             from .evaluation import Evaluator
 
             _print(
-                Evaluator(a.stage, a.seed)
+                Evaluator(
+                    a.stage,
+                    a.seed,
+                    fast=a.fast,
+                    history_workers=a.workers,
+                    backend=a.backend,
+                )
                 .evaluate(Rule(**json.loads(a.rule)))
                 .as_dict()
             )
@@ -351,11 +381,22 @@ def main():
             return
         from .search import Search
 
-        with Search(a.database, a.campaign or getattr(a, "preset", "reference")) as s:
+        with Search(
+            a.database,
+            a.campaign or getattr(a, "preset", "reference"),
+            backend=getattr(a, "backend", "auto"),
+        ) as s:
             if action == "search":
                 part, total = map(int, a.partition.split("/"))
                 result = s.run(
-                    a.preset, a.workers, a.seed, a.count, (part, total), a.limit, True
+                    a.preset,
+                    a.workers,
+                    a.seed,
+                    a.count,
+                    (part, total),
+                    a.limit,
+                    True,
+                    fast=a.fast,
                 )
             elif action == "resume":
                 result = s.resume(a.workers, a.limit, True, a.retry_errors)
@@ -410,7 +451,7 @@ def main():
             _print(result)
             if isinstance(result, dict) and result.get("error"):
                 return 1
-    except (ValueError, TypeError, KeyError, OSError, sqlite3.Error) as exc:
+    except (ValueError, TypeError, KeyError, OSError, RuntimeError, sqlite3.Error) as exc:
         p.error(str(exc))
 
 

@@ -40,14 +40,14 @@ int status_code(const std::string& status) {
 // A worker owns one module. Copy these words out before the next invocation.
 std::vector<int> words;
 
-void pack(const Edge& edge) {
+void pack(Row edge) {
     words.push_back(int(edge.size()));
     words.insert(words.end(), edge.begin(), edge.end());
 }
 
-void pack(const Graph& graph) {
+void pack(const PackedRows& graph) {
     words.push_back(int(graph.size()));
-    for (const Edge& edge : graph) pack(edge);
+    for (size_t i=0; i<graph.size(); ++i) pack(graph[i]);
 }
 }
 

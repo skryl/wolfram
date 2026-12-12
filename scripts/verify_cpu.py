@@ -1,0 +1,105 @@
+"""Replay all saved validation attempts in full mode against read-only ledgers."""
+
+import argparse
+import hashlib
+import json
+import sqlite3
+import zlib
+from collections import Counter
+from concurrent.futures import ProcessPoolExecutor, as_completed
+from contextlib import closing
+from pathlib import Path
+
+from wolfram_explorer import Rule, cpu_features
+from wolfram_explorer.evaluation import CONFIG, _init_history_worker
+from wolfram_explorer.pareto import front, hypervolume
+from wolfram_explorer.search import _worker, encoded
+
+
+def load_jobs(root, name):
+    url = (root / f"{name}.sqlite").resolve().as_uri() + "?mode=ro"
+    with closing(sqlite3.connect(url, uri=True)) as db:
+        cfg = json.loads(
+            db.execute("SELECT config FROM campaigns WHERE name=?", (name,)).fetchone()[
+                0
+            ]
+        )
+        if cfg.get("fast") or any(cfg[k] != v for k, v in CONFIG.items()):
+            raise ValueError(f"Incompatible protocol in {name}")
+        jobs = []
+        for ident, raw, blob in db.execute(
+            "SELECT id,rule,result FROM jobs WHERE stage='validation' AND name=?",
+            (name,),
+        ):
+            rule = Rule(**json.loads(raw))
+            row = json.loads(zlib.decompress(blob))
+            if rule.id != ident or row["id"] != ident or row["status"] == "error":
+                raise ValueError(f"Invalid validation row for {ident}")
+            jobs.append(((rule, "validation", cfg["seed"], None), row))
+        if not jobs:
+            raise ValueError(f"No validations in {name}")
+        return jobs
+
+
+def verify(expected, actual):
+    for row in (expected, actual):
+        row["details"].pop("seconds")
+    if encoded(expected) != encoded(actual):
+        keys = sorted(
+            k
+            for k in expected.keys() | actual.keys()
+            if k not in actual
+            or k not in expected
+            or encoded(expected[k]) != encoded(actual[k])
+        )
+        raise ValueError(f"Validation mismatch for {expected['id']} in {keys}")
+
+
+def summary(rows):
+    complete = [r for r in rows if r["status"] == "complete"]
+    best = max(complete, key=lambda r: r["scores"]["overall"])
+    return {
+        "attempts": len(rows),
+        "statuses": dict(sorted(Counter(r["status"] for r in rows).items())),
+        "pareto": sorted(r["id"] for r in front(rows)),
+        "hypervolume_fraction": hypervolume(rows),
+        "highest_overall": {"id": best["id"], "score": best["scores"]["overall"]},
+        "results_sha256": hashlib.sha256(encoded(rows).encode()).hexdigest(),
+    }
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--results", type=Path, default=Path("results"))
+    p.add_argument("--workers", type=int, default=4)
+    p.add_argument("--output", type=Path, required=True)
+    args = p.parse_args()
+    jobs = [
+        job
+        for name in ("reference", "frontier")
+        for job in load_jobs(args.results, name)
+    ]
+    # Start expensive rules early. Each job replays all histories serially.
+    jobs.sort(key=lambda job: -job[1]["details"]["seconds"])
+    rows = []
+    with ProcessPoolExecutor(args.workers, initializer=_init_history_worker) as pool:
+        pending = {pool.submit(_worker, task): old for task, old in jobs}
+        for future in as_completed(pending):
+            expected = pending[future]
+            status, blob = future.result()
+            actual = json.loads(zlib.decompress(blob))
+            duration = actual["details"]["seconds"]
+            verify(expected, actual)
+            rows.append(actual)
+            print(
+                f"{len(rows)}/{len(jobs)} {actual['id'][:8]} {status} {duration:.2f}s",
+                flush=True,
+            )
+    result = summary(sorted(rows, key=lambda r: r["id"]))
+    result["features"] = cpu_features()
+    result["comparison"] = "Exact full validation records excluding elapsed seconds"
+    args.output.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
+
+
+if __name__ == "__main__":
+    main()

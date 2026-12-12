@@ -1,6 +1,5 @@
 """Single-writer SQLite campaign ledger with deterministic task IDs and promotion."""
 
-import concurrent.futures as futures
 import json
 import math
 import random
@@ -8,12 +7,14 @@ import sqlite3
 import time
 import zlib
 from collections import Counter
+from concurrent import futures
 from hashlib import sha256
+from itertools import groupby
 from pathlib import Path
 
 from threadpoolctl import threadpool_limits
 
-from .evaluation import CONFIG, STAGES, Evaluator, score
+from .evaluation import CONFIG, STAGES, Evaluator, _init_history_worker, score
 from .rules import SIGNATURES, Rule, enumerate_rules, mutations, sample_rules
 
 
@@ -21,15 +22,11 @@ def encoded(x):
     return json.dumps(x, separators=(",", ":"), sort_keys=True, allow_nan=False)
 
 
-def _worker_init():
-    global _threads
-    _threads = threadpool_limits(limits=1)
-
-
-def _worker(task):
+def _worker(task, fast=False, backend="auto", pool=None):
     rule, stage, seed, folder = task
     try:
-        row = Evaluator(stage, seed, trace_dir=folder)._evaluate(rule).as_dict()
+        ev = Evaluator(stage, seed, trace_dir=folder, fast=fast, backend=backend)
+        row = ev._evaluate(rule, pool=pool).as_dict()
         return row["status"], zlib.compress(encoded(row).encode(), 3)
     except Exception as e:
         import traceback
@@ -51,26 +48,39 @@ def _worker(task):
         return "error", zlib.compress(encoded(row).encode())
 
 
-def _tasks(tasks, workers):
-    if workers == 1:
-        with threadpool_limits(limits=1):
-            for t in tasks:
-                yield t, _worker(t)
-        return
-    with futures.ProcessPoolExecutor(workers, initializer=_worker_init) as pool:
-        pending = {}
-        source = iter(tasks)
-        while True:
-            while len(pending) < workers * 3:
-                task = next(source, None)
-                if task is None:
-                    break
-                pending[pool.submit(_worker, task)] = task
-            if not pending:
+def _tasks(tasks, workers, *, fast=False, backend="auto"):
+    # A validation history can take longer than an entire refinement. Reuse
+    # the same process budget for these histories instead of nesting pools.
+    with threadpool_limits(limits=1):
+        if workers == 1:
+            for task in tasks:
+                yield task, _worker(task, fast, backend)
+            return
+        with futures.ProcessPoolExecutor(
+            workers, initializer=_init_history_worker
+        ) as pool:
+            for validation, group in groupby(tasks, lambda t: t[1] == "validation"):
+                if validation:
+                    for task in group:
+                        yield task, _worker(task, fast, backend, pool)
+                    continue
+                yield from _rule_tasks(pool, group, workers, fast, backend)
+
+
+def _rule_tasks(pool, tasks, workers, fast, backend):
+    """Bound the number of in-flight rules when histories are short."""
+    pending = {}
+    while True:
+        while len(pending) < workers * 3:
+            task = next(tasks, None)
+            if task is None:
                 break
-            done, _ = futures.wait(pending, return_when=futures.FIRST_COMPLETED)
-            for f in done:
-                yield pending.pop(f), f.result()
+            pending[pool.submit(_worker, task, fast, backend)] = task
+        if not pending:
+            break
+        done, _ = futures.wait(pending, return_when=futures.FIRST_COMPLETED)
+        for f in done:
+            yield pending.pop(f), f.result()
 
 
 def _ranking(row):
@@ -103,7 +113,14 @@ def mark_front(rows):
 
 
 class Search:
-    def __init__(self, database="candidates.sqlite", campaign="reference"):
+    def __init__(
+        self, database="candidates.sqlite", campaign="reference", *, backend="auto"
+    ):
+        from . import _native
+
+        if backend != "reference":
+            _native.check_backend(backend)
+        self.backend = backend
         self.database = str(database)
         self.campaign = campaign
         self.db = sqlite3.connect(database, timeout=60)
@@ -159,7 +176,9 @@ class Search:
                 s["space"],
                 s["field"],
                 s["interference"],
-                -_provisional(row)[0],
+                None
+                if row["details"].get("skipped_histories")
+                else -_provisional(row)[0],
                 row["potential"],
             ),
         )
@@ -211,11 +230,15 @@ class Search:
         limit=None,
         progress=False,
         rules=None,
+        *,
+        fast=False,
     ):
         part, n = partition
         if n < 1 or not 0 <= part < n or count < 1:
             raise ValueError("Use a positive count and a zero-based partition i/n")
         config = dict(CONFIG, preset=preset, seed=seed, count=count)
+        if fast:
+            config["fast"] = True
         if rules is not None:
             rules = [Rule(r.lhs, r.rhs) for r in rules]
             config["rule_digest"] = sha256(
@@ -288,9 +311,17 @@ class Search:
             raise ValueError("Invalid work partition")
         if total > 1:
             jobs = [job for job in jobs if int(job[0][:16], 16) % total == part]
+        # Persist the mode so resuming can never silently omit diagnostics
+        # for a campaign originally started in full mode, or vice versa.
+        fast = meta["config"].get("fast", False)
+        options = {}
+        if fast:
+            options["fast"] = True
+        if self.backend != "auto":
+            options["backend"] = self.backend
         folder = (
             Path(self.database).with_suffix(".traces") / meta["config_hash"][:16]
-            if self.database != ":memory:"
+            if self.database != ":memory:" and not fast
             else None
         )
         tasks = (
@@ -299,7 +330,7 @@ class Search:
         )
         started = last = time.monotonic()
         counts = Counter()
-        for (rule, stage, _, _), (status, blob) in _tasks(tasks, workers):
+        for (rule, stage, _, _), (status, blob) in _tasks(tasks, workers, **options):
             counts[status] += 1
             now = time.monotonic()
             with self.db:
@@ -366,7 +397,7 @@ class Search:
         mark_front(front)
         frontier = {r["id"] for r in front if r["pareto"]}
         if provisional:
-            where = "r.status IN ('limited','partial','degenerate')"
+            where = "r.status IN ('limited','partial','degenerate') AND r.priority IS NOT NULL"
             order = "r.priority DESC,r.potential DESC,r.id"
         else:
             where = "r.status='complete'"

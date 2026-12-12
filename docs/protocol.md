@@ -32,6 +32,12 @@ For stability use the average Gaussian credit for spatial dimensions relative to
 
 A history metric is available if measured in at least half of all requested histories. Average its observed values and retain the coverage counts. The multiway experiment is shared. No arithmetic reallocation of missing metrics occurs. In 0–100 units the overall score is the fourth root of space² × field × interference. Requiring all components to be measured does not mean each individually passed. A strong showing on one component can compensate for a weak component inside a family. In particular, disjoint normalized paths can score 44/100 within the interference family with zero actual transfer.
 
+## Execution and incomplete diagnostics
+
+The [accelerated implementation](performance.md) keeps protocol 1.0 budgets, seeds, arithmetic and aggregation order. Full mode measures every scheduled history even when the independent multiway expansion truncates. Parallel workers return results in history-index order before schedule comparison and bootstrapping.
+
+For exploratory work, `--fast` can stop a refinement or validation attempt when the multiway cap already prevents a complete score. The ledger marks these attempts `limited` with `details.skipped_histories`, zero events, no histories, and null metrics, scores and intervals. Their potential of 100 is the vacuous upper bound from filling all missing metrics. They are excluded from both ranked and provisional results. There is no evidence about whether the omitted histories would have terminated. Fast campaigns omit automatic validation traces. A direct Python request with a trace directory always collects full diagnostics.
+
 ## Ranking and missing data
 
 - **Complete** means all aggregate metrics are measurable and neither engine hit an unplanned limit. Complete scores rank by the 2.5th percentile, then the point estimate and rule ID.

@@ -118,6 +118,11 @@ def _check_ledgers(dbs, ids, baseline, complexity):
     """Catch stale or overlapping ledgers before writing any diagnostics."""
     physics = {s: set() for s in STAGES}
     for name, db in dbs.items():
+        config = db.execute(
+            "SELECT config FROM campaigns WHERE name=?", (name,)
+        ).fetchone()
+        if config and json.loads(config[0]).get("fast"):
+            raise ValueError("Recompute in full mode before publishing a release")
         counts = defaultdict(int)
         for key, stage, status, missing in db.execute(
             "SELECT id,stage,status,result IS NULL FROM jobs WHERE name=?", (name,)

@@ -215,7 +215,7 @@ for(const r of rows){
  const family=k=>Object.entries(weights[k]).reduce((v,[name,w])=>v+w*(m[name]??.15),0)/Object.values(weights[k]).reduce((a,b)=>a+b);
  priorities.set(r,100*(family('space')**2*family('field')*family('interference'))**.25);
 }
-const provisional=r=>['partial','limited','degenerate'].includes(r.status);
+const provisional=r=>!data(r).skipped_histories&&['partial','limited','degenerate'].includes(r.status);
 const stageStats=()=>{
  const pool=rows.filter(r=>!$('stage').value||r.stage===$('stage').value);
  const all=pool.filter(isFinal);
@@ -310,7 +310,7 @@ function candidate(){
  $('rule').innerHTML='<div class="diagram">'+diagram(r.lhs)+'<span style="font-size:22px">→</span>'+diagram(r.rhs)+'</div><code>'+esc(rule(r))+'</code>';
  $('meters').innerHTML=Object.entries(names).map(([k,v])=>'<div class="meter"><span>'+v+'</span><div class="track"><span style="width:'+(num(r.scores[k])?r.scores[k]:0)+'%;background:'+(k==='overall'?'#182e32':palette[0])+'"></span></div><b>'+fmt(r.scores[k])+'</b></div>').join('');
  const visibility=r.metrics?.interference;
- $('signal').textContent=visibility===0?'No scored interference. Norm and inner product tests can still earn points.':m.truncated?'Multiway budget reached. The response below uses a shorter horizon.':num(visibility)&&r.metrics?.complementary===0?'The response earned no credit for complementary interference.':'';
+ $('signal').textContent=d.skipped_histories?'Multiway budget reached. Fast mode skipped all histories. This rule is unranked.':visibility===0?'No scored interference. Norm and inner product tests can still earn points.':m.truncated?'Multiway budget reached. The response below uses a shorter horizon.':num(visibility)&&r.metrics?.complementary===0?'The response earned no credit for complementary interference.':'';
  const median=k=>{
    const v=(d.histories||[]).map(h=>h[k]).filter(num).sort((a,b)=>a-b);
    return v.length?(v[(v.length-1)>>1]+v[v.length>>1])/2:null;
@@ -322,7 +322,7 @@ function candidate(){
    $('targets').textContent+=' Multiway weight '+shown+' (target 1) at depth '+m.depth+'.';
    if(Math.abs(mass-1)>.10) $('signal').textContent+=' Total weight differs from 1 by over 10%.';
  }
- $('precision').textContent=num(r.lower)&&num(r.upper)?'95% bootstrap interval   '+fmt(r.lower,2)+' – '+fmt(r.upper,2):'No complete interval. Screening potential '+fmt(r.potential,2)+'.';
+ $('precision').textContent=d.skipped_histories?'No measured scores or interval.':num(r.lower)&&num(r.upper)?'95% bootstrap interval   '+fmt(r.lower,2)+' – '+fmt(r.upper,2):'No complete interval. Screening potential '+fmt(r.potential,2)+'.';
  $('pin').textContent=pin?'Unpin candidate':'Pin to compare';
  $('pinned').textContent=pin?'Pinned '+label(pin)+' · '+pin.stage+'. Select another row to compare.':'';
  $('pinned').hidden=!pin;
@@ -331,7 +331,7 @@ function candidate(){
  $('same').innerHTML='<small>Also evaluated</small>'+alternatives.map(s=>'<button data-stage="'+s+'">'+cap(s)+' →</button>').join('');
  $('legend').innerHTML=selected.map(x=>'<span>'+esc(label(x))+' · '+esc(x.stage)+'</span>').join('');
  $('summary').innerHTML=[['Spatial dimension',fmt(g.dimension,2)],['Spacetime dimension',fmt(g.spacetime_dimension,2)],['Mean curvature',fmt(g.curvature,3)],['Multiway states',count(m.states)+(m.truncated?' (capped)':'')]].map(([n,v])=>'<span class="subtle">'+n+' <strong>'+v+'</strong></span>').join('');
- $('command').textContent='wolfram-explorer evaluate --rule \''+JSON.stringify({lhs:r.lhs,rhs:r.rhs})+'\' --stage '+r.stage+' --seed '+(meta.seed??0);
+ $('command').textContent='wolfram-explorer evaluate --rule \''+JSON.stringify({lhs:r.lhs,rhs:r.rhs})+'\' --stage '+r.stage+' --seed '+(meta.seed??0)+(d.skipped_histories?' --fast':'');
  $('record').textContent=JSON.stringify(r,null,2);
  const keys=[...new Set(selected.flatMap(x=>Object.keys(x.metrics||{})))];
  const line=(title,vals)=>'<tr><td>'+esc(title)+'</td>'+vals.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>';

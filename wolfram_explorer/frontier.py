@@ -87,7 +87,8 @@ class Archive:
                     ).fetchone()[0]
                 )
                 if (
-                    cfg["preset"] != name
+                    cfg.get("fast")
+                    or cfg["preset"] != name
                     or cfg["seed"] != 0
                     or any(cfg[k] != v for k, v in CONFIG.items())
                 ):
@@ -209,7 +210,10 @@ class FrontierCampaign:
         refine=100,
         validate=20,
         seed=1729,
+        fast=False,
+        backend="auto",
     ):
+        self.backend = backend
         self.root = Path(root)
         self.path = self.root / "frontier.sqlite"
         if min(generations, batch, refine, validate) < 1:
@@ -221,6 +225,9 @@ class FrontierCampaign:
             "validate": validate,
             "proposal_seed": seed,
         }
+
+        if fast:
+            self.options["fast"] = True
 
     def _initialize(self, db, archive):
         config = encoded(
@@ -309,7 +316,7 @@ class FrontierCampaign:
         archive = Archive(self.root)
         if not all(archive.attempts.values()) or len(archive.pool()) < 2:
             raise ValueError("A complete baseline including validation is required")
-        with Search(self.path, NAME) as search:
+        with Search(self.path, NAME, backend=self.backend) as search:
             self._initialize(search.db, archive)
             for g in range(1, self.options["generations"] + 1):
                 for stage in STAGES:

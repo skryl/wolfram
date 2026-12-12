@@ -20,12 +20,65 @@
 
 using Edge = std::vector<int>;
 using Graph = std::vector<Edge>;
+using Row = std::span<const int>;
 using U64 = std::uint64_t;
 using Rank = std::pair<U64, int>;
 template<class T> using MinHeap = std::priority_queue<T, std::vector<T>, std::greater<T>>;
 
+// One contiguous data buffer per table for fixed-width edges/event records.
+// On the first width change, retain the same flat data and add offsets.
+// This also handles empty outputs and the varying number of causal parents.
+// A returned row is borrowed and must not survive an append to that table.
+class PackedRows {
+    Edge data_;
+    std::vector<size_t> offsets_;
+    size_t count_ = 0, width_ = 0, reserved_rows_ = 0;
+
+    size_t offset(size_t i) const { return uniform() ? i * width_ : offsets_[i]; }
+public:
+    size_t size() const { return count_; }
+    bool empty() const { return !count_; }
+    bool uniform() const { return offsets_.empty(); }
+    size_t width() const { return width_; } // only meaningful when uniform()
+    const int* data() const { return data_.data(); }
+    Row operator[](size_t i) const {
+        size_t start = offset(i);
+        return Row(data_).subspan(start, offset(i+1) - start);
+    }
+    Row first_rows(size_t n) const { return Row(data_).first(offset(n)); }
+
+    void reserve(size_t count, size_t width_hint = 0) {
+        // Don't eagerly allocate arbitrary user-requested event budgets.
+        reserved_rows_ = count;
+        size_t width = width_hint ? width_hint : width_;
+        if (width && count <= 16'777'216 / width) data_.reserve(count * width);
+        if (!uniform()) offsets_.reserve(count + 1);
+    }
+    std::span<int> append(size_t width) {
+        if (empty()) width_ = width;
+        if (uniform() && width != width_) {
+            offsets_.reserve(std::max(count_ + 2, reserved_rows_ + 1));
+            for (size_t i=0; i<=count_; ++i) offsets_.push_back(i * width_);
+        }
+        const auto start = data_.size();
+        if (width > data_.max_size() - start) throw std::length_error("Packed row overflow");
+        data_.resize(start + width);
+        if (!uniform()) offsets_.push_back(data_.size());
+        ++count_;
+        return std::span(data_).subspan(start);
+    }
+    void push_back(Row row) {
+        auto dest = append(row.size());
+        std::copy(row.begin(), row.end(), dest.begin());
+    }
+    void load(const Graph& graph) {
+        if (!graph.empty()) reserve(graph.size(), graph.front().size());
+        for (const auto& e : graph) push_back(e);
+    }
+};
+
 struct History {
-    Graph all_edges, edges, parents, consumed, created;
+    PackedRows all_edges, edges, parents, consumed, created;
     Edge generations;
     std::string status;
     U64 probes = 0;
@@ -59,7 +112,7 @@ class Simulation {
     History h;
     Edge creator, values;
     std::vector<char> live;
-    std::vector<Rank> ranks;
+    std::vector<U64> priorities; // deterministic scheduling uses the ID itself
     int bound = 0, next_id = 0, nvertices = 0;
     std::array<Edge, 2> key_positions;
     std::array<std::vector<std::pair<int, int>>, 2> equal_positions;
@@ -80,12 +133,13 @@ class Simulation {
         h.status = "match_limit";
         return false;
     }
-    void register_edge(int id, int parent) {
+    void register_edge(int parent) {
         live.push_back(true);
         creator.push_back(parent);
-        ranks.emplace_back(random ? rng() : U64(id), id);
+        if (random) priorities.push_back(rng());
     }
-    bool accepts(int slot, const Edge& edge) const {
+    Rank rank(int id) const { return {random ? priorities[id] : U64(id), id}; }
+    bool accepts(int slot, Row edge) const {
         if (lhs[slot].size() != edge.size()) return false;
         for (auto [a,b] : equal_positions[slot])
             if (edge[a] != edge[b]) return false;
@@ -126,14 +180,14 @@ class Simulation {
                                       h.all_edges.size() + (max - events()) * rhs.size()});
         h.all_edges.reserve(edge_count);
         creator.reserve(edge_count);
-        ranks.reserve(edge_count);
+        if (random) priorities.reserve(edge_count);
         live.reserve(edge_count);
-        h.parents.reserve(max);
-        h.consumed.reserve(max);
-        h.created.reserve(max);
+        h.parents.reserve(max, lhs.size());
+        h.consumed.reserve(max, lhs.size());
+        h.created.reserve(max, rhs.size());
     }
 
-    bool apply(Edge ids) {
+    bool apply(Row ids) {
         if (h.all_edges.size() + rhs.size() > size_t(max_edges)) {
             h.status = "edge_limit"; return false;
         }
@@ -141,37 +195,38 @@ class Simulation {
         if (fresh > max_vertices - nvertices || fresh > INT_MAX - next_id) {
             h.status = "vertex_limit"; return false;
         }
-        Edge parents, out;
-        parents.reserve(ids.size());
+        // The constructor caps the LHS at 128 input occurrences. Only the
+        // populated prefix is accessed. Duplicate producers count once.
+        std::array<int,128> parents;
+        auto last = parents.begin();
         int event = events();
         if (event == 256 && max_events >= 1024) reserve_history();
         for (size_t i=0; i<ids.size(); ++i) {
             int id = ids[i];
             live[id] = false;
             int p = creator[id];
-            if (p >= 0 && std::find(parents.begin(), parents.end(), p) == parents.end())
-                parents.push_back(p);
+            if (p >= 0 && std::find(parents.begin(), last, p) == last)
+                *last++ = p;
+            const auto input = h.all_edges[id];
             for (size_t j=0; j<lhs[i].size(); ++j)
-                values[lhs[i][j]] = h.all_edges[id][j];
+                values[lhs[i][j]] = input[j];
         }
-        std::sort(parents.begin(), parents.end());
+        std::sort(parents.begin(), last);
         for (size_t i=bound; i<values.size(); ++i) values[i] = ++next_id;
         nvertices += fresh;
-        out.reserve(rhs.size());
+        auto out = h.created.append(rhs.size());
+        std::iota(out.begin(), out.end(), count());
         for (const Edge& pattern : rhs) {
-            Edge e; e.reserve(pattern.size());
-            for (int var : pattern) e.push_back(values[var]);
-            out.push_back(count());
-            register_edge(count(), event);
-            h.all_edges.push_back(std::move(e));
+            register_edge(event);
+            auto e = h.all_edges.append(pattern.size());
+            for (size_t i=0; i<pattern.size(); ++i) e[i] = values[pattern[i]];
         }
-        h.consumed.push_back(std::move(ids));
-        h.created.push_back(std::move(out));
-        h.parents.push_back(std::move(parents));
+        h.consumed.push_back(ids);
+        h.parents.push_back(Row(parents.begin(), last));
         return true;
     }
 
-    Bucket& lookup(const Edge& e, int slot, Edge& key) {
+    Bucket& lookup(Row e, int slot, Edge& key) {
         if (scalar_key) {
             int vertex = e[key_positions[slot][0]];
             if (size_t(vertex) >= bucket_ids.size()) bucket_ids.resize(size_t(vertex)+1, -1);
@@ -195,7 +250,7 @@ class Simulation {
             for (int slot=0; slot<2; ++slot) {
                 if (!accepts(slot,e)) continue;
                 auto& b = lookup(e,slot,key);
-                b.sides[slot].push(ranks[id]);
+                b.sides[slot].push(rank(id));
                 if (!b.dirty) { b.dirty = true; changed.push_back(&b); }
             }
         }
@@ -208,7 +263,7 @@ class Simulation {
             if (live[a] && live[b]) {
                 if (events() >= max_events) { h.status = "limit"; return; }
                 if (match.reverse != least_recent) std::swap(a,b);
-                if (!probe() || !apply({a,b})) return;
+                if (!probe() || !apply(std::array{a,b})) return;
             }
             schedule(match.bucket);
         }
@@ -219,7 +274,7 @@ class Simulation {
     void general_generation(int end) {
         size_t prior = active.size();
         for (int i=boundary; i<end; ++i) active.push_back(i);
-        auto less = [this](int a, int b) { return ranks[a] < ranks[b]; };
+        auto less = [this](int a, int b) { return rank(a) < rank(b); };
         if (random) {
             std::sort(active.begin()+prior, active.end(), less);
             if (prior) std::inplace_merge(active.begin(), active.begin()+prior, active.end(), less);
@@ -228,7 +283,7 @@ class Simulation {
             for (int id : active) {
                 if (!accepts(0,h.all_edges[id])) continue;
                 if (events() >= max_events) { h.status = "limit"; return; }
-                if (!probe() || !apply({id})) return;
+                if (!probe() || !apply(std::array{id})) return;
             }
             active.clear();
             return;
@@ -296,7 +351,7 @@ class Simulation {
                 int id = *it;
                 if (!probe()) return false;
                 if (!live[id] || std::find(choice.begin(),choice.end(),id)!=choice.end()) continue;
-                const Edge& e = h.all_edges[id];
+                Row e = h.all_edges[id];
                 if (e.size() != pattern.size()) continue;
                 size_t checkpoint = trail.size();
                 bool valid = true;
@@ -366,7 +421,7 @@ public:
         }
         if (state.size() > size_t(mx))
             throw std::invalid_argument("Initial state exceeds edge limit");
-        h.all_edges = std::move(state);
+        h.all_edges.load(state);
         std::unordered_set<int> vertices;
         for (int id=0; id<count(); ++id) {
             const auto& e = h.all_edges[id];
@@ -376,7 +431,7 @@ public:
                 next_id = std::max(next_id,v);
                 vertices.insert(v);
             }
-            register_edge(id,-1);
+            register_edge(-1);
         }
         if (vertices.size() > size_t(mv))
             throw std::invalid_argument("Initial state exceeds vertex limit");
@@ -395,7 +450,8 @@ public:
             if (events() == before) { h.status = "terminated"; break; }
             h.generations.push_back(events());
         }
-        h.edges.reserve(h.all_edges.size()-lhs.size()*h.parents.size());
+        h.edges.reserve(h.all_edges.size() - lhs.size()*h.parents.size(),
+                        h.all_edges.uniform() ? h.all_edges.width() : 0);
         for (int i=0; i<count(); ++i)
             if (live[i]) h.edges.push_back(h.all_edges[i]);
         return std::move(h);

@@ -16,7 +16,7 @@ def _typical(observations):
     return median(xs) if xs else None
 
 
-def _check(row):
+def _check(row, *, allow_skips=False):
     complete = row["status"] == "complete"
     metrics = row["metrics"]
     if row["status"] == "error":
@@ -30,7 +30,19 @@ def _check(row):
     details = row["details"]
     if sum(h["events"] for h in details["histories"]) != details["events"]:
         return False
-    if len(details["histories"]) != STAGES[row["stage"]].histories:
+    if details.get("skipped_histories"):
+        if not (
+            allow_skips
+            and row["stage"] in ("refinement", "validation")
+            and row["status"] == "limited"
+            and details["multiway"]["truncated"]
+            and details["multiway"].get("limit") in ("states", "channels", "matches")
+            and details["histories"] == []
+            and details["events"] == 0
+            and all(x is None for x in metrics.values())
+        ):
+            return False
+    elif len(details["histories"]) != STAGES[row["stage"]].histories:
         return False
     recomputed = score(metrics)
     if complete:
@@ -79,11 +91,15 @@ def audit(search: Search):
                 ident != row["id"]
                 or row["status"] != status
                 or row["stage"] != stage
-                or not _check(row)
+                or not _check(
+                    row, allow_skips=result["meta"]["config"].get("fast", False)
+                )
             ):
                 result["invalid"].append(ident)
                 continue
             d = row["details"]
+            if d.get("skipped_histories"):
+                totals["precheck_stops"] += 1
             totals["events"] += d["events"]
             totals["multiway_states"] += d["multiway"]["states"]
             totals["histories"] += len(d["histories"])

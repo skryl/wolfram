@@ -46,8 +46,11 @@ inline bool changed(const History& h, int event) {
     for (int i : a) {
         const auto& e=h.all_edges[i];
         int delta=0;
-        for (int j : a) delta += e==h.all_edges[j];
-        for (int j : b) delta -= e==h.all_edges[j];
+        auto same = [&](Row other) {
+            return std::equal(e.begin(),e.end(),other.begin(),other.end());
+        };
+        for (int j : a) delta += same(h.all_edges[j]);
+        for (int j : b) delta -= same(h.all_edges[j]);
         if (delta) return true;
     }
     return false;

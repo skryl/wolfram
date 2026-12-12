@@ -100,7 +100,7 @@ def _members(archive, stage, old, current):
         )
 
 
-def _audit(db, campaign):
+def _audit(db, campaign, *, fast=False):
     if db.execute("PRAGMA quick_check").fetchone()[0] != "ok":
         raise ValueError(f"Corrupt database for {campaign}")
     # Check the serialized jobs against the materialized rankings. Neither
@@ -119,7 +119,7 @@ def _audit(db, campaign):
             or stage != row["stage"]
             or status != row["status"]
             or json.loads(rule) != {k: row[k] for k in ("lhs", "rhs")}
-            or not _check(row)
+            or not _check(row, allow_skips=fast)
             or values
             != [
                 status,
@@ -274,7 +274,7 @@ def report(root="results", *, publish=False, export=False):
             or any(cfg[k] != v for k, v in CONFIG.items())
         ):
             raise ValueError("Incompatible frontier evaluation")
-        _audit(db, NAME)
+        _audit(db, NAME, fast=cfg.get("fast", False))
         expected = (
             cfg["generations"] * (cfg["batch"] + cfg["refine"])
             + (cfg["generations"] // 2) * cfg["validate"]
@@ -326,6 +326,8 @@ def report(root="results", *, publish=False, export=False):
         "strategies": strategies,
     }
     if publish:
+        if cfg.get("fast"):
+            raise ValueError("Recompute in full mode before publishing a release")
         if (
             (
                 cfg["generations"],

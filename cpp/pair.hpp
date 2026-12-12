@@ -5,7 +5,7 @@
 // set per live vertex to discount fragmented or duplicate-only evolutions.
 inline std::pair<int,double> topology(const History& h) {
     int last=0;
-    for(const auto& e:h.edges) for(int x:e) last=std::max(x,last);
+    for(int x:h.edges.first_rows(h.edges.size())) last=std::max(x,last);
     if(last>4'000'000) throw std::invalid_argument("Use compact vertex IDs");
     std::vector<int> parent(last+1,-1), counts(last+1);
     int largest=0,n=0;
@@ -14,7 +14,8 @@ inline std::pair<int,double> topology(const History& h) {
         while(parent[x]!=x){ parent[x]=parent[parent[x]]; x=parent[x]; }
         return x;
     };
-    for(const auto& e:h.edges){
+    for(size_t i=0;i<h.edges.size();++i){
+        auto e=h.edges[i];
         int a=root(e.front());
         for(int v:e){
             int b=root(v);

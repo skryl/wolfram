@@ -22,12 +22,19 @@ Use Python 3.10 or later, a C++20 compiler, Python headers and pip. The referenc
 python3 -m venv .venv
 source .venv/bin/activate
 CXX=g++ python -m pip install -e '.[test]'
+wolfram-explorer cpu-info
 wolfram-explorer validate
 python -m pytest -q
 wolfram-explorer benchmark --workers 4
 ```
 
 If you have another compiler, select it with CXX. Reinstall after editing C++ sources. See [the run summary](docs/results.md), [research review](docs/research.md) and [protocol](docs/protocol.md).
+
+### CPU performance
+
+The portable build automatically selects scalar or AVX-512 code. On a four-core AMD EPYC allocation, five full validation attempts took **74.6 s on one worker** and **29.7 s on four**, down from 403.9 s with the previous single-rule evaluator. One expensive rule accounted for 78% of the original runtime. With four workers on both versions, the campaign scheduler processed the other four validation attempts **2.10× faster**. See the [benchmarks and reproduction instructions](docs/performance.md) for individual times, equal-worker comparisons and the score checks.
+
+Use `evaluate --workers 4` for a single deep run or `search --workers 4` for a campaign. The default collects every diagnostic. The optional `--fast` mode skips deep histories when multiway expansion has already hit a cap. Those attempts remain unranked. Use full mode for published results.
 
 ## Inspect the results
 
@@ -107,7 +114,7 @@ with Search("examples.sqlite", "examples") as db:
 
 `Rule` canonicalizes labels and edge order. `Rule.ordered` preserves a scheduler-specific presentation for direct simulation. Unordered edge occurrences form a multiset. Vertex slots inside each occurrence remain ordered. Pattern variables may coincide. An input occurrence cannot be used twice. Variables that occur only on the right allocate fresh vertices once per event. The default seed has one all-zero loop per input edge. Initial vertices must be nonnegative 32-bit integers. The native engine supports mixed arity and empty right sides.
 
-`Simulator.run` accepts `order="oldest"`, `"random"` and, for at most two inputs, `"least_recent"`. Maximal generations defer output edges until the next generation. An event limit can interrupt a generation. The `generations` list only counts completed boundaries. `parents`, `consumed`, `created` and `all_edges` reconstruct the history. These lists are copied from C++ on access. Keep a local reference for repeated indexing. Bound resources with `max_events`, `max_generations`, `max_matches`, `max_vertices` and `max_edges`. The last two include historical allocations.
+`Simulator.run` accepts `order="oldest"`, `"random"` and, for at most two inputs, `"least_recent"`. Maximal generations defer output edges until the next generation. An event limit can interrupt a generation. The `generations` list only counts completed boundaries. `parents`, `consumed`, `created` and `all_edges` reconstruct the history. These lists are copied from C++ on access. For a uniform live slice, `sim.edge_array` provides a read-only NumPy view without a copy. Mixed arities return nested lists. `sim.prefix_edges(n)` returns up to 40 live edges after the first n events. Keep a local reference for repeated indexing. Bound resources with `max_events`, `max_generations`, `max_matches`, `max_vertices` and `max_edges`. The last two include historical allocations.
 
 For a custom single evaluation pass a `wolfram_explorer.evaluation.Budget` to `Evaluator(budget=...)`. The public geometry, field and multiway modules expose standalone probes. For a new scoring protocol, register metrics in the evaluator, add controls and change the protocol version before starting a new campaign. Keep prior databases for comparison.
 
