@@ -7,7 +7,17 @@ import time
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
-from . import circuits, expansion, forks, horizon, pareto, prospect, triples, wider
+from . import (
+    circuits,
+    expansion,
+    forks,
+    horizon,
+    pareto,
+    prospect,
+    pulses,
+    triples,
+    wider,
+)
 from .evaluation import STAGES
 from .frontier import NAME, Archive
 from .search import Search, encoded
@@ -19,6 +29,7 @@ _STREAMS = {
     "forks": forks.cohort,
     "triples": triples.cohort,
     "circuits": circuits.cohort,
+    "pulses": pulses.cohort,
 }
 
 
@@ -53,17 +64,24 @@ class Round:
                 return expansion.pilot_refine(archive, self.refinement)
             if self.policy == "quaternary":
                 return expansion.routing_refine(archive, self.refinement)
-            return prospect.forecast_refine(archive, self.refinement, workers)
+            selection = prospect.forecast_refine(archive, self.refinement, workers)
+            return self._priority(archive, stage, selection)
         if stage != "validation":
             raise ValueError("Invalid promotion stage")
         if self.policy in _STREAMS and self.policy != "scout":
-            return horizon.validate(archive, self.validation, workers)
+            selection = horizon.validate(archive, self.validation, workers)
+            return self._priority(archive, stage, selection)
         pick = (
             expansion.pilot_validate
             if self.policy == "survey"
             else expansion.branch_validate
         )
         return pick(archive, self.validation)
+
+    def _priority(self, archive, stage, selection):
+        if self.policy == "pulses":
+            return pulses.prioritize_templates(archive, stage, selection)
+        return selection
 
 
 def read_rounds(path=None):

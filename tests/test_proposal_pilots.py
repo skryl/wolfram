@@ -125,3 +125,15 @@ def test_matching_columns_include_indirect_feedback():
         [[3, 10, 8, 10, 11], [10, 6, 7, 4, 1], [1, 11, 3, 2, 9]],
     )
     assert active_positions(rule) == [0, 1, 2, 3]
+
+
+def test_pulse_template_phase_diagnostics():
+    from wolfram_explorer.pulses import TEMPLATES
+
+    first, second, _ = TEMPLATES
+    for rule, expected in ((first, 44.50316), (second, 45.979)):
+        code, _, _, _, _, norm, vis, bal, orth = branch(rule)
+        assert code == 0
+        assert 28 * norm + 28 * vis + 20 * bal + 16 * orth == pytest.approx(
+            expected, abs=0.001
+        )
