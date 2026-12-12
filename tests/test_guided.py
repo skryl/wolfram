@@ -25,6 +25,7 @@ LEADER = Rule(
         "weaves",
         "waves",
         "cascades",
+        "signals",
     ],
 )
 def test_balanced_rules_are_deterministic_across_worker_counts(policy):
@@ -85,7 +86,8 @@ def test_combined_first_then_frontier_exploration():
 
 
 @pytest.mark.parametrize(
-    ("kind", "outputs"), [("rendezvous", 9), ("waves", 11), ("cascades", 12)]
+    ("kind", "outputs"),
+    [("rendezvous", 9), ("waves", 11), ("cascades", 12), ("signals", 11)],
 )
 def test_delayed_outputs_actually_activate_and_recombine(kind, outputs):
     from wolfram_explorer import Simulator, guided, multiway, prospect
@@ -108,3 +110,27 @@ def test_delayed_outputs_actually_activate_and_recombine(kind, outputs):
     assert proxy == pytest.approx(
         [metrics[k] for k in ("norm", "interference", "complementary", "inner_product")]
     )
+
+
+def test_exchange_suffix_scores_across_depths_and_phase_controls():
+    from wolfram_explorer import multiway, signals
+
+    rule = Rule(*signals._assemble(signals._frame(12, 4, 3), "exchange"))
+    assert rule.id.startswith("990185f048")
+    for depth in (6, 9, 12, 14):
+        metrics, info = multiway.evaluate(rule, rule.initial(), depth, 32768, 1337)
+        assert not info["truncated"] and info["reconverging_pairs"] > 0
+        assert info["root_norm"] == pytest.approx(1)
+        assert metrics == pytest.approx(
+            dict.fromkeys(
+                (
+                    "norm",
+                    "interference",
+                    "complementary",
+                    "inner_product",
+                    "phase_stability",
+                ),
+                1.0,
+            )
+        )
+    assert info["channels"] == 183

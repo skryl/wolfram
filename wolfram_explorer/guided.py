@@ -22,6 +22,7 @@ from . import (
     pareto,
     prospect,
     rendezvous,
+    signals,
     strands,
     transfers,
     waves,
@@ -41,6 +42,7 @@ POLICIES = {
     "weaves": weaves.sample,
     "waves": waves.sample,
     "cascades": cascades.sample,
+    "signals": signals.sample,
 }
 
 
@@ -50,6 +52,8 @@ def cohort(archive, n, seed, workers, policy):
     donors = strands.parents if policy in ("strands", "lags") else braids.parents
     if policy == "cascades":
         donors = cascades.parents
+    elif policy == "signals":
+        donors = signals.parents
     for fraction, parents, stream in (
         ((n + 1) // 2, donors(archive), 0),
         (n // 2, (), 1),
@@ -64,7 +68,10 @@ def cohort(archive, n, seed, workers, policy):
             seed * 2 + stream,
             workers,
             POLICIES[policy],
-            (parents, 64 if policy in ("rendezvous", "waves", "cascades") else 384),
+            (
+                parents,
+                64 if policy in ("rendezvous", "waves", "cascades", "signals") else 384,
+            ),
             copies=2,
         )
         for item in records:
