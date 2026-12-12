@@ -29,6 +29,7 @@ def make(
     target=15,
     tag=(),
     axes=None,
+    links=(),
 ):
     """Construct two general input patterns and twelve products."""
     n = len(ports)
@@ -54,7 +55,7 @@ def make(
     first = delay + 2
     second = first + 1 + arm
     end = second + 1
-    if not (3 <= source <= second and 3 <= target < width - 1):
+    if source is not None and not (3 <= source <= second and 3 <= target < width - 1):
         raise ValueError("Contact outside the available columns")
 
     origin = h if route == "fork" else x
@@ -83,10 +84,16 @@ def make(
         marked, contact = 3, 3
     waits = [[u, u, r] + [u] * (width - 3) for u, r in pairs]
     message = [p, c, 1] + [(c, 1, p)[symbol] for symbol in tag]
-    if len(message) > target - 3:
+    if len(message) > (target if source is not None else width) - 3:
         raise ValueError("The tag overlaps the contact")
     waits[marked][3 : 3 + len(message)] = message
-    waits[contact][target : target + 2] = [a[source], b[source]]
+    if source is not None:
+        waits[contact][target : target + 2] = [a[source], b[source]]
+    labels = {"p": p, "c": c, "x": x, "y": y, "z": z, "h": h, "v": v, "f": f, "g": g}
+    for row, position, label in links:
+        if not (0 <= row < len(waits) and 3 <= position < width and label in labels):
+            raise ValueError("Invalid waiting contact")
+        waits[row][position] = labels[label]
 
     launch = [h if route == "isolated" else p] * width
     launch[0] = launch[first + 1] = v if route == "isolated" else z
@@ -138,8 +145,36 @@ def make(
     )
 
 
+def mesh(
+    axes=(0, 1, 3),
+    position=17,
+    labels=("z", "y", "c"),
+    ports=(1, 2, 3, 4),
+    *,
+    lags=(2, 2),
+    tag=(2, 2),
+):
+    """The 4 by 4 start can now supply the second input of a match."""
+    links = tuple(
+        (row, position, key) for row, key in zip((0, 1, 4), labels, strict=True)
+    )
+    return make(
+        12,
+        5,
+        lags=lags,
+        ports=ports,
+        axes=axes,
+        tag=tag,
+        advance=0,
+        repeat=0,
+        source=None,
+        links=links,
+    )
+
+
 def examples():
     return (
+        (mesh(), "standby.mesh"),
         (make(), "standby.advance"),
         (
             make(12, lags=(2, 2), ports=(1, 2, 7, 4), advance=0, repeat=0, tag=(1,)),
@@ -154,6 +189,21 @@ def examples():
 
 
 def _draw(rng):
+    if rng.random() < 0.35:
+        # Keep a mix of role assignments with and without torus participation.
+        axes = rng.choice(
+            ((0, 1, 3), (0, 1, 3), (0, 1, 3), (0, 1, 2), (0, 3, 1), (1, 0, 3))
+        )
+        labels = ["z", "y", "c"]
+        for _ in range(rng.randrange(3)):
+            labels[rng.randrange(3)] = rng.choice("xyzpc")
+        ports = rng.choice(
+            ((1, 2, 3, 4), (1, 2, 3, 4), (1, 2, 7, 4), rng.sample(range(8), 4))
+        )
+        lag = rng.choice(((2, 2), (2, 2), (3, 1), (1, 3)))
+        position = rng.choice((17, 17, 18, 16, rng.randrange(10, 24)))
+        tag = rng.choice(((2, 2), (2, 2), (), (0,), (1,)))
+        return mesh(axes, position, labels, ports, lags=lag, tag=tag), "orbit.mesh"
     route = rng.choice(("standby", "standby", "standby", "standby", "fork", "isolated"))
     delay = rng.choice((12, 13, 13, 14))
     arm = rng.choice((16, 17, 17, 18, 18, 18)) - delay

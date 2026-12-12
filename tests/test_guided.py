@@ -424,6 +424,7 @@ def test_orbits_include_distinct_launch_times_and_recurrent_routes():
 
     examples = orbits.examples()
     assert [p.id[:10] for p, _ in examples] == [
+        "aaf252cf3b",
         "4e6c38189a",
         "5c9a441c79",
         "2f23e9acdb",
