@@ -1,0 +1,397 @@
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
+import {
+  ArrowDown,
+  ArrowUp,
+  Bookmark,
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Search,
+  Shuffle,
+  SlidersHorizontal,
+  X,
+} from 'lucide-react'
+import { Popover, Tool, expression, num } from './uiHelpers'
+import type { Rule, Graph } from './types'
+
+type OrderKey = 'id' | 'complexity' | 'physics' | 'longevity' | 'growth' | 'space' | 'field' | 'interference'
+export type CatalogResults = { pool: Rule[]; visible: Rule[] }
+type CatalogProps = {
+  rules: Rule[]
+  active: Rule
+  saved: Set<string>
+  open: boolean
+  onSelect: (r: Rule) => void
+  onResults: (v: CatalogResults) => void
+  onClose: () => void
+  onRandom: () => void
+}
+
+const clean = (s: string) =>
+  s.toLowerCase().replace(/\s+/g, '').replaceAll('[', '{').replaceAll(']', '}').replaceAll('->', '→')
+const columnNames: Record<OrderKey, string> = {
+  id: 'Rule ID',
+  complexity: 'Complexity',
+  physics: 'Physics',
+  longevity: 'Longevity',
+  growth: 'Growth',
+  space: 'Spacetime',
+  field: 'Quantum field',
+  interference: 'Interference',
+}
+
+// Show the output incidences in cyclic slot order, with separate self loops.
+function Glyph({ edges }: { edges: Graph }) {
+  const nodes = [...new Set(edges.flat())]
+  const points = nodes.map((_, i) => {
+    const a = (i * 2 * Math.PI) / nodes.length - Math.PI / 2 + (nodes.length === 2 ? 0.63 : 0.17)
+    const radius = nodes.length === 1 ? 0 : 10.8
+    return [16 + Math.cos(a) * radius, 16 + Math.sin(a) * radius]
+  })
+  return (
+    <svg className="ui-glyph" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+      <g fill="none" stroke="currentColor" strokeWidth="1.3">
+        {edges.map((edge, i) => {
+          const p = edge.map((v) => points[nodes.indexOf(v)])
+          if (new Set(edge).size === 1)
+            return (
+              <circle
+                key={i}
+                cx={p[0][0] + (p[0][0] > 16 ? -4 : 4)}
+                cy={p[0][1] + (p[0][1] > 16 ? -4 : 4)}
+                r="5.2"
+              />
+            )
+          return <polyline key={i} points={p.join(' ')} />
+        })}
+      </g>
+      {points.map(([x, y], i) => (
+        <circle key={i} cx={x} cy={y} r={nodes.length > 6 ? 2.05 : 2.65} fill="currentColor" />
+      ))}
+    </svg>
+  )
+}
+
+function sortRules(rows: Rule[], key: OrderKey, desc: boolean) {
+  return rows.slice().sort((a, b) => {
+    const x = a[key],
+      y = b[key]
+    if (x === null || y === null) return x === y ? a.id.localeCompare(b.id) : x === null ? 1 : -1
+    const diff = typeof x === 'string' ? x.localeCompare(String(y)) : x - Number(y)
+    return diff ? (desc ? -diff : diff) : a.id.localeCompare(b.id)
+  })
+}
+
+export default function Catalog({
+  rules,
+  active,
+  saved,
+  open,
+  onSelect,
+  onResults,
+  onClose,
+  onRandom,
+}: CatalogProps) {
+  const [query, setQuery] = useState('')
+  const term = clean(useDeferredValue(query))
+  const [bookmarks, setBookmarks] = useState(false)
+  const [sig, setSig] = useState('')
+  const [tag, setTag] = useState('')
+  const [minC, setMinC] = useState(0)
+  const [minP, setMinP] = useState(0)
+  const [sort, setSort] = useState<OrderKey>('complexity')
+  const [desc, setDesc] = useState(true)
+  const [page, setPage] = useState(0)
+  const [size, setSize] = useState(10)
+  const host = useRef<HTMLElement>(null)
+  const body = useRef<HTMLDivElement>(null)
+  const search = useRef<HTMLInputElement>(null)
+  const { signatures, tags, haystack } = useMemo(() => {
+    const sigs = new Set<string>(),
+      tags = new Set<string>()
+    const haystack = rules.map((r) => {
+      sigs.add(r.signature)
+      r.tags.forEach((t) => tags.add(t))
+      return clean(
+        [
+          r.id,
+          r.registry || '',
+          r.signature,
+          expression(r.lhs) + '→' + expression(r.rhs),
+          r.tags.join('|'),
+        ].join('|'),
+      )
+    })
+    return { signatures: [...sigs].sort(), tags: [...tags].sort(), haystack }
+  }, [rules])
+  const requiredBookmarks = bookmarks ? saved : null
+  const filtered = useMemo(
+    () =>
+      sortRules(
+        rules.filter(
+          (r, i) =>
+            (!term || haystack[i].includes(term)) &&
+            (!requiredBookmarks || requiredBookmarks.has(r.id)) &&
+            (!sig || sig === r.signature) &&
+            (!tag || r.tags.includes(tag)) &&
+            (!minC || (r.complexity ?? -1) >= minC) &&
+            (!minP || (r.physics ?? -1) >= minP),
+        ),
+        sort,
+        desc,
+      ),
+    [rules, term, haystack, requiredBookmarks, sig, tag, minC, minP, sort, desc],
+  )
+  useEffect(() => {
+    // Choose a high-complexity pool independent of the column being sorted.
+    const scored = filtered.filter((r) => r.complexity !== null)
+    const best = sort === 'complexity' && desc ? scored : sortRules(scored, 'complexity', true)
+    const pool = best.slice(0, Math.max(20, Math.ceil(filtered.length * 0.01)))
+    onResults({ visible: filtered, pool: pool.length > 1 ? pool : filtered })
+  }, [filtered, onResults, sort, desc])
+  useEffect(() => setPage(0), [term, bookmarks, sig, tag, minC, minP, sort, desc])
+  useEffect(() => {
+    const ro = new ResizeObserver(([e]) => {
+      if (e.contentRect.height > 0) setSize(Math.max(3, Math.floor(e.contentRect.height / 50)))
+    })
+    ro.observe(body.current!)
+    return () => ro.disconnect()
+  }, [])
+  useEffect(() => {
+    if (open && !window.matchMedia('(pointer:coarse)').matches) search.current?.focus()
+    function key(e: KeyboardEvent) {
+      if (
+        !host.current?.offsetWidth ||
+        document.querySelector('dialog[open]') ||
+        (!open && window.matchMedia('(max-width:820px)').matches)
+      )
+        return
+      if (e.key === 'Escape' && open && !host.current?.querySelector('[aria-expanded=true]')) onClose()
+      if (e.key === '/' && !['INPUT', 'SELECT'].includes((e.target as HTMLElement)?.tagName)) {
+        e.preventDefault()
+        search.current?.focus()
+      }
+    }
+    document.addEventListener('keydown', key)
+    return () => document.removeEventListener('keydown', key)
+  }, [open, onClose])
+  const pages = Math.ceil(filtered.length / size)
+  const shown = Math.max(0, Math.min(page, pages - 1))
+  const section = filtered.slice(shown * size, (shown + 1) * size)
+  function reset() {
+    setPage(0)
+    setBookmarks(false)
+    setSig('')
+    setTag('')
+    setMinC(0)
+    setMinP(0)
+    setQuery('')
+    setSort('complexity')
+    setDesc(true)
+  }
+  function change(key: OrderKey) {
+    setSort(key)
+    setDesc(sort === key ? !desc : key !== 'id')
+  }
+  const filters = !!(sig || tag || minC || minP)
+  const third: OrderKey = sort !== 'id' && sort !== 'complexity' ? sort : 'physics'
+  return (
+    <>
+      {open && <button className="ui-catalog-veil" aria-label="Close catalog" onClick={onClose} />}
+      <aside className="ui-catalog" aria-label="Rule catalog" ref={host}>
+        <div className="ui-catalog-head">
+          <div className="ui-title-row">
+            <h2>Rule catalog</h2>
+            <span className="ui-catalog-count">{num(filtered.length)}</span>
+            <span className="ui-spacer" />
+            <Tool aria-pressed={bookmarks} label="Show saved rules" onClick={() => setBookmarks(!bookmarks)}>
+              <Bookmark size={17} fill={bookmarks ? 'currentColor' : 'none'} />
+            </Tool>
+            <Tool
+              label="Random interesting rule"
+              onClick={onRandom}
+              disabled={!filtered.some((r) => r !== active)}
+            >
+              <Shuffle size={17} />
+            </Tool>
+            <Tool label="Close rule catalog" onClick={onClose} className="ui-mobile">
+              <X size={18} />
+            </Tool>
+          </div>
+          <div className="ui-searchbar">
+            <label>
+              <Search size={16} />
+              <input
+                ref={search}
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search ID or expression"
+                aria-label="Search ID or expression"
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && filtered.length) onSelect(filtered[0])
+                }}
+              />
+              {query ? (
+                <Tool label="Clear search" onClick={() => setQuery('')}>
+                  <X size={14} />
+                </Tool>
+              ) : (
+                <kbd>/</kbd>
+              )}
+            </label>
+            <Popover
+              className={'ui-filters' + (filters ? ' on' : '')}
+              label="Filter and sort rules"
+              icon={<SlidersHorizontal size={16} />}
+            >
+              {(close) => (
+                <>
+                  <div className="ui-pop-title">
+                    <strong>Filter catalog</strong>
+                    <button onClick={reset}>Reset</button>
+                  </div>
+                  <label>
+                    Signature
+                    <select value={sig} onChange={(e) => setSig(e.target.value)}>
+                      <option value="">All signatures</option>
+                      {signatures.map((s) => (
+                        <option key={s}>{s}</option>
+                      ))}
+                    </select>
+                  </label>
+                  <label>
+                    Behavior
+                    <select value={tag} onChange={(e) => setTag(e.target.value)}>
+                      <option value="">All behaviors</option>
+                      {tags.map((s) => (
+                        <option key={s}>{s}</option>
+                      ))}
+                    </select>
+                  </label>
+                  <label>
+                    Minimum complexity <span className="ui-value">{minC || 'Any'}</span>
+                    <input
+                      type="range"
+                      min="0"
+                      max="100"
+                      aria-label="Minimum complexity"
+                      value={minC}
+                      onChange={(e) => setMinC(+e.target.value)}
+                    />
+                  </label>
+                  <label>
+                    Minimum physics <span className="ui-value">{minP || 'Any'}</span>
+                    <input
+                      type="range"
+                      min="0"
+                      max="100"
+                      aria-label="Minimum physics"
+                      value={minP}
+                      onChange={(e) => setMinP(+e.target.value)}
+                    />
+                  </label>
+                  <label>
+                    Sort by
+                    <select
+                      value={sort}
+                      onChange={(e) => {
+                        setSort(e.target.value as OrderKey)
+                        setDesc(e.target.value !== 'id')
+                      }}
+                    >
+                      {Object.entries(columnNames).map(([key, text]) => (
+                        <option key={key} value={key}>
+                          {text}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <button className="ui-apply" onClick={close}>
+                    <Check size={14} /> Show {num(filtered.length)} rules
+                  </button>
+                </>
+              )}
+            </Popover>
+          </div>
+        </div>
+        <div className="ui-cols ui-catalog-cols">
+          {(['id', 'complexity', third] as OrderKey[]).map((key) => (
+            <button key={key} className={key === sort ? 'active' : ''} onClick={() => change(key)}>
+              {key === 'interference' ? 'Interf.' : key === 'field' ? 'Field' : columnNames[key]}
+              {key === sort && (desc ? <ArrowDown size={13} /> : <ArrowUp size={13} />)}
+            </button>
+          ))}
+        </div>
+        <div className="ui-catalog-list" ref={body}>
+          {section.length ? (
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateRows: 'repeat(' + size + ', minmax(47px,1fr))',
+                height: '100%',
+              }}
+            >
+              {section.map((r) => (
+                <button
+                  key={r.id}
+                  onClick={() => onSelect(r)}
+                  aria-current={r.id === active.id}
+                  aria-label={'Explore rule ' + r.id.slice(0, 8)}
+                  title={r.id + ' · ' + expression(r.lhs) + ' → ' + expression(r.rhs)}
+                  className="ui-cols ui-rule-row"
+                >
+                  <span className="ui-row-name">
+                    <Glyph edges={r.rhs} />
+                    <span>
+                      {r.id.slice(0, 8)}
+                      {saved.has(r.id) && <Bookmark size={11} fill="currentColor" />}
+                      <small>{r.registry ?? r.signature}</small>
+                    </span>
+                  </span>
+                  <span className="ui-complexity">
+                    <span>
+                      <span style={{ width: (r.complexity ?? 0) + '%' }} />
+                    </span>
+                    {r.complexity?.toFixed(1) ?? '—'}
+                  </span>
+                  <span
+                    title={r[third] === null ? 'Score unavailable. See Diagnostics for coverage.' : undefined}
+                  >
+                    {r[third] === null
+                      ? '—'
+                      : third === 'longevity'
+                        ? num(r.longevity)
+                        : Number(r[third]).toFixed(1)}
+                  </span>
+                </button>
+              ))}
+            </div>
+          ) : (
+            <div className="ui-empty">
+              <strong>{bookmarks && !saved.size ? 'No saved rules yet' : 'No matching rules'}</strong>
+              <p>
+                {bookmarks && !saved.size
+                  ? 'Select a rule and tap its bookmark to save it here.'
+                  : 'Change your search or clear the filters.'}
+              </p>
+              <button onClick={reset}>Show all rules</button>
+            </div>
+          )}
+        </div>
+        <div className="ui-pager">
+          <span>
+            {section.length ? num(1 + shown * size) + '–' + num(shown * size + section.length) : '0'} of{' '}
+            {num(filtered.length)}
+          </span>
+          <span className="ui-spacer" />
+          <Tool label="Previous page" disabled={shown === 0} onClick={() => setPage(shown - 1)}>
+            <ChevronLeft size={16} />
+          </Tool>
+          <Tool label="Next page" disabled={shown + 1 >= pages} onClick={() => setPage(shown + 1)}>
+            <ChevronRight size={16} />
+          </Tool>
+        </div>
+      </aside>
+    </>
+  )
+}

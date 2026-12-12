@@ -1,0 +1,91 @@
+# Live rule explorer
+
+[Open the 3D viewer](https://skryl.github.io/wolfram/) or [browse the leaderboards](https://skryl.github.io/wolfram/#/leaderboards). The site runs on GitHub Pages. A WebAssembly worker applies the selected rule in the browser using the same C++ matcher as the native simulator. The rankings come from recorded experiments. Changing the playback settings leaves the measurements intact.
+
+## Try an evolution
+
+- [Rule 1b3ea377](https://skryl.github.io/wolfram/#/explore/1b3ea377) is the featured example. Inspect its moving neighborhoods, then open Diagnostics to compare it with another rule.
+- [Rule fdb6767d](https://skryl.github.io/wolfram/#/explore/fdb6767d?initial=mesh) keeps a constant number of edges. Try minimal loops and a periodic mesh to see how much the initial state matters.
+- [wm3467](https://skryl.github.io/wolfram/#/explore/bbb5e286?initial=loops&order=oldest&event=225) is a published binary rule. The [research review](research.md) describes the update convention used for registry checks.
+
+Use **/** to focus search, **Space** for play or pause and the arrow keys to step when the graph has focus. Drag to orbit, scroll or pinch to zoom, and select a vertex or event to highlight its neighborhood or causal connections. Use the settings menu to choose any of five starting graphs, an update order and a budget. Shared links include the rule, graph, schedule, random seed, event number, budget, view and color mode. Bookmarks stay in this browser.
+
+**Spatial** shows the live ordered relations, including repeated occurrences and ternary edges. **Causal** connects an earlier event to a later one whenever the latter consumes an output of the former. Positions in these diagrams have no physical units. Color by curvature uses a local graph approximation and plays no part in the spacetime score. Display motion can come from camera rotation and layout relaxation. Pause and step through rewrites to distinguish the effects.
+
+The browser simulates up to 65,536 events. Very large graphs show a labeled sample, with caps of 10,000 points on desktop WebGL2, 5,000 on touch devices and 1,800 in the Canvas fallback. Counts refer to the underlying simulation. Validation can observe 262,144 events offline. Playback of a validation trial shows its prefix. The browser allows more match attempts than the scoring protocol, so it can run past a recorded resource cap. Current browsers must support module workers, WebAssembly and gzip decompression streams.
+
+## Read scores and reproduce a result
+
+The [complexity score](complexity.md) is a separate 0–100 ranking for sustained, structured change. The [behavior checks](controls.md) include moving and colliding cellular automaton patterns. A computation candidate is a lead for testing information transport. No tag establishes Turing completeness. The [physics score](protocol.md) requires spacetime, field and interference evidence. Its default leaderboard order uses the lower bootstrap bound. A blank score means insufficient evidence.
+
+The catalog uses the deepest available score for each family separately. On Leaderboards, select a stage for equal-budget comparisons, including earlier scores of promoted rules. The two-score Pareto plot uses point estimates. Diagnostics also display the physics-only frontier within the original campaign. Each score has a stage selector and exports. The schedule table shows individual complexity trials, including companion-run status. The observed score range across trials has a different meaning from the physics bootstrap interval.
+
+Evaluate a rule through the CLI or Python after [installation](../README.md#install).
+
+```bash
+wolfram-explorer complexity --rule '{"lhs":[[1,2],[1,3]],"rhs":[[1,4],[2,4],[3,4]]}'
+```
+
+```python
+from wolfram_explorer import Rule
+from wolfram_explorer.complexity import evaluate, leaderboard
+
+rule = Rule([[1, 2], [1, 3]], [[1, 4], [2, 4], [3, 4]])
+result = evaluate(rule)
+print(result["score"], result["tags"], result["trials"][0])
+# After running the campaign below
+print(leaderboard("results/complexity.sqlite", "validation", limit=5))
+```
+
+## Rebuild the published site
+
+For UI work, reuse the deployed data and engine from the repository. On a fresh clone with Node 24 and npm, run the following commands in the project root.
+
+```bash
+git fetch origin gh-pages
+git archive FETCH_HEAD data engine | tar -x -C web/public
+npm ci --prefix web
+npm run dev --prefix web
+```
+
+Open the printed local URL under `/wolfram/`. To recompute the catalog from scratch, start in a clean checkout with the Python environment active. Use the same results folder for both scripts. The second script evaluates the 562 fixed-edge rules for physics, runs the complexity stages and writes the compressed index and diagnostics.
+
+```bash
+python scripts/reproduce.py --workers 4
+python scripts/catalog.py --workers 4
+```
+
+Each stage is resumable. Repeat the same command after interruption. Individual stages and the exporter are available independently.
+
+```bash
+wolfram-explorer search --preset fixed --database results/fixed.sqlite
+wolfram-explorer complexity --database results/complexity.sqlite --workers 4
+wolfram-explorer complexity --database results/complexity.sqlite --refine --workers 4
+wolfram-explorer complexity --database results/complexity.sqlite --validate --workers 4
+wolfram-explorer leaderboard --database results/complexity.sqlite --family complexity --stage validation --top 10
+wolfram-explorer export-site --results results --output web/public/data
+```
+
+The probes and raw trials stay in SQLite. The site only needs `index.bin` and the matching version directory of 256 gzip-compressed JSON shards. Each shard is keyed by the first byte of the canonical rule ID. The deployment script publishes just the version referenced by the index.
+
+For native changes, rebuild the Python extension and use Emscripten 4.0.23 for the browser module. To test the generated site, run the preview server and point the smoke test at it from another shell.
+
+```bash
+source /path/to/emsdk/emsdk_env.sh
+./scripts/build-wasm.sh
+python tests/wasm_parity.py --extended
+python -m pytest -q
+npm ci --prefix web
+npm test --prefix web
+npm run build --prefix web
+./scripts/deploy-pages.sh --check
+npm run preview --prefix web -- --port 4173
+```
+
+```bash
+python -m pip install playwright
+python -m playwright install chromium
+python scripts/check-site.py --published --url http://localhost:4173/wolfram/
+```
+
+To publish a verified build, run `./scripts/deploy-pages.sh` with write access to the repository. It checks every shard, uses a temporary detached worktree and pushes only the built files to the existing `gh-pages` branch. GitHub Pages serves its root. The main branch contains the source and result summaries.
