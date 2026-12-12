@@ -21,6 +21,7 @@ from . import (
     pareto,
     prospect,
     strands,
+    transfers,
 )
 from .evaluation import _init_history_worker
 
@@ -31,6 +32,7 @@ POLICIES = {
     "markers": markers.sample,
     "crossings": crossings.sample,
     "bridges": bridges.sample,
+    "transfers": transfers.sample,
 }
 
 
@@ -39,7 +41,7 @@ def cohort(archive, n, seed, workers, policy):
     selected = {}
     donors = (
         braids.parents
-        if policy in ("braids", "markers", "crossings", "bridges")
+        if policy in ("braids", "markers", "crossings", "bridges", "transfers")
         else strands.parents
     )
     for fraction, parents, stream in (
