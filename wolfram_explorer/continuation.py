@@ -7,7 +7,7 @@ import time
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
-from . import expansion, forks, horizon, pareto, prospect, triples, wider
+from . import circuits, expansion, forks, horizon, pareto, prospect, triples, wider
 from .evaluation import STAGES
 from .frontier import NAME, Archive
 from .search import Search, encoded
@@ -18,6 +18,7 @@ _STREAMS = {
     "wider": wider.cohort,
     "forks": forks.cohort,
     "triples": triples.cohort,
+    "circuits": circuits.cohort,
 }
 
 
@@ -227,8 +228,26 @@ def extend(
     with Search(root / "frontier.sqlite", NAME, backend=backend) as search:
         base = load_base(search, archive)
         rounds = _schedule(search.db, base, extensions)
+        # A resume may span many completed rounds. Skip worker setup, table-wide
+        # reindexing and frontier computation for those immutable observations.
+        # Still decode and check every archived rule needed for future proposals.
+        done = {
+            (g, stage): count
+            for g, stage, count in search.db.execute(
+                """SELECT generation, b.stage, count(*) FROM batches b
+                   LEFT JOIN jobs j ON j.name=? AND j.stage=b.stage AND j.id=b.id
+                   WHERE generation>? GROUP BY generation, b.stage
+                   HAVING count(*)=sum(j.result IS NOT NULL AND j.status NOT IN ('pending','error'))""",
+                (NAME, base),
+            )
+        }
+        if done:
+            search._index()
         for g, entry in rounds.items():
             for stage in STAGES:
+                if done.get((g, stage)) == getattr(entry, stage):
+                    archive.load_batch(search.db, g, stage)
+                    continue
                 if progress:
                     print(f"Round {g} {stage} ({entry.policy})", flush=True)
                 _block(search, archive, g, stage, entry, workers)

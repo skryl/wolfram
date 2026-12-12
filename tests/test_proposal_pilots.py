@@ -113,3 +113,15 @@ def test_fixed_random_blocks_are_repeatable():
     a = _sample(args)
     assert a and _sample(args) == a
     assert max(Counter(record[0] for record, _ in a).values()) == 1
+
+
+def test_matching_columns_include_indirect_feedback():
+    from wolfram_explorer.circuits import active_positions
+
+    assert active_positions(LEADER) == [0, 2]
+    # Input equality uses slots 0 and 1. Slot 2 feeds slot 0, slot 3 feeds 2.
+    rule = Rule(
+        [[1, 2, 3, 4, 5], [2, 6, 7, 8, 9]],
+        [[3, 10, 8, 10, 11], [10, 6, 7, 4, 1], [1, 11, 3, 2, 9]],
+    )
+    assert active_positions(rule) == [0, 1, 2, 3]
