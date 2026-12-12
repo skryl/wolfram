@@ -73,6 +73,7 @@ supported a locality measurement.
 | `2e4dbcbfbc` | 100.00 | 100.00 | 89.80 | 75.59 | 65.85* | 64.02* | 64.00* |
 | `990185f048` | 100.00 | 100.00 | 100.00 | 90.72 | 76.05 | 65.71* | 64.01* |
 | `a7a3700cc8` | 100.00 | 100.00 | 100.00 | 89.80 | 75.59 | 65.85* | 64.02* |
+| `db823b51b2` | 100.00 | 100.00 | 89.80 | 75.59 | 65.85* | 64.02* | 64.00* |
 
 All entries use the loop input and a fixed validation detector seed per
 rule. This checks the stopping depth alone. The [first run](../results/depth.json)
@@ -87,6 +88,11 @@ The first complete validation to reach 100 for interference within
 rounding error was `a7a3700cc8` in round 43. Its combined score was
 49.96. It also lost norm preservation at larger depths.
 
+For the round 49 combined-score leader `db823b51b2`, extending the test
+from depth 14 to 18 lowered interference from 89.80 to 64.00. The raw
+root norm reached 20.30 at depth 18 and the norm credit was below
+0.000000005. The added layers required a larger match budget.
+
 At depth 18 the root norms for `2e4dbcbfbc` and `990185f048` were 20.30
 and 9.06. The three terms for overlap, complementarity and orthogonality
 can together earn 64 points even with severe norm drift. A high
@@ -95,5 +101,5 @@ physical experiment.
 
 ```bash
 python scripts/depth_sweep.py --output depth.json
-python scripts/depth_sweep.py 990185f048 2e4dbcbfbc a7a3700cc8 --max-channels 3000000 --max-states 6000 --output extended_depth.json
+python scripts/depth_sweep.py 990185f048 2e4dbcbfbc a7a3700cc8 db823b51b2 --max-channels 3000000 --max-states 6000 --output extended_depth.json
 ```
