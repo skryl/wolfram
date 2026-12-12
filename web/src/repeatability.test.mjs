@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readRepeats } from './repeatability.ts'
+import { readRepeats, fieldCounts } from './repeatability.ts'
 
 function trial(seed, score) {
   return {
@@ -17,6 +17,7 @@ function example() {
   return {
     seeds,
     protocol: { version: '1.0' },
+    rosterSha256: '0'.repeat(64),
     throughGeneration: 44,
     incumbent,
     highestMedian: incumbent,
@@ -60,5 +61,34 @@ test('reject duplicate streams, imputed medians, inconsistent ranges and leaders
     const data = example()
     edit(data)
     assert.throws(() => readRepeats(data))
+  }
+})
+
+test('field evidence is counted only for exactly the same trials', () => {
+  const report = readRepeats(example())
+  const records = report.rows.flatMap((r) => [0, ...report.seeds].map((seed) => ({
+    seed, id: r.id, field: 25, histories: 32, observed: 31, minimumSize: 28, chains: 27,
+    intervals: [
+      { size: 16, count: 26, incomparablePairs: 0 },
+      { size: 16, count: 2, incomparablePairs: 1 },
+      { size: 32, count: 1, incomparablePairs: 0 },
+      { size: 64, count: 2, incomparablePairs: 10 },
+      { size: 0, count: 1, incomparablePairs: 0 },
+    ],
+  })))
+  const data = { ...report, version: '1.0', records }
+  assert.deepEqual(fieldCounts(report, data), { total: 256, observed: 248, minimumChains: 208 })
+  for (const edit of [
+    (d) => { d.rosterSha256 = 'f'.repeat(64) },
+    (d) => { d.records.pop() },
+    (d) => { d.records[1] = d.records[0] },
+    (d) => { d.records[0].field++ },
+    (d) => { d.records[0].observed++ },
+    (d) => { d.records[0].intervals[0].count++ },
+    (d) => { d.records[0].intervals[0].incomparablePairs = -1 },
+  ]) {
+    const copy = structuredClone(data)
+    edit(copy)
+    assert.equal(fieldCounts(report, copy), null)
   }
 })

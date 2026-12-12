@@ -15,6 +15,7 @@ export type Finalist = {
   summary: Record<Axis, Span> | null
 }
 export type Repeatability = {
+  rosterSha256: string
   incumbent: string
   highestMedian: string | null
   throughGeneration: number
@@ -70,4 +71,53 @@ export function readRepeats(raw: unknown): Repeatability {
   const best = rows[0].summary === null ? null : rows[0].id
   if (best !== data.highestMedian) throw Error('Inconsistent independent leader')
   return { ...data, rows }
+}
+
+type Interval = { size: number; count: number; incomparablePairs: number }
+type Sample = {
+  seed: number
+  id: string
+  field: number | null
+  histories: number
+  chains: number
+  minimumSize: number
+  observed: number
+  intervals: Interval[]
+}
+
+// The field replay and independent trials can be published at different
+// times. Compare both the frozen roster digest and each exact field score.
+export function fieldCounts(report: Repeatability, raw: unknown) {
+  const data = raw as { version: string; throughGeneration: number; rosterSha256: string; records: Sample[] }
+  if (
+    !data || data.version !== report.protocol.version ||
+    !report.rosterSha256 || data.rosterSha256 !== report.rosterSha256 ||
+    data.throughGeneration !== report.throughGeneration ||
+    !Array.isArray(data.records)
+  ) return null
+  const runs = new Map(report.rows.flatMap((row) =>
+    [row.official, ...row.runs].map((r) => [row.id + '/' + r.seed, r.scores.field] as const)))
+  let total = 0, observed = 0, minimumChains = 0
+  for (const rec of data.records) {
+    const key = rec?.id + '/' + rec?.seed
+    if (rec?.histories !== 32 || !Array.isArray(rec.intervals) ||
+      runs.get(key) !== rec.field || !runs.delete(key)) return null
+    let count = 0, present = 0, minimum = 0, chains = 0
+    for (const entry of rec.intervals) {
+      const { size, count: n, incomparablePairs: pairs } = entry
+      if (![0, 16, 32, 64, 128, 256, 512].includes(size) ||
+        !Number.isSafeInteger(n) || n <= 0 || !Number.isSafeInteger(pairs) ||
+        pairs < 0 || pairs > size * (size - 1) / 2) return null
+      count += n
+      if (size > 0) present += n
+      if (size > 0 && !pairs) chains += n
+      if (size === 16) minimum += n
+      if (size === 16 && !pairs) minimumChains += n
+    }
+    if (count !== rec.histories || chains !== rec.chains || present !== rec.observed ||
+      minimum !== rec.minimumSize) return null
+    total += count
+    observed += present
+  }
+  return runs.size ? null : { total, observed, minimumChains }
 }

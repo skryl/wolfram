@@ -1,20 +1,34 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ChartNoAxesColumn, Download } from 'lucide-react'
 import { number } from './diagnostics'
-import { readRepeats, type Repeatability as Report } from './repeatability'
+import { fieldCounts, readRepeats, type Repeatability as Report } from './repeatability'
 import type { PageProps } from './types'
 
+const fieldURL = import.meta.env.BASE_URL + 'data/field_samples.json'
 const reportURL = import.meta.env.BASE_URL + 'data/repeatability.json'
 
 export default function Repeatability({ rules, onSelect, onDetails }: PageProps) {
   const [report, setReport] = useState<Report | null>()
+  const [samples, setSamples] = useState<ReturnType<typeof fieldCounts>>(null)
   useEffect(() => {
     const controller = new AbortController()
     fetch(reportURL, { signal: controller.signal, cache: 'no-cache' })
       .then(async (response) => {
         if (!response.ok) throw Error('Independent validation data unavailable')
         const raw: unknown = await response.json()
-        if (raw && !controller.signal.aborted) setReport(readRepeats(raw))
+        if (!raw || controller.signal.aborted) return
+        const trials = readRepeats(raw)
+        setReport(trials)
+        // A missing or stale deeper audit must not hide valid seed trials.
+        try {
+          const evidence = await fetch(fieldURL, { signal: controller.signal, cache: 'no-cache' })
+          if (evidence.ok) {
+            const data: unknown = await evidence.json()
+            if (!controller.signal.aborted) setSamples(fieldCounts(trials, data))
+          }
+        } catch {
+          if (!controller.signal.aborted) setSamples(null)
+        }
       })
       .catch(() => {
         if (!controller.signal.aborted) setReport(null)
@@ -109,7 +123,14 @@ export default function Repeatability({ rules, onSelect, onDetails }: PageProps)
       </div>
       <p className="pf-caption">
         The range spans the three combined scores. Each benchmark column shows its own median.
-        {minimum > 0 && (
+        {samples ? (
+          <> Across all four seeds, {samples.minimumChains.toLocaleString()} of{' '}
+            {samples.total.toLocaleString()} histories produced a field sample of 16 events in a
+            single causal chain. {samples.total - samples.observed > 0 && (
+              <>{samples.total - samples.observed} histories had no usable sample. </>
+            )}
+            <a href={fieldURL} download="field_samples.json">Download field evidence</a>. </>
+        ) : minimum > 0 && (
           <> In {minimum} of {trials.length} trials, the representative field calculation used the
             minimum sample of 16 events.</>
         )} Repetition checks sensitivity to the simulation seed. It cannot establish a match to physical reality.

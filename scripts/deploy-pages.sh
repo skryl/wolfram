@@ -13,6 +13,13 @@ dist = Path("web/dist")
 for item in ("index.html", "engine/engine.wasm", "engine/engine.mjs", "data/index.bin"):
     if not (dist/item).is_file():
         raise SystemExit(f"Missing {item}. Build the dashboard first.")
+for name in ("repeatability.json", "field_samples.json"):
+    source = Path("results")/name
+    target = dist/"data"/name
+    if source.exists() and (not target.exists() or target.read_bytes()!=source.read_bytes()):
+        raise SystemExit(f"Missing or stale {name}. Build the dashboard again.")
+    if not source.exists() and target.exists() and json.loads(target.read_bytes()) is not None:
+        raise SystemExit(f"Unexpected {name} in the build.")
 catalog=json.loads(gzip.decompress((dist/"data/index.bin").read_bytes()))
 index={r[0]:r for r in catalog["rows"]}
 ids=release.ids()
@@ -111,7 +118,9 @@ git -C "$temp" rm -qr --ignore-unmatch -- index.html mark.svg assets data engine
 cp -R web/dist/{index.html,mark.svg,assets,engine,proofs} "$temp/"
 mkdir -p "$temp/data"
 cp -R "web/dist/data/$version" web/dist/data/index.bin "$temp/data/"
-if [[ -f web/dist/data/live.json ]]; then cp web/dist/data/live.json "$temp/data/"; fi
+for item in live.json repeatability.json field_samples.json; do
+  if [[ -f web/dist/data/$item ]]; then cp "web/dist/data/$item" "$temp/data/"; fi
+done
 if [[ $expanded == 1 ]]; then cp web/dist/data/{frontier.json,physics.zip} "$temp/data/"; fi
 touch "$temp/.nojekyll"
 git -C "$temp" add -A
