@@ -22,6 +22,10 @@ const PhysicsFrontier = lazy(() => import('./PhysicsFrontier'))
 const tabs = {
   complexity: ['Complexity', 'Structured activity, recurring patterns and local interactions.'],
   physics: ['Physics', 'The default ranking uses the lower end of the conditional 95% bootstrap interval.'],
+  discoveries: [
+    'Discoveries',
+    'These rules reached the validation frontier during the ongoing search. Earlier discoveries stay listed when stronger rules overtake them.',
+  ],
   universality: [
     'Universality',
     'Catalog totals by formal status. Cases are grouped by status, then sorted by behavioral score. Select a status badge for the theorem or open goal.',
@@ -111,12 +115,13 @@ export default function Leaderboards({ section, ...props }: PageProps & { sectio
         </Suspense>
       </div>
     )
-  return <Rankings {...props} section={section} />
+  return <Rankings {...props} key={section} section={section} />
 }
 
 function Rankings({ rules, onSelect, onDetails, section }: PageProps & { section: string }) {
   const tab: Tab = Object.hasOwn(tabs, section) ? (section as Tab) : 'complexity'
-  const [order, setOrder] = useState('lower')
+  const discoveries = tab === 'discoveries'
+  const [order, setOrder] = useState(discoveries ? 'point' : 'lower')
   const [stage, setStage] = useState<Stage | ''>('')
   const [signature, setSignature] = useState('')
   const [proof, setProof] = useState<Universality | ''>('')
@@ -134,7 +139,9 @@ function Rankings({ rules, onSelect, onDetails, section }: PageProps & { section
       const row = snapshot ? { ...rule, ...snapshot } : rule
       const hasPhysics = !stage || row.physicsStage === stage
       const hasComplexity = !stage || row.complexityStage === stage
-      if (tab === 'physics') {
+      if (tab === 'discoveries') {
+        if (rule.discovery) rows.push(rule)
+      } else if (tab === 'physics') {
         if (hasPhysics && (stage || row.physics != null)) rows.push(row)
       } else if (hasComplexity) {
         if (tab === 'universality') rows.push(row)
@@ -150,8 +157,15 @@ function Rankings({ rules, onSelect, onDetails, section }: PageProps & { section
   const ranked = useMemo(() => {
     if (tab === 'universality') return [...pool].sort(compareCases)
     if (tab === 'pareto') return frontier(pool)
-    if (tab === 'physics') {
-      const criterion = (r: Rule) => (r.physics == null ? -1 : order === 'lower' ? (r.lower ?? 0) : r.physics)
+    if (tab === 'physics' || tab === 'discoveries') {
+      const criterion = (r: Rule) =>
+        r.physics == null
+          ? -1
+          : order === 'lower'
+            ? (r.lower ?? 0)
+            : order === 'recent'
+              ? (r.discovery ?? 0)
+              : r.physics
       return [...pool].sort(
         (a, b) =>
           criterion(b) - criterion(a) || (b.physics ?? -1) - (a.physics ?? -1) || a.id.localeCompare(b.id),
@@ -201,6 +215,10 @@ function Rankings({ rules, onSelect, onDetails, section }: PageProps & { section
           <small>{r.physics == null ? cap(r.status) : cap(r.physicsStage)}</small>
         </>
       ),
+    Round: (r) => <span className="dash-mono">{r.discovery}</span>,
+    Spacetime: (r) => <span className="dash-mono">{number(r.space)}</span>,
+    Field: (r) => <span className="dash-mono">{number(r.field)}</span>,
+    Interference: (r) => <span className="dash-mono">{number(r.interference)}</span>,
     'Lower bound': (r) => <span className="dash-mono">{number(r.lower)}</span>,
     Events: (r) => (
       <span className="dash-mono">{stage && r.complexityStage !== stage ? '—' : count(r.longevity)}</span>
@@ -209,19 +227,28 @@ function Rankings({ rules, onSelect, onDetails, section }: PageProps & { section
   const columns =
     tab === 'universality'
       ? ['Formal status', 'Method', 'Behavioral', 'Proof bonus', 'Complexity']
-      : tab === 'physics'
-        ? order === 'lower'
-          ? ['Lower bound', 'Physics', 'Complexity', 'Events']
-          : ['Physics', 'Lower bound', 'Complexity', 'Events']
-        : tab === 'length'
-          ? ['Events', 'Complexity', 'Physics']
-          : ['Complexity', 'Physics', 'Events']
+      : discoveries
+        ? [
+            ...(order === 'recent' ? ['Round'] : []),
+            ...(order === 'lower' ? ['Lower bound', 'Physics'] : ['Physics', 'Lower bound']),
+            'Spacetime',
+            'Field',
+            'Interference',
+            ...(order === 'recent' ? [] : ['Round']),
+          ]
+        : tab === 'physics'
+          ? order === 'lower'
+            ? ['Lower bound', 'Physics', 'Complexity', 'Events']
+            : ['Physics', 'Lower bound', 'Complexity', 'Events']
+          : tab === 'length'
+            ? ['Events', 'Complexity', 'Physics']
+            : ['Complexity', 'Physics', 'Events']
   const start = page * limit
   const shown = ranked.slice(start, start + limit)
   const file =
     'wolfram-' +
     tab +
-    (tab === 'physics' ? '-' + order : '') +
+    (tab === 'physics' || discoveries ? '-' + order : '') +
     (stage ? '-' + stage : '') +
     (proof ? '-' + proof : '')
   const save = (format: string) => {
@@ -262,8 +289,8 @@ function Rankings({ rules, onSelect, onDetails, section }: PageProps & { section
       {tab === 'universality' && <ProofStats counts={counts} />}
       <div className="dash-row dash-filters">
         <p>
-          {tabs[tab][1]} {!stage && 'Latest scores can span different observation budgets.'}
-          {tab === 'pareto' && (
+          {tabs[tab][1]} {!stage && !discoveries && 'Latest scores can span different observation budgets.'}
+          {(tab === 'pareto' || discoveries) && (
             <>
               {' '}
               <a className="dash-link" href="#/leaderboards/frontier">
@@ -279,7 +306,7 @@ function Rankings({ rules, onSelect, onDetails, section }: PageProps & { section
           )}
         </p>
         <div className="dash-flex">
-          {tab === 'physics' && (
+          {(tab === 'physics' || discoveries) && (
             <select
               className="dash-btn"
               aria-label="Rank physics by"
@@ -289,6 +316,7 @@ function Rankings({ rules, onSelect, onDetails, section }: PageProps & { section
                 setPage(0)
               }}
             >
+              {discoveries && <option value="recent">Newest round</option>}
               <option value="lower">Lower bound</option>
               <option value="point">Point estimate</option>
             </select>
@@ -301,22 +329,24 @@ function Rankings({ rules, onSelect, onDetails, section }: PageProps & { section
             }}
             className="dash-btn"
           />
-          <select
-            className="dash-btn"
-            aria-label="Score stage"
-            value={stage}
-            onChange={(e) => {
-              setStage(e.target.value as Stage | '')
-              setPage(0)
-            }}
-          >
-            <option value="">Latest available</option>
-            {stages.map((s) => (
-              <option key={s} value={s}>
-                {cap(s)}
-              </option>
-            ))}
-          </select>
+          {!discoveries && (
+            <select
+              className="dash-btn"
+              aria-label="Score stage"
+              value={stage}
+              onChange={(e) => {
+                setStage(e.target.value as Stage | '')
+                setPage(0)
+              }}
+            >
+              <option value="">Latest available</option>
+              {stages.map((s) => (
+                <option key={s} value={s}>
+                  {cap(s)}
+                </option>
+              ))}
+            </select>
+          )}
           <select
             className="dash-btn"
             aria-label="Signature"

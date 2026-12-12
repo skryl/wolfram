@@ -94,10 +94,16 @@ export default function Catalog({
   onClose,
   onRandom,
 }: CatalogProps) {
-  const [recent,setRecent] = useState(false)
-  const discoveries = useMemo(()=>rules.filter(r=>r.discovery),[rules])
-  const leader = useMemo(()=>discoveries.reduce<Rule|undefined>(
-    (best,r)=> (best?.physics ?? -1) >= (r.physics ?? -1) ? best : r,undefined),[discoveries])
+  const [recent, setRecent] = useState(false)
+  const discoveries = useMemo(() => rules.filter((r) => r.discovery), [rules])
+  const leader = useMemo(
+    () =>
+      discoveries.reduce<Rule | undefined>(
+        (best, r) => ((best?.physics ?? -1) >= (r.physics ?? -1) ? best : r),
+        undefined,
+      ),
+    [discoveries],
+  )
   const [query, setQuery] = useState('')
   const term = clean(useDeferredValue(query))
   const [bookmarks, setBookmarks] = useState(false)
@@ -239,14 +245,29 @@ export default function Catalog({
               <X size={18} />
             </Tool>
           </div>
-          {leader && <div className="ui-updates">
-            <button type="button" aria-pressed={recent}
-              onClick={()=>{reset();setRecent(!recent);if(!recent)setSort('physics')}}>
-              <i aria-hidden="true" />{recent?'Show all rules': 'New discoveries · '+discoveries.length}
-            </button>
-            <button type="button" title={'Run validation leader '+leader.id.slice(0,10)}
-              onClick={()=>onSelect(leader)}>Best {leader.physics?.toFixed(2)} ↗</button>
-          </div>}
+          {leader && (
+            <div className="ui-updates">
+              <button
+                type="button"
+                aria-pressed={recent}
+                onClick={() => {
+                  reset()
+                  setRecent(!recent)
+                  if (!recent) setSort('physics')
+                }}
+              >
+                <i aria-hidden="true" />
+                {recent ? 'Show all rules' : 'New discoveries · ' + discoveries.length}
+              </button>
+              <button
+                type="button"
+                title={'Run validation leader ' + leader.id.slice(0, 10)}
+                onClick={() => onSelect(leader)}
+              >
+                Best {leader.physics?.toFixed(2)} ↗
+              </button>
+            </div>
+          )}
           <div className="ui-searchbar">
             <label>
               <Search size={16} />

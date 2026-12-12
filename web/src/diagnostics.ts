@@ -62,6 +62,7 @@ export function catalogCSV(rows: (Partial<Rule> & { rank: number | null })[]) {
       'order',
       'rng',
       'tags',
+      'discoveryRound',
     ],
     ...rows.map((r) => [
       r.rank,
@@ -89,6 +90,7 @@ export function catalogCSV(rows: (Partial<Rule> & { rank: number | null })[]) {
       r.order,
       r.rng,
       r.tags?.join('|'),
+      r.discovery,
     ]),
   ])
 }

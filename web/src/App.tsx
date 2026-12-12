@@ -138,18 +138,20 @@ export default function App() {
   }, [])
   useEffect(() => {
     if (!rules.length) return
-    let mounted=true
-    const update=()=> {
+    let mounted = true
+    const update = () => {
       if (document.visibilityState === 'hidden') return
-      refreshRules(rules).then(items=>{if(mounted && items) setRules(items)})
+      refreshRules(rules).then((items) => {
+        if (mounted && items) setRules(items)
+      })
     }
     update()
     const timer = window.setInterval(update, 90000)
-    document.addEventListener('visibilitychange',update)
+    document.addEventListener('visibilitychange', update)
     return () => {
-      mounted=false
+      mounted = false
       window.clearInterval(timer)
-      document.removeEventListener('visibilitychange',update)
+      document.removeEventListener('visibilitychange', update)
     }
   }, [rules])
   const byId = useMemo(() => new Map(rules.map((r) => [r.id, r])), [rules])

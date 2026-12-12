@@ -151,9 +151,9 @@ function Members({
         </div>
       </div>
       <p>
-        A rule stays on the frontier until another complete result at that stage matches or exceeds all
-        three scores and improves at least one. Unique coverage is the share of the score cube lost when
-        that rule alone is removed. Expand a row for raw measurements.
+        A rule stays on the frontier until another complete result at that stage matches or exceeds all three
+        scores and improves at least one. Unique coverage is the share of the score cube lost when that rule
+        alone is removed. Expand a row for raw measurements.
       </p>
       <div className="dash-surface">
         <div className="dash-scroll" role="region" aria-label={cap(stage) + ' frontier members'} tabIndex={0}>
@@ -352,7 +352,15 @@ function Dashboard({ report, rules, onDetails, onSelect }: PageProps & { report:
           <p>
             Baseline · {count(report.baseline)} rules <ArrowRight size={13} /> Expanded ·{' '}
             {count(report.total)} rules
-            {report.discoveries && stage==='validation' && <> · {report.discoveries} new discoveries</>}
+            {stage === 'validation' && report.discoveries && (
+              <>
+                {' '}
+                ·{' '}
+                <a className="dash-link" href="#/leaderboards/discoveries">
+                  {report.discoveries} discoveries ↗
+                </a>
+              </>
+            )}
           </p>
         </div>
         <div className="dash-flex">
@@ -387,8 +395,11 @@ function Dashboard({ report, rules, onDetails, onSelect }: PageProps & { report:
       </div>
       {data?.history.length ? (
         <div key={stage}>
-          {report.discoveries && stage==='validation' && (
-            <p className="pf-caption">Live validation through round {latest?.generation}. Screening, refinement and the ZIP cover the last full catalog release.</p>
+          {report.discoveries && stage === 'validation' && (
+            <p className="pf-caption">
+              Live validation through round {latest?.generation}. Screening, refinement and the ZIP cover the
+              last full catalog release.
+            </p>
           )}
           <Summary {...data} />
           {base && latest && leader && (

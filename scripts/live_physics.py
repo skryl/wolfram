@@ -99,7 +99,9 @@ def build(root, output):
                 ),
                 0,
             )
-        orig.update(attempts)
+            orig.update(
+                k for (k,) in db.execute("SELECT id FROM jobs WHERE stage='screening'")
+            )
         snap, old = snapshot(archive, "validation", 0)
         history.append(snap)
         db = sources[-1]
