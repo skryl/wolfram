@@ -26,6 +26,7 @@ LEADER = Rule(
         "waves",
         "cascades",
         "signals",
+        "ports",
     ],
 )
 def test_balanced_rules_are_deterministic_across_worker_counts(policy):
@@ -134,3 +135,11 @@ def test_exchange_suffix_scores_across_depths_and_phase_controls():
             )
         )
     assert info["channels"] == 183
+
+
+def test_named_pilots_are_new_distinct_and_reproducible():
+    from wolfram_explorer import ports
+
+    cases = ports.examples()
+    assert [r.id[:10] for r, op in cases] == ["2e3cafd470", "990185f048"]
+    assert len({op for r, op in cases}) == len(cases)

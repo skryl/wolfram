@@ -29,5 +29,6 @@
   {"policy": "crossings", "screening": 4000, "refinement": 600, "validation": 40, "seed": 1766},
   {"policy": "cascades", "screening": 600, "refinement": 128, "validation": 24, "seed": 1767},
   {"policy": "weaves", "screening": 4000, "refinement": 600, "validation": 40, "seed": 1768},
-  {"policy": "signals", "screening": 640, "refinement": 144, "validation": 24, "seed": 1769}
+  {"policy": "signals", "screening": 640, "refinement": 144, "validation": 24, "seed": 1769},
+  {"policy": "ports", "screening": 1200, "refinement": 160, "validation": 16, "seed": 1770}
 ]

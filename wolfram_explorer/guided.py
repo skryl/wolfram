@@ -20,6 +20,7 @@ from . import (
     lags,
     markers,
     pareto,
+    ports,
     prospect,
     rendezvous,
     signals,
@@ -43,6 +44,7 @@ POLICIES = {
     "waves": waves.sample,
     "cascades": cascades.sample,
     "signals": signals.sample,
+    "ports": ports.sample,
 }
 
 
@@ -52,12 +54,21 @@ def cohort(archive, n, seed, workers, policy):
     donors = strands.parents if policy in ("strands", "lags") else braids.parents
     if policy == "cascades":
         donors = cascades.parents
-    elif policy == "signals":
+    elif policy in ("signals", "ports"):
         donors = signals.parents
     for fraction, parents, stream in (
         ((n + 1) // 2, donors(archive), 0),
         (n // 2, (), 1),
     ):
+        if stream and policy == "ports":
+            for rule, op in ports.examples():
+                if (
+                    fraction
+                    and rule.id not in archive.attempts["screening"]
+                    and rule.id not in selected
+                ):
+                    selected[rule.id] = (rule, "new", op, [])
+                    fraction -= 1
         if not fraction:
             continue
         # A canonical rule can occur in both streams. Draw enough distinct
@@ -70,7 +81,9 @@ def cohort(archive, n, seed, workers, policy):
             POLICIES[policy],
             (
                 parents,
-                64 if policy in ("rendezvous", "waves", "cascades", "signals") else 384,
+                64
+                if policy in ("rendezvous", "waves", "cascades", "signals", "ports")
+                else 384,
             ),
             copies=2,
         )
@@ -161,7 +174,7 @@ def _rank(rows, n, front):
     return [p["rule"] for p in selected.values()]
 
 
-def select(archive, stage, n, workers):
+def select(archive, stage, n, workers, policy=None):
     deep = stage == "validation"
     if not deep and stage != "refinement":
         raise ValueError("Unknown promotion stage")
@@ -191,7 +204,19 @@ def select(archive, stage, n, workers):
     front = pareto.front(archive.rows[stage].values())
     selected = {}
     for name, count in (("leaders", (n + 1) // 2), ("new", n // 2)):
-        group = [p for p in viable if archive.streams[p["id"]] == name]
+        # Follow the named pilots through every eligible budget, counting
+        # them against their stream. Incomplete refinements cannot advance.
+        if policy == "ports" and name == "new":
+            eligible = {r["id"] for r in candidates if archive.streams[r["id"]] == name}
+            for rule, _ in ports.examples():
+                if count and rule.id in eligible:
+                    selected[rule.id] = rule
+                    count -= 1
+        group = [
+            p
+            for p in viable
+            if archive.streams[p["id"]] == name and p["id"] not in selected
+        ]
         for p in _rank(group, count, front):
             selected[p.id] = p
     # A censored pilot never enters the forecast ranking. Use remaining

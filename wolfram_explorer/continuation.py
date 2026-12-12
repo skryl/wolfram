@@ -69,7 +69,9 @@ class Round:
 
     def select(self, archive, stage, workers):
         if self.policy in guided.POLICIES and stage in ("refinement", "validation"):
-            return guided.select(archive, stage, getattr(self, stage), workers)
+            return guided.select(
+                archive, stage, getattr(self, stage), workers, self.policy
+            )
         if stage == "refinement":
             if self.policy == "survey":
                 return expansion.pilot_refine(archive, self.refinement)
