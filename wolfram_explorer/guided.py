@@ -24,6 +24,7 @@ from . import (
     pareto,
     ports,
     prospect,
+    registers,
     rendezvous,
     signals,
     strands,
@@ -49,12 +50,14 @@ POLICIES = {
     "ports": ports.sample,
     "echoes": echoes.sample,
     "feedback": feedback.sample,
+    "registers": registers.sample,
 }
 
 
 def _examples(archive, policy):
-    if policy == "ports":
-        return tuple((rule, "new", op, []) for rule, op in ports.examples())
+    if policy in ("ports", "registers"):
+        source = ports if policy == "ports" else registers
+        return tuple((rule, "new", op, []) for rule, op in source.examples())
     if policy == "echoes":
         return echoes.examples(archive)
     if policy == "feedback":
@@ -72,6 +75,8 @@ def cohort(archive, n, seed, workers, policy):
         donors = signals.parents
     elif policy in ("echoes", "feedback"):
         donors = echoes.parents
+    elif policy == "registers":
+        donors = registers.parents
     pilots = _examples(archive, policy)
     for fraction, parents, stream in (
         ((n + 1) // 2, donors(archive), 0),
@@ -108,6 +113,7 @@ def cohort(archive, n, seed, workers, policy):
                     "ports",
                     "echoes",
                     "feedback",
+                    "registers",
                 )
                 else 384,
             ),
@@ -225,7 +231,7 @@ def select(archive, stage, n, workers, policy=None):
     if len(candidates) < n:
         raise ValueError(f"Only {len(candidates)} eligible candidates for {stage}")
     forecast = horizon._estimate if deep else prospect._lookahead
-    if deep and policy in ("echoes", "feedback"):
+    if deep and policy in ("echoes", "feedback", "registers"):
         forecast = horizon.long_estimate
     with ProcessPoolExecutor(workers, initializer=_init_history_worker) as pool:
         predictions = pool.map(

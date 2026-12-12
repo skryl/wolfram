@@ -32,5 +32,6 @@
   {"policy": "signals", "screening": 640, "refinement": 144, "validation": 24, "seed": 1769},
   {"policy": "ports", "screening": 1200, "refinement": 160, "validation": 16, "seed": 1770},
   {"policy": "echoes", "screening": 880, "refinement": 144, "validation": 24, "seed": 1771},
-  {"policy": "feedback", "screening": 1120, "refinement": 160, "validation": 24, "seed": 1772}
+  {"policy": "feedback", "screening": 1120, "refinement": 160, "validation": 24, "seed": 1772},
+  {"policy": "registers", "screening": 1800, "refinement": 200, "validation": 26, "seed": 1773}
 ]

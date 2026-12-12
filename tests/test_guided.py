@@ -29,6 +29,7 @@ LEADER = Rule(
         "ports",
         "echoes",
         "feedback",
+        "registers",
     ],
 )
 def test_balanced_rules_are_deterministic_across_worker_counts(policy):
@@ -183,3 +184,15 @@ def test_feedback_pilots_preserve_complete_transfers():
         values, d = multiway.evaluate(rule, rule.initial(), 14, 32768, 47821)
         assert not d["truncated"] and d["channels"] == channels
         assert score(values)["interference"] == pytest.approx(q, abs=1e-4)
+
+
+def test_register_subdivision_candidates():
+    from wolfram_explorer import registers
+
+    examples = registers.examples()
+    assert [r.id[:10] for r, _ in examples] == [
+        "c3852dcfde",
+        "ad5603fe0a",
+        "b2f2d8a458",
+    ]
+    assert all(len(r.rhs) == 5 for r, _ in examples)
