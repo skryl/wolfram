@@ -28,6 +28,7 @@ LEADER = Rule(
         "signals",
         "ports",
         "echoes",
+        "feedback",
     ],
 )
 def test_balanced_rules_are_deterministic_across_worker_counts(policy):
@@ -168,3 +169,17 @@ def test_echo_permutation_and_forecast_use_independent_measurements():
     sparse = _forecast(row, (*estimate[:5], 60, 8), True)
     assert rich["combined"] > sparse["combined"]
     assert row["scores"] == {"space": 51.0, "field": 28.2}
+
+
+def test_feedback_pilots_preserve_complete_transfers():
+    from wolfram_explorer import feedback, multiway
+    from wolfram_explorer.evaluation import score
+
+    for rule, key, channels, q in (
+        (feedback.switch(408132), "dfea7e6fc4", 183, 100),
+        (feedback.release(12, 7, 0), "7c9a21ed62", 259, 92),
+    ):
+        assert rule.id.startswith(key)
+        values, d = multiway.evaluate(rule, rule.initial(), 14, 32768, 47821)
+        assert not d["truncated"] and d["channels"] == channels
+        assert score(values)["interference"] == pytest.approx(q, abs=1e-4)
