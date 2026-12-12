@@ -26,3 +26,39 @@ For each feature vector use the coordinatewise median as center and the median r
 The control uses 12 independent, held-out 64-point flat diamonds against a 64-event chain. The combined diagnostics should favor the flat sample on average. Individual components, particularly the cutoff response, can favor the chain. The [limitations of the Sorkin–Johnston state](https://arxiv.org/abs/1206.1562) and the imposed 4D kernel preclude inferring a unique vacuum or the emergence of quantum theory from these scores. The field and dimension tests both depend on the same causal order.
 
 Run `python -m pytest tests/test_field.py` to check exact interval recovery, link reduction after thinning, the full-state entropy, algebraic identities, missing-data handling, determinism and held-out controls. The largest dense matrices scale quadratically in the sampled size, with cubic eigensolve cost. Campaigns limit BLAS to a single thread per process.
+
+## What order did the field test actually see?
+
+A branching graph of all events can still yield a chain inside a sampled
+interval. For an order on *n* events the audit counts incomparable pairs as
+*n(n − 1)/2* minus the number of related pairs after thinning. Zero means
+the sample is a chain. An unavailable interval is recorded separately.
+The population is the size before thinning. These labels apply to the
+sample alone.
+
+Use the frozen shortlist from the independent repeats to reconstruct all
+32 histories for each rule and each seed, including the official run.
+
+```bash
+python scripts/field_samples.py --report results/repeatability.json --output samples.json --workers 4
+```
+
+The audit fails if the four aggregate field diagnostics or field score differ
+from the corresponding validation. It does not recompute the spatial or
+multiway tests. It also compares 32 chains with 32 independent sprinklings
+of each size in a flat 3+1 dimensional diamond, starting at seed 240124.
+
+| Control | Events | Histories with both subregion tests | Field score |
+| --- | ---: | ---: | ---: |
+| Chain | 16 | 32/32 | 28.20 |
+| Flat diamond | 16 | 15/32 | Incomplete |
+| Flat diamond | 64 | 32/32 | 52.51 |
+
+For the chain, entropy and cutoff earn most of the credit. Correlation
+earns less than one billionth of the available credit. Even perfect scores
+on the other two families would give **72.88 combined** at this field
+value. Rules with higher field scores can exceed that bound. A 16-event
+flat control can lack timelike subregions often
+enough to miss the observation threshold, which here requires at least 16
+histories. The minimum-size measurement is weak evidence for a field in
+four-dimensional spacetime.
