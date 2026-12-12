@@ -67,6 +67,64 @@ std::size_t scalar_ball(CSR<I> g, Vertex root, int radius, Count* out,
 }
 
 #if WOLFRAM_X86_TARGETS
+// For a symmetric projection with many overlapping search balls it is
+// cheaper to gather the masks at each destination. Two arrays are needed
+// so that no newly discovered bit can traverse another edge this round.
+// Each word in the 256-origin budget is an independent bit plane.
+struct alignas(32) Reach { __m256i bits; };
+
+template<class I>
+WOLFRAM_AVX512 void gather_balls(CSR<I> g, const Count* starts, int radius, Count* out) {
+    auto current = std::make_unique<Reach[]>(g.n);
+    std::unique_ptr<Reach[]> next(new Reach[g.n]);
+    for (int i = 0; i < 256; ++i) {
+        std::uint64_t bit[4] = {};
+        bit[i / 64] = std::uint64_t{1} << (i % 64);
+        auto& m = current[starts[i]].bits;
+        m = _mm256_or_si256(m, _mm256_loadu_si256(reinterpret_cast<const __m256i*>(bit)));
+    }
+    Count totals[256];
+    std::fill_n(totals, 256, 1);
+    const auto full = _mm256_set1_epi32(-1);
+    for (int d = 0; d < radius; ++d) {
+        __m256i planes[32] = {};
+        std::size_t changed = 0;
+        for (std::size_t u = 0; u < g.n; ++u) {
+            auto before = current[u].bits, reached = before;
+            if (!_mm256_testc_si256(before, full)) {
+                for (auto e = g.offsets[u]; e < g.offsets[u + 1]; ++e)
+                    reached = _mm256_or_si256(reached, current[g.neighbors[e]].bits);
+            }
+            next[u].bits = reached;
+            auto carry = _mm256_xor_si256(reached, before);
+            if (_mm256_testz_si256(carry, carry)) continue;
+            ++changed;
+            int b = 0;
+            do {
+                auto bits = planes[b];
+                planes[b++] = _mm256_xor_si256(bits, carry);
+                carry = _mm256_and_si256(carry, bits);
+            } while (!_mm256_testz_si256(carry, carry));
+        }
+        if (!changed) {
+            for (std::size_t i = 0; i < 256; ++i)
+                std::fill(out + i * radius + d, out + (i + 1) * radius, totals[i]);
+            return;
+        }
+        for (unsigned b = 0; b < std::bit_width(changed); ++b) {
+            std::uint64_t digits[4];
+            _mm256_storeu_si256(reinterpret_cast<__m256i*>(digits), planes[b]);
+            for (int w = 0; w < 4; ++w) {
+                for (auto t = digits[w]; t; t &= t - 1)
+                    totals[w * 64 + std::countr_zero(t)] += Count{1} << b;
+            }
+        }
+        for (std::size_t i = 0; i < 256; ++i) out[i * radius + d] = totals[i];
+        std::swap(current, next);
+    }
+}
+
+
 // One bit per origin, including repeated starts as independent columns.
 // Separate pending and current frontiers so discoveries cannot traverse
 // a second edge in the same depth step.
@@ -159,7 +217,7 @@ WOLFRAM_AVX512 void vector_balls(CSR<I> g, const Count* starts, std::size_t coun
 
 template<class I>
 void compute(CSR<I> g, const Count* starts, std::size_t count, int radius, Count* out,
-             bool vector_enabled, bool automatic) {
+             bool vector_enabled, bool automatic, bool symmetric) {
     if (!radius || !count) return;
     std::size_t first = 0;
     std::vector<std::uint8_t> visited;
@@ -189,6 +247,13 @@ void compute(CSR<I> g, const Count* starts, std::size_t count, int radius, Count
             // when their final volumes are large (e.g. a periodic grid).
             const auto first_reached = one();
             const auto reached = first_reached + one();
+            // Only the spatial evaluator guarantees symmetry. Directed
+            // CSR inputs keep the original push or single-source kernels.
+            if (symmetric && count == 256 && g.n >= 4096 && radius >= 12 &&
+                reached >= g.n) {
+                gather_balls(g, starts, radius, out);
+                return;
+            }
             Count peak = 0;
             int middle[2] = {};
             for (int i = 0; i < 2; ++i) {
@@ -218,13 +283,14 @@ void compute(CSR<I> g, const Count* starts, std::size_t count, int radius, Count
 #else
     (void)vector_enabled;
     (void)automatic;
+    (void)symmetric;
 #endif
     while (first < count) one();
 }
 
 template<class I>
 py::array_t<Count> run(Input<I> offsets, Input<I> indices, Input<Count> starts,
-                       int radius, const std::string& request) {
+                       int radius, const std::string& request, bool symmetric) {
     const auto backend = wolfram_cpu::configured_backend(request);
     const bool vector_enabled = wolfram_cpu::use_avx512(backend);
     if (radius < 0) throw std::invalid_argument("radius must be nonnegative");
@@ -249,17 +315,17 @@ py::array_t<Count> run(Input<I> offsets, Input<I> indices, Input<Count> starts,
     auto* data = output.mutable_data();
     {
         py::gil_scoped_release release;
-        compute(CSR<I>{p, ix, n}, roots, k, radius, data, vector_enabled, backend == "auto");
+        compute(CSR<I>{p, ix, n}, roots, k, radius, data, vector_enabled, backend == "auto", symmetric);
     }
     return output;
 }
 
 py::array_t<Count> ball_volumes(py::array indptr, py::array indices, Input<Count> starts,
-                                int radius, const std::string& backend) {
+                                int radius, const std::string& backend, bool symmetric) {
     if (indptr.dtype().is(py::dtype::of<std::int32_t>()) &&
         indices.dtype().is(py::dtype::of<std::int32_t>()))
-        return run<std::int32_t>(indptr, indices, starts, radius, backend);
-    return run<Count>(indptr, indices, starts, radius, backend);
+        return run<std::int32_t>(indptr, indices, starts, radius, backend, symmetric);
+    return run<Count>(indptr, indices, starts, radius, backend, symmetric);
 }
 
 // Remove repeated atoms once per occurrence on wide hyperedges. While
@@ -477,5 +543,7 @@ void bind_neighborhood(py::module_& m) {
           py::arg("with_component") = false);
     m.def("ball_volumes", &ball_volumes, py::arg("indptr"), py::arg("indices"),
           py::arg("starts"), py::arg("radius") = 32, py::arg("backend") = "auto",
-          "Count vertices at directed distance <=r, including the origin, for r=1..radius.");
+          py::arg("assume_symmetric") = false,
+          "Count vertices at directed distance <=r, including the origin, for r=1..radius. "
+          "Only set assume_symmetric on a symmetric adjacency matrix.");
 }

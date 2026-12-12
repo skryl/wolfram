@@ -106,3 +106,23 @@ def test_full_queue_with_duplicates_and_epoch_wrap():
     for backend in ("auto", "scalar"):
         actual = _native.ball_volumes(offsets, indices, starts, 3, backend)
         np.testing.assert_array_equal(actual, expected)
+
+
+@pytest.mark.parametrize("dtype", [np.int32, np.int64])
+def test_dense_symmetric_ball_counts_match_directed_kernel(dtype):
+    # The largest component exceeds half the graph. Repeated sources and
+    # a separate component exercise saturation and early termination.
+    rng = np.random.default_rng(221)
+    n = 4992
+    i = np.arange(n)
+    j = np.r_[(i[:-128] + 1) % (n - 128), n - 128 + (i[-128:] + 1) % 128]
+    rows = np.r_[i, rng.integers(n - 128, size=21000)]
+    cols = np.r_[j, rng.integers(n - 128, size=21000)]
+    g = csr_matrix((np.ones(len(rows)), (rows, cols)), shape=(n, n))
+    g = g.maximum(g.T)
+    starts = np.r_[0, 0, rng.integers(n, size=253), n - 1]
+    inputs = (g.indptr.astype(dtype), g.indices.astype(dtype), starts, 32)
+    pushed = _native.ball_volumes(*inputs, backend="scalar")
+    auto = _native.ball_volumes(*inputs, assume_symmetric=True)
+    np.testing.assert_array_equal(auto, pushed)
+    assert auto[0, -1] == n - 128 and auto[-1, -1] == 65

@@ -80,11 +80,11 @@ def _projection_reference(edges):
     return g
 
 
-def _balls(g, starts, radius=32, backend="auto"):
+def _balls(g, starts, radius=32, backend="auto", *, symmetric=False):
     if backend != "reference":
         graph = g.tocsr(copy=False)
         return _native.ball_volumes(
-            graph.indptr, graph.indices, np.asarray(starts), radius, backend
+            graph.indptr, graph.indices, np.asarray(starts), radius, backend, symmetric
         )
     # Keep the SciPy implementation as the independent numerical oracle.
     v = []
@@ -411,7 +411,7 @@ def evaluate(sim, origins=16, seed=0, *, parents=None, backend="auto"):
     if len(largest) < 6:
         return metrics, details
     starts = rng.choice(largest, min(len(largest), origins), replace=False)
-    volumes = _balls(g, starts, backend=backend)
+    volumes = _balls(g, starts, backend=backend, symmetric=True)
     curve = volumes.mean(axis=0)
     dim, radii, residual = ball_dimension(curve, len(largest))
     details.update(

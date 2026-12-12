@@ -347,3 +347,39 @@ examines behavior beyond the ranking budget.
 ../old/bin/python scripts/benchmark_multiway.py --output before.json
 python scripts/benchmark_multiway.py --compare before.json --output after.json
 ```
+
+### Replaying the wider rules
+
+The [projection replay](../results/projection_replay.json) covers every
+validation attempt with nine or more positions per input through round 38.
+All 14 complete and 22 partial records matched the original ledger after
+removing elapsed seconds. The frontier and best score in this file describe
+only that subset. Reproduce with full ledgers from the search.
+
+```bash
+python scripts/verify_cpu.py --results results --through 38 --min-arity 9 --output projection_replay.json
+```
+
+### Dense spatial neighborhoods
+
+The spatial projection is undirected. At each vertex the automatic
+backend can therefore gather the previous depth's origin masks from
+neighbors, accumulating new bits into integer counters. Separate input
+and output arrays prevent a bit from moving twice per layer. The default
+CSR interface also supports directed graphs and keeps its existing
+outgoing-edge traversals. Only a caller that guarantees symmetric CSR
+can opt into this shortcut.
+
+A [five-pair benchmark](../results/gather_benchmark.json) against
+2c741d7 mixes two dense feedback graphs and two sparse graphs with
+131,072 events and 256 origins. Median single-worker CPU time for geometry
+fell from 30.984 to 10.272 seconds (3.02×). The unchanged simulator section
+was slower in this sample, 1.060 to 1.288 seconds. Together these sections
+took 31.907 and 11.675 seconds (2.73×). All ten runs agreed on every rule's
+causal parents, termination, probes, generations and geometry. These times
+exclude field and multiway evaluation. The benchmarks here have different
+workloads and baselines, so the speedups cannot be multiplied.
+
+```bash
+python scripts/benchmark_wide.py --observables --overlap --repeat 5 --baseline ../old/bin/python --output gather.json
+```
