@@ -20,5 +20,7 @@
   {"policy": "bridges", "screening": 4000, "refinement": 600, "validation": 40, "seed": 1757},
   {"policy": "crossings", "screening": 4000, "refinement": 600, "validation": 40, "seed": 1758},
   {"policy": "strands", "screening": 4000, "refinement": 600, "validation": 40, "seed": 1759},
-  {"policy": "transfers", "screening": 4000, "refinement": 600, "validation": 40, "seed": 1760}
+  {"policy": "transfers", "screening": 4000, "refinement": 600, "validation": 40, "seed": 1760},
+  {"policy": "crossings", "screening": 4000, "refinement": 600, "validation": 40, "seed": 1761},
+  {"policy": "markers", "screening": 4000, "refinement": 600, "validation": 40, "seed": 1762}
 ]
