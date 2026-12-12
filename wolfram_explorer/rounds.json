@@ -11,5 +11,6 @@
   {"policy": "pulses", "screening": 2100, "refinement": 420, "validation": 36, "seed": 1748},
   {"policy": "arcs", "screening": 4800, "refinement": 720, "validation": 44, "seed": 1749},
   {"policy": "strands", "screening": 4000, "refinement": 600, "validation": 40, "seed": 1750},
-  {"policy": "lags", "screening": 4000, "refinement": 600, "validation": 40, "seed": 1751}
+  {"policy": "lags", "screening": 4000, "refinement": 600, "validation": 40, "seed": 1751},
+  {"policy": "strands", "screening": 4000, "refinement": 600, "validation": 40, "seed": 1752}
 ]
