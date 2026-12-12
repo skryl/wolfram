@@ -19,12 +19,16 @@ inline Signature mix(Signature h, Signature x) {
 // One-hop position histogram, clipped so accumulating the same incidence
 // many times never manufactures new neighborhoods indefinitely.
 struct Roles {
-    static constexpr int count = 8;
+    static constexpr int count = 16;
     int slots[count] = {};
     Signature color() const {
         auto bin = [](int x) { return x <= 4 ? x : (x < 9 ? 5 : 6); };
         Signature result = 0;
-        for (int i=0;i<count;++i) result |= Signature(bin(slots[i])) << (3*i);
+        for (int i=0;i<8;++i) result |= Signature(bin(slots[i])) << (3*i);
+        // Keep every previous neighborhood signature exactly for widths 1–8.
+        Signature extra = 0;
+        for (int i=8;i<count;++i) extra |= Signature(bin(slots[i])) << (3*(i-8));
+        if (extra) result = mix(result, extra);
         return result;
     }
 };
@@ -59,15 +63,15 @@ inline bool changed(const History& h, int event) {
     return false;
 }
 
-// Canonical restricted-growth encoding of up to 24 distinct vertices.
-// The catalog needs at most 24. Truncation bounds time on custom rules.
+// Canonical restricted-growth encoding of up to 48 distinct vertices.
+// The catalog needs at most 48. Truncation bounds time on custom rules.
 inline Signature shape(const History& h, int event) {
-    int stack[24], count=0;
+    int stack[48], count=0;
     Signature hash=2166136261u;
     for (int id : h.consumed[event]) {
         hash=mix(hash, 32);
         for (int v : h.all_edges[id]) {
-            if (count==24) return hash;
+            if (count==48) return hash;
             int p=0;
             while (p<count && stack[p]!=v) ++p;
             if (p==count) stack[count++]=v;

@@ -23,11 +23,24 @@ TRIANGLE = Rule([[1, 2], [2, 3], [3, 1]], [[1, 4], [4, 2], [2, 5], [5, 3], [3, 1
 WIDE = Rule(*_relay(LEADER, Random(16), 6)[:2])
 SEVEN = Rule(*_relay(LEADER, Random(16), 7)[:2])
 EIGHT = Rule(*_relay(LEADER, Random(16), 8)[:2])
+SIXTEEN = Rule(*_relay(LEADER, Random(16), 16)[:2])
 
 
 @pytest.mark.parametrize(
     "rule",
-    [LEADER, FOUR, REPEATED, SYMMETRIC, FRESH, WIDE, SEVEN, EIGHT, TRIPLE, TRIANGLE],
+    [
+        LEADER,
+        FOUR,
+        REPEATED,
+        SYMMETRIC,
+        FRESH,
+        WIDE,
+        SEVEN,
+        EIGHT,
+        SIXTEEN,
+        TRIPLE,
+        TRIANGLE,
+    ],
 )
 def test_scout_matches_simulator(rule):
     n, g, joins, far, early, live, large, r2, r5, r10 = _native.scout(
@@ -49,7 +62,19 @@ def test_scout_matches_simulator(rule):
 
 @pytest.mark.parametrize(
     "rule",
-    [LEADER, FOUR, REPEATED, SYMMETRIC, FRESH, WIDE, SEVEN, EIGHT, TRIPLE, TRIANGLE],
+    [
+        LEADER,
+        FOUR,
+        REPEATED,
+        SYMMETRIC,
+        FRESH,
+        WIDE,
+        SEVEN,
+        EIGHT,
+        SIXTEEN,
+        TRIPLE,
+        TRIANGLE,
+    ],
 )
 @pytest.mark.parametrize("depth", [1, 5, 7])
 def test_branch_probe_matches_independent_incidence_graphs(rule, depth):
@@ -87,7 +112,7 @@ def test_pilot_bounds():
     for lhs, rhs in [
         ([], []),
         ([[1], [1]], [[1], [2], [2]]),
-        ([[1] * 9] * 2, [[1] * 9] * 3),
+        ([[1] * 17] * 2, [[1] * 17] * 3),
         ([[1, 2]] * 2, [[1, 2]] * 2),
         ([[1, 2]] * 2, [[1, 2], [3, 4], [4, 5, 1]]),
         ([[1, 2]] * 2, [[3, 4], [5, 6], [7, 8], [9, 10], [11, 12]]),
@@ -98,7 +123,7 @@ def test_pilot_bounds():
         _native.scout([[1, 2]] * 2, [[1, 2]] * 3, 0, True, 0)
 
 
-@pytest.mark.parametrize("a", [2, 3, 4, 5, 6, 7, 8])
+@pytest.mark.parametrize("a", [2, 3, 4, 5, 6, 7, 8, 9, 12, 16])
 def test_mesh_extends_ordered_positions(a):
     groups = complexity.states(2, a)
     assert all(len(e) == a for edges in groups.values() for e in edges)
@@ -107,6 +132,8 @@ def test_mesh_extends_ordered_positions(a):
         for x in range(16)
         for edge in ((x, x // 4 * 4 + (x + 1) % 4), (x, (x + 4) % 16))
     ]
+    if a == 16:
+        assert all(set(e) == set(range(16)) for e in groups["mesh"][2:])
     if a >= 4:
         r = Rule(*_relay(LEADER, Random(4), a)[:2])
         metrics = complexity.evaluate(r)

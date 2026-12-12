@@ -55,20 +55,31 @@ def states(inputs: int, arity: int):
     ring = [tuple((i + j) % 24 for j in range(arity)) for i in range(24)]
     mesh = []
     for x in range(16):
-        a = x // 4 * 4 + (x + 1) % 4
-        b = (x + 4) % 16
-        diagonal = (b // 4) * 4 + (b + 1) % 4
-        # Retain the previous directed pairs and triangles as exact prefixes.
-        east = (x // 4) * 4 + (x + 2) % 4
-        south = (x + 8) % 16
-        west = (x // 4) * 4 + (x + 3) % 4
-        north = (x + 12) % 16
-        mesh.extend(
-            [
-                (x, a, b, diagonal, east, south, west, north)[:arity],
-                (x, b, diagonal, a, south, east, north, west)[:arity],
-            ]
+        # Each consecutive prefix retains the old orientation. At full
+        # width the two transposed orderings each visit every torus site.
+        offsets = (
+            (0, 0),
+            (1, 0),
+            (0, 1),
+            (1, 1),
+            (2, 0),
+            (0, 2),
+            (3, 0),
+            (0, 3),
+            (1, 3),
+            (3, 1),
+            (3, 3),
+            (1, 2),
+            (2, 1),
+            (2, 3),
+            (3, 2),
+            (2, 2),
         )
+        for transpose in (False, True):
+            ordered = (
+                ((b, a) for a, b in offsets[:arity]) if transpose else offsets[:arity]
+            )
+            mesh.append(tuple(4 * ((x // 4 + b) % 4) + (x + a) % 4 for a, b in ordered))
     # A fixed ring with irregular chords. Reproducible across Python and WASM.
     irregular = ring + [
         tuple((i + j * (3 + i % 11)) % 24 for j in range(arity))
@@ -288,10 +299,12 @@ def evaluate(rule: Rule, stage: str = "screening"):
     """Evaluate one catalog-compatible rule and return every paired observation."""
     if stage not in BUDGETS:
         raise ValueError("Choose screening, refinement or validation")
-    if not 2 <= len(rule.lhs[0]) <= 8 or any(
+    if not 2 <= len(rule.lhs[0]) <= 16 or any(
         len(e) != len(rule.lhs[0]) for e in rule.lhs + rule.rhs
     ):
-        raise ValueError("Complexity probes require uniform arity from two through eight")
+        raise ValueError(
+            "Complexity probes require uniform arity from two through sixteen"
+        )
     trials = list(_trials(rule, stage))
     return {
         "id": rule.id,

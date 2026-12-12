@@ -9,14 +9,15 @@
 #include <pybind11/stl.h>
 
 namespace {
-using Atom = uint16_t;
-constexpr int max_arity = 8;
+using Atom = uint8_t;
+constexpr int max_arity = 16;
 using Tuple = std::array<Atom, max_arity>;
 using State = std::vector<Tuple>;
 using Ampl = std::complex<double>;
 // A pilot reaches at most 1+14*8=113 vertex labels and 2+14*(6-2)=58
 // occurrences. Labels fit in Color, occurrence masks in a 64-bit word.
 constexpr int max_arms = 8, max_vertices = 128;
+static_assert(1 + 14 * 8 < max_vertices && max_vertices <= UINT8_MAX);
 using Wave = std::array<Ampl, max_arms + 1>;
 using Color = std::array<U64, max_vertices>;
 using Index = std::unordered_map<U64, std::vector<int>>;
@@ -173,7 +174,7 @@ struct Model {
                 for (const auto &node : layer) {
                     const auto &s = node.edges;
                     std::vector<std::pair<int, Ampl>> outgoing;
-                    std::array<Atom, 32> binding{};
+                    std::array<Atom, 3 * max_arity + 8> binding{};
                     for (int k = first; k < nvars; ++k)
                         binding[k] = high + k - first + 1;
                     auto bind = [&](int slot, const Tuple &t, auto &values) {
