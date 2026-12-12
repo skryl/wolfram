@@ -226,3 +226,34 @@ neighbor order and values against SciPy. The [raw timings and inputs](../results
 include an experimental rule used to exercise the wider matrix. Its timing
 does not confer a physics rank. The reference calculation for this case
 requires about 3 GiB of memory.
+
+### Wide histories and their spatial components
+
+For hyperedges with 9–32 slots, collect each distinct atom once per edge.
+Join those atoms into connected components during incidence construction.
+Choose the largest component with ties broken by the first sorted vertex,
+as in the SciPy reference. Histories that survive 256 events reserve bounded
+space for their remaining occurrences, including in high-output searches.
+
+The [paired benchmark](../results/wide_benchmark.json) used the same four
+rules in each of six repetitions with each build, alternating execution
+order. Each row measures the median of six sums across the four cases,
+in single-process CPU seconds. The total has its own median.
+
+| Work at 131,072 events | e53b8ac | 0a9b2ab | Speedup |
+| --- | ---: | ---: | ---: |
+| Rewrite simulation | 3.240 | 2.280 | 1.42× |
+| Spatial and causal geometry | 4.630 | 2.134 | 2.17× |
+| Both together | 8.065 | 4.518 | 1.78× |
+
+The benchmark includes one 16-position case and three 21-position cases
+from the round 37 search. For every repetition it checks hashes of the
+ordered final edge matrix, generation boundaries, and all geometry metrics
+and diagnostics. These timings exclude the field, multiway, and bootstrap
+steps and do not measure throughput for small signatures. Other searches
+were running concurrently. Reproduce with both versions installed in
+separate environments, using the script from the newer checkout.
+
+```bash
+python scripts/benchmark_wide.py --baseline ../old/bin/python --output comparison.json
+```

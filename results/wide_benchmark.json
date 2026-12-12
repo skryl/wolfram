@@ -1,0 +1,100 @@
+{
+  "cpu": {
+    "avx512": true,
+    "compiled_simd": true,
+    "native_build": false,
+    "auto": "avx512"
+  },
+  "sha256": {
+    "9337bc1ceb7eeea30843b11b1bf9029b3278026b7500ff3d8990719e89ec6754": "9ad924824842b8b214df369c3e96c9a8d67219f5c97a50897ac201d1254f6928",
+    "c756cd150d0a7464aa3410735c04c84e9012f33e08c0736815c50c7576532845": "99d83c4796f80c842d99f88502a922a519fb706f51c95cd3e54e8a28d6b80338",
+    "f81db0d14651c26754cea5183a7ad4c24524ab059c727ea5c8552ec5dbd9f5bf": "4fcfc37619f4d1ef3f22fdb0fcf552d0cdc349e919a8a7b290b24c71b0dd8ca3",
+    "9d0ec834517da496bc64ef79a883699633bcdaadf4bb34fbbdc4b6fc89d04c00": "d0000d4c27fe328e9df14298dfe8a98da1c5461efa01dd8418a5ad564f4b000c"
+  },
+  "events": 131072,
+  "seed": 4921,
+  "origins": 256,
+  "cpu_seconds": {
+    "baseline": [
+      {
+        "simulate": 3.633160024,
+        "geometry": 4.487536053000001,
+        "total": 8.120696077000002
+      },
+      {
+        "simulate": 3.3924848580000013,
+        "geometry": 4.771865772999998,
+        "total": 8.164350631
+      },
+      {
+        "simulate": 2.8895435139999988,
+        "geometry": 5.119689061000001,
+        "total": 8.009232574999999
+      },
+      {
+        "simulate": 3.1376475830000006,
+        "geometry": 4.242897007999999,
+        "total": 7.380544591
+      },
+      {
+        "simulate": 3.3420793840000003,
+        "geometry": 4.9263019990000005,
+        "total": 8.268381383000001
+      },
+      {
+        "simulate": 2.9310253420000003,
+        "geometry": 4.096211617,
+        "total": 7.027236959
+      }
+    ],
+    "current": [
+      {
+        "simulate": 2.2965234960000003,
+        "geometry": 2.403192637000001,
+        "total": 4.699716133000001
+      },
+      {
+        "simulate": 2.2482828999999995,
+        "geometry": 2.0193984050000005,
+        "total": 4.267681305
+      },
+      {
+        "simulate": 2.505387057,
+        "geometry": 2.187767548,
+        "total": 4.693154605
+      },
+      {
+        "simulate": 2.4376334209999992,
+        "geometry": 2.3412609310000008,
+        "total": 4.778894352
+      },
+      {
+        "simulate": 2.263728108,
+        "geometry": 2.079833978,
+        "total": 4.343562086
+      },
+      {
+        "simulate": 2.13622552,
+        "geometry": 1.7962452289999995,
+        "total": 3.9324707489999993
+      }
+    ]
+  },
+  "medians": {
+    "baseline": {
+      "simulate": 3.2398634835000006,
+      "geometry": 4.629700913,
+      "total": 8.064964326
+    },
+    "current": {
+      "simulate": 2.280125802,
+      "geometry": 2.133800763,
+      "total": 4.5183583455
+    }
+  },
+  "speedup": {
+    "simulate": 1.420914355101886,
+    "geometry": 2.1696969057649547,
+    "total": 1.7849324266261872
+  }
+}
