@@ -38,6 +38,7 @@ LEADER = Rule(
         "shuttles",
         "junctions",
         "recirculation",
+        "confluences",
     ],
 )
 def test_balanced_rules_are_deterministic_across_worker_counts(policy):
@@ -325,3 +326,25 @@ def test_recirculation_preserves_both_primary_rows():
         rows = recirculation._carriers(p)
         assert len(rows) == 2
         assert all(p.rhs[i][15] == p.lhs[1][j] for i in rows)
+
+
+def test_confluences_reach_a_non_chain_field_interval():
+    import numpy as np
+
+    from wolfram_explorer import Simulator, confluences, field
+    from wolfram_explorer.rules import connected
+
+    rules = confluences.examples()
+    assert [p.id[:10] for p, _ in rules] == [
+        "f75009c975",
+        "cc501316d8",
+        "42a4e7bae1",
+        "2d4665107d",
+    ]
+    for p, _ in rules:
+        assert len(p.lhs) == 3 and len(p.rhs) == 12 and connected(p.lhs + p.rhs)
+    history = Simulator(rules[0][0]).run(max_events=16384)
+    order, population = field.interval(
+        history.parent_rows, 256, np.random.default_rng(1007)
+    )
+    assert population == 24 and len(order) == 16 and int(order.sum()) == 119
