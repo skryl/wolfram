@@ -1,0 +1,9 @@
+[
+  {"policy": "survey", "screening": 10000, "refinement": 800, "validation": 48, "seed": 1739},
+  {"policy": "quaternary", "screening": 10000, "refinement": 800, "validation": 48, "seed": 1740},
+  {"policy": "scout", "screening": 5000, "refinement": 600, "validation": 60, "seed": 1741},
+  {"policy": "horizon", "screening": 3000, "refinement": 400, "validation": 35, "seed": 1742},
+  {"policy": "wider", "screening": 5000, "refinement": 600, "validation": 36, "seed": 1743},
+  {"policy": "forks", "screening": 3000, "refinement": 420, "validation": 32, "seed": 1744},
+  {"policy": "triples", "screening": 1200, "refinement": 200, "validation": 14, "seed": 1745}
+]

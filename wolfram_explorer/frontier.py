@@ -79,6 +79,7 @@ class Archive:
         self.original = {}
         self.untried = {}
         self.locality = {}
+        self.incomplete = {}
         for name in BASE:
             with closing(read_db(root / (name + ".sqlite"))) as src:
                 cfg = json.loads(
@@ -127,6 +128,15 @@ class Archive:
                 self.rows[stage][key] = row
             elif status == "partial" and stage == "screening":
                 raw = json.loads(zlib.decompress(blob))
+                if (
+                    g > 10
+                    and raw["scores"]["field"] is not None
+                    and raw["scores"]["interference"] is not None
+                    and raw["details"]["multiway"]["layer_sizes"][-1] <= 64
+                ):
+                    # Only the continuation may reconsider these omissions. They
+                    # never become complete scores or enter a ranked archive.
+                    self.incomplete[key] = _record(blob, g)
                 if _locality_candidate(raw):
                     rule = Rule(raw["lhs"], raw["rhs"])
                     if key != raw["id"] or key != rule.id:

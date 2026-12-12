@@ -1,0 +1,236 @@
+"""Search altered information paths in rules with sustained causal growth.
+
+A deliberately separate proposal pilot follows a single loop history at a
+fixed seed. It never reuses that history, or any projection, in a score.
+"""
+
+from __future__ import annotations
+
+from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
+from random import Random
+
+import numpy as np
+
+from . import field, pareto
+from .evaluation import STAGES, _init_history_worker, score
+from .expansion import _shape, branch
+from .proposals import _labels
+from .prospect import _cycle, _prepare, _round_robin, _vary, blocked_cohort
+from .simulator import Simulator
+
+
+def _donors(archive):
+    chosen = {}
+    for stage in ("validation", "refinement"):
+        pool = [
+            r
+            for r in archive.rows[stage].values()
+            if len(r["rule"].lhs) == 2
+            and len(r["rule"].lhs[0]) <= 4
+            and len(r["rule"].rhs) <= 5
+            and r["scores"]["field"] >= 8
+            and r["scores"]["interference"] > 8
+            and (stage == "validation" or r["channels"] < 1000)
+        ]
+
+        # One representative per combination of transfer width and geometry.
+        def rank(r):
+            return (-r["scores"]["overall"], -r["lower"], r["id"])
+
+        unique = {}
+        for r in sorted(pool, key=rank):
+            key = (r["channels"], r["lastLayer"], round(r["spatial"] or 0, 1))
+            unique.setdefault(key, r)
+        for row in pareto.parents(unique.values(), 48):
+            chosen[row["id"]] = row["rule"]
+    return tuple(chosen.values())
+
+
+def _wire(p, rng, target=4):
+    """Replace a column not examined by a join, or extend the match arity."""
+    lhs, rhs = [list(map(list, side)) for side in (p.lhs, p.rhs)]
+    labels = _labels(lhs + rhs)
+    while len(lhs[0]) < target:
+        for e in lhs:
+            labels.append(labels[-1] + 1)
+            e.append(labels[-1])
+        for e in rhs:
+            e.append(rng.choice(labels))
+    occurrences = Counter(x for e in lhs for x in e)
+    slots = [j for j in range(target) if all(occurrences[e[j]] == 1 for e in lhs)]
+    if not slots:
+        return _vary(p, rng)
+    old = _labels(lhs)
+    slot = rng.choice(slots)
+    for e in rhs:
+        e[slot] = rng.choice(labels + old + [max(labels) + 1])
+    op = "wire"
+    if rng.random() < 0.52:
+        op = "return"
+        # Feed the value passed down a free column back into a match key.
+        live = [j for j in range(target) if j not in slots]
+        for _ in range(rng.choice((1, 1, 2, 3))):
+            e = rng.choice(rhs)
+            e[rng.choice(live or slots)] = rng.choice(
+                [edge[slot] for edge in lhs] + labels
+            )
+    return lhs, rhs, op, [p.id]
+
+
+def _draw(rng, donors):
+    mode = rng.randrange(10)
+    if mode >= 8 or not donors:
+        a = rng.choice((3, 4, 4))
+        lhs, rhs, op, ids = _cycle(rng, a, rng.choice((3, 3, 3, 4)))
+        return lhs, rhs, "feedback", op, ids
+    p = rng.choice(donors)
+    if mode <= 4:
+        lhs, rhs, op, ids = _wire(p, rng)
+    else:
+        lhs, rhs, op, ids = _vary(p, rng)
+    return lhs, rhs, "inheritance", op, ids
+
+
+def _pass(rule):
+    shape = _shape(rule)
+    if not shape:
+        return None
+    g, joins, long, early, _large, r2, r5, r10 = shape
+    if g > 25 or early > 10:
+        return None
+    if g > 17 and r5 < 4 * r2 and long < 180:
+        return None
+    code, steps, _, width, _, _, _vis, _bal, _ortho = branch(rule, 8, 410, 20000)
+    if code or width > 100:
+        return None
+    return (int(steps), int(width), g, joins, long, early, r2, r5, r10)
+
+
+def _candidates(args):
+    seed, donors, draws = args
+    rng = Random(seed)
+    batch = []
+    seen = set()
+    for _ in range(draws):
+        record = _prepare(_draw(rng, donors))
+        if not record or record[0] in seen:
+            continue
+        seen.add(record[0])
+        key = _pass(record[0])
+        if key:
+            batch.append((record, key))
+    return batch
+
+
+def cohort(archive, n, seed, workers=4):
+    return blocked_cohort(
+        archive,
+        n,
+        seed,
+        workers,
+        _candidates,
+        (_donors(archive), 512),
+        copies=3,
+        prefix=6,
+        per_prefix=80,
+    )
+
+
+def _estimate(rule):
+    """Estimate deep-budget behavior independently of the official random stream."""
+    code, events, _, width, _, norm, vis, bal, inner = branch(rule)
+    if code:
+        return None
+    q = 28 * norm + 28 * vis + 20 * bal + 16 * inner
+    seed = 203131
+    b = STAGES["validation"]
+    sim = Simulator(rule).run(
+        max_events=b.events, order="random", seed=seed, max_matches=b.events * 200
+    )
+    if sim.status != "limit":
+        return None
+    parents = sim.parents
+    chosen = field.interval(parents, b.interval, np.random.default_rng(seed))
+    if chosen is None:
+        return None
+    size = len(chosen[0])
+    if size <= 128:
+        vals, _ = field.evaluate(parents, b.interval, seed)
+        field_proxy = score(vals, fill=0)["field"]
+    else:
+        # Price long, thin intervals conservatively, without fitting a
+        # large eigenproblem for every speculative proposal.
+        field_proxy = 1.0
+    return int(events), int(width), round(q, 7), round(field_proxy, 5), size
+
+
+def _recommend(archive, candidates, predictions, n):
+    front = pareto.front(archive.rows["validation"].values())
+    base = pareto.hypervolume(front)
+    ranked = []
+    for r, info in zip(candidates, predictions, strict=True):
+        if info is None:
+            continue
+        events, width, q, proxy, size = info
+        s = r["scores"]["space"]
+        f = 0.8 * proxy + 0.2 * r["scores"]["field"]
+        point = {
+            "id": r["id"],
+            "status": "complete",
+            "scores": {"space": s, "field": f, "interference": q},
+        }
+        gain = pareto.hypervolume([*front, point]) - base
+        combined = (s * s * f * q) ** 0.25
+        priority = round(gain + 0.000018 * combined, 10)
+        ranked.append(
+            {
+                **r,
+                "shape": (events, width, size),
+                "priority": priority,
+                "transfer": round(q * f, 6),
+                "space": s,
+                "field": f,
+                "q": q,
+            }
+        )
+
+    def ranking(name):
+        return sorted(ranked, key=lambda r: (-r[name], -r["priority"], r["id"]))
+
+    unique = {}
+    for r in ranking("priority"):
+        unique.setdefault(r["shape"], r)
+    diverse = list(unique.values())
+    fallback = sorted(candidates, key=lambda r: (-r["lower"], r["id"]))
+    return _round_robin(
+        [
+            iter(diverse),
+            iter(ranking("priority")),
+            iter(ranking("priority")),
+            iter(sorted(diverse, key=lambda r: -r["transfer"])),
+            iter(sorted(diverse, key=lambda r: -r["q"])),
+            iter(ranking("priority")),
+            iter(sorted(diverse, key=lambda r: -r["space"])),
+            iter(sorted(diverse, key=lambda r: -r["field"])),
+            iter(ranking("priority") + fallback),
+        ],
+        n,
+    )
+
+
+def validate(archive, n, workers=4):
+    """Predict deep marginal volume, reserving room for each objective's extremes."""
+    rows = archive.rows["refinement"]
+    g = max(r["generation"] for r in rows.values())
+    candidates = sorted(
+        [
+            r
+            for r in rows.values()
+            if r["generation"] == g and r["id"] not in archive.attempts["validation"]
+        ],
+        key=lambda r: r["id"],
+    )
+    with ProcessPoolExecutor(workers, initializer=_init_history_worker) as pool:
+        predictions = pool.map(_estimate, [r["rule"] for r in candidates], chunksize=3)
+        return _recommend(archive, candidates, predictions, n)

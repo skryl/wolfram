@@ -9,6 +9,8 @@
 namespace py = pybind11;
 
 void bind_cpu(py::module_& m);
+void bind_scout(py::module_& m);
+void bind_branches(py::module_& m);
 
 // Keep the historical nested-list API. Materialize only on explicit access.
 static py::list as_list(Row values) {
@@ -96,6 +98,8 @@ static History trace(Graph initial, const std::vector<std::vector<std::vector<st
 
 PYBIND11_MODULE(_native, m) {
     bind_cpu(m);
+    bind_scout(m);
+    bind_branches(m);
     py::class_<History>(m,"History")
         .def_property_readonly("edges", [](const History& h){ return as_lists(h.edges); })
         .def_property_readonly("all_edges", [](const History& h){ return as_lists(h.all_edges); })

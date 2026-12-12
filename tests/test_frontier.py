@@ -234,3 +234,81 @@ def test_fast_frontier_manifest_and_publication(tmp_path, monkeypatch):
     assert report(fast.root)["protocol"]["fast"]
     with pytest.raises(ValueError, match="full mode"):
         report(fast.root, publish=True)
+
+
+def test_continuation_resume_replay_and_partitions(tmp_path, monkeypatch):
+    from wolfram_explorer import Round, extend
+
+    monkeypatch.setattr(search, "_tasks", synthetic)
+    registered = (Round("survey", 20, 8, 3, 99), Round("survey", 20, 8, 3, 100))
+    first = setup(tmp_path / "complete")
+    paused = setup(tmp_path / "resumed")
+    for task in (first, paused):
+        assert task.run()["finished"]
+    before = report(first.root)
+    result = extend(first.root, registered)
+    assert result == {
+        "finished": True,
+        "rounds": 2,
+        "generation": 4,
+        "attempts": {"screening": 82, "refinement": 31, "validation": 11},
+    }
+    after = report(first.root)
+    for stage, data in after["stages"].items():
+        assert data["history"][:3] == before["stages"][stage]["history"]
+        assert data["continued"]["fromGeneration"] == 2
+    assert not extend(paused.root, registered[:1], limit=7)["finished"]
+    with pytest.raises(ValueError, match="Different plan"):
+        extend(paused.root, registered[1:])
+    assert not extend(paused.root, registered, limit=5)["finished"]
+    with ThreadPoolExecutor(2) as pool:
+        jobs = [
+            pool.submit(extend, paused.root, workers=1, partition=(i, 2))
+            for i in range(2)
+        ]
+        for job in jobs:
+            assert job.result(timeout=35) == result
+    assert extend(paused.root) == result
+    assert report(paused.root) == after
+    with closing(sqlite3.connect(paused.path)) as db, db:
+        db.execute(
+            "UPDATE rounds SET config=json_set(config,'$.seed',3) WHERE generation=4"
+        )
+    with pytest.raises(ValueError, match="replay"):
+        report(paused.root)
+
+
+def test_continuation_configuration(tmp_path):
+    from wolfram_explorer import Round, extend, read_rounds
+
+    published = read_rounds()
+    assert published[0] == Round("survey", 10000, 800, 48, 1739)
+    for args in [
+        ("foo", 40, 20, 2, 3),
+        ("survey", 2, 4, 2, 3),
+        ("wider", 4, 2, 1, True),
+    ]:
+        with pytest.raises(ValueError):
+            Round(*args)
+    plan = tmp_path / "config.json"
+    for value in ("{}", "[]", '[{"refinement":100}]'):
+        plan.write_text(value)
+        with pytest.raises(ValueError):
+            read_rounds(plan)
+    with pytest.raises(ValueError, match="partition"):
+        extend(tmp_path, partition=(2, 2))
+    with pytest.raises(ValueError, match="base frontier"):
+        extend(tmp_path)
+    a = _options().parse_args(["frontier-extend"])
+    assert a.backend == "auto" and a.workers == 4 and not a.traces
+    assert not hasattr(a, "fast")
+
+
+def test_continuation_requires_finished_baseline(tmp_path, monkeypatch):
+    from wolfram_explorer import extend
+
+    monkeypatch.setattr(search, "_tasks", synthetic)
+    task = setup(tmp_path / "incomplete")
+    assert not task.run(limit=7)["finished"]
+    with pytest.raises(ValueError, match="Unfinished generation"):
+        extend(task.root)

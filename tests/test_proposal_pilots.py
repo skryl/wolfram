@@ -1,0 +1,115 @@
+"""Native proposal pilots vs the independently scored Python experiments."""
+
+import math
+from collections import Counter
+from random import Random
+
+import pytest
+
+from wolfram_explorer import Rule, Simulator, _native, complexity, multiway
+from wolfram_explorer.expansion import branch
+from wolfram_explorer.prospect import _sample
+from wolfram_explorer.wider import _relay
+
+LEADER = Rule([[1, 2, 3], [3, 4, 5]], [[6, 3, 7], [6, 8, 1], [7, 4, 5]])
+FOUR = Rule(
+    [[1, 2, 3, 4], [5, 3, 6, 7]], [[5, 8, 9, 2], [9, 10, 7, 6], [10, 10, 8, 11]]
+)
+REPEATED = Rule([[1, 1], [1, 2]], [[2, 2], [3, 1], [3, 3]])
+SYMMETRIC = Rule([[1, 2], [1, 3]], [[4, 2], [4, 3], [1, 4]])
+FRESH = Rule([[1, 2], [2, 3]], [[4, 5], [5, 6], [6, 7], [7, 1]])
+TRIPLE = Rule([[1, 2], [1, 3], [1, 4]], [[5, 2], [5, 3], [4, 1], [5, 1]])
+TRIANGLE = Rule([[1, 2], [2, 3], [3, 1]], [[1, 4], [4, 2], [2, 5], [5, 3], [3, 1]])
+WIDE = Rule(*_relay(LEADER, Random(16), 6)[:2])
+
+
+@pytest.mark.parametrize(
+    "rule", [LEADER, FOUR, REPEATED, SYMMETRIC, FRESH, WIDE, TRIPLE, TRIANGLE]
+)
+def test_scout_matches_simulator(rule):
+    n, g, joins, far, early, live, large, r2, r5, r10 = _native.scout(
+        rule.lhs, rule.rhs, 421, True, 96
+    )
+    sim = Simulator(rule).run(
+        max_events=512, order="random", seed=421, max_generations=96, max_matches=102400
+    )
+    assert (n, g) == (len(sim.parents), len(sim.generations))
+    if sim.status != "limit":
+        assert (joins, far, early, live, large, r2, r5, r10) == (0,) * 8
+        return
+    assert joins == sum(len(p) > 1 for p in sim.parents)
+    assert far == sum(len(p) > 1 and p[-1] - p[0] > 1 for p in sim.parents)
+    assert early == sum(v <= 12 for v in sim.generations)
+    assert live == len({v for e in sim.edges for v in e})
+    assert 0 < large <= live and 0 < r2 <= r5 <= r10 <= large * 8
+
+
+@pytest.mark.parametrize(
+    "rule", [LEADER, FOUR, REPEATED, SYMMETRIC, FRESH, WIDE, TRIPLE, TRIANGLE]
+)
+@pytest.mark.parametrize("depth", [1, 5, 7])
+def test_branch_probe_matches_independent_incidence_graphs(rule, depth):
+    measured, data = multiway.evaluate(rule, rule.initial(), depth, 256, 0)
+    code, steps, states, _, root, *metrics = _native.branch_pilot(
+        rule.lhs, rule.rhs, depth, 1024, 30720, 256
+    )
+    assert bool(code) == data["truncated"]
+    if not code:
+        assert (steps, states) == (data["channels"], data["states"])
+        assert math.isclose(root, data["root_norm"], rel_tol=1e-9, abs_tol=1e-9)
+        assert metrics == pytest.approx(
+            [
+                measured[k]
+                for k in ("norm", "interference", "complementary", "inner_product")
+            ],
+            abs=1e-9,
+        )
+
+
+@pytest.mark.parametrize(
+    ("channels", "matches", "states", "expected"),
+    [(200, 1, 200, 1), (1, 5000, 200, 2), (200, 5000, 1, 3)],
+)
+def test_branch_censoring(channels, matches, states, expected):
+    probe = _native.branch_pilot(LEADER.lhs, LEADER.rhs, 5, channels, matches, states)
+    assert probe[0] == expected
+    assert probe[4:] == [0.0] * 5
+
+
+def test_pilot_bounds():
+    for depth in [0, 15]:
+        with pytest.raises(ValueError):
+            branch(LEADER, depth)
+    for lhs, rhs in [
+        ([], []),
+        ([[1], [1]], [[1], [2], [2]]),
+        ([[1, 2]] * 2, [[1, 2]] * 2),
+        ([[1, 2]] * 2, [[1, 2], [3, 4], [4, 5, 1]]),
+        ([[1, 2]] * 2, [[3, 4], [5, 6], [7, 8], [9, 10], [11, 12]]),
+    ]:
+        with pytest.raises(ValueError):
+            _native.branch_pilot(lhs, rhs, 5, 1024, 30720)
+    with pytest.raises(ValueError):
+        _native.scout([[1, 2]] * 2, [[1, 2]] * 3, 0, True, 0)
+
+
+@pytest.mark.parametrize("a", [2, 3, 4, 5, 6])
+def test_mesh_extends_ordered_positions(a):
+    groups = complexity.states(2, a)
+    assert all(len(e) == a for edges in groups.values() for e in edges)
+    assert [tuple(e[:2]) for e in groups["mesh"]] == [(0, 0), (0, 0)] + [
+        edge
+        for x in range(16)
+        for edge in ((x, x // 4 * 4 + (x + 1) % 4), (x, (x + 4) % 16))
+    ]
+    if a >= 4:
+        r = Rule(*_relay(LEADER, Random(4), a)[:2])
+        metrics = complexity.evaluate(r)
+        assert metrics["id"] == r.id and len(metrics["trials"]) > 1
+
+
+def test_fixed_random_blocks_are_repeatable():
+    args = (1164, (LEADER, FOUR), 160)
+    a = _sample(args)
+    assert a and _sample(args) == a
+    assert max(Counter(record[0] for record, _ in a).values()) == 1

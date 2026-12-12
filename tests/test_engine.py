@@ -34,7 +34,9 @@ def test_oracle_all_small_rules():
         assert_same(rule, state, 9)
 
 
-@pytest.mark.parametrize("signature", [(2, 3, 3), (3, 4, 2), (1, 2, 3)])
+@pytest.mark.parametrize(
+    "signature", [(2, 3, 3), (3, 4, 2), (3, 4, 3), (3, 5, 4), (3, 6, 6), (1, 2, 3)]
+)
 def test_oracle_other_signatures(signature):
     rng = random.Random(5)
     for rule in sample_rules(signature, 30):

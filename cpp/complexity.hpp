@@ -19,10 +19,13 @@ inline Signature mix(Signature h, Signature x) {
 // One-hop position histogram, clipped so accumulating the same incidence
 // many times never manufactures new neighborhoods indefinitely.
 struct Roles {
-    int slots[3] = {};
+    static constexpr int count = 6;
+    int slots[count] = {};
     Signature color() const {
         auto bin = [](int x) { return x <= 4 ? x : (x < 9 ? 5 : 6); };
-        return bin(slots[0]) | (bin(slots[1]) << 3) | (bin(slots[2]) << 6);
+        Signature result = 0;
+        for (int i=0;i<count;++i) result |= Signature(bin(slots[i])) << (3*i);
+        return result;
     }
 };
 
@@ -135,7 +138,7 @@ struct Trace {
             for (int v : edge) {
                 int x=index(v);
                 if (std::size_t(x)>=roles.size()) roles.resize(std::size_t(x)+1);
-                roles[x].slots[std::min(slot++,2)] += direction;
+                roles[x].slots[std::min(slot++,Roles::count-1)] += direction;
                 if (check_cycles) hash=mix(hash,Signature(x+1));
             }
             if (check_cycles) digest+=U64(hash)*(hash+17ull)*direction;

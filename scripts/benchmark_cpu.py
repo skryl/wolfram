@@ -156,6 +156,8 @@ def main():
     archive = json.loads(
         gzip.decompress((root / "wolfram_explorer/frontier.json.gz").read_bytes())
     )
+    # Freeze the original CPU comparison workload as the catalog grows.
+    archive = [r for r in archive if r["generation"] <= 10]
     selected = {
         key: [r for r in archive if r["id"].startswith(key)]
         for key in set(VALIDATION + PROBES + EXTRA)

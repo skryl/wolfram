@@ -9,10 +9,12 @@ import zipfile
 import zlib
 from collections import Counter
 from contextlib import closing
+from dataclasses import asdict
 from pathlib import Path
 
 from . import pareto, release
 from .audit import _check
+from .continuation import plan, read_rounds
 from .evaluation import CONFIG, STAGES
 from .frontier import BASE, NAME, Archive, read_db
 from .search import mark_front
@@ -131,7 +133,7 @@ def _audit(db, campaign, *, fast=False):
             raise ValueError(f"Invalid observation {campaign} {stage} {key}")
 
 
-def _verify_decisions(db, archive, cfg, g, stage):
+def _verify_decisions(db, archive, cfg, g, stage, entry=None, workers=4):
     actual = {
         r[0]
         for r in db.execute(
@@ -139,8 +141,12 @@ def _verify_decisions(db, archive, cfg, g, stage):
         )
     }
     if stage == "screening":
-        seed = cfg["proposal_seed"] + g - 1
-        proposals = archive.proposals(g, cfg["batch"], seed)
+        seed = entry.seed if entry else cfg["proposal_seed"] + g - 1
+        proposals = (
+            entry.propose(archive, workers)
+            if entry
+            else archive.proposals(g, cfg["batch"], seed)
+        )
         expected = {
             rule.id: (strategy, op, parents, seed)
             for rule, strategy, op, parents in proposals
@@ -157,7 +163,14 @@ def _verify_decisions(db, archive, cfg, g, stage):
         expected_ids = set(expected)
     else:
         n = cfg["refine" if stage == "refinement" else "validate"]
-        expected_ids = {rule.id for rule in archive.select(stage, n, g)}
+        choices = (
+            entry.select(archive, stage, workers)
+            if entry
+            else archive.select(stage, n, g)
+        )
+        expected_ids = {rule.id for rule in choices}
+    if entry and len(expected_ids) != getattr(entry, stage):
+        raise ValueError(f"Wrong number of {stage} proposals at generation {g}")
     if actual != expected_ids:
         raise ValueError(f"Selection mismatch at generation {g} {stage}")
     before = len(archive.attempts[stage])
@@ -250,9 +263,11 @@ def export_bundle(root, payload, output):
     tmp.replace(output / "physics.zip")
 
 
-def report(root="results", *, publish=False, export=False):
+def report(root="results", *, publish=False, export=False, workers=4):
     """Reconstruct every wave, then write a single atomic dashboard report."""
     root = Path(root)
+    if workers < 1:
+        raise ValueError("Positive worker count required")
     archive = Archive(root)
     for name in BASE:
         with closing(read_db(root / (name + ".sqlite"))) as db:
@@ -274,10 +289,15 @@ def report(root="results", *, publish=False, export=False):
             or any(cfg[k] != v for k, v in CONFIG.items())
         ):
             raise ValueError("Incompatible frontier evaluation")
+        extra = plan(db, cfg["generations"])
+        if extra and cfg.get("fast"):
+            raise ValueError("Incompatible continuation protocol")
+        last = cfg["generations"] + len(extra)
         _audit(db, NAME, fast=cfg.get("fast", False))
         expected = (
             cfg["generations"] * (cfg["batch"] + cfg["refine"])
             + (cfg["generations"] // 2) * cfg["validate"]
+            + sum(getattr(entry, stage) for entry in extra.values() for stage in STAGES)
         )
         if (
             db.execute("SELECT COUNT(*) FROM jobs WHERE name=?", (NAME,)).fetchone()[0]
@@ -285,12 +305,14 @@ def report(root="results", *, publish=False, export=False):
             or db.execute("SELECT COUNT(*) FROM batches").fetchone()[0] != expected
             or db.execute("SELECT COUNT(*) FROM proposals").fetchone()[0]
             != cfg["batch"] * cfg["generations"]
+            + sum(entry.screening for entry in extra.values())
         ):
             raise ValueError("Incomplete adaptive campaign")
-        for g in range(cfg["generations"] + 1):
+        previous = {}
+        for g in range(last + 1):
             for stage in STAGES:
-                if g and (stage != "validation" or g % 2 == 0):
-                    _verify_decisions(db, archive, cfg, g, stage)
+                if g and (g in extra or stage != "validation" or g % 2 == 0):
+                    _verify_decisions(db, archive, cfg, g, stage, extra.get(g), workers)
                 snap, current = snapshot(archive, stage, g)
                 history = stages[stage]["history"]
                 if g == 0:
@@ -298,7 +320,9 @@ def report(root="results", *, publish=False, export=False):
                 elif snap["hypervolume"] + 1e-12 < history[-1]["hypervolume"]:
                     raise ValueError("An existing result disappeared")
                 history.append(snap)
-                if g == cfg["generations"]:
+                if extra and g == cfg["generations"]:
+                    previous[stage] = current
+                if g == last:
                     stages[stage]["members"] = list(
                         _members(archive, stage, original[stage], current)
                     )
@@ -311,6 +335,26 @@ def report(root="results", *, publish=False, export=False):
                         or r["id"] not in archive.original["screening"]
                     ]
                     stages[stage]["withNewRulesOnly"] = pareto.hypervolume(cohort)
+                    if extra:
+                        prior = cfg["generations"]
+                        new_ids = {
+                            key
+                            for key, (_, gen) in archive.attempts["screening"].items()
+                            if gen > prior
+                        }
+                        stages[stage]["continued"] = {
+                            "fromGeneration": prior,
+                            "previousFront": sorted(previous[stage]),
+                            "newRulesOnly": pareto.hypervolume(
+                                r
+                                for r in archive.rows[stage].values()
+                                if r["generation"] <= prior or r["id"] in new_ids
+                            ),
+                            "newFront": sorted(current & new_ids),
+                            "retestedFront": sorted(
+                                current - previous[stage] - new_ids
+                            ),
+                        }
         strategies = dict(
             db.execute(
                 "SELECT strategy,count(*) FROM proposals GROUP BY strategy ORDER BY strategy"
@@ -325,6 +369,8 @@ def report(root="results", *, publish=False, export=False):
         "protocol": cfg,
         "strategies": strategies,
     }
+    if extra:
+        result["rounds"] = [asdict(entry) for entry in extra.values()]
     if publish:
         if cfg.get("fast"):
             raise ValueError("Recompute in full mode before publishing a release")
@@ -340,6 +386,8 @@ def report(root="results", *, publish=False, export=False):
             or archive.original["screening"] != release.baseline_ids()
             or len(archive.original["refinement"]) != 288
             or len(archive.original["validation"]) != 25
+            or tuple(extra.values())
+            != (read_rounds() if release.EXPANSION > 50000 else ())
         ):
             raise ValueError("Release requires the full campaign")
         if release.publish(path)["digest"] != result["digest"]:

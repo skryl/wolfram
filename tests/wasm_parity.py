@@ -36,7 +36,15 @@ def cases(extended):
             yield rule, rule.initial(), "random", i, 16
     # Exercise new output widths and ternary joins on both schedules even
     # without a full release catalog. Include a partially packed generation.
-    for signature in ((2, 5, 2), (2, 5, 3), (3, 4, 3), (3, 5, 3)):
+    for signature in (
+        (2, 5, 2),
+        (2, 5, 3),
+        (3, 4, 3),
+        (3, 5, 3),
+        (2, 3, 5),
+        (2, 4, 6),
+        (3, 6, 6),
+    ):
         for rule in sample_rules(signature, 3, 41):
             yield rule, rule.initial() * 2, "oldest", 0, 31
             yield rule, rule.initial() * 2, "random", 0xFFFFFFFF, 3

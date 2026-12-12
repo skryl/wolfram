@@ -289,15 +289,17 @@ class Simulation {
             return;
         }
         std::unordered_map<Edge,Edge,Hash> index;
-        // For compact binary data, index sorted occurrences by position and
-        // vertex in contiguous slices. Other arities and sparse vertex IDs
-        // still use the map. Both paths preserve candidate order and counts.
-        std::array<Edge,2> offsets, ids;
-        bool dense = next_id < 4000000 && size_t(next_id) <= 4*active.size()+256
-            && std::all_of(lhs.begin(), lhs.end(), [](auto& e){ return e.size()==2; })
-            && std::all_of(active.begin(), active.end(), [this](int id){ return h.all_edges[id].size()==2; });
+        // Compact uniform data can use one stable counting-sort index
+        // per position. Retain the map for sparse labels and mixed arities.
+        constexpr int max_indexed_arity = 6;
+        std::array<Edge,max_indexed_arity> offsets, ids;
+        size_t arity = lhs[0].size();
+        bool dense = arity <= max_indexed_arity && next_id < 4000000
+            && size_t(next_id) <= 4*active.size()+256
+            && std::all_of(lhs.begin(), lhs.end(), [arity](auto& e){ return e.size()==arity; })
+            && std::all_of(active.begin(), active.end(), [this,arity](int id){ return h.all_edges[id].size()==arity; });
         if (dense) {
-            for (int j=0; j<2; ++j) {
+            for (size_t j=0; j<arity; ++j) {
                 auto& ranges = offsets[j];
                 ranges.resize(size_t(next_id)+2);
                 for (int id : active) ++ranges[h.all_edges[id][j]];

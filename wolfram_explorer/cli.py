@@ -84,8 +84,29 @@ def _options():
         metavar="I/N",
         help="Run partition I of N concurrently against the same frontier ledger",
     )
+    continuation = cmd.add_parser(
+        "frontier-extend",
+        parents=[compute],
+        help="Continue a finished frontier search using the published or a custom plan",
+    )
+    continuation.add_argument("--results", default="results")
+    source = continuation.add_mutually_exclusive_group()
+    source.add_argument("--plan", type=Path, help="JSON array of continuation rounds")
+    source.add_argument(
+        "--resume-only", action="store_true", help="Use only registered rounds"
+    )
+    continuation.add_argument("--limit", type=int)
+    continuation.add_argument("--partition", default="0/1", metavar="I/N")
+    continuation.add_argument("--retry-errors", action="store_true")
+    continuation.add_argument(
+        "--traces",
+        action="store_true",
+        help="Also retain validation event replay files",
+    )
     summary = cmd.add_parser(
-        "frontier-report", help="Audit the adaptive search and write frontier.json"
+        "frontier-report",
+        parents=[compute],
+        help="Audit the adaptive search and write frontier.json",
     )
     summary.add_argument("--results", default="results")
     summary.add_argument(
@@ -94,7 +115,7 @@ def _options():
     summary.add_argument(
         "--release",
         action="store_true",
-        help="Also freeze the 50,000 new proposals into the package for Lean and Pages",
+        help="Also freeze the audited proposals into the package for Lean and Pages",
     )
     resume = cmd.add_parser("resume", parents=[use_db, compute])
     resume.add_argument("--limit", type=int)
@@ -109,7 +130,7 @@ def _options():
         "--stage", choices=["refinement", "validation"], default="refinement"
     )
     refine.add_argument("--top", type=int)
-    for command in (one, search, frontier, refine, resume, evo):
+    for command in (one, search, frontier, continuation, refine, resume, evo):
         command.add_argument(
             "--backend",
             choices=["auto", "scalar", "avx512", "reference"],
@@ -299,10 +320,32 @@ def main():
             )
             _print(task.run(a.workers, (part, total), a.limit, True, a.retry_errors))
             return
+        if action == "frontier-extend":
+            from . import cpu_features, extend, read_rounds
+
+            part, total = map(int, a.partition.split("/"))
+            rounds = () if a.resume_only else read_rounds(a.plan)
+            _print({"backend": a.backend, "cpu": cpu_features()})
+            _print(
+                extend(
+                    a.results,
+                    rounds,
+                    workers=a.workers,
+                    partition=(part, total),
+                    limit=a.limit,
+                    progress=True,
+                    retry_errors=a.retry_errors,
+                    backend=a.backend,
+                    traces=a.traces,
+                )
+            )
+            return
         if action == "frontier-report":
             from .frontier_report import report
 
-            result = report(a.results, publish=a.release, export=a.csv)
+            result = report(
+                a.results, publish=a.release, export=a.csv, workers=a.workers
+            )
             _print({k: v["history"][-1] for k, v in result["stages"].items()})
             return
         if action == "validate":
@@ -451,7 +494,14 @@ def main():
             _print(result)
             if isinstance(result, dict) and result.get("error"):
                 return 1
-    except (ValueError, TypeError, KeyError, OSError, RuntimeError, sqlite3.Error) as exc:
+    except (
+        ValueError,
+        TypeError,
+        KeyError,
+        OSError,
+        RuntimeError,
+        sqlite3.Error,
+    ) as exc:
         p.error(str(exc))
 
 

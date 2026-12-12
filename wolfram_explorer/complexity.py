@@ -57,7 +57,16 @@ def states(inputs: int, arity: int):
     for x in range(16):
         a = x // 4 * 4 + (x + 1) % 4
         b = (x + 4) % 16
-        mesh.extend([(x, a, b)[:arity], (x, b, (b // 4) * 4 + (b + 1) % 4)[:arity]])
+        diagonal = (b // 4) * 4 + (b + 1) % 4
+        # Retain the previous directed pairs and triangles as exact prefixes.
+        east = (x // 4) * 4 + (x + 2) % 4
+        south = (x + 8) % 16
+        mesh.extend(
+            [
+                (x, a, b, diagonal, east, south)[:arity],
+                (x, b, diagonal, a, south, east)[:arity],
+            ]
+        )
     # A fixed ring with irregular chords. Reproducible across Python and WASM.
     irregular = ring + [
         tuple((i + j * (3 + i % 11)) % 24 for j in range(arity))
@@ -277,12 +286,10 @@ def evaluate(rule: Rule, stage: str = "screening"):
     """Evaluate one catalog-compatible rule and return every paired observation."""
     if stage not in BUDGETS:
         raise ValueError("Choose screening, refinement or validation")
-    if len(rule.lhs[0]) not in (2, 3) or any(
+    if not 2 <= len(rule.lhs[0]) <= 6 or any(
         len(e) != len(rule.lhs[0]) for e in rule.lhs + rule.rhs
     ):
-        raise ValueError(
-            "Complexity probes require binary or ternary rules with uniform arity"
-        )
+        raise ValueError("Complexity probes require uniform arity from two through six")
     trials = list(_trials(rule, stage))
     return {
         "id": rule.id,

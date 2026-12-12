@@ -284,6 +284,7 @@ class Search:
         *,
         partition=(0, 1),
         wave=None,
+        traces=True,
     ):
         if workers < 1 or (limit is not None and limit < 0):
             raise ValueError("Invalid worker count or task limit")
@@ -321,7 +322,7 @@ class Search:
             options["backend"] = self.backend
         folder = (
             Path(self.database).with_suffix(".traces") / meta["config_hash"][:16]
-            if self.database != ":memory:" and not fast
+            if self.database != ":memory:" and not fast and traces
             else None
         )
         tasks = (
