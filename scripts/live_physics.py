@@ -16,11 +16,12 @@ from wolfram_explorer.frontier import BASE, NAME, _record, read_db
 from wolfram_explorer.frontier_report import _members, snapshot
 
 
-def _view(key, sources, archive):
+def _measurements(key, sources):
     jobs = []
-    for db in sources:
+    for db, campaign in zip(sources, (*BASE, NAME), strict=True):
         for (b,) in db.execute(
-            "SELECT result FROM jobs WHERE id=? AND result IS NOT NULL", (key,)
+            "SELECT result FROM jobs WHERE name=? AND stage IN ('screening','refinement','validation') AND id=? AND result IS NOT NULL",
+            (campaign, key),
         ):
             row = json.loads(zlib.decompress(b))
             if not _check(row) or row["id"] != key:
@@ -30,6 +31,11 @@ def _view(key, sources, archive):
     physics = site._physics(jobs)
     if [r["stage"] for r in physics] != list(site.STAGES):
         raise ValueError("Missing measurement")
+    return physics
+
+
+def _view(key, sources, archive):
+    physics = _measurements(key, sources)
     p = archive.rows["validation"][key]["rule"]
     trials = list(complexity._trials(p, "screening"))
     c = complexity.adjusted(complexity._annotate(p, trials, "screening"), None)
@@ -94,15 +100,20 @@ def build(root, output, *, through=None):
                 if status == "complete":
                     rows[key] = _record(blob, g)
 
-        for db in sources[:-1]:
+        for db, campaign in zip(sources[:-1], BASE, strict=True):
             collect(
                 db.execute(
-                    "SELECT id,status,result FROM jobs WHERE stage='validation'"
+                    "SELECT id,status,result FROM jobs WHERE name=? AND stage='validation'",
+                    (campaign,),
                 ),
                 0,
             )
             orig.update(
-                k for (k,) in db.execute("SELECT id FROM jobs WHERE stage='screening'")
+                k
+                for (k,) in db.execute(
+                    "SELECT id FROM jobs WHERE name=? AND stage='screening'",
+                    (campaign,),
+                )
             )
         snap, old = snapshot(archive, "validation", 0)
         history.append(snap)
@@ -114,15 +125,19 @@ def build(root, output, *, through=None):
             require_validations(db, through)
         else:
             through = latest
+        # Read just the validation portion of the (name,stage,id) index once.
+        # Scanning the full campaign for each round was dominated by the
+        # hundreds of thousands of unrelated screening records.
+        grouped = {}
+        for g, key, status, blob in db.execute(
+            """SELECT generation,id,status,result FROM jobs JOIN batches USING(stage,id)
+            WHERE name=? AND stage='validation' AND generation BETWEEN 1 AND ?
+            AND result IS NOT NULL AND status NOT IN ('error','pending')""",
+            (NAME, through),
+        ):
+            grouped.setdefault(g, []).append((key, status, blob))
         for g in range(1, through + 1):
-            collect(
-                db.execute(
-                    """SELECT id,status,result FROM jobs JOIN batches USING(stage,id)
-              WHERE stage='validation' AND generation=? AND result IS NOT NULL AND status NOT IN ('error','pending')""",
-                    (g,),
-                ),
-                g,
-            )
+            collect(grouped.pop(g, []), g)
             snap, current = snapshot(archive, "validation", g)
             history.append(snap)
         if not closed and current != set(discovery["frontier"]):
@@ -143,6 +158,12 @@ def build(root, output, *, through=None):
         initial = {}
         for key, d in indexed.items():
             view = previous.get(key) or _view(key, sources, archive)
+            # Older cached feeds predate per-test observation counts. Refresh
+            # the physics details without repeating unrelated complexity trials.
+            if any(
+                "observed" not in row["details"] for row in view["detail"]["physics"]
+            ):
+                view["detail"]["physics"] = _measurements(key, sources)
             r = view["rule"]
             if (
                 r["id"] != key
