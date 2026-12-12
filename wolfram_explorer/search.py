@@ -1,0 +1,432 @@
+"""Single-writer SQLite campaign ledger with deterministic task IDs and promotion."""
+
+import concurrent.futures as futures
+import json
+import math
+import random
+import sqlite3
+import time
+import zlib
+from collections import Counter
+from hashlib import sha256
+from pathlib import Path
+
+from threadpoolctl import threadpool_limits
+
+from .evaluation import CONFIG, STAGES, Evaluator, score
+from .rules import SIGNATURES, Rule, enumerate_rules, mutations, sample_rules
+
+
+def encoded(x):
+    return json.dumps(x, separators=(",", ":"), sort_keys=True, allow_nan=False)
+
+
+def _worker_init():
+    global _threads
+    _threads = threadpool_limits(limits=1)
+
+
+def _worker(task):
+    rule, stage, seed, folder = task
+    try:
+        row = Evaluator(stage, seed, trace_dir=folder)._evaluate(rule).as_dict()
+        return row["status"], zlib.compress(encoded(row).encode(), 3)
+    except Exception as e:
+        import traceback
+
+        traceback.print_exc()
+        row = dict(
+            id=rule.id,
+            **rule.as_dict(),
+            stage=stage,
+            status="error",
+            metrics={},
+            lower=None,
+            upper=None,
+            potential=0,
+            scores=score({}),
+            details=dict(error=repr(e), seconds=0, events=0),
+            pareto=False,
+        )
+        return "error", zlib.compress(encoded(row).encode())
+
+
+def _tasks(tasks, workers):
+    if workers == 1:
+        with threadpool_limits(limits=1):
+            for t in tasks:
+                yield t, _worker(t)
+        return
+    with futures.ProcessPoolExecutor(workers, initializer=_worker_init) as pool:
+        pending = {}
+        source = iter(tasks)
+        while True:
+            while len(pending) < workers * 3:
+                task = next(source, None)
+                if task is None:
+                    break
+                pending[pool.submit(_worker, task)] = task
+            if not pending:
+                break
+            done, _ = futures.wait(pending, return_when=futures.FIRST_COMPLETED)
+            for f in done:
+                yield pending.pop(f), f.result()
+
+
+def _ranking(row):
+    return (-(row["lower"] or 0), -(row["scores"]["overall"] or 0), row["id"])
+
+
+def _provisional(row):
+    # Discount unknown values. Prefix-only estimates may guide resource allocation.
+    m = dict(row["metrics"])
+    m.update(row["details"].get("multiway", {}).get("prefix_metrics", {}))
+    return (-score(m, 0.15)["overall"], -row["potential"], row["id"])
+
+
+def mark_front(rows):
+    front = []
+    for row in rows:
+        row["pareto"] = False
+        if row["status"] != "complete":
+            continue
+        xyz = tuple(row["scores"][k] for k in ("space", "field", "interference"))
+
+        def dominates(a, b):
+            return a != b and all(i >= j for i, j in zip(a, b))
+
+        if not any(dominates(y, xyz) for y, _ in front):
+            front = [(y, r) for y, r in front if not dominates(xyz, y)]
+            front.append((xyz, row))
+    for _, r in front:
+        r["pareto"] = True
+
+
+class Search:
+    def __init__(self, database="candidates.sqlite", campaign="reference"):
+        self.database = str(database)
+        self.campaign = campaign
+        self.db = sqlite3.connect(database, timeout=60)
+        self.db.executescript("""
+        PRAGMA journal_mode=WAL;
+        PRAGMA synchronous=NORMAL;
+        CREATE TABLE IF NOT EXISTS campaigns(
+            name TEXT PRIMARY KEY, config TEXT NOT NULL, elapsed REAL DEFAULT 0, workers INT);
+        CREATE TABLE IF NOT EXISTS jobs(
+            name TEXT, stage TEXT, id TEXT, rule TEXT NOT NULL, status TEXT DEFAULT 'pending', result BLOB,
+            PRIMARY KEY(name,stage,id));
+        CREATE INDEX IF NOT EXISTS progress ON jobs(name,stage,status);
+        CREATE TABLE IF NOT EXISTS ratings(
+          name TEXT, stage TEXT, id TEXT, status TEXT, overall REAL, lower REAL, upper REAL,
+          space REAL, field REAL, interference REAL, priority REAL, potential REAL,
+          PRIMARY KEY(name,stage,id));
+        CREATE INDEX IF NOT EXISTS best ON ratings(name,stage,status,lower DESC,overall DESC,id);
+        CREATE TRIGGER IF NOT EXISTS invalidate_rating AFTER UPDATE OF result ON jobs
+          BEGIN DELETE FROM ratings WHERE name=new.name AND stage=new.stage AND id=new.id; END;
+        CREATE VIEW IF NOT EXISTS best_candidates AS
+          SELECT ratings.*,jobs.rule FROM ratings JOIN jobs USING(name,stage,id)
+          WHERE ratings.status='complete' ORDER BY name,stage,lower DESC,overall DESC,id;
+        """)
+
+    def _index(self):
+        """Recover missing summary rows after an interruption or importing shards."""
+        while True:
+            with self.db:
+                missing = self.db.execute(
+                    """SELECT j.stage,j.id,j.result FROM jobs j
+                    LEFT JOIN ratings r USING(name,stage,id)
+                    WHERE j.name=? AND j.result IS NOT NULL AND r.id IS NULL LIMIT 512""",
+                    (self.campaign,),
+                ).fetchall()
+                if not missing:
+                    break
+                for stage, ident, blob in missing:
+                    self._rate(stage, ident, blob)
+
+    def _rate(self, stage, ident, blob):
+        row = json.loads(zlib.decompress(blob))
+        s = row["scores"]
+        self.db.execute(
+            "INSERT OR REPLACE INTO ratings VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
+            (
+                self.campaign,
+                stage,
+                ident,
+                row["status"],
+                s["overall"],
+                row["lower"],
+                row["upper"],
+                s["space"],
+                s["field"],
+                s["interference"],
+                -_provisional(row)[0],
+                row["potential"],
+            ),
+        )
+
+    def close(self):
+        self.db.close()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        self.close()
+
+    def meta(self):
+        record = self.db.execute(
+            "SELECT config,elapsed,workers FROM campaigns WHERE name=?",
+            (self.campaign,),
+        ).fetchone()
+        if not record:
+            raise ValueError(f"Unknown campaign {self.campaign}")
+        raw, elapsed, workers = record
+        cfg = json.loads(raw)
+        expected = self.db.execute(
+            "SELECT count(*) FROM jobs WHERE name=?", (self.campaign,)
+        ).fetchone()[0]
+        return dict(
+            config=cfg,
+            config_hash=sha256(raw.encode()).hexdigest(),
+            workers=workers,
+            campaign=self.campaign,
+            elapsed=elapsed,
+            seed=cfg["seed"],
+            expected=expected,
+        )
+
+    def _enqueue(self, rules, stage):
+        self.db.executemany(
+            "INSERT OR IGNORE INTO jobs(name,stage,id,rule) VALUES(?,?,?,?)",
+            ((self.campaign, stage, r.id, encoded(r.as_dict())) for r in rules),
+        )
+
+    def run(
+        self,
+        preset="reference",
+        workers=4,
+        seed=0,
+        count=10000,
+        partition=(0, 1),
+        limit=None,
+        progress=False,
+        rules=None,
+    ):
+        part, n = partition
+        if n < 1 or not 0 <= part < n or count < 1:
+            raise ValueError("Use a positive count and a zero-based partition i/n")
+        config = dict(CONFIG, preset=preset, seed=seed, count=count)
+        if rules is not None:
+            rules = [Rule(r.lhs, r.rhs) for r in rules]
+            config["rule_digest"] = sha256(
+                encoded(sorted(r.id for r in rules)).encode()
+            ).hexdigest()
+        elif preset == "reference":
+            rules = enumerate_rules()
+        elif preset == "pilot":
+            rules = random.Random(seed).sample(enumerate_rules(), 100)
+        elif preset == "extended":
+            rules = (
+                r
+                for i, sig in enumerate(SIGNATURES)
+                for r in sample_rules(sig, count, seed + i)
+            )
+        else:
+            raise ValueError("Unknown preset")
+        with self.db:
+            self.db.execute(
+                "INSERT OR IGNORE INTO campaigns(name,config) VALUES(?,?)",
+                (self.campaign, encoded(config)),
+            )
+            if (
+                self.meta()["config_hash"]
+                != sha256(encoded(config).encode()).hexdigest()
+            ):
+                raise ValueError(
+                    "Campaign configuration changed. Choose a new campaign name."
+                )
+            self._enqueue(
+                (r for i, r in enumerate(rules) if i % n == part), "screening"
+            )
+        return self.resume(workers, limit, progress)
+
+    def resume(self, workers=4, limit=None, progress=False, retry_errors=False):
+        if workers < 1 or (limit is not None and limit < 0):
+            raise ValueError("Invalid worker count or task limit")
+        meta = self.meta()
+        self._check(meta)
+        with self.db:
+            if retry_errors:
+                self.db.execute(
+                    "UPDATE jobs SET status='pending',result=NULL WHERE name=? AND status='error'",
+                    (self.campaign,),
+                )
+            self.db.execute(
+                "UPDATE campaigns SET workers=? WHERE name=?", (workers, self.campaign)
+            )
+        query = "SELECT id,stage,rule FROM jobs WHERE name=? AND status='pending' ORDER BY stage,id"
+        jobs = self.db.execute(query, (self.campaign,)).fetchall()
+        folder = (
+            Path(self.database).with_suffix(".traces") / meta["config_hash"][:16]
+            if self.database != ":memory:"
+            else None
+        )
+        tasks = (
+            (Rule(**json.loads(raw)), stage, meta["seed"], folder)
+            for _, stage, raw in jobs[:limit]
+        )
+        started = last = time.monotonic()
+        counts = Counter()
+        for (rule, stage, _, _), (status, blob) in _tasks(tasks, workers):
+            counts[status] += 1
+            now = time.monotonic()
+            with self.db:
+                self.db.execute(
+                    "UPDATE jobs SET status=?,result=? WHERE name=? AND stage=? AND id=?",
+                    (status, blob, self.campaign, stage, rule.id),
+                )
+                self._rate(stage, rule.id, blob)
+                self.db.execute(
+                    "UPDATE campaigns SET elapsed=elapsed+? WHERE name=?",
+                    (now - last, self.campaign),
+                )
+            last = now
+            i = sum(counts.values())
+            if progress and (
+                i % 100 == 0 or i == 1 or stage != "screening" and i % 10 == 0
+            ):
+                print(
+                    f"{stage} {i}/{len(jobs)} | {now - started:.1f}s | {dict(counts)}",
+                    flush=True,
+                )
+        self._index()
+        return dict(counts)
+
+    @staticmethod
+    def _check(meta):
+        if any(encoded(meta["config"][k]) != encoded(v) for k, v in CONFIG.items()):
+            raise ValueError("Protocol mismatch. Use a new campaign.")
+
+    def rows(self, stage=None):
+        sql = "SELECT result FROM jobs WHERE name=? AND result IS NOT NULL"
+        params = [self.campaign]
+        if stage is not None:
+            sql += " AND stage=?"
+            params.append(stage)
+        rows = [
+            json.loads(zlib.decompress(blob))
+            for (blob,) in self.db.execute(sql + " ORDER BY stage,id", params)
+        ]
+        for s in STAGES:
+            mark_front([r for r in rows if r["stage"] == s])
+        return rows
+
+    def leaderboard(
+        self,
+        limit=25,
+        stage="screening",
+        family="overall",
+        provisional=False,
+        pareto=False,
+    ):
+        if family not in ("overall", "space", "field", "interference") or limit < 0:
+            raise ValueError("Invalid family or limit")
+        self._index()
+        args = (self.campaign, stage)
+        front = [
+            dict(id=i, status="complete", scores=dict(space=s, field=f, interference=q))
+            for i, s, f, q in self.db.execute(
+                """SELECT id,space,field,interference FROM ratings
+                 WHERE name=? AND stage=? AND status='complete'""",
+                args,
+            )
+        ]
+        mark_front(front)
+        frontier = {r["id"] for r in front if r["pareto"]}
+        if provisional:
+            where = "r.status IN ('limited','partial','degenerate')"
+            order = "r.priority DESC,r.potential DESC,r.id"
+        else:
+            where = "r.status='complete'"
+            order = (
+                "r.lower DESC,r.overall DESC,r.id"
+                if family == "overall"
+                else f"r.{family} DESC,r.id"
+            )
+        query = f"""SELECT r.id,j.result FROM ratings r JOIN jobs j USING(name,stage,id)
+                  WHERE r.name=? AND r.stage=? AND {where} ORDER BY {order}"""
+        results = []
+        for ident, blob in self.db.execute(query, args):
+            if len(results) >= limit:
+                break
+            if not pareto or ident in frontier:
+                row = json.loads(zlib.decompress(blob))
+                row["pareto"] = ident in frontier
+                results.append(row)
+        return results
+
+    def refine(self, top=None, workers=4, stage="refinement", progress=False):
+        base = {"refinement": "screening", "validation": "refinement"}[stage]
+        count = self.db.execute(
+            "SELECT count(*) FROM jobs WHERE name=? AND stage=?", (self.campaign, base)
+        ).fetchone()[0]
+        if (
+            not count
+            or self.db.execute(
+                "SELECT 1 FROM jobs WHERE name=? AND stage=? AND status IN ('pending','error')",
+                (self.campaign, base),
+            ).fetchone()
+        ):
+            raise ValueError(f"Complete {base} first")
+        k = (
+            top
+            if top is not None
+            else (math.ceil(count * 0.05) if stage == "refinement" else 25)
+        )
+        if k < 1:
+            raise ValueError("Need at least one candidate")
+        ranked = self.leaderboard(k, base)
+        uncertain = self.leaderboard(k, base, provisional=True)
+        selected = (
+            ranked[:k]
+            + uncertain[
+                : max(
+                    k - len(ranked), math.ceil(k * 0.1) if stage == "refinement" else 0
+                )
+            ]
+        )
+        if not selected:
+            raise ValueError("No candidates to promote")
+        with self.db:
+            self._enqueue((Rule(r["lhs"], r["rhs"]) for r in selected), stage)
+        return self.resume(workers, progress=progress)
+
+    def evolve(self, count=100, seed=0, workers=4, progress=False):
+        parents = [Rule(r["lhs"], r["rhs"]) for r in self.leaderboard()]
+        with self.db:
+            self._enqueue(mutations(parents, count, seed), "screening")
+        return self.resume(workers, progress=progress)
+
+    def merge(self, other):
+        # Do not silently combine scores calculated under different protocols.
+        uri = Path(other).resolve().as_uri() + "?mode=ro"
+        src = sqlite3.connect(uri, uri=True)
+        try:
+            meta = src.execute(
+                "SELECT * FROM campaigns WHERE name=?", (self.campaign,)
+            ).fetchone()
+            if not meta:
+                raise ValueError("No matching campaign")
+            with self.db:
+                self.db.execute("INSERT OR IGNORE INTO campaigns VALUES(?,?,?,?)", meta)
+                if self.meta()["config_hash"] != sha256(meta[1].encode()).hexdigest():
+                    raise ValueError("Campaign configuration mismatch")
+                self.db.executemany(
+                    """INSERT INTO jobs VALUES(?,?,?,?,?,?) ON CONFLICT(name,stage,id)
+                    DO UPDATE SET result=excluded.result,status=excluded.status
+                    WHERE jobs.status IN ('pending','error') AND excluded.result IS NOT NULL""",
+                    src.execute("SELECT * FROM jobs WHERE name=?", (self.campaign,)),
+                )
+        finally:
+            src.close()
+        self._index()

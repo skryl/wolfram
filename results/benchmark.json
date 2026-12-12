@@ -1,0 +1,14 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "rule": "wm3467",
+  "reference_comparison_events": 256,
+  "python_seconds": 0.24969227499991575,
+  "native_seconds": 0.00016540899991923652,
+  "speedup": 1509.5446748473894,
+  "workers": 4,
+  "serial_events_per_second": 1377184.6057977416,
+  "parallel_events_per_second": 3603446.5517967935,
+  "parallel_speedup": 2.6165312454313105,
+  "peak_rss_kib_linux": 68644
+}

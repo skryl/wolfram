@@ -1,0 +1,52 @@
+# Run summary · 12 December 2026
+
+**No reference finalist reproduced the target spacetime dimensions.** Under protocol 1.0 the highest-ranked fully evaluated validation candidate was `eeb4c7346a` with 29.63/100. The ranking indicates relative performance under a finite test battery. The score has no probability interpretation.
+
+## Reference campaign
+
+The reference run covered the full left-connected two-binary-input, three-binary-output catalogue. All 4,702 rules received attempts at all three families. The second stage promoted 236 ranked rules and 24 provisional candidates. The third stage retested the top 25 complete second-stage candidates.
+
+| Stage | Attempted | Complete | Terminated | Degenerate | Partial | Capped | Single-history rewrite events |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Screening | 4,702 | 285 | 1,783 | 2,434 | 176 | 24 | 8,845,213 |
+| Refinement | 260 | 204 | 0 | 11 | 4 | 41 | 48,973,112 |
+| Validation | 25 | 9 | 0 | 0 | 0 | 16 | 104,071,180 |
+
+Fifteen validation runs reached the multiway channel limit and one reached the match limit. Its completed histories and shorter multiway prefix remain available. Selection therefore favors rules with tractable branching. The other 16 finalists could change the order at higher budgets.
+
+| Complete validation rank | Rule | Overall | Conditional 95% bootstrap interval | Spacetime | Field | Interference |
+|---|---|---:|---:|---:|---:|---:|
+| 1 | `eeb4c7346a` | 29.63 | 28.40–30.74 | 37.38 | 18.09 | 30.50 |
+| 2 | `d1576703a0` | 26.62 | 25.43–27.57 | 38.50 | 16.02 | 21.15 |
+| 3 | `c57577b26f` | 25.30 | 24.10–26.42 | 38.32 | 11.48 | 24.30 |
+
+The leading rule replaces `[[1,2],[2,3]]` with `[[2,3],[4,1],[4,2]]`. Variable 4 denotes a fresh vertex. Its median measured dimensions were 1.00 in space and 1.00 in spacetime, against targets 3 and 4. Starting from unit total weight, the imposed coherent transfer model yielded 24,573.86 at depth 14. This is a severe failure of probability conservation. Across the nine complete validation cases, none kept the final root weight within 10% of unity. Four showed some complementary redistribution. Interference and norm conservation are separate requirements.
+
+The best screening and refinement rules differed from the best validation rule. The screening leader had no observed coherent overlap. The refinement leader exhausted the deeper multiway budget. Inspect ranks within a stage, then compare the same rule across stages. Scores can vary with scale, finite sampling, update order and the selected quantum prescription.
+
+## Controls
+
+Known periodic lattices with dimensions 1 through 4 returned 1.000, 1.998, 2.960 and 3.782. The mean four-dimensional Minkowski estimate was 4.023. The regular tree was flagged for exponential growth. The flat free-field controls beat chain controls in aggregate, although the cutoff test alone favored the chain. The ideal balanced two-port experiment scored one on all four analytic transfer checks. See `results/controls.json` and the [protocol](protocol.md) for coverage and calibration details.
+
+## Exploratory extension
+
+The seeded sampler selected 10,000 distinct rules per signature. The sample distribution is deliberately biased and search results only characterize this sample.
+
+| Inputs → outputs | Complete | Terminated | Degenerate | Partial | Capped |
+|---|---:|---:|---:|---:|---:|
+| 2 binary → 4 binary | 663 | 2,206 | 4,648 | 778 | 1,705 |
+| 3 binary → 4 binary | 50 | 4,147 | 3,245 | 10 | 2,548 |
+| 2 ternary → 3 ternary | 339 | 4,963 | 4,390 | 188 | 120 |
+| 2 ternary → 4 ternary | 514 | 4,042 | 4,220 | 205 | 1,019 |
+
+Of 1,566 completed extended screens, 44 had median spatial dimensions within 0.5 of 3. None had median spacetime dimensions within 0.5 of 4. The highest-ranked extended screen, `347c168b42`, scored 37.37. We separately refined 25 leading complete and three provisional rules. Seventeen completed refinement, six reached a resource cap and five lacked sufficient measurements. The best complete refined candidate, `d07ec7cb40`, scored 23.61 with median dimensions 4.26 and 1.18. Only the exhaustive reference catalogue received the third validation stage.
+
+The extended report includes 307 screening rows chosen from the top 250, 50 provisional candidates, the Pareto frontier and the retested set, with duplicates removed. It also includes all 28 refinement rows. The full 40,028 evaluations are in `results/extended.csv` and `results/extended.sqlite`. Each campaign's JSON audit lists the leading rules, dimension counts and coverage.
+
+## Engineering checks
+
+Forty-seven automated tests passed. They include the per-rule differential tests, known registry counts, confluence counterexamples, analytic controls, missing-data behavior, deterministic resumption, partition merging, database audits and report serialization. Both HTML snapshots were rendered with Chromium and checked at 390-pixel width. The independent audit reconstructed all stored aggregate scores and verified both campaign databases.
+
+The Linux machine provided four CPU cores of quota and 16 GiB of memory. For 32 independent randomized 16,384-event wm3467 histories, the native simulation kernel achieved 1.38 million events/s with one thread and 3.60 million with four, a 2.62× increase. The 256-event indexed engine took 0.165 ms versus 250 ms for the intentionally simple Python scan oracle, with matching edges and parent histories. This microbenchmark reflects different matching algorithms as well as language overhead. It excludes the cost of analysis, database writes and multiway expansion. See `results/benchmark.json`.
+
+The reference campaign accumulated 398 s of measured task wall time, and the extended campaign 442 s. Parts of these campaigns ran concurrently. These times exclude catalogue construction, export and some initialization. Maximum observed reference child-process resident memory was about 434 MiB. The timings describe this machine and can vary across systems.

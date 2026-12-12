@@ -1,0 +1,13 @@
+.venv/
+build/
+dist/
+__pycache__/
+.pytest_cache/
+*.so
+*.sqlite*
+results/*
+!results/*.json
+*.egg-info/
+
+.ruff_cache/
+*.zip

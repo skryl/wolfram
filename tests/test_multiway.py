@@ -1,0 +1,100 @@
+"""Reference examples, analytic controls, and complete versus sampled evolution."""
+
+import json
+from itertools import permutations
+
+import numpy as np
+import pytest
+
+from wolfram_explorer import Rule
+from wolfram_explorer.multiway import canonical_state, controls, evaluate, expand
+
+WM3467 = Rule([[1, 2], [1, 3]], [[1, 4], [2, 4], [3, 4]])
+
+
+def test_canonical_colored_incidence():
+    for edges in [((1, 1), (1, 2), (2, 3), (1, 2)), ((1, 1), (2,), (1, 3, 2))]:
+        expected = canonical_state(edges)
+        for p in permutations([42, -3, 100]):
+            assert (
+                canonical_state([[p[v - 1] for v in e] for e in reversed(edges)])
+                == expected
+            )
+    assert canonical_state([[1, 2], [1, 3]]) != canonical_state([[1, 2], [3, 1]])
+    assert canonical_state([[1, 1, 2]]) != canonical_state([[1, 2, 1]])
+    assert canonical_state([[1, 1]]) != canonical_state([[1, 1], [1, 1]])
+
+
+def test_event_identity_and_history_multiplicity():
+    # Three input occurrence pairs, each with two equivalent variable assignments.
+    g = expand(WM3467, [(0, 0)] * 3, depth=1)
+    assert len(g.layers[1]) == 1
+    assert {e.inputs for e in g.events[0]} == {(0, 1), (0, 2), (1, 2)}
+    assert len(g.events[0]) == 3
+    # Reversing a directed output yields distinct events even when successors
+    # have isomorphic underlying unlabeled graphs.
+    asymmetric = Rule([[1, 2], [1, 3]], [[2, 3]])
+    graph = expand(asymmetric, [(1, 2), (1, 3)], depth=1)
+    assert len(graph.events[0]) == 2 and len(graph.layers[1]) == 1
+    symmetric = Rule([[1, 2], [1, 3]], [[2, 4], [3, 5]])
+    graph = expand(symmetric, [(1, 2), (1, 3)], depth=1)
+    assert len(graph.events[0]) == 1
+
+
+def test_piskunov_examples():
+    # https://bulletins.wolframphysics.org/2020/11/confluence-and-causal-invariance/
+    step = Rule([[1], [1, 2]], [[1, 2], [2]])
+    init = [[1], [1, 2], [2, 3], [1, 3]]
+    graph = expand(step, init)
+    assert len(graph.branchial(1)[1]) == 1
+    histories = []
+    for channel in (0, 1):
+        node, parents = graph.causal_history([channel])
+        if graph.events[node]:
+            node, parents = graph.causal_history([channel, 0])
+        histories.append((graph.states[node], parents))
+    assert histories[0][0] == histories[1][0]
+    assert sorted((h[1] for h in histories), key=len) == [[[]], [[], [0]]]
+    assert evaluate(step, init, 5, 256, 0)[1]["confluence"] == "unique_normal_form"
+
+    conflict = Rule([[1, 2], [2, 1]], [[1]])
+    init = [[1, 2], [2, 1], [1]]
+    graph = expand(conflict, init)
+    assert graph.causal_history([0])[1] == graph.causal_history([1])[1] == [[]]
+    assert (
+        evaluate(conflict, init, 5, 256, 0)[1]["confluence"] == "distinct_normal_forms"
+    )
+
+
+def test_complete_and_partial():
+    m, d = evaluate(WM3467, WM3467.initial(), 5, 256, 12)
+    assert d["layer_sizes"] == [1, 1, 1, 2, 3, 6]
+    assert d["histories"] == 42 and d["channels"] == 19
+    assert d["reconverging_pairs"] == 1
+    assert d["classical_norm"] == pytest.approx(1.0)
+    assert np.mean(d["fringe"]) == pytest.approx(d["baseline"])
+    assert np.ptp(d["fringe"]) > 0.5
+    assert m["norm"] < 0.01 and m["interference"] > 0.4
+    assert d["root_norm"] > 7  # no implicit renormalization
+    json.dumps(d, allow_nan=False)
+
+    m, d = evaluate(WM3467, WM3467.initial(), 5, 4, 12)
+    assert not any(x is not None for x in m.values())
+    assert d["truncated"] and d["states"] == 3 and d["limit"] == "states"
+    assert d["sample"]["walks"] == 4 and d["depth"] == 2
+    assert evaluate(WM3467, WM3467.initial(), 5, 4, 12) == (m, d)
+    assert expand(WM3467, WM3467.initial(), max_channels=0).reason == "channels"
+
+
+def test_delete_and_no_branch():
+    m, d = evaluate(Rule([[1]], []), [[0]], 4, 50, 42)
+    assert d["terminal_states"] == 1 and d["depth"] == 1
+    assert m["interference"] == 0 and m["norm"] == 1
+    assert canonical_state([]) == ()
+
+
+def test_analytic_controls():
+    r = controls()
+    assert r["balanced"] == pytest.approx([1.0, 1.0, 1.0, 1.0])
+    assert r["disjoint"] == [1.0, 0.0, 0.0, 1.0]
+    assert r["nonunitary"] == pytest.approx([np.exp(-1), 1.0, 0.0, 0.0])

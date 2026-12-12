@@ -1,0 +1,313 @@
+{
+  "meta": {
+    "config": {
+      "budgets": {
+        "refinement": {
+          "depth": 9,
+          "events": 16384,
+          "histories": 12,
+          "interval": 256,
+          "origins": 64,
+          "states": 4096
+        },
+        "screening": {
+          "depth": 5,
+          "events": 1024,
+          "histories": 3,
+          "interval": 64,
+          "origins": 16,
+          "states": 256
+        },
+        "validation": {
+          "depth": 14,
+          "events": 131072,
+          "histories": 32,
+          "interval": 512,
+          "origins": 256,
+          "states": 32768
+        }
+      },
+      "count": 10000,
+      "preset": "pilot",
+      "seed": 0,
+      "version": "1.0",
+      "weights": {
+        "field": {
+          "correlation": 12,
+          "cutoff": 3,
+          "entropy": 4,
+          "spectrum": 6
+        },
+        "interference": {
+          "complementary": 5,
+          "inner_product": 4,
+          "interference": 7,
+          "norm": 7,
+          "phase_stability": 2
+        },
+        "space": {
+          "causal": 10,
+          "curvature": 4,
+          "homogeneity": 6,
+          "invariance": 8,
+          "locality": 5,
+          "spatial": 12,
+          "stability": 5
+        }
+      }
+    },
+    "config_hash": "40da783b03df8ebe0a85d559595a1e06e97529f1e39035d34b31df68a9dd2c54",
+    "workers": 4,
+    "campaign": "pilot",
+    "elapsed": 1.0077005709999867,
+    "seed": 0,
+    "expected": 100
+  },
+  "stages": {
+    "screening": {
+      "statuses": {
+        "complete": 10,
+        "degenerate": 60,
+        "terminated": 30
+      },
+      "signatures": {
+        "2x2 -> 3x2": {
+          "complete": 10,
+          "degenerate": 60,
+          "terminated": 30
+        }
+      },
+      "totals": {
+        "events": 209059,
+        "multiway_states": 1517,
+        "histories": 300,
+        "spatial_within_half": 0,
+        "causal_within_half": 0,
+        "both_within_half": 0,
+        "complementary_transfer": 3,
+        "norm_within_ten_percent": 5
+      },
+      "complete_medians": {
+        "causal": 0.01827703307619111,
+        "complementary": 0.0,
+        "correlation": 3.6412836784935383e-22,
+        "curvature": 1.0,
+        "cutoff": 0.5456371894170688,
+        "entropy": 0.1368259824674403,
+        "homogeneity": 0.413301574000524,
+        "inner_product": 0.6267823072178791,
+        "interference": 0.15331610680447885,
+        "invariance": 0.42500000000000004,
+        "locality": 0.6765944613130324,
+        "norm": 0.5445752407298083,
+        "phase_stability": 0.0,
+        "spatial": 0.0011153570933797033,
+        "spectrum": 4.602158468729369e-15,
+        "stability": 0.9987196219806322,
+        "spatial_dimension": 1.0095961073166175,
+        "spacetime_dimension": 1.0,
+        "overall": 25.30562147927251
+      },
+      "leaders": [
+        {
+          "id": "027043b40820f80f92f590314ef5fe2e34e207e9823f6765927f380aa9d68b77",
+          "lhs": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "rhs": [
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "scores": {
+            "field": 8.73686199248398,
+            "interference": 43.99999999999998,
+            "overall": 30.1205035394231,
+            "space": 46.272224647556186
+          },
+          "lower": 30.053485487845617,
+          "upper": 30.16714371185076,
+          "median_space": 2.2016898305962793,
+          "median_spacetime": 1.0,
+          "root_norm": 0.9999999999999996,
+          "complementary": 0.0
+        },
+        {
+          "id": "c3a23b6a0f593bb3b4f5b51cf707b84636fac37e10724250eec496f38cd9e4d3",
+          "lhs": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "rhs": [
+            [
+              1,
+              4
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "scores": {
+            "field": 8.73686199248398,
+            "interference": 28.0,
+            "overall": 26.896435411890312,
+            "space": 46.25223248367361
+          },
+          "lower": 26.896120827477933,
+          "upper": 26.896746855993932,
+          "median_space": 1.0,
+          "median_spacetime": 1.0,
+          "root_norm": 1.0,
+          "complementary": 0.0
+        },
+        {
+          "id": "3ef13e2c72842d5295a4e7c30b5f71a81b2adfcb98b7db67037c24042a2cf02b",
+          "lhs": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "rhs": [
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "scores": {
+            "field": 8.73686199248398,
+            "interference": 28.0,
+            "overall": 26.89593679675135,
+            "space": 46.25051762077763
+          },
+          "lower": 26.89455867129789,
+          "upper": 26.896627303538583,
+          "median_space": 1.0,
+          "median_spacetime": 1.0,
+          "root_norm": 1.0,
+          "complementary": 0.0
+        },
+        {
+          "id": "c3e39e77765d443fd64d332ef37c2a074ce035070a4aef25a27aad70dc318258",
+          "lhs": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "rhs": [
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "scores": {
+            "field": 8.73686199248398,
+            "interference": 43.99999999999998,
+            "overall": 27.161500186276097,
+            "space": 37.62733244058267
+          },
+          "lower": 25.918109011974995,
+          "upper": 28.429291989788407,
+          "median_space": 1.0393785569543135,
+          "median_spacetime": 1.0,
+          "root_norm": 0.9999999999999993,
+          "complementary": 0.0
+        },
+        {
+          "id": "1f64f027186faba543a079b16a64ad1e971ae64e71652f669b0c81b161204d7c",
+          "lhs": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "rhs": [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "scores": {
+            "field": 18.079582002541205,
+            "interference": 24.97996033772331,
+            "overall": 26.946949111907887,
+            "space": 34.16875379582894
+          },
+          "lower": 25.859597442199373,
+          "upper": 28.50017816132237,
+          "median_space": 1.377732120730777,
+          "median_spacetime": 1.4242582038194425,
+          "root_norm": 13.884408054238913,
+          "complementary": 0.14409122231275298
+        }
+      ]
+    }
+  },
+  "invalid": [],
+  "sqlite": "ok",
+  "passed": true
+}

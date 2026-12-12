@@ -1,0 +1,238 @@
+"""Command line interface to search, checkpointing, diagnostics and export."""
+
+import argparse
+import csv
+import json
+import sys
+from pathlib import Path
+
+from .rules import Rule
+
+
+def _options():
+    parser = argparse.ArgumentParser(prog="wolfram-explorer", description=__doc__)
+    cmd = parser.add_subparsers(dest="action", required=True)
+    use_db = argparse.ArgumentParser(add_help=False)
+    use_db.add_argument("--database", default="candidates.sqlite")
+    use_db.add_argument(
+        "--campaign",
+        help="Default is the search preset, or reference for other commands.",
+    )
+    compute = argparse.ArgumentParser(add_help=False)
+    compute.add_argument("--workers", type=int, default=4)
+    cmd.add_parser("validate", help="Run calibration and rule-count checks")
+    cmd.add_parser("benchmark", parents=[compute])
+    one = cmd.add_parser("evaluate", help="Evaluate a single JSON rule")
+    one.add_argument("--rule", required=True)
+    one.add_argument(
+        "--stage",
+        choices=["screening", "refinement", "validation"],
+        default="screening",
+    )
+    one.add_argument("--seed", type=int, default=0)
+    search = cmd.add_parser("search", parents=[use_db, compute])
+    search.add_argument(
+        "--preset", choices=["reference", "extended", "pilot"], default="reference"
+    )
+    search.add_argument("--seed", type=int, default=0)
+    search.add_argument(
+        "--partition",
+        default="0/1",
+        metavar="I/N",
+        help="Zero-based shard, use a separate database per shard",
+    )
+    search.add_argument(
+        "--count", type=int, default=10000, help="Proposals per larger signature"
+    )
+    search.add_argument("--limit", type=int)
+    resume = cmd.add_parser("resume", parents=[use_db, compute])
+    resume.add_argument("--limit", type=int)
+    resume.add_argument("--retry-errors", action="store_true")
+    merge = cmd.add_parser("merge", parents=[use_db])
+    merge.add_argument("shards", nargs="+")
+    evo = cmd.add_parser("evolve", parents=[use_db, compute])
+    evo.add_argument("--count", type=int, default=100)
+    evo.add_argument("--seed", type=int, default=0)
+    refine = cmd.add_parser("refine", parents=[use_db, compute])
+    refine.add_argument(
+        "--stage", choices=["refinement", "validation"], default="refinement"
+    )
+    refine.add_argument("--top", type=int)
+    board = cmd.add_parser("leaderboard", parents=[use_db])
+    board.add_argument(
+        "--stage",
+        choices=["screening", "refinement", "validation"],
+        default="screening",
+    )
+    board.add_argument(
+        "--family",
+        choices=["overall", "space", "field", "interference"],
+        default="overall",
+    )
+    board.add_argument("--top", type=int, default=25)
+    board.add_argument("--pareto", action="store_true")
+    board.add_argument("--provisional", action="store_true")
+    report = cmd.add_parser("report", parents=[use_db])
+    report.add_argument("--output", default="results.html")
+    export = cmd.add_parser("export", parents=[use_db])
+    export.add_argument("--output", default="scores.csv")
+    cmd.add_parser("status", parents=[use_db])
+    cmd.add_parser(
+        "audit", parents=[use_db], help="Check saved scores and measure coverage"
+    )
+    return parser
+
+
+def _print(data):
+    print(json.dumps(data, indent=2, allow_nan=False))
+
+
+def export(rows, path):
+    path = Path(path)
+    if path.suffix.lower() == ".json":
+        path.write_text(json.dumps(rows, allow_nan=False))
+        return
+    if path.suffix.lower() != ".csv":
+        raise ValueError("Use .csv or .json")
+    from .evaluation import KEYS
+
+    with path.open("w", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(
+            [
+                "stage",
+                "id",
+                "lhs",
+                "rhs",
+                "status",
+                "pareto",
+                "overall",
+                "lower",
+                "upper",
+                "space",
+                "field",
+                "interference",
+                "potential",
+                "events",
+                "seconds",
+                *("metric_" + k for k in KEYS),
+            ]
+        )
+        for row in rows:
+            s = row["scores"]
+            writer.writerow(
+                [
+                    row["stage"],
+                    row["id"],
+                    row["lhs"],
+                    row["rhs"],
+                    row["status"],
+                    row["pareto"],
+                    s["overall"],
+                    row["lower"],
+                    row["upper"],
+                    s["space"],
+                    s["field"],
+                    s["interference"],
+                    row["potential"],
+                    row["details"]["events"],
+                    row["details"]["seconds"],
+                    *(row["metrics"].get(k) for k in KEYS),
+                ]
+            )
+
+
+def main():
+    p = _options()
+    a = p.parse_args()
+    action = a.action
+    try:
+        if action == "validate":
+            from .checks import validate
+
+            result = validate()
+            _print(result)
+            return int(not result["passed"])
+        if action == "benchmark":
+            from .checks import benchmark
+
+            _print(benchmark(a.workers))
+            return
+        if action == "evaluate":
+            from .evaluation import Evaluator
+
+            _print(
+                Evaluator(a.stage, a.seed)
+                .evaluate(Rule(**json.loads(a.rule)))
+                .as_dict()
+            )
+            return
+        from .search import Search
+
+        with Search(a.database, a.campaign or getattr(a, "preset", "reference")) as s:
+            if action == "search":
+                part, total = map(int, a.partition.split("/"))
+                result = s.run(
+                    a.preset, a.workers, a.seed, a.count, (part, total), a.limit, True
+                )
+            elif action == "resume":
+                result = s.resume(a.workers, a.limit, True, a.retry_errors)
+            elif action == "refine":
+                result = s.refine(a.top, a.workers, a.stage, True)
+            elif action == "evolve":
+                result = s.evolve(a.count, a.seed, a.workers, True)
+            elif action == "merge":
+                for source in a.shards:
+                    s.merge(source)
+                result = s.meta()
+            elif action == "audit":
+                from .audit import audit
+
+                result = audit(s)
+                _print(result)
+                return int(not result["passed"])
+            elif action == "status":
+                result = dict(
+                    s.meta(),
+                    counts=s.db.execute(
+                        "SELECT stage,status,count(*) FROM jobs WHERE name=? GROUP BY stage,status",
+                        (s.campaign,),
+                    ).fetchall(),
+                )
+            elif action == "leaderboard":
+                s.meta()
+                rows = s.leaderboard(a.top, a.stage, a.family, a.provisional, a.pareto)
+                result = [
+                    dict(
+                        id=r["id"],
+                        lhs=r["lhs"],
+                        rhs=r["rhs"],
+                        scores=r["scores"],
+                        lower=r["lower"],
+                        upper=r["upper"],
+                        status=r["status"],
+                        potential=r["potential"],
+                        pareto=r["pareto"],
+                    )
+                    for r in rows
+                ]
+            else:
+                meta = s.meta()
+                rows = s.rows()
+                if action == "report":
+                    from .report import write_report
+
+                    write_report(rows, meta, a.output)
+                else:
+                    export(rows, a.output)
+                print(f"Saved {len(rows)} evaluations to {Path(a.output).absolute()}")
+                return
+            _print(result)
+            if isinstance(result, dict) and result.get("error"):
+                return 1
+    except (ValueError, TypeError, KeyError, OSError) as exc:
+        p.error(str(exc))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

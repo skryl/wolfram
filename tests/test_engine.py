@@ -1,0 +1,109 @@
+"""Oracle, scheduler, provenance and resource-bound checks for the native kernel."""
+
+import itertools
+import random
+from types import SimpleNamespace
+
+import pytest
+
+from wolfram_explorer.rules import Rule, enumerate_rules, sample_rules
+from wolfram_explorer.simulator import Simulator, reference_run
+
+
+def assert_same(rule, state, limit):
+    native = Simulator(rule).run(state, max_events=limit)
+    slow = reference_run(rule, state, max_events=limit)
+    for name in (
+        "edges",
+        "parents",
+        "all_edges",
+        "consumed",
+        "created",
+        "generations",
+        "status",
+        "event_count",
+    ):
+        assert getattr(native, name) == getattr(slow, name), (rule, state, name)
+
+
+def test_oracle_all_small_rules():
+    for i, rule in enumerate(enumerate_rules()):
+        state = list(rule.initial())
+        if i % 2:
+            state.extend([(0, 1), (1, 2), (1, 2), (2, 1)])
+        assert_same(rule, state, 9)
+
+
+@pytest.mark.parametrize("signature", [(2, 3, 3), (3, 4, 2), (1, 2, 3)])
+def test_oracle_other_signatures(signature):
+    rng = random.Random(5)
+    for rule in sample_rules(signature, 30):
+        state = list(rule.initial()) + [
+            rng.choices(range(3), k=signature[2]) for _ in range(4)
+        ]
+        assert_same(rule, state, 10)
+
+
+def test_duplicate_edges_and_fresh_ids():
+    rule = Rule([[1, 2], [1, 3]], [[1, 4], [2, 4], [3, 4]])
+    result = Simulator(rule).run(max_events=2)
+    assert result.consumed == [[0, 1], [2, 3]]
+    assert result.created == [[2, 3, 4], [5, 6, 7]]
+    assert result.all_edges == [[0, 0]] * 2 + [[0, 1]] * 3 + [[0, 2], [1, 2], [1, 2]]
+    assert result.parents == [[], [0]]
+    assert result.generations == [1, 2]
+    assert Simulator(rule).run([[0, 0]]).status == "terminated"
+
+
+def test_oldest_and_least_recent():
+    # Match the SetReplace EventOrderingFunction documentation example.
+    rule = SimpleNamespace(lhs=[[1, 2], [2, 3]], rhs=[])
+    sim = Simulator(rule)
+    state = [[1, 2], [4, 5], [5, 6], [2, 3]]
+    assert sim.run(state, max_events=1).consumed == [[0, 3]]
+    assert sim.run(state, max_events=1).generations == []
+    assert sim.run(state, order="least_recent", max_events=1).consumed == [[1, 2]]
+    assert sim.run(state).generations == [2]
+
+
+def test_general_join_repeated_mixed_arities():
+    rule = Rule([[1], [1, 2], [2, 3, 3]], [[2, 3], [3, 3, 3], [5]])
+    assert_same(rule, [[0], [0, 4], [4, 9, 8], [4, 9, 9], [0, 4], [9]], 19)
+
+
+def test_random_reproducible_provenance():
+    rule = Rule([[1, 2], [2, 3]], [[1, 4], [4, 3], [3, 1]])
+    sim = Simulator(rule)
+
+    def run(seed):
+        return sim.run(seed=seed, order="random", max_events=256)
+
+    history = run(17)
+    assert history.consumed == run(17).consumed
+    assert history.consumed != run(18).consumed
+    assert history.event_count == 256
+    assert len(set(itertools.chain.from_iterable(history.consumed))) == 512
+    creator = {edge: event for event, ids in enumerate(history.created) for edge in ids}
+    for i, (consumed, parents) in enumerate(zip(history.consumed, history.parents)):
+        assert sorted({creator[x] for x in consumed if x in creator}) == parents
+        assert all(p < i for p in parents)
+
+
+def test_limits_are_atomic():
+    sim = Simulator(Rule([[1, 2], [1, 3]], [[1, 4], [2, 4], [3, 4]]))
+    for kw, status in [
+        ({"max_generations": 0}, "generation_limit"),
+        ({"max_edges": 4}, "edge_limit"),
+        ({"max_matches": 0}, "match_limit"),
+        ({"max_vertices": 1}, "vertex_limit"),
+        ({"max_events": 0}, "limit"),
+    ]:
+        h = sim.run(**kw)
+        assert h.status == status and not h.consumed
+        assert h.edges == [[0, 0], [0, 0]]
+    with pytest.raises(ValueError):
+        sim.run(order="unknown")
+    with pytest.raises(ValueError):
+        sim.run(max_events=-1)
+    with pytest.raises(ValueError):
+        sim.run([[]])

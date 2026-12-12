@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.20)
+project(wolfram_explorer LANGUAGES CXX)
+find_package(Python COMPONENTS Interpreter Development.Module REQUIRED)
+find_package(pybind11 CONFIG REQUIRED)
+pybind11_add_module(_native NO_EXTRAS cpp/engine.cpp)
+target_compile_features(_native PRIVATE cxx_std_20)
+install(TARGETS _native LIBRARY DESTINATION wolfram_explorer RUNTIME DESTINATION wolfram_explorer)

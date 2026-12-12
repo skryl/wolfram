@@ -1,0 +1,801 @@
+{
+  "meta": {
+    "config": {
+      "budgets": {
+        "refinement": {
+          "depth": 9,
+          "events": 16384,
+          "histories": 12,
+          "interval": 256,
+          "origins": 64,
+          "states": 4096
+        },
+        "screening": {
+          "depth": 5,
+          "events": 1024,
+          "histories": 3,
+          "interval": 64,
+          "origins": 16,
+          "states": 256
+        },
+        "validation": {
+          "depth": 14,
+          "events": 131072,
+          "histories": 32,
+          "interval": 512,
+          "origins": 256,
+          "states": 32768
+        }
+      },
+      "count": 10000,
+      "preset": "reference",
+      "seed": 0,
+      "version": "1.0",
+      "weights": {
+        "field": {
+          "correlation": 12,
+          "cutoff": 3,
+          "entropy": 4,
+          "spectrum": 6
+        },
+        "interference": {
+          "complementary": 5,
+          "inner_product": 4,
+          "interference": 7,
+          "norm": 7,
+          "phase_stability": 2
+        },
+        "space": {
+          "causal": 10,
+          "curvature": 4,
+          "homogeneity": 6,
+          "invariance": 8,
+          "locality": 5,
+          "spatial": 12,
+          "stability": 5
+        }
+      }
+    },
+    "config_hash": "7483d5299ae7e43632882953027a6827196ef4cc40ffc34f5880fabdb2d32032",
+    "workers": 4,
+    "campaign": "reference",
+    "elapsed": 398.00691925800004,
+    "seed": 0,
+    "expected": 4987
+  },
+  "stages": {
+    "screening": {
+      "statuses": {
+        "complete": 285,
+        "degenerate": 2434,
+        "limited": 24,
+        "partial": 176,
+        "terminated": 1783
+      },
+      "signatures": {
+        "2x2 -> 3x2": {
+          "complete": 285,
+          "degenerate": 2434,
+          "limited": 24,
+          "partial": 176,
+          "terminated": 1783
+        }
+      },
+      "totals": {
+        "events": 8845213,
+        "multiway_states": 83180,
+        "histories": 14106,
+        "spatial_within_half": 8,
+        "causal_within_half": 0,
+        "both_within_half": 0,
+        "complementary_transfer": 66,
+        "norm_within_ten_percent": 90
+      },
+      "complete_medians": {
+        "causal": 0.011974436636583699,
+        "complementary": 0.0,
+        "correlation": 3.6412836784935383e-22,
+        "curvature": 1.0,
+        "cutoff": 0.5456371894170688,
+        "entropy": 0.1368259824674403,
+        "homogeneity": 0.9947497857196721,
+        "inner_product": 0.35765304105619355,
+        "interference": 0.15092974399414,
+        "invariance": 0.5,
+        "locality": 0.16093846166060202,
+        "norm": 0.03550420155514689,
+        "phase_stability": 0.0,
+        "spatial": 0.0011379216084340404,
+        "spectrum": 4.602158468729369e-15,
+        "stability": 0.999816277366932,
+        "spatial_dimension": 1.0,
+        "spacetime_dimension": 1.0,
+        "overall": 26.143447567668403
+      },
+      "leaders": [
+        {
+          "id": "027043b40820f80f92f590314ef5fe2e34e207e9823f6765927f380aa9d68b77",
+          "lhs": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "rhs": [
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "scores": {
+            "field": 8.73686199248398,
+            "interference": 43.99999999999998,
+            "overall": 30.1205035394231,
+            "space": 46.272224647556186
+          },
+          "lower": 30.053485487845617,
+          "upper": 30.16714371185076,
+          "median_space": 2.2016898305962793,
+          "median_spacetime": 1.0,
+          "root_norm": 0.9999999999999996,
+          "complementary": 0.0
+        },
+        {
+          "id": "a18e94796d31ef57807320aa53507a6b42e21d42b75ecf4bb181010e32054b54",
+          "lhs": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "rhs": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          "scores": {
+            "field": 8.73686199248398,
+            "interference": 28.0,
+            "overall": 29.279696957287694,
+            "space": 54.81209496466151
+          },
+          "lower": 29.20243007610846,
+          "upper": 29.380583061692473,
+          "median_space": 1.0,
+          "median_spacetime": 1.0,
+          "root_norm": 1.0,
+          "complementary": 0.0
+        },
+        {
+          "id": "933e93ec70573900fe52bf6561b10681c2a93f491102f2e0209a90c62b240de9",
+          "lhs": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "rhs": [
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "scores": {
+            "field": 8.73686199248398,
+            "interference": 41.5843931397648,
+            "overall": 29.277420520634745,
+            "space": 44.969980527798214
+          },
+          "lower": 28.514443973716475,
+          "upper": 29.973844920854454,
+          "median_space": 1.0065260922742847,
+          "median_spacetime": 1.0,
+          "root_norm": 1.176776695296636,
+          "complementary": 0.0
+        },
+        {
+          "id": "88c7c09e5da944282be52400d979dbd8be555575b46e2dcdd11468f993df83d6",
+          "lhs": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "rhs": [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "scores": {
+            "field": 8.73686199248398,
+            "interference": 28.0,
+            "overall": 28.61603754168794,
+            "space": 52.35549141637975
+          },
+          "lower": 28.323237961625672,
+          "upper": 29.01547022083323,
+          "median_space": 1.0,
+          "median_spacetime": 1.0,
+          "root_norm": 1.0,
+          "complementary": 0.0
+        },
+        {
+          "id": "e467ca502135e1dec2d788ad5b4cdc0586fe7b34927bcdfaf39b49243a97fe2b",
+          "lhs": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "rhs": [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              2
+            ]
+          ],
+          "scores": {
+            "field": 16.396396385122266,
+            "interference": 30.286719006908108,
+            "overall": 30.079609615262157,
+            "space": 40.60168639695778
+          },
+          "lower": 28.24771809200514,
+          "upper": 32.300401387201376,
+          "median_space": 1.199422103211835,
+          "median_spacetime": 1.4361861554672193,
+          "root_norm": 1.3364370726159656,
+          "complementary": 0.0
+        }
+      ]
+    },
+    "refinement": {
+      "statuses": {
+        "complete": 204,
+        "degenerate": 11,
+        "limited": 41,
+        "partial": 4
+      },
+      "signatures": {
+        "2x2 -> 3x2": {
+          "complete": 204,
+          "degenerate": 11,
+          "limited": 41,
+          "partial": 4
+        }
+      },
+      "totals": {
+        "events": 48973112,
+        "multiway_states": 135972,
+        "histories": 3120,
+        "spatial_within_half": 1,
+        "causal_within_half": 0,
+        "both_within_half": 0,
+        "complementary_transfer": 45,
+        "norm_within_ten_percent": 86
+      },
+      "complete_medians": {
+        "causal": 0.011407233103486496,
+        "complementary": 0.0,
+        "correlation": 2.6450017890383295e-31,
+        "curvature": 1.0,
+        "cutoff": 0.041158880616591176,
+        "entropy": 1.1538425542403102e-09,
+        "homogeneity": 0.874924488604502,
+        "inner_product": 0.017884056182290886,
+        "interference": 0.20693002776077918,
+        "invariance": 0.7777777777777778,
+        "locality": 0.0,
+        "norm": 0.00012377970016088857,
+        "phase_stability": 0.0,
+        "spatial": 0.0011401436142616512,
+        "spectrum": 9.544619568860861e-153,
+        "stability": 0.9999443803814956,
+        "spatial_dimension": 1.0,
+        "spacetime_dimension": 1.0,
+        "overall": 12.828507548877212
+      },
+      "leaders": [
+        {
+          "id": "6302f63313883145714be4256c9be499ef273ee3b62da1d7a5526af13ed61553",
+          "lhs": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "rhs": [
+            [
+              1,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "scores": {
+            "field": 28.20443446157559,
+            "interference": 27.330295404187208,
+            "overall": 33.70854163636619,
+            "space": 40.925977993805574
+          },
+          "lower": 32.96044380514036,
+          "upper": 34.53422386610759,
+          "median_space": 1.0,
+          "median_spacetime": 1.0,
+          "root_norm": 4076.429392482167,
+          "complementary": 5.2953478110858656e-17
+        },
+        {
+          "id": "abf4040e42b82720fa03a6f8317dd0bfe28275bf4880d1ce8bed104d1fc5feab",
+          "lhs": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "rhs": [
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "scores": {
+            "field": 28.20443446157559,
+            "interference": 27.3302954041872,
+            "overall": 33.42922634147163,
+            "space": 40.2505473573734
+          },
+          "lower": 32.57685848731369,
+          "upper": 34.34523262846539,
+          "median_space": 1.0,
+          "median_spacetime": 1.0,
+          "root_norm": 4076.429392482165,
+          "complementary": 0.0
+        },
+        {
+          "id": "eeb4c7346a617a7b7b46cda2c2089d1247817548650c44357e8e47041aa73f4b",
+          "lhs": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "rhs": [
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              2
+            ]
+          ],
+          "scores": {
+            "field": 24.85263991602179,
+            "interference": 28.792282511532168,
+            "overall": 31.831648225045843,
+            "space": 37.87860202369155
+          },
+          "lower": 30.03573715629527,
+          "upper": 33.1580781602361,
+          "median_space": 1.0,
+          "median_spacetime": 1.0,
+          "root_norm": 112.49784304327198,
+          "complementary": 0.08540778679132845
+        },
+        {
+          "id": "5a46535803f13ed16a60cedb1546efb6316241878d5a0f392a8d645cd2e31b26",
+          "lhs": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "rhs": [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              2
+            ]
+          ],
+          "scores": {
+            "field": 21.829207012895083,
+            "interference": 25.954093754215464,
+            "overall": 30.28528807295811,
+            "space": 38.533770259738475
+          },
+          "lower": 28.626109358203124,
+          "upper": 31.475329786721193,
+          "median_space": 1.0,
+          "median_spacetime": 1.2175931351356966,
+          "root_norm": 353.8707203611567,
+          "complementary": 0.04565183993456754
+        },
+        {
+          "id": "5c734759a3515265f63048f165e8e8720eb60b276495e39c40785af4e0b8bb30",
+          "lhs": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "rhs": [
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "scores": {
+            "field": 19.421339397373988,
+            "interference": 24.945240750717982,
+            "overall": 29.994383585550263,
+            "space": 40.87393439928041
+          },
+          "lower": 27.336381427924678,
+          "upper": 31.881986453673942,
+          "median_space": 1.0,
+          "median_spacetime": 1.2499902392642324,
+          "root_norm": 307.5188455437046,
+          "complementary": 0.06108305552655769
+        }
+      ]
+    },
+    "validation": {
+      "statuses": {
+        "complete": 9,
+        "limited": 16
+      },
+      "signatures": {
+        "2x2 -> 3x2": {
+          "complete": 9,
+          "limited": 16
+        }
+      },
+      "totals": {
+        "events": 104071180,
+        "multiway_states": 180241,
+        "histories": 800,
+        "spatial_within_half": 0,
+        "causal_within_half": 0,
+        "both_within_half": 0,
+        "complementary_transfer": 4,
+        "norm_within_ten_percent": 0
+      },
+      "complete_medians": {
+        "causal": 0.06812566159224474,
+        "complementary": 1.6920226578737445e-16,
+        "correlation": 5.8579105803811175e-24,
+        "curvature": 1.0,
+        "cutoff": 0.4162223545227748,
+        "entropy": 0.37459925200324057,
+        "homogeneity": 0.8572986909956366,
+        "inner_product": 0.27850673431168693,
+        "interference": 0.470651764509737,
+        "invariance": 0.2129310344827586,
+        "locality": 0.5636737368786735,
+        "norm": 0.0,
+        "phase_stability": 0.0,
+        "spatial": 0.0011187003654230113,
+        "spectrum": 0.0008928686602293238,
+        "stability": 1.0,
+        "spatial_dimension": 1.0,
+        "spacetime_dimension": 1.2374038822449993,
+        "overall": 24.388693578362403
+      },
+      "leaders": [
+        {
+          "id": "eeb4c7346a617a7b7b46cda2c2089d1247817548650c44357e8e47041aa73f4b",
+          "lhs": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "rhs": [
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              2
+            ]
+          ],
+          "scores": {
+            "field": 18.094488647362372,
+            "interference": 30.503505307747375,
+            "overall": 29.633268915024246,
+            "space": 37.37757250093296
+          },
+          "lower": 28.397527914198324,
+          "upper": 30.737799921324747,
+          "median_space": 1.0,
+          "median_spacetime": 1.0,
+          "root_norm": 24573.862474047957,
+          "complementary": 0.13425891712343171
+        },
+        {
+          "id": "d1576703a07e9f505e0fe3736141b3da12ead24327ce198f932e846313fa572f",
+          "lhs": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "rhs": [
+            [
+              1,
+              4
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              5,
+              4
+            ]
+          ],
+          "scores": {
+            "field": 16.018278531803112,
+            "interference": 21.153962649512387,
+            "overall": 26.62215385259107,
+            "space": 38.50193803811043
+          },
+          "lower": 25.431038557384785,
+          "upper": 27.570256484326105,
+          "median_space": 1.0,
+          "median_spacetime": 1.2374038822449993,
+          "root_norm": 35576562.10174301,
+          "complementary": 0.0
+        },
+        {
+          "id": "c57577b26f0282fd857861b77e93ed62032c5e8eeaf37888536dab7201b57021",
+          "lhs": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "rhs": [
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              3
+            ]
+          ],
+          "scores": {
+            "field": 11.481310896897574,
+            "interference": 24.303048648606946,
+            "overall": 25.301084806972018,
+            "space": 38.32235308828276
+          },
+          "lower": 24.103593812806317,
+          "upper": 26.420529206128528,
+          "median_space": 1.0,
+          "median_spacetime": 1.312687877402849,
+          "root_norm": 79980.04583541128,
+          "complementary": 1.6920226578737445e-16
+        },
+        {
+          "id": "eb88a70f1db5c44d8bd217ecf7f8adf53ee0ee5cfa61f37f2c45a7994294467b",
+          "lhs": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "rhs": [
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              1
+            ]
+          ],
+          "scores": {
+            "field": 16.631291770565632,
+            "interference": 13.272067673558656,
+            "overall": 24.552746907871672,
+            "space": 40.57587454935685
+          },
+          "lower": 23.66677741749637,
+          "upper": 25.383415761167438,
+          "median_space": 1.0,
+          "median_spacetime": 1.1476771116990583,
+          "root_norm": 6384679.618578923,
+          "complementary": 0.0
+        },
+        {
+          "id": "ef40e5da10b4954243132dbe5dfd85cf51e456d7209303ea79ce0055f0e35ca7",
+          "lhs": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "rhs": [
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "scores": {
+            "field": 10.753738023791106,
+            "interference": 23.537171690320452,
+            "overall": 24.388693578362403,
+            "space": 37.386964935893594
+          },
+          "lower": 23.2166793707225,
+          "upper": 25.290505625655413,
+          "median_space": 1.0,
+          "median_spacetime": 1.3855988750882648,
+          "root_norm": 10490.626758566694,
+          "complementary": 0.01552611003086804
+        }
+      ]
+    }
+  },
+  "invalid": [],
+  "sqlite": "ok",
+  "passed": true
+}
