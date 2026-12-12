@@ -75,6 +75,8 @@ supported a locality measurement.
 | `a7a3700cc8` | 100.00 | 100.00 | 100.00 | 89.80 | 75.59 | 65.85* | 64.02* |
 | `3c1ca7fe8e` | 100.00 | 100.00 | 100.00 | 89.80 | 75.59 | 65.85* | 64.02* |
 | `659332a28c` | 100.00 | 100.00 | 100.00 | 89.80 | 75.59 | 65.85* | 64.02* |
+| `43a31dd005` | 100.00 | 100.00 | 89.80 | 75.59 | 65.85* | 64.02* | 64.00* |
+| `5b1590f2ab` | 100.00 | 100.00 | 100.00 | 89.80 | 75.59 | 65.85* | 64.02* |
 | `db823b51b2` | 100.00 | 100.00 | 89.80 | 75.59 | 65.85* | 64.02* | 64.00* |
 
 All entries use the loop input and a fixed validation detector seed per
@@ -95,6 +97,10 @@ share the same interference trajectory as `a7a3700cc8` to two decimals
 at the displayed depths. All three score 100 at depth 14 and 64.02 at
 depth 18.
 
+Round 51 also reproduced both depth profiles. At the precision shown
+here `43a31dd005` follows `db823b51b2` and `5b1590f2ab` follows
+`659332a28c`. The higher combined scores came from spatial measurements.
+
 For the round 49 combined-score leader `db823b51b2`, extending the test
 from depth 14 to 18 lowered interference from 89.80 to 64.00. The raw
 root norm reached 20.30 at depth 18 and the norm credit was below
@@ -108,5 +114,5 @@ physical experiment.
 
 ```bash
 python scripts/depth_sweep.py --output depth.json
-python scripts/depth_sweep.py 990185f048 2e4dbcbfbc a7a3700cc8 3c1ca7fe8e 659332a28c db823b51b2 --max-channels 3000000 --max-states 6000 --output extended_depth.json
+python scripts/depth_sweep.py 990185f048 2e4dbcbfbc a7a3700cc8 3c1ca7fe8e 659332a28c 43a31dd005 5b1590f2ab db823b51b2 --max-channels 3000000 --max-states 6000 --output extended_depth.json
 ```
