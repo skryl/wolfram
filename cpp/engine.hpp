@@ -100,13 +100,12 @@ struct Bucket {
     std::array<Slot, 2> sides;
     bool dirty = false;
 };
+// Store occurrence IDs in LHS order. Most comparisons only need the
+// first scheduling priority. Reconstruct the complete tie break on demand.
 struct Candidate {
-    Rank first, second;
-    bool reverse;
-    Bucket* bucket;
-    bool operator>(const Candidate& b) const {
-        return std::tie(first, second, reverse) > std::tie(b.first, b.second, b.reverse);
-    }
+    U64 priority;
+    int left, right;
+    Bucket* remaining;
 };
 
 class Simulation {
@@ -129,7 +128,7 @@ class Simulation {
     Edge bucket_ids;
     std::deque<Bucket> scalar_buckets;
     std::vector<MinHeap<Rank>> overflow;
-    MinHeap<Candidate> ready;
+    std::vector<Candidate> initial, pending;
     int boundary = 0;
     Edge active; // only needed for the generic join
 
@@ -186,7 +185,17 @@ class Simulation {
         return q.empty() ? none : q.top();
     }
 
-    void schedule(Bucket* b) {
+    bool precedes(const Candidate& a, const Candidate& b) const {
+        if (a.priority != b.priority) return a.priority < b.priority;
+        auto tie_key = [this](const Candidate& candidate) {
+            auto x = rank(candidate.left), y = rank(candidate.right);
+            auto [lo,hi] = std::minmax(x,y);
+            return std::tuple{least_recent ? hi : lo, least_recent ? lo : hi, x > y};
+        };
+        return tie_key(a) < tie_key(b);
+    }
+
+    void schedule(Bucket* b, std::vector<Candidate>& queue) {
         auto& [x,y] = b->sides;
         auto a = top(x), c = top(y);
         if (a.second == INT_MAX || c.second == INT_MAX) return;
@@ -201,7 +210,10 @@ class Simulation {
         // For LeastRecentEdge compare larger ID first, retaining the same
         // LHS-order tie break. Per-key minima optimize both criteria.
         auto [lo,hi] = std::minmax(a,c);
-        ready.push({least_recent ? hi : lo, least_recent ? lo : hi, a > c, b});
+        // With two singleton slots, consuming either occurrence exhausts
+        // this key for the entire generation. Only collisions need a retry.
+        queue.push_back({least_recent ? hi.first : lo.first, a.second, c.second,
+                         x.heap < 0 && y.heap < 0 ? nullptr : b});
     }
 
     void reserve_history() {
@@ -286,18 +298,35 @@ class Simulation {
                 if (!b.dirty) { b.dirty = true; changed.push_back(&b); }
             }
         }
-        for (auto b : changed) { b->dirty = false; schedule(b); }
-        while (!ready.empty()) {
-            Candidate match = ready.top(); ready.pop();
-            int a = match.first.second, b = match.second.second;
+        // The first candidate per key is known in advance. Sort this static
+        // stream once, then merge only replacement candidates from a heap.
+        initial.clear();
+        initial.reserve(changed.size());
+        for (auto b : changed) {
+            b->dirty = false;
+            schedule(b, initial);
+        }
+        auto later = [this](const Candidate& a, const Candidate& b) { return precedes(b,a); };
+        std::sort(initial.begin(), initial.end(), later);
+        while (!initial.empty() || !pending.empty()) {
+            bool pop_heap = !pending.empty() &&
+                (initial.empty() || precedes(pending.front(),initial.back()));
+            auto& queue = pop_heap ? pending : initial;
+            if (pop_heap) std::pop_heap(pending.begin(), pending.end(), later);
+            Candidate match = queue.back();
+            queue.pop_back();
             // An occurrence consumed in another key invalidates this pair.
             // Rechecking lazily is safe since deletion only lowers priority.
-            if (live[a] && live[b]) {
+            if (live[match.left] && live[match.right]) {
                 if (events() >= max_events) { h.status = "limit"; return; }
-                if (match.reverse != least_recent) std::swap(a,b);
-                if (!probe() || !apply(std::array{a,b})) return;
+                if (!probe() || !apply(std::array{match.left,match.right})) return;
             }
-            schedule(match.bucket);
+            if (match.remaining) {
+                size_t before = pending.size();
+                schedule(match.remaining, pending);
+                if (pending.size() != before)
+                    std::push_heap(pending.begin(), pending.end(), later);
+            }
         }
     }
 

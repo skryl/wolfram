@@ -169,3 +169,43 @@ The optional archive check reads the full-mode `reference.sqlite` and `frontier.
 "$new" scripts/verify_cpu.py --results results --workers 4 --output "$d/verify.json"
 "$new" scripts/compare_cpu.py "$d" --baseline-revision "$version" --output "$d/summary.json"
 ```
+
+### Ordering competing two-input matches
+
+The pair matcher now sorts the initial candidates once per generation. It
+merges replacements from a small priority queue. When both sides of a key
+are singletons the pair cannot be replaced during that generation. The
+scheduler retains the original priority, occurrence-ID and side tie breaks,
+including in least-recent order.
+
+For a second measurement I pinned one worker to logical CPU 3 and paused
+the other simulation jobs. Each of seven passes times the eight validation
+rules in `scripts/search_workload.json` at each event cap, with four initial
+state and schedule combinations per rule. This includes the unchanged
+three-input path as a control. The table gives median per-history CPU time
+across passes for rewriting and provenance only. Geometry, field and
+multiway evaluations are outside this measurement.
+
+| Event cap | Earlier scheduler | Sorted initial candidates | Ratio |
+| ---: | ---: | ---: | ---: |
+| 1,024 | 0.436 ms | 0.367 ms | 1.19× |
+| 16,384 | 7.261 ms | 7.380 ms | 0.98× |
+| 131,072 | 118.969 ms | 88.492 ms | 1.34× |
+
+The refinement result was slightly slower. Timings varied under contention,
+so use the isolated comparison for the scheduler and the full campaign
+benchmark above for end-to-end costs. The two speedups cannot be multiplied.
+
+Run the following from this checkout with `before` pointing to the Python
+installation built at `f8f8722`. Select a CPU available to both builds.
+
+```bash
+taskset -c 3 "$before" scripts/benchmark_pairs.py --repeat 7 --output before.json
+taskset -c 3 python scripts/benchmark_pairs.py --repeat 7 --compare before.json --output after.json
+```
+
+The [initial](../results/pairs_before.json) and [updated](../results/pairs_after.json)
+samples include all timings and digests of the final edges, generation
+boundaries and status. A separate comparison of 27,780 short histories,
+including occurrence and event provenance, gave identical digests across
+builds. The browser parity test also passed all 10,720 standard cases.

@@ -138,3 +138,33 @@ def test_repeated_shared_key_matches_generic_index(order):
 def test_two_distinct_keys_with_repeated_variable():
     rule = Rule.ordered([[1, 2, 1], [2, 1, 3]], [[2, 4, 2], [4, 2, 3], [2, 1, 1]])
     assert_same(rule, [[1, 2, 1], [2, 1, 0], [3, 1, 1], [1, 3, 4]], 150)
+
+
+@pytest.mark.parametrize("order", ["oldest", "least_recent"])
+@pytest.mark.parametrize("cap", [1, 17, 61])
+def test_pending_pairs_compete_with_sorted_keys(order, cap):
+    # A candidate can be invalidated by a match under a different key.
+    # Exhaustively order the legal directed pairs in a dense first generation.
+    rng = random.Random(845)
+    state = [(i, (i + 1) % 12) for i in range(12)]
+    state.extend(tuple(rng.choices(range(12), k=2)) for _ in range(90))
+    state.extend([(3, 3)] * 12)
+    state.extend([(20, 21), (21, 22)])
+    rule = Rule.ordered([[1, 2], [2, 3]], [[3, 4], [4, 1], [2, 4]])
+    result = Simulator(rule).run(state, max_events=cap, max_generations=1, order=order)
+    pairs = [
+        (a, b)
+        for a, b in itertools.permutations(range(len(state)), 2)
+        if state[a][1] == state[b][0]
+    ]
+
+    def priority(pair):
+        x, y = sorted(pair, reverse=order == "least_recent")
+        return x, y, pair[0] > pair[1]
+
+    used, expected = set(), []
+    for a, b in sorted(pairs, key=priority):
+        if a not in used and b not in used:
+            expected.append([a, b])
+            used.update((a, b))
+    assert result.consumed == expected[:cap]
