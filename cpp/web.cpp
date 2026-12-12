@@ -18,7 +18,7 @@ struct Input {
     Graph graph(int cap) {
         Graph graph(length(cap));
         for (auto& edge : graph) {
-            int n = length(16);
+            int n = length(24);
             if (!n || n > end - pos) throw std::invalid_argument("Malformed edge");
             edge.assign(pos, pos + n);
             pos += n;
@@ -58,16 +58,21 @@ const int* run_history(const int* data, int length, uint32_t seed, int order, in
     try {
         Input in{data, data + length};
         auto lhs = in.graph(3);
-        auto rhs = in.graph(6);
+        auto rhs = in.graph(10);
         auto state = in.graph(4096);
         if (in.pos != in.end) return nullptr;
         auto history = Simulation(std::move(lhs), std::move(rhs), std::move(state),
                                   seed, order, events, 1000000, 2000000, 2000000,
                                   std::max(100000, 200 * events)).run();
         words.clear();
-        // Up to three inputs, six outputs, three parents, three length words
-        // and one generation boundary per event for the release signatures.
-        words.reserve(7 + history.all_edges.size() * 5 + history.parents.size() * 16);
+        // A wide rule can allocate hundreds of thousands of edge rows.
+        // Reserve the exact encoded size to avoid repeated allocations
+        // while serializing the history.
+        size_t needed = 7 + history.generations.size();
+        for (const auto* table : {&history.all_edges, &history.consumed,
+                                  &history.created, &history.parents})
+            needed += table->size() + table->first_rows(table->size()).size();
+        words.reserve(needed);
         words.push_back(0);
         words.push_back(status_code(history.status));
         pack(history.generations);

@@ -49,10 +49,18 @@ def cases(extended):
         (3, 4, 8),
         (2, 6, 16),
         (3, 5, 12),
+        (2, 9, 16),
+        (2, 10, 24),
     ):
         for rule in sample_rules(signature, 3, 41):
             yield rule, rule.initial() * 2, "oldest", 0, 31
             yield rule, rule.initial() * 2, "random", 0xFFFFFFFF, 3
+    # Recombine early choices, then process actual secondary matches.
+    from wolfram_explorer import rendezvous
+
+    (delayed, *_), _ = rendezvous.sample((39921, (), 18))[0]
+    for order in ("oldest", "random"):
+        yield delayed, delayed.initial(), order, 421, 512
     # Force a growing WebAssembly heap and test a generator cut mid-step.
     wm3467 = Rule([[1, 2], [1, 3]], [[1, 4], [2, 4], [3, 4]])
     yield wm3467, wm3467.initial(), "oldest", 0, 32768
