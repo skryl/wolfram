@@ -5,7 +5,7 @@ import pytest
 
 from wolfram_explorer import Rule, _native, geometry, signals
 from wolfram_explorer.evaluation import _state
-from wolfram_explorer.simulator import _metric_history
+from wolfram_explorer.metric_sample import _metric_history
 
 SIGNAL = Rule(*signals._assemble(signals._frame(12, 4, 3), "exchange"))
 WIDE = Rule(

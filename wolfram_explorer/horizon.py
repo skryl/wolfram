@@ -15,9 +15,9 @@ import numpy as np
 from . import field, pareto
 from .evaluation import STAGES, _init_history_worker, score
 from .expansion import _shape, branch
+from .metric_sample import _metric_history
 from .proposals import _labels
 from .prospect import _cycle, _prepare, _round_robin, _vary, blocked_cohort
-from .simulator import _metric_history
 
 
 def _donors(archive):

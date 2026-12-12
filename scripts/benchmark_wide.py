@@ -35,12 +35,22 @@ def sample(observables):
     from wolfram_explorer.evaluation import clean
     from wolfram_explorer.search import encoded
 
+    # Older installations use full histories, or keep the measurement
+    # helper next to the public simulator.
+    measure = getattr(simulator, "_metric_history", None)
+    if observables and measure is None:
+        import importlib.util
+
+        if importlib.util.find_spec("wolfram_explorer.metric_sample"):
+            from wolfram_explorer.metric_sample import _metric_history
+
+            measure = _metric_history
     results = {}
     for rule in cases():
         gc.collect()
         start = time.process_time()
-        if observables and hasattr(simulator, "_metric_history"):
-            history = simulator._metric_history(rule, None, 4921, 131072)
+        if observables and measure is not None:
+            history = measure(rule, None, 4921, 131072)
         else:
             history = Simulator(rule).run(
                 max_events=131072, order="random", seed=4921, max_matches=200 * 131072

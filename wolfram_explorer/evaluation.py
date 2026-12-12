@@ -14,7 +14,7 @@ import numpy as np
 from threadpoolctl import threadpool_limits
 
 from . import _native, field, geometry, multiway
-from .simulator import _metric_history
+from .metric_sample import _metric_history
 
 
 @dataclass(frozen=True)
