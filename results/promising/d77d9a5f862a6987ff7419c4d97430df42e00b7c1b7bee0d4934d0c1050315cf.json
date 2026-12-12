@@ -1,0 +1,778 @@
+{
+  "details": {
+    "dims": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0128460691281744,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0017950778816753,
+      1.0,
+      1.0,
+      1.0,
+      1.0080473669452927,
+      1.0,
+      1.0,
+      1.0,
+      1.0002457471995678,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "edges": [
+      [
+        5,
+        7,
+        5
+      ],
+      [
+        6,
+        8,
+        6
+      ],
+      [
+        5,
+        9,
+        5
+      ],
+      [
+        6,
+        10,
+        6
+      ],
+      [
+        7,
+        11,
+        7
+      ],
+      [
+        3,
+        11,
+        3
+      ],
+      [
+        2,
+        3,
+        2
+      ],
+      [
+        8,
+        12,
+        8
+      ],
+      [
+        4,
+        12,
+        4
+      ],
+      [
+        2,
+        4,
+        2
+      ],
+      [
+        9,
+        13,
+        9
+      ],
+      [
+        1,
+        13,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        10,
+        14,
+        10
+      ],
+      [
+        0,
+        14,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "events": 4194304,
+    "field": {
+      "bins": [
+        "0",
+        "1",
+        "2-3",
+        "4+"
+      ],
+      "curve": [
+        0.0,
+        -0.3067862932146265,
+        -0.05293338271731012,
+        -0.03208570695053178
+      ],
+      "cutoff": [
+        0.0,
+        0.0
+      ],
+      "entropy": [
+        0.08145659974278088,
+        0.0629520815088155
+      ],
+      "interval_population": 31,
+      "reference": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": 16,
+      "spectrum": [
+        0.028490719000209563,
+        0.05233318618890094,
+        0.08717293226146973,
+        0.11315751490638026,
+        0.12314303743512577,
+        0.12773683025371502
+      ],
+      "status": "ok"
+    },
+    "geometry": {
+      "anisotropy": 0.0,
+      "ball_curve": [
+        3.0,
+        5.0,
+        7.0,
+        9.0,
+        11.0,
+        13.0,
+        15.0,
+        17.0,
+        19.0,
+        21.0,
+        23.0,
+        25.0,
+        27.0,
+        29.0,
+        31.0,
+        33.0,
+        35.0,
+        37.0,
+        39.0,
+        41.0,
+        43.0,
+        45.0,
+        47.0,
+        49.0,
+        51.0,
+        53.0,
+        55.0,
+        57.0,
+        59.0,
+        61.0,
+        63.0,
+        65.0
+      ],
+      "components": 1,
+      "cone_dimension": 2.3537994454543854,
+      "curvature": 0.0,
+      "curvature_samples": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "degree_cv": 0.0,
+      "dimension": 1.0,
+      "exponential_growth": false,
+      "fit_radii": [
+        2,
+        32
+      ],
+      "fit_residual": 4.680639381429721e-16,
+      "front_speeds": [
+        0.5,
+        0.625,
+        0.75,
+        1.0,
+        1.35,
+        1.875,
+        2.5714285714285716,
+        3.0,
+        2.75,
+        1.775,
+        0.7272727272727273,
+        0.14583333333333334
+      ],
+      "giant_fraction": 1.0,
+      "intervals": 64,
+      "midpoint_dimension": 1.0,
+      "sample_events": 2048,
+      "sample_tip": 2047,
+      "spacetime_dimension": 1.0,
+      "spectral_dimension": 0.9920100948472332,
+      "vertices": 131073,
+      "volume_cv": 0.0
+    },
+    "histories": [
+      {
+        "events": 131072,
+        "group": "loops",
+        "invariance": null,
+        "space": 1.0,
+        "status": "limit",
+        "time": 1.0
+      },
+      {
+        "events": 131072,
+        "group": "loops",
+        "invariance": 0.3,
+        "space": 1.0,
+        "status": "limit",
+        "time": 1.0
+      },
+      {
+        "events": 131072,
+        "group": "perturbed",
+        "invariance": null,
+        "space": 1.0,
+        "status": "limit",
+        "time": 1.0
+      },
+      {
+        "events": 131072,
+        "group": "mesh",
+        "invariance": null,
+        "space": 1.0,
+        "status": "limit",
+        "time": 1.1243466166719693
+      },
+      {
+        "events": 131072,
+        "group": "loops",
+        "invariance": 1.0,
+        "space": 1.0,
+        "status": "limit",
+        "time": 1.0
+      },
+      {
+        "events": 131072,
+        "group": "loops",
+        "invariance": 0.4,
+        "space": 1.0,
+        "status": "limit",
+        "time": 1.0
+      },
+      {
+        "events": 131072,
+        "group": "perturbed",
+        "invariance": 0.3,
+        "space": 1.0,
+        "status": "limit",
+        "time": 1.0
+      },
+      {
+        "events": 131072,
+        "group": "mesh",
+        "invariance": 0.125,
+        "space": 1.0128460691281744,
+        "status": "limit",
+        "time": 1.1088377840407895
+      },
+      {
+        "events": 131072,
+        "group": "loops",
+        "invariance": 0.6,
+        "space": 1.0,
+        "status": "limit",
+        "time": 1.0
+      },
+      {
+        "events": 131072,
+        "group": "loops",
+        "invariance": 0.5,
+        "space": 1.0,
+        "status": "limit",
+        "time": 1.0
+      },
+      {
+        "events": 131072,
+        "group": "perturbed",
+        "invariance": 0.2,
+        "space": 1.0,
+        "status": "limit",
+        "time": 1.0077668160403308
+      },
+      {
+        "events": 131072,
+        "group": "mesh",
+        "invariance": 0.0,
+        "space": 1.0,
+        "status": "limit",
+        "time": 1.224736645714667
+      },
+      {
+        "events": 131072,
+        "group": "loops",
+        "invariance": 0.3,
+        "space": 1.0,
+        "status": "limit",
+        "time": 1.0
+      },
+      {
+        "events": 131072,
+        "group": "loops",
+        "invariance": 0.3,
+        "space": 1.0,
+        "status": "limit",
+        "time": 1.0
+      },
+      {
+        "events": 131072,
+        "group": "perturbed",
+        "invariance": 0.7,
+        "space": 1.0,
+        "status": "limit",
+        "time": 1.0
+      },
+      {
+        "events": 131072,
+        "group": "mesh",
+        "invariance": 0.0,
+        "space": 1.0,
+        "status": "limit",
+        "time": 1.1343066022304902
+      },
+      {
+        "events": 131072,
+        "group": "loops",
+        "invariance": 0.3,
+        "space": 1.0,
+        "status": "limit",
+        "time": 1.0
+      },
+      {
+        "events": 131072,
+        "group": "loops",
+        "invariance": 0.2,
+        "space": 1.0,
+        "status": "limit",
+        "time": 1.0
+      },
+      {
+        "events": 131072,
+        "group": "perturbed",
+        "invariance": 0.2,
+        "space": 1.0,
+        "status": "limit",
+        "time": 1.0
+      },
+      {
+        "events": 131072,
+        "group": "mesh",
+        "invariance": 0.0,
+        "space": 1.0017950778816753,
+        "status": "limit",
+        "time": 1.3621086189591542
+      },
+      {
+        "events": 131072,
+        "group": "loops",
+        "invariance": 0.2,
+        "space": 1.0,
+        "status": "limit",
+        "time": 1.0077668160403308
+      },
+      {
+        "events": 131072,
+        "group": "loops",
+        "invariance": 0.2,
+        "space": 1.0,
+        "status": "limit",
+        "time": 1.0070601006488817
+      },
+      {
+        "events": 131072,
+        "group": "perturbed",
+        "invariance": 0.6,
+        "space": 1.0,
+        "status": "limit",
+        "time": 1.0
+      },
+      {
+        "events": 131072,
+        "group": "mesh",
+        "invariance": 0.0,
+        "space": 1.0080473669452927,
+        "status": "limit",
+        "time": 1.3060941736268643
+      },
+      {
+        "events": 131072,
+        "group": "loops",
+        "invariance": 0.9,
+        "space": 1.0,
+        "status": "limit",
+        "time": 1.0
+      },
+      {
+        "events": 131072,
+        "group": "loops",
+        "invariance": 1.0,
+        "space": 1.0,
+        "status": "limit",
+        "time": 1.0
+      },
+      {
+        "events": 131072,
+        "group": "perturbed",
+        "invariance": 0.2,
+        "space": 1.0,
+        "status": "limit",
+        "time": 1.0077668160403308
+      },
+      {
+        "events": 131072,
+        "group": "mesh",
+        "invariance": 0.0,
+        "space": 1.0002457471995678,
+        "status": "limit",
+        "time": 1.1956680210843813
+      },
+      {
+        "events": 131072,
+        "group": "loops",
+        "invariance": 0.6,
+        "space": 1.0,
+        "status": "limit",
+        "time": 1.0
+      },
+      {
+        "events": 131072,
+        "group": "loops",
+        "invariance": 0.3,
+        "space": 1.0,
+        "status": "limit",
+        "time": 1.0
+      },
+      {
+        "events": 131072,
+        "group": "perturbed",
+        "invariance": 0.7,
+        "space": 1.0,
+        "status": "limit",
+        "time": 1.0
+      },
+      {
+        "events": 131072,
+        "group": "mesh",
+        "invariance": 0.125,
+        "space": 1.0,
+        "status": "limit",
+        "time": 1.1961751749542449
+      }
+    ],
+    "multiway": {
+      "baseline": 9.707771582150865e-06,
+      "branch_depth": 2,
+      "channels": 33216,
+      "classical_norm": 0.9999999999999999,
+      "confluence": "undetermined",
+      "dephased_baseline": 5.965057099541828e-08,
+      "depth": 14,
+      "fringe": [
+        1.297641040007899e-05,
+        1.283679629329985e-05,
+        1.2220816538927923e-05,
+        1.122224847069595e-05,
+        9.993115024950167e-06,
+        8.720540626682944e-06,
+        7.5982631921148145e-06,
+        6.797139287188496e-06,
+        6.439132764222742e-06,
+        6.5787468710018775e-06,
+        7.194726625373808e-06,
+        8.193294693605784e-06,
+        9.422428139351566e-06,
+        1.0695002537618788e-05,
+        1.1817279972186917e-05,
+        1.2618403877113233e-05
+      ],
+      "histories": 940909116,
+      "layer_sizes": [
+        1,
+        1,
+        1,
+        3,
+        4,
+        10,
+        16,
+        36,
+        64,
+        136,
+        256,
+        528,
+        1024,
+        2080,
+        4096
+      ],
+      "limit": null,
+      "pairs": 3,
+      "phase_controls": {
+        "degree": {
+          "complementary": 0.09495727430766905,
+          "inner_product": 0.5522728830127318,
+          "interference": 0.4601796403439448,
+          "norm": 0.0
+        },
+        "zero": {
+          "complementary": 0.0,
+          "inner_product": 0.05001794323993639,
+          "interference": 0.9365757948053272,
+          "norm": 0.0
+        }
+      },
+      "possible_pairs": 3,
+      "reconverging_pairs": 3,
+      "root_norm": 24573.862474047954,
+      "states": 8256,
+      "terminal_states": 0,
+      "truncated": false
+    },
+    "observed": {
+      "causal": 32,
+      "correlation": 32,
+      "curvature": 32,
+      "cutoff": 32,
+      "entropy": 32,
+      "homogeneity": 32,
+      "invariance": 29,
+      "locality": 18,
+      "spatial": 32,
+      "spectrum": 32,
+      "stability": 32
+    },
+    "parents": [
+      [],
+      [
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        4
+      ],
+      [
+        5
+      ],
+      [
+        6
+      ],
+      [
+        7
+      ],
+      [
+        8
+      ],
+      [
+        9
+      ],
+      [
+        6,
+        10
+      ],
+      [
+        7,
+        11
+      ],
+      [
+        8,
+        12
+      ],
+      [
+        9,
+        13
+      ],
+      [
+        10
+      ],
+      [
+        11
+      ],
+      [
+        12
+      ],
+      [
+        13
+      ],
+      [
+        14
+      ],
+      [
+        15
+      ],
+      [
+        16
+      ],
+      [
+        17
+      ],
+      [
+        18
+      ],
+      [
+        19
+      ],
+      [
+        20
+      ],
+      [
+        21
+      ],
+      [
+        14,
+        22
+      ],
+      [
+        15,
+        23
+      ],
+      [
+        16,
+        24
+      ],
+      [
+        17,
+        25
+      ],
+      [
+        18,
+        26
+      ],
+      [
+        19,
+        27
+      ]
+    ],
+    "seed": 3591881221
+  },
+  "generation": 11,
+  "id": "d77d9a5f862a6987ff7419c4d97430df42e00b7c1b7bee0d4934d0c1050315cf",
+  "lhs": [
+    [
+      1,
+      2,
+      3
+    ],
+    [
+      4,
+      3,
+      5
+    ]
+  ],
+  "lower": 31.352701343896324,
+  "metrics": {
+    "causal": 0.06278024718501282,
+    "complementary": 0.13425891712343152,
+    "correlation": 3.767457313091562e-10,
+    "curvature": 1.0,
+    "cutoff": 0.9071859810772792,
+    "entropy": 0.6113055598323518,
+    "homogeneity": 0.9999882794957686,
+    "inner_product": 0.278506734311687,
+    "interference": 0.8343649720104196,
+    "invariance": 0.35344827586206895,
+    "locality": 0.4434347112337166,
+    "norm": 0.0,
+    "phase_stability": 0.0,
+    "spatial": 0.0011457621853119217,
+    "spectrum": 0.057593577584109115,
+    "stability": 0.9999854354456307
+  },
+  "pareto": false,
+  "potential": 32.756047401364484,
+  "rhs": [
+    [
+      2,
+      6,
+      2
+    ],
+    [
+      3,
+      6,
+      3
+    ],
+    [
+      5,
+      3,
+      5
+    ]
+  ],
+  "scores": {
+    "field": 22.0493666103474,
+    "interference": 30.503505307747375,
+    "overall": 32.756047401364484,
+    "space": 41.37233647068354
+  },
+  "stage": "validation",
+  "status": "complete",
+  "upper": 34.089655511650925
+}

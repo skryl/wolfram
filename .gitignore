@@ -16,3 +16,5 @@ web/public/data/
 web/public/engine/
 web/.vite/
 web/public/proofs/
+
+!results/promising/
