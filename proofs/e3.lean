@@ -1,0 +1,309 @@
+import WolframProofs
+open Wolfram
+set_option maxHeartbeats 1000000
+
+def goal_e300e05ee0d4eeb264c78ce37c40f7c7e2fe329fa22461949545f74dc0abac0c : Prop := Universal ⟨[[1,2],[3,2]],[[4,1],[4,4],[4,5],[5,2]]⟩
+theorem rule_e30183cf9154fb973fdc7f40cd456eeaf6a0de8517b82b8efcd3c6a38d3c9cff : ¬ Universal ⟨[[1,2],[2,1]],[[1,3],[3,3]]⟩ := fixed _ rfl
+#print axioms rule_e30183cf9154fb973fdc7f40cd456eeaf6a0de8517b82b8efcd3c6a38d3c9cff
+def goal_e302a0621586f231ddc3b8cdb53c597dc623f8323bbb80139e5620eae61ec783 : Prop := Universal ⟨[[1,1,1],[1,1,2]],[[1,1,2],[1,1,2],[1,2,2],[2,2,2]]⟩
+theorem rule_e3092dd4a1d74570c9d01f276f1526e927f705806d88e17a724563ff4f7ca84c : ¬ HaltUniversal ⟨[[1,1],[1,2]],[[2,1],[2,2],[2,3],[3,3]]⟩ := renews _ ⟨[0,2,1],[[2,3],[3,3]]⟩ (by decide)
+#print axioms rule_e3092dd4a1d74570c9d01f276f1526e927f705806d88e17a724563ff4f7ca84c
+def goal_e30937de36417f9a9201903ff1e125609627daa90a76121cd705fb795e902ad0 : Prop := Universal ⟨[[1,2,3],[1,3,4]],[[5,4,6],[7,6,8],[9,9,8]]⟩
+theorem rule_e3098b21f14a47c6fe86138741be384a2134453b2d363b74538d902c57c93a46 : ¬ HaltUniversal ⟨[[1,2],[2,3]],[[3,2],[4,1],[5,4],[5,5]]⟩ := renews _ ⟨[0,5,4,1],[[3,2],[5,5]]⟩ (by decide)
+#print axioms rule_e3098b21f14a47c6fe86138741be384a2134453b2d363b74538d902c57c93a46
+def goal_e30a7f188e5213f84c9a79624b32db1e4a8fdcfd132f01e2c13a4a521c338f02 : Prop := Universal ⟨[[1,2,1],[3,1,4]],[[4,5,4],[6,3,7],[7,8,1],[9,6,10]]⟩
+theorem rule_e30af8568aac103a2c71364563b285e0020e40b1be303228b31fc64e588a255a : ¬ Universal ⟨[[1,1],[2,1]],[[1,3],[1,3],[3,1],[3,2]]⟩ := decreases _ (by decide)
+#print axioms rule_e30af8568aac103a2c71364563b285e0020e40b1be303228b31fc64e588a255a
+theorem rule_e30cfdd7bc2f20f2b960b03bd14e6e5768554790500ebc4f4fd943fc1a0c987d : ¬ HaltUniversal ⟨[[1,2,3],[2,4,5]],[[6,4,3],[6,7,8],[8,9,2],[9,6,6]]⟩ := renews _ ⟨[0,8,9,2,6,6],[[6,4,3],[6,7,8]]⟩ (by decide)
+#print axioms rule_e30cfdd7bc2f20f2b960b03bd14e6e5768554790500ebc4f4fd943fc1a0c987d
+theorem rule_e30ff098ea913ed7e2662280d66d3ff6ef4d936ddb10e4e41d3350a897dc7660 : ¬ Universal ⟨[[1,2,1],[3,4,1]],[[5,2,6],[5,3,7],[7,8,6]]⟩ := decreases _ (by decide)
+#print axioms rule_e30ff098ea913ed7e2662280d66d3ff6ef4d936ddb10e4e41d3350a897dc7660
+def goal_e3109390d6be48c084d77db370430e963af65cc720823a8a5f7b22853280cb42 : Prop := Universal ⟨[[1,2],[1,3],[4,2]],[[2,3],[3,1],[4,4],[4,4]]⟩
+def goal_e310c512c599cae212095cd6d4a014ebcf8831adb8e58d3d15e00fbaa18752e9 : Prop := Universal ⟨[[1,2,2],[2,3,1]],[[1,3,4],[1,4,1],[2,4,1],[3,3,2]]⟩
+def goal_e310cd2c0b3b2e061842b0ad9cea56c98a56f87fe949e01049cd7817b0755e2f : Prop := Universal ⟨[[1,2,2],[3,4,2]],[[4,5,4],[5,4,5],[6,3,7],[7,5,6]]⟩
+theorem rule_e314e02e3998b983b01d5e204008636a3b5cb3a9c892df41e7b23fa1738a39cd : ¬ HaltUniversal ⟨[[1,2],[2,3]],[[1,4],[2,2],[2,2],[4,2]]⟩ := renews _ ⟨[0,1,4,2],[[2,2],[2,2]]⟩ (by decide)
+#print axioms rule_e314e02e3998b983b01d5e204008636a3b5cb3a9c892df41e7b23fa1738a39cd
+theorem rule_e315a8bfccc6fafc80310865756c36e7dbeb048f64b0dc5f42aa2b16bcd333e4 : ¬ HaltUniversal ⟨[[1,2,3],[1,4,5]],[[6,2,4],[7,2,6],[7,6,4],[8,2,7]]⟩ := renews _ ⟨[0,7,2,6,6,4],[[6,2,4],[8,2,7]]⟩ (by decide)
+#print axioms rule_e315a8bfccc6fafc80310865756c36e7dbeb048f64b0dc5f42aa2b16bcd333e4
+def goal_e315d3f4ffeb35595191ce761bc029944329afcf7495b05c8d72e85bb3e79a82 : Prop := Universal ⟨[[1,2],[2,1],[3,1]],[[1,3],[2,1],[4,2],[4,3]]⟩
+def goal_e31691c65c2bf7616de8a11e6182f69c86e6cab51f1e0abcaef3d12fb4c75983 : Prop := Universal ⟨[[1,2,1],[3,2,1]],[[2,2,2],[3,1,2],[3,3,2]]⟩
+theorem rule_e3176beacea98c6841a7d9d23f7290be8d31ae626f138735e09d6810e163d385 : ¬ HaltUniversal ⟨[[1,1],[2,1],[2,3]],[[2,2],[3,2],[3,4],[4,4]]⟩ := renews _ ⟨[0,2,3,4],[[4,4]]⟩ (by decide)
+#print axioms rule_e3176beacea98c6841a7d9d23f7290be8d31ae626f138735e09d6810e163d385
+theorem rule_e317701225695102280649ea9dbe7d95c3032d08b94ffe743c5c08e091efa444 : ¬ HaltUniversal ⟨[[1,2],[2,3]],[[2,4],[2,4],[4,4]]⟩ := renews _ ⟨[0,2,4,4],[[2,4]]⟩ (by decide)
+#print axioms rule_e317701225695102280649ea9dbe7d95c3032d08b94ffe743c5c08e091efa444
+theorem rule_e317cc8c89a90003d8bc210caaaea895a25779b7a57961002e4a8f0df50e8be4 : ¬ HaltUniversal ⟨[[1,1],[1,2]],[[2,3],[3,2],[3,3]]⟩ := renews _ ⟨[0,3,2],[[2,3]]⟩ (by decide)
+#print axioms rule_e317cc8c89a90003d8bc210caaaea895a25779b7a57961002e4a8f0df50e8be4
+def goal_e3189833eac9b3002da0d324bea733e5e8b212e35eab2456b012a71cf0d5886d : Prop := Universal ⟨[[1,2,1],[2,3,4]],[[2,4,2],[5,2,6],[7,5,8]]⟩
+theorem rule_e3199ad1e3f5c993011ec9668544e5780bb6bf04c0526aeb2fe476f64dfa45da : ¬ Universal ⟨[[1,2],[1,3]],[[2,4],[2,4]]⟩ := fixed _ rfl
+#print axioms rule_e3199ad1e3f5c993011ec9668544e5780bb6bf04c0526aeb2fe476f64dfa45da
+def goal_e31aa441cd5ea69da7215379e0373391f9133f454d3a5d887b0c27169fcecb49 : Prop := Universal ⟨[[1,1,2],[2,3,2]],[[1,2,3],[2,3,2],[3,3,3]]⟩
+theorem rule_e31b3a85f1726134c04794f55c3fd4fec6f03815663c7942e3fd263a358f6ad0 : ¬ HaltUniversal ⟨[[1,2],[2,3]],[[1,3],[1,4],[4,2]]⟩ := renews _ ⟨[0,1,4,2],[[1,3]]⟩ (by decide)
+#print axioms rule_e31b3a85f1726134c04794f55c3fd4fec6f03815663c7942e3fd263a358f6ad0
+def goal_e31e408ed9644080a47b864399a01ae3bdbd387ca9807edb7db50609e3d78f9b : Prop := Universal ⟨[[1,1,1],[2,2,1]],[[2,1,1],[2,2,3],[2,3,1]]⟩
+def goal_e320b389e16e310ad0e1e74bdb776c8cdab41c65a048815f8b4573279be49658 : Prop := Universal ⟨[[1,2],[2,1]],[[1,1],[3,1],[3,3],[3,4]]⟩
+theorem rule_e322b92677b1180375c1faafff57f5ceeaf49b10f13c000dbe8d45ddf47e78d9 : ¬ HaltUniversal ⟨[[1,2],[2,3]],[[1,4],[1,5],[2,3],[3,4]]⟩ := renews _ ⟨[0,2,3,4],[[1,4],[1,5]]⟩ (by decide)
+#print axioms rule_e322b92677b1180375c1faafff57f5ceeaf49b10f13c000dbe8d45ddf47e78d9
+def goal_e3239a5e7fc1ce0d41dd1a2c1dbecc3f65088794e24c32b12719c2b98d1ac091 : Prop := Universal ⟨[[1,1],[1,2],[3,1]],[[1,3],[2,1],[2,1],[3,1]]⟩
+def goal_e3239c30dbe40382d16beafd67fa60d6c0aa4e6036fbad5d4dd7938a438775d0 : Prop := Universal ⟨[[1,2,2],[3,4,1]],[[1,1,5],[4,6,3],[7,5,3],[8,6,4]]⟩
+theorem rule_e323c60c464bbe9f6832d21123eaf9f225a54eb4e401adc0dd19a958131543b2 : ¬ HaltUniversal ⟨[[1,1,1],[2,2,1]],[[2,1,1],[2,2,1],[2,2,2],[2,2,2]]⟩ := renews _ ⟨[0,2,2],[[2,1,1],[2,2,1]]⟩ (by decide)
+#print axioms rule_e323c60c464bbe9f6832d21123eaf9f225a54eb4e401adc0dd19a958131543b2
+def goal_e3241a7134e3d8546f8462f59a508c35164b47287a59f2f2b9e5eaed1f84c6e4 : Prop := Universal ⟨[[1,1],[1,2]],[[1,1],[2,3],[4,2],[5,4]]⟩
+def goal_e32517bb39e5ce2cbe1e1110906ae22f55e9fffb9be25c8e2e6acba06c5b78c6 : Prop := Universal ⟨[[1,1],[1,2]],[[1,3],[2,1],[3,4],[4,3]]⟩
+theorem rule_e325262c979ea532d048a5d465ffd06e04490d31e39c54708f656177417e00a7 : ¬ HaltUniversal ⟨[[1,2],[2,3]],[[1,1],[2,1],[2,1]]⟩ := renews _ ⟨[0,2,1,1],[[2,1]]⟩ (by decide)
+#print axioms rule_e325262c979ea532d048a5d465ffd06e04490d31e39c54708f656177417e00a7
+def goal_e325f90814beadceaff92968d5ee9bc29db235b6f9f82a565a4be3ef1f1e4216 : Prop := Universal ⟨[[1,1],[1,2]],[[1,2],[2,3],[4,2],[4,5]]⟩
+theorem rule_e325fe3a0530b8631095a7b367072cee9685cee0c0f948cfa52fa8b08e54d050 : ¬ HaltUniversal ⟨[[1,2],[2,3],[4,3]],[[2,3],[5,2],[5,5],[6,2]]⟩ := renews _ ⟨[0,5,5,2,6],[[2,3]]⟩ (by decide)
+#print axioms rule_e325fe3a0530b8631095a7b367072cee9685cee0c0f948cfa52fa8b08e54d050
+def goal_e328d049b98973eda965153aa3da5f14b7844c98695131bba8dcc0fe7d7141d4 : Prop := Universal ⟨[[1,2,2],[1,3,2]],[[1,4,2],[2,1,4],[4,1,1]]⟩
+def goal_e329a47238e0890a3ad942471b54ce218f20eaf61ad34c458a1fe1067ec3b67b : Prop := Universal ⟨[[1,2,3],[3,4,5]],[[1,3,6],[3,7,5],[8,6,6]]⟩
+theorem rule_e32a185f037212f214378bead9df66418e7b027781055440ea34c58b5130d0d3 : ¬ HaltUniversal ⟨[[1,2,3],[3,4,5]],[[2,3,6],[3,7,5],[5,7,4],[8,6,8]]⟩ := renews _ ⟨[0,3,7,5,7,4],[[2,3,6],[8,6,8]]⟩ (by decide)
+#print axioms rule_e32a185f037212f214378bead9df66418e7b027781055440ea34c58b5130d0d3
+def goal_e32a2724de35c7da4876b3a2805fbf64bc8f5caa78189f2074bb947eeb18d2dc : Prop := Universal ⟨[[1,1,1],[1,1,1]],[[1,1,2],[1,2,2],[2,2,1]]⟩
+theorem rule_e32b152584eec1a22ce3c327d420fd10232341aa231987e1ccdcf972d42639b0 : ¬ HaltUniversal ⟨[[1,2],[2,1],[3,1]],[[1,3],[2,3],[3,2],[3,3]]⟩ := renews _ ⟨[0,3,2,1],[[3,3]]⟩ (by decide)
+#print axioms rule_e32b152584eec1a22ce3c327d420fd10232341aa231987e1ccdcf972d42639b0
+def goal_e32c64d492c0d0aef82f3c3248506b2ac1d1282bb6ea9f992c83e768a0fadcd2 : Prop := Universal ⟨[[1,1],[1,2]],[[2,2],[3,2],[4,2]]⟩
+theorem rule_e32d051bc14822273037c7665cad72cbe31c37da6860edfbf47cfdc100bd871e : ¬ HaltUniversal ⟨[[1,2],[2,3]],[[1,2],[3,2],[3,4],[4,5]]⟩ := renews _ ⟨[0,3,4,5],[[1,2],[3,2]]⟩ (by decide)
+#print axioms rule_e32d051bc14822273037c7665cad72cbe31c37da6860edfbf47cfdc100bd871e
+theorem rule_e32e812b824085e14947480f20b0f1be4f1eb0b5e1cedf777b949b561c4e2dfc : ¬ HaltUniversal ⟨[[1,2],[2,3]],[[2,3],[3,1],[3,1],[3,2]]⟩ := renews _ ⟨[0,2,3,1],[[3,1],[3,2]]⟩ (by decide)
+#print axioms rule_e32e812b824085e14947480f20b0f1be4f1eb0b5e1cedf777b949b561c4e2dfc
+theorem rule_e32fd14b1073287658715da56376a1631de29730613283d76801b5305b3dd70d : ¬ Universal ⟨[[1,1],[1,1]],[[1,2],[2,3],[3,2],[4,1]]⟩ := decreases _ (by decide)
+#print axioms rule_e32fd14b1073287658715da56376a1631de29730613283d76801b5305b3dd70d
+def goal_e331219606df9f8dd2a84c73eca5a934e7dfd6f6c7e232ff3e2538f7ff4cfbf5 : Prop := Universal ⟨[[1,2,3],[1,3,2]],[[2,4,5],[2,6,7],[5,8,2],[9,2,6]]⟩
+theorem rule_e3313ff76b789a3ef377f8159bdfb57071eb235ca5fbceb54b05ca1f7eb5a8a4 : ¬ HaltUniversal ⟨[[1,2],[1,3]],[[1,2],[2,1],[2,2],[3,3]]⟩ := renews _ ⟨[0,2,1,2],[[1,2],[3,3]]⟩ (by decide)
+#print axioms rule_e3313ff76b789a3ef377f8159bdfb57071eb235ca5fbceb54b05ca1f7eb5a8a4
+def goal_e332d3b55d408b37307f2a019a77d17ed12530dbcd49d4011e53f9105dc9a030 : Prop := Universal ⟨[[1,2,1],[3,1,4]],[[2,5,2],[3,4,6],[5,1,1],[5,3,4]]⟩
+def goal_e3336ebaf0ac9e428fe602dcb80005b81ba353d0b64a58af4bd11d7fbaa4038a : Prop := Universal ⟨[[1,2],[1,2]],[[1,1],[3,1],[4,2],[5,3]]⟩
+def goal_e333a2fc94ef41bc13dd18a840036f8c9baafab89a8312fabd903cb58db31a5f : Prop := Universal ⟨[[1,1,2],[3,1,2]],[[1,4,4],[2,1,4],[2,4,1],[4,2,4]]⟩
+def goal_e33443e55e28ae9badb7bcc8e8ae061756617cbb1ef0cb7c1f7baa722dbef82c : Prop := Universal ⟨[[1,1,2],[3,1,1]],[[1,2,3],[2,1,1],[2,2,1]]⟩
+theorem rule_e335c7f3c86ec8258d4f4f29958edb0f7d253dfe9df797c43172d23157952bed : ¬ HaltUniversal ⟨[[1,2],[1,3]],[[1,2],[1,4],[3,2],[4,4]]⟩ := renews _ ⟨[0,1,2,4],[[3,2],[4,4]]⟩ (by decide)
+#print axioms rule_e335c7f3c86ec8258d4f4f29958edb0f7d253dfe9df797c43172d23157952bed
+theorem rule_e3368b94dc9fbbc949692a28099277cd96a8c6605d85c19679335482f1b5962b : ¬ HaltUniversal ⟨[[1,2,3],[3,4,5]],[[1,6,4],[4,6,3],[6,7,4],[8,4,6]]⟩ := renews _ ⟨[0,1,6,4,6,3],[[6,7,4],[8,4,6]]⟩ (by decide)
+#print axioms rule_e3368b94dc9fbbc949692a28099277cd96a8c6605d85c19679335482f1b5962b
+def goal_e336b19bf23c8f507e6c4e0f040c1a27ac2bbd7f640ed91784ff77997678d943 : Prop := Universal ⟨[[1,2,3],[3,4,5]],[[3,6,7],[4,8,6],[9,5,7]]⟩
+def goal_e33750ebf38b0a5f7b7b2ca6b66c1ff7eee9a7b3dd5d271b396a8d41647ccf73 : Prop := Universal ⟨[[1,1,2],[3,2,1]],[[1,4,1],[3,2,2],[4,2,2]]⟩
+def goal_e33a095b72ac0c80e38b536246a52faf2cd9f64d140915dd432f385ece1a6700 : Prop := Universal ⟨[[1,1,2],[3,2,2]],[[1,1,3],[2,1,3],[2,2,3],[2,3,1]]⟩
+theorem rule_e33a5c0907ae5ed6f1255c6b01114d60b1e21d6bf13905d82bb8a857c3d345d1 : ¬ HaltUniversal ⟨[[1,1],[2,1]],[[1,2],[1,2],[2,3],[3,3]]⟩ := renews _ ⟨[0,3,2],[[1,2],[1,2]]⟩ (by decide)
+#print axioms rule_e33a5c0907ae5ed6f1255c6b01114d60b1e21d6bf13905d82bb8a857c3d345d1
+theorem rule_e33bc8fbbe2c9350329c747b55623e8ab9b355371106266ca5d6eb3dfeaefb02 : ¬ HaltUniversal ⟨[[1,1,1],[2,1,1]],[[1,2,2],[2,2,2],[2,2,3]]⟩ := renews _ ⟨[0,2,1],[[2,2,3]]⟩ (by decide)
+#print axioms rule_e33bc8fbbe2c9350329c747b55623e8ab9b355371106266ca5d6eb3dfeaefb02
+def goal_e33d737a61f3442bc76aaff5fbe054af6b3af4ecf09db3eee0c9aa09e1e2e058 : Prop := Universal ⟨[[1,2],[2,3]],[[3,2],[4,2],[4,5]]⟩
+def goal_e33ec14c67dbb223227f8f59903d85c5a53b25a6ed528b269f9c4a29ba1a78bd : Prop := Universal ⟨[[1,2,3],[3,4,5]],[[2,3,6],[2,7,4],[3,5,3]]⟩
+theorem rule_e34063d43e8657d4ef3b81220068b2efca28daf395bdf1455c7e204e93cca871 : ¬ HaltUniversal ⟨[[1,1,2],[3,2,2]],[[1,1,2],[1,2,2],[3,1,3]]⟩ := renews _ ⟨[0,1,2,1],[[3,1,3]]⟩ (by decide)
+#print axioms rule_e34063d43e8657d4ef3b81220068b2efca28daf395bdf1455c7e204e93cca871
+theorem rule_e344461d9db559349be6bba4c29cc3e8b477307b4b404cf34263a9b376bc1307 : ¬ Universal ⟨[[1,1,2],[1,3,1]],[[1,4,5],[4,4,6],[7,5,2],[8,5,3]]⟩ := decreases _ (by decide)
+#print axioms rule_e344461d9db559349be6bba4c29cc3e8b477307b4b404cf34263a9b376bc1307
+def goal_e3452cb2f5da5022b2e6fc9a5a126ed8b2bb2d4aac857a6bd0cbcb4d3b62e336 : Prop := Universal ⟨[[1,2],[2,1],[3,1]],[[1,4],[1,5],[2,6],[3,4]]⟩
+def goal_e346a15e341f5c5578dbe3feaa7c4d5747d7d26af29eab31dc3421670e15dfd0 : Prop := Universal ⟨[[1,2,3],[2,3,4]],[[1,2,2],[2,1,5],[4,3,5],[4,5,1]]⟩
+def goal_e348d64ae4e6e2e015af57ade4f84748281948982e4037252c13691969274924 : Prop := Universal ⟨[[1,2],[1,3]],[[2,4],[4,3],[5,3]]⟩
+def goal_e3494ccf5e540c10b66c42cecc9751f9587fa8bec9de5bfae5c1af9725f1544f : Prop := Universal ⟨[[1,1,2],[2,3,4]],[[2,3,4],[4,3,4],[5,1,4]]⟩
+theorem rule_e34ac0b242c647f0ccde01e120228272ccacd6bf4b2b925ae3c0afe57b4c7627 : ¬ HaltUniversal ⟨[[1,2],[3,2]],[[1,1],[1,4],[4,4],[5,2]]⟩ := renews _ ⟨[0,1,4,4],[[1,1],[5,2]]⟩ (by decide)
+#print axioms rule_e34ac0b242c647f0ccde01e120228272ccacd6bf4b2b925ae3c0afe57b4c7627
+def goal_e34c37bfcb770460a2f2e5ee88b2ebf144b971786506f3c67d92d2b8637ba839 : Prop := Universal ⟨[[1,2],[1,3],[2,1]],[[1,2],[2,1],[3,2],[3,4]]⟩
+def goal_e34e9e91138bc781924dfbc67b242078e457e82c6d325006b6807be59d1607d0 : Prop := Universal ⟨[[1,2,2],[1,3,3]],[[1,1,2],[2,2,2],[3,1,3]]⟩
+theorem rule_e34f0a930b789f59ba5f12f2835d44b4483cdc8dcff34cc6a4160cd67d4ccc6e : ¬ Universal ⟨[[1,1],[1,2]],[[2,3],[2,3],[2,3],[3,2]]⟩ := decreases _ (by decide)
+#print axioms rule_e34f0a930b789f59ba5f12f2835d44b4483cdc8dcff34cc6a4160cd67d4ccc6e
+def goal_e34f29384a4261676cd00d22cbeb190e486fb56338b08940cf788b257ed07aef : Prop := Universal ⟨[[1,1,2],[3,2,2]],[[4,1,3],[5,1,6],[6,5,6],[7,3,8]]⟩
+def goal_e34ff1343f4e7fd1aa1f4bc5777e7e54e8fa3f670f4ebdefa1d38b50f353dc1c : Prop := Universal ⟨[[1,2],[1,3],[2,1]],[[2,1],[2,2],[3,4],[4,4]]⟩
+def goal_e351dab3079c7cfd8055684ebd7feca17018e06fed9ee662a3789a6d14c6918e : Prop := Universal ⟨[[1,2],[3,2]],[[1,4],[1,5],[3,6]]⟩
+theorem rule_e35217f242536279fec499c309464b032885d093b4242354c84b34d7b1d62df4 : ¬ HaltUniversal ⟨[[1,2],[2,3]],[[3,4],[5,4],[5,6],[6,4]]⟩ := renews _ ⟨[0,5,6,4],[[3,4],[5,4]]⟩ (by decide)
+#print axioms rule_e35217f242536279fec499c309464b032885d093b4242354c84b34d7b1d62df4
+def goal_e35311a2a9e44d125453c26eeb054872671a9a690d43ae25d79e94077ee60e8c : Prop := Universal ⟨[[1,2,3],[1,3,4]],[[1,5,6],[4,7,5],[6,4,1],[7,8,9]]⟩
+theorem rule_e35387bc5ae9954c104437c63a646dc3d07b02552266d9e61ff35580bca06c7b : ¬ HaltUniversal ⟨[[1,1,2],[3,1,1]],[[1,1,2],[1,3,1],[3,1,1],[3,3,3]]⟩ := renews _ ⟨[0,1,2,3],[[1,3,1],[3,3,3]]⟩ (by decide)
+#print axioms rule_e35387bc5ae9954c104437c63a646dc3d07b02552266d9e61ff35580bca06c7b
+theorem rule_e3541fceb6d79e599652f65cac98eb680f3b878863832d1defaa8be8dae6bcd8 : ¬ HaltUniversal ⟨[[1,2],[3,2]],[[1,3],[2,4],[4,4]]⟩ := renews _ ⟨[0,2,4,4],[[1,3]]⟩ (by decide)
+#print axioms rule_e3541fceb6d79e599652f65cac98eb680f3b878863832d1defaa8be8dae6bcd8
+def goal_e35917a8e54f9c7f56ced987f480f9b1422b0939c1094b6984d199cb04ab8ba9 : Prop := Universal ⟨[[1,1,2],[3,4,2]],[[3,5,2],[3,5,6],[4,3,5]]⟩
+theorem rule_e35990f6312da9cdfed42f14a0db8fd8d0c28f76c45adadaffb9849ada2f83b8 : ¬ HaltUniversal ⟨[[1,2,3],[2,4,5]],[[1,4,5],[2,1,6],[4,5,5]]⟩ := renews _ ⟨[0,1,4,5,5,5],[[2,1,6]]⟩ (by decide)
+#print axioms rule_e35990f6312da9cdfed42f14a0db8fd8d0c28f76c45adadaffb9849ada2f83b8
+theorem rule_e359ccb2e475999ce340b3efe865b63949bccb5dbd07049d67fcfaf55a79add7 : ¬ HaltUniversal ⟨[[1,2],[2,3]],[[2,2],[4,2],[4,5],[5,3]]⟩ := renews _ ⟨[0,4,2,2],[[4,5],[5,3]]⟩ (by decide)
+#print axioms rule_e359ccb2e475999ce340b3efe865b63949bccb5dbd07049d67fcfaf55a79add7
+def goal_e35d74280acc770ca9b381c9096ad9ee98cb6f44c1e312f352141cfe8d524acb : Prop := Universal ⟨[[1,2],[3,2]],[[1,4],[2,3],[5,1]]⟩
+theorem rule_e35f1f4cbb3ed71600bcfbcfd4ab70247643ca391ed8b540e8aecd531118241e : ¬ HaltUniversal ⟨[[1,2,1],[1,3,3]],[[1,2,2],[1,3,1],[3,1,1],[3,3,1]]⟩ := renews _ ⟨[0,1,3,2],[[3,1,1],[3,3,1]]⟩ (by decide)
+#print axioms rule_e35f1f4cbb3ed71600bcfbcfd4ab70247643ca391ed8b540e8aecd531118241e
+def goal_e36055903b0f390877eb5a6e5ce5b34f3112d8cda253844aad5f33be70d14ff2 : Prop := Universal ⟨[[1,2],[1,3],[4,1]],[[2,1],[2,4],[4,4],[5,3]]⟩
+theorem rule_e361221063552c2965f8bdfaeb57d078ffbf9c0a8370ae1094ebdcfe074c5747 : ¬ HaltUniversal ⟨[[1,2],[1,3],[4,2]],[[5,1],[5,2],[6,2],[7,3]]⟩ := renews _ ⟨[0,5,2,1,6],[[7,3]]⟩ (by decide)
+#print axioms rule_e361221063552c2965f8bdfaeb57d078ffbf9c0a8370ae1094ebdcfe074c5747
+def goal_e361b541092e52a1b37c115e6fdf7857071fc4f98ab2592dfef1691b3f8ccadd : Prop := Universal ⟨[[1,1,2],[3,4,1]],[[1,5,6],[2,4,7],[4,1,2],[5,4,1]]⟩
+theorem rule_e3672c9a92cc9067f00097a885ae55b70959233064d9fdf8b6a4b8e16a37f519 : ¬ HaltUniversal ⟨[[1,2],[3,2]],[[1,1],[1,1],[2,3],[4,2]]⟩ := renews _ ⟨[0,1,1,1],[[2,3],[4,2]]⟩ (by decide)
+#print axioms rule_e3672c9a92cc9067f00097a885ae55b70959233064d9fdf8b6a4b8e16a37f519
+def goal_e3676496100d6e8288fb9b5217dbc4b75cd49d3a0a912839524fd9375cb10dbd : Prop := Universal ⟨[[1,2,3],[4,5,3]],[[3,1,6],[3,7,7],[6,4,4],[6,7,3]]⟩
+def goal_e367869dc98dc0b5aed765981470b7fcb25e82519a73c6ee1b7db27954691b9b : Prop := Universal ⟨[[1,2],[1,3]],[[2,2],[4,3],[5,4]]⟩
+def goal_e3678c7b1c516daa80e8bf21c1558044efa0b88b6ea10729ed85231cb5b19b5f : Prop := Universal ⟨[[1,2,2],[3,2,1]],[[2,3,2],[2,3,2],[3,3,1]]⟩
+theorem rule_e367e9a4e3a47a98766d6a33e2c946a82103a4ce535738b4c3f78f793387be62 : ¬ Universal ⟨[[1,2,1],[3,1,4]],[[4,5,6],[7,4,8],[9,5,8],[10,6,4]]⟩ := decreases _ (by decide)
+#print axioms rule_e367e9a4e3a47a98766d6a33e2c946a82103a4ce535738b4c3f78f793387be62
+theorem rule_e36b56c60be2a383a2adabec62e23f5607556b6bc7de0ade8b869ff160204e8a : ¬ HaltUniversal ⟨[[1,1,2],[2,1,1]],[[1,1,2],[1,2,1],[2,1,1],[2,1,2]]⟩ := renews _ ⟨[0,1,2],[[1,2,1],[2,1,2]]⟩ (by decide)
+#print axioms rule_e36b56c60be2a383a2adabec62e23f5607556b6bc7de0ade8b869ff160204e8a
+def goal_e36b802c94c4dfbe83413a88836d217d2cb193a61cfd671bb3c9e9e92dcbdb5a : Prop := Universal ⟨[[1,2,2],[2,3,4]],[[4,1,4],[4,1,5],[5,2,4]]⟩
+def goal_e36bbd2097762d9859d2ef6476b312e4f47508879ec9eb3fcf4d7552a1d63d10 : Prop := Universal ⟨[[1,2,1],[1,3,3]],[[1,2,4],[2,5,2],[4,5,5],[6,1,3]]⟩
+theorem rule_e36bfee3b6534de8ff66dedc3265b1b7f1a56f79816e1da69a9f78108a1defc0 : ¬ HaltUniversal ⟨[[1,2,2],[1,3,4]],[[2,4,5],[6,1,7],[6,6,6]]⟩ := renews _ ⟨[0,6,6,1,7],[[2,4,5]]⟩ (by decide)
+#print axioms rule_e36bfee3b6534de8ff66dedc3265b1b7f1a56f79816e1da69a9f78108a1defc0
+def goal_e36fc05389c7f83f6b64f581b6812bc5219260a71cd75962af6381af747af73e : Prop := Universal ⟨[[1,2,2],[3,4,1]],[[2,5,6],[4,7,8],[9,10,3],[11,10,10]]⟩
+def goal_e37285efc9180c045db89f10ff74fb65b1e432c2a9bad53409507720ef5fdbd2 : Prop := Universal ⟨[[1,2],[2,3],[4,2]],[[1,4],[3,1],[3,5],[5,6]]⟩
+theorem rule_e3765a6070a183af3218d74c6c19e04f9e1210284de60d3df257132e97e48258 : ¬ HaltUniversal ⟨[[1,2],[2,3]],[[2,4],[2,4],[3,5],[5,5]]⟩ := renews _ ⟨[0,3,5,5],[[2,4],[2,4]]⟩ (by decide)
+#print axioms rule_e3765a6070a183af3218d74c6c19e04f9e1210284de60d3df257132e97e48258
+def goal_e377f7264aa7e0a180d19428f3b0b2adbde99ccb9ebe76e2f21e7bd460c959f0 : Prop := Universal ⟨[[1,2,1],[3,2,4]],[[4,5,4],[5,4,2],[5,6,5]]⟩
+def goal_e3788eb901084590835b01d3af4e26360a05d866c4ed48b1e301c5e34b268ca6 : Prop := Universal ⟨[[1,2],[2,3]],[[4,2],[4,3],[5,2]]⟩
+theorem rule_e37a678a18957d9dcf54cb82f0a61fece3141272aadbd8e17efd59a3358408cb : ¬ HaltUniversal ⟨[[1,2,3],[3,2,4]],[[2,1,2],[3,1,4],[3,4,4],[4,1,1]]⟩ := renews _ ⟨[0,3,1,4,1],[[2,1,2],[3,4,4]]⟩ (by decide)
+#print axioms rule_e37a678a18957d9dcf54cb82f0a61fece3141272aadbd8e17efd59a3358408cb
+theorem rule_e37ae0623ef62f76e9449d70e856ead311b31c50f18b5e685193120ff96f6e98 : ¬ HaltUniversal ⟨[[1,2,3],[1,2,4]],[[1,3,4],[1,3,4],[3,5,4]]⟩ := renews _ ⟨[0,1,3,4,4],[[3,5,4]]⟩ (by decide)
+#print axioms rule_e37ae0623ef62f76e9449d70e856ead311b31c50f18b5e685193120ff96f6e98
+def goal_e37aef60d67706883bd3f3f6f152a1d50eff4a29ac4d51a949432dc9c63a4f8a : Prop := Universal ⟨[[1,2],[1,3],[2,1]],[[1,1],[1,3],[4,1],[4,4]]⟩
+theorem rule_e37bf034de21b8aec046f7a26f229d777275d273bb150425630e22efbe55a8c6 : ¬ HaltUniversal ⟨[[1,1],[1,2]],[[1,1],[1,3],[2,1],[2,3]]⟩ := renews _ ⟨[0,1,3],[[2,1],[2,3]]⟩ (by decide)
+#print axioms rule_e37bf034de21b8aec046f7a26f229d777275d273bb150425630e22efbe55a8c6
+theorem rule_e37caa04c7d329e974a0b8f116184b35aa521e9e7708ebcb04901f538ca69c58 : ¬ HaltUniversal ⟨[[1,2],[3,2]],[[2,1],[4,1],[5,4]]⟩ := renews _ ⟨[0,2,1,4],[[5,4]]⟩ (by decide)
+#print axioms rule_e37caa04c7d329e974a0b8f116184b35aa521e9e7708ebcb04901f538ca69c58
+def goal_e37e2e1825125bd1b182204ad7974b15a93874c124e74529be1169010c204cfe : Prop := Universal ⟨[[1,2],[1,3],[2,3]],[[1,2],[2,4],[3,3],[4,4]]⟩
+def goal_e37e7e61ff4b40e820d7b9cf911797da309fbfa841e9142f42badcabc608fba4 : Prop := Universal ⟨[[1,2],[1,3],[4,1]],[[1,1],[1,4],[5,2],[5,3]]⟩
+def goal_e3839dfd65e001e0e4a12ae65dd9e9abcd386fca69cf6d6c73973e4bee6b1dce : Prop := Universal ⟨[[1,1,2],[1,3,4]],[[1,4,2],[4,2,5],[6,4,5]]⟩
+def goal_e3839fb2d08b13d41edda5621c8b40532bb3a4f1a3196af6ba74843da1cb6c63 : Prop := Universal ⟨[[1,2,1],[3,4,2]],[[1,5,6],[5,5,7],[5,5,8],[5,7,1]]⟩
+theorem rule_e38432cf0cf82edaa905d072e256a4d1168846abeb0034e2937e7a3df5b3fffc : ¬ HaltUniversal ⟨[[1,2,3],[1,3,4]],[[1,1,5],[2,1,5],[2,5,6],[4,6,4]]⟩ := renews _ ⟨[0,2,1,5,6],[[1,1,5],[4,6,4]]⟩ (by decide)
+#print axioms rule_e38432cf0cf82edaa905d072e256a4d1168846abeb0034e2937e7a3df5b3fffc
+theorem rule_e38564bb58f5d0d4e80c5efdf7fc6f085037b324a291aea8eccedd09411c6fc8 : ¬ HaltUniversal ⟨[[1,2],[1,3],[4,2]],[[1,4],[5,1],[5,1],[5,5]]⟩ := renews _ ⟨[0,5,1,5,5],[[1,4]]⟩ (by decide)
+#print axioms rule_e38564bb58f5d0d4e80c5efdf7fc6f085037b324a291aea8eccedd09411c6fc8
+theorem rule_e3857ea3d376b40e1adc947949649ace6839092c21877fe395b7348a8407dd49 : ¬ HaltUniversal ⟨[[1,2],[2,3]],[[2,2],[2,4],[3,5],[5,1]]⟩ := renews _ ⟨[0,2,2,4],[[3,5],[5,1]]⟩ (by decide)
+#print axioms rule_e3857ea3d376b40e1adc947949649ace6839092c21877fe395b7348a8407dd49
+theorem rule_e386034e028200b681ba66a2c88f4f0f7610842f063463d7df43153ea58c71ed : ¬ HaltUniversal ⟨[[1,2,2],[3,4,1]],[[2,5,5],[4,4,5],[4,6,2]]⟩ := renews _ ⟨[0,2,5,4,6],[[4,4,5]]⟩ (by decide)
+#print axioms rule_e386034e028200b681ba66a2c88f4f0f7610842f063463d7df43153ea58c71ed
+def goal_e3887efd900cc4dba977bb0cdb8cc75922a0c9d39f7f7f74d79962f4ceeac7b4 : Prop := Universal ⟨[[1,1,1],[1,2,2]],[[1,1,2],[1,1,2],[1,1,2],[1,2,1]]⟩
+def goal_e388da64f80abc86f6e826d4afd3d4cf671fd73f2bed91978dea168e4f9c4a22 : Prop := Universal ⟨[[1,1],[1,2],[3,2]],[[3,1],[3,4],[4,2],[5,2]]⟩
+def goal_e38db448bea78063e2fbeab27f2b8751eaad2052ab59cb12977fbbc699e29b2d : Prop := Universal ⟨[[1,2],[2,1]],[[1,1],[1,2],[1,3],[3,2]]⟩
+theorem rule_e38e67c3c4c9ec7c3900117e6630d0a484fea96ed2b02e2ca1cf81c5991ad521 : ¬ HaltUniversal ⟨[[1,1],[1,2],[3,1]],[[2,1],[4,3],[4,4],[4,4]]⟩ := renews _ ⟨[0,4,3,4],[[2,1]]⟩ (by decide)
+#print axioms rule_e38e67c3c4c9ec7c3900117e6630d0a484fea96ed2b02e2ca1cf81c5991ad521
+def goal_e390162807c158846a7a32f9d30ceec9dcf2b4d3f18a9bab9b3ed71a5f87e2f3 : Prop := Universal ⟨[[1,1,2],[1,3,4]],[[2,4,4],[4,2,4],[4,3,3],[4,3,4]]⟩
+theorem rule_e3935922ab9dcfda84b3106cf21473a8a2e300b033746118ce3eb714b6d69b39 : ¬ Universal ⟨[[1,1],[2,1]],[[1,2],[3,2]]⟩ := fixed _ rfl
+#print axioms rule_e3935922ab9dcfda84b3106cf21473a8a2e300b033746118ce3eb714b6d69b39
+theorem rule_e396a5df1072156b85b4723922776ecdae469aa79e88f044a2fe7011e7be0d89 : ¬ HaltUniversal ⟨[[1,2,3],[2,4,5]],[[3,5,3],[5,4,2],[6,1,7]]⟩ := renews _ ⟨[0,3,5,3,4,2],[[6,1,7]]⟩ (by decide)
+#print axioms rule_e396a5df1072156b85b4723922776ecdae469aa79e88f044a2fe7011e7be0d89
+def goal_e396c43d2d31907c333ce63351eb894ffe4d42f405b26afe7004874e04caa188 : Prop := Universal ⟨[[1,2],[3,2]],[[1,4],[4,3],[5,2]]⟩
+def goal_e39a975e89a70c5cbe2397b52c7645e74673575b7cd7ef3e2152bedb7890d1a3 : Prop := Universal ⟨[[1,1,1],[2,3,1]],[[1,2,1],[2,1,3],[3,3,1]]⟩
+def goal_e39b27e451b18c42c074cb2dcc2d9a5d8777cca35104c6dd67454b2bd6c68b8b : Prop := Universal ⟨[[1,2,3],[2,1,3]],[[1,3,4],[1,5,3],[2,3,6],[4,3,2]]⟩
+theorem rule_e39ba60befe23f2165d134d5abcbcf8e84a6cb23e1d480b6e2fd921ab3b8c9c8 : ¬ HaltUniversal ⟨[[1,2,3],[4,5,3]],[[1,4,6],[1,6,6],[2,7,2],[7,2,7]]⟩ := renews _ ⟨[0,1,4,6,1,6],[[2,7,2],[7,2,7]]⟩ (by decide)
+#print axioms rule_e39ba60befe23f2165d134d5abcbcf8e84a6cb23e1d480b6e2fd921ab3b8c9c8
+theorem rule_e39bf3a212b72ae047623a3096c7416e3555125fe4709954bcee7f4b84706057 : ¬ HaltUniversal ⟨[[1,1,2],[3,2,3]],[[1,1,3],[1,3,1],[2,3,2]]⟩ := renews _ ⟨[0,1,3,1],[[2,3,2]]⟩ (by decide)
+#print axioms rule_e39bf3a212b72ae047623a3096c7416e3555125fe4709954bcee7f4b84706057
+theorem rule_e39cfc05192690f849a0c331fe74826d873ba551759b731e13986f051540768d : ¬ HaltUniversal ⟨[[1,2,3],[4,2,5]],[[6,1,7],[7,3,8],[7,9,6],[8,9,7]]⟩ := renews _ ⟨[0,7,9,6,8,7],[[6,1,7],[7,3,8]]⟩ (by decide)
+#print axioms rule_e39cfc05192690f849a0c331fe74826d873ba551759b731e13986f051540768d
+def goal_e39d7fd79fab82e44cdf8ae7d941304646084b419c8a16ab3db204ed1630065e : Prop := Universal ⟨[[1,1],[1,2],[2,1]],[[1,3],[2,1],[4,2],[5,3]]⟩
+theorem rule_e39d9c01f2f65cbf4c573bf2fc1fefc15e4d185fd7052a0029f1181c750a34b2 : ¬ HaltUniversal ⟨[[1,2],[2,3]],[[1,3],[2,4],[5,1],[5,3]]⟩ := renews _ ⟨[0,5,1,3],[[2,4],[5,3]]⟩ (by decide)
+#print axioms rule_e39d9c01f2f65cbf4c573bf2fc1fefc15e4d185fd7052a0029f1181c750a34b2
+theorem rule_e39e2dbf1abdc49dfdd0f6d28dba2ef0a1da8e91658c45f8bdfabd7e016dcf77 : ¬ Universal ⟨[[1,1],[1,2]],[[2,3],[3,1],[4,1],[4,3]]⟩ := decreases _ (by decide)
+#print axioms rule_e39e2dbf1abdc49dfdd0f6d28dba2ef0a1da8e91658c45f8bdfabd7e016dcf77
+def goal_e3a00a4fee6a0bcfcfdf97fc93fc1623923c44354102c7b64a6671140f69331d : Prop := Universal ⟨[[1,2],[2,3]],[[4,3],[5,3],[6,3]]⟩
+def goal_e3a02e6824444648d9dea79a1668b7bd7c2d795feb9b3aacf28bcab4a1a8eb4f : Prop := Universal ⟨[[1,2],[1,3],[4,1]],[[2,2],[3,2],[4,1],[4,5]]⟩
+def goal_e3a14eec5d3c313d79cdb62b4f33e273c2686f64e26a717cb79d6cc503074e60 : Prop := Universal ⟨[[1,2],[2,3],[3,4]],[[1,5],[2,4],[3,1],[3,4]]⟩
+def goal_e3a226a384a154e487428fa05019d9af4de28ad44fe5b7b0fad32183d29788bb : Prop := Universal ⟨[[1,2],[2,3],[4,3]],[[1,3],[2,4],[3,3],[4,4]]⟩
+def goal_e3a4675ea496f42473ed1508ab403ef8d80ca59a8666e116bcc3456cbf1f48ac : Prop := Universal ⟨[[1,2,1],[3,2,4]],[[1,4,1],[3,5,2],[6,2,1]]⟩
+theorem rule_e3a592ba97919b7fce5cb3c527e9cc997b52f513d87db33822a10307c2ba12bb : ¬ HaltUniversal ⟨[[1,2],[2,3],[4,3]],[[3,1],[3,1],[3,3],[4,2]]⟩ := renews _ ⟨[0,3,3,1,3],[[4,2]]⟩ (by decide)
+#print axioms rule_e3a592ba97919b7fce5cb3c527e9cc997b52f513d87db33822a10307c2ba12bb
+theorem rule_e3a59b45133fbac9e1bd78d9fa27c30117113f320b8e2cdcb88e01b3ef076555 : ¬ HaltUniversal ⟨[[1,1,2],[2,3,4]],[[1,1,1],[1,4,3],[1,5,3]]⟩ := renews _ ⟨[0,1,1,4,3],[[1,5,3]]⟩ (by decide)
+#print axioms rule_e3a59b45133fbac9e1bd78d9fa27c30117113f320b8e2cdcb88e01b3ef076555
+def goal_e3a7de8f2eaad1220892dac39528c25b534330febdf0b49d6d18d68d70346deb : Prop := Universal ⟨[[1,1,2],[1,2,3]],[[3,4,5],[4,1,5],[5,6,6]]⟩
+def goal_e3a86a1be31bd2e4d08533d85edd152f8a8d1a15448eeb28a28c143eae184b1a : Prop := Universal ⟨[[1,1],[1,2],[3,2]],[[1,2],[1,3],[2,3],[3,3]]⟩
+theorem rule_e3aabbd02c7f30a4058611e31252dfcfaa7b6efa83a9773f3b986c63510ce725 : ¬ HaltUniversal ⟨[[1,2,3],[4,3,5]],[[3,6,7],[4,4,3],[5,3,4],[6,3,7]]⟩ := renews _ ⟨[0,4,4,3,5,4],[[3,6,7],[6,3,7]]⟩ (by decide)
+#print axioms rule_e3aabbd02c7f30a4058611e31252dfcfaa7b6efa83a9773f3b986c63510ce725
+theorem rule_e3aadab3bcb7ec80b2b44df6cdbc29f4914e7db684764acaf3f207e8e5e33aaa : ¬ HaltUniversal ⟨[[1,2],[2,3]],[[1,1],[1,3],[1,3],[2,2]]⟩ := renews _ ⟨[0,1,1,3],[[1,3],[2,2]]⟩ (by decide)
+#print axioms rule_e3aadab3bcb7ec80b2b44df6cdbc29f4914e7db684764acaf3f207e8e5e33aaa
+theorem rule_e3ab0a4707c1fbd97848147e0e980034d29a7217c02823228c41c065b8640b6a : ¬ HaltUniversal ⟨[[1,1],[1,2]],[[2,3],[3,3],[3,4]]⟩ := renews _ ⟨[0,3,4],[[2,3]]⟩ (by decide)
+#print axioms rule_e3ab0a4707c1fbd97848147e0e980034d29a7217c02823228c41c065b8640b6a
+theorem rule_e3ab1e299cf81c569f36b546bceb4fadb36f8b5ace76646f7a9c95900c6a6e80 : ¬ HaltUniversal ⟨[[1,2],[1,3]],[[2,2],[4,2],[4,3],[4,4]]⟩ := renews _ ⟨[0,4,2,3],[[2,2],[4,4]]⟩ (by decide)
+#print axioms rule_e3ab1e299cf81c569f36b546bceb4fadb36f8b5ace76646f7a9c95900c6a6e80
+def goal_e3ac0828e6f88ecf933ba75789a975157031e4b49423f56b832b6045ce25ce8c : Prop := Universal ⟨[[1,2],[2,1],[3,1]],[[1,2],[1,2],[3,3],[3,3]]⟩
+theorem rule_e3ad93d2b57d6dff48f2b171cda10a7e87a9e6d76405fcb286f67e828546fb3e : ¬ HaltUniversal ⟨[[1,2,3],[4,3,5]],[[1,4,6],[3,6,6],[7,8,4]]⟩ := renews _ ⟨[0,1,4,6,3,6],[[7,8,4]]⟩ (by decide)
+#print axioms rule_e3ad93d2b57d6dff48f2b171cda10a7e87a9e6d76405fcb286f67e828546fb3e
+theorem rule_e3afec644e22df1655a8f9a04d68e6c69e896ad8ed18b9646efb8ce944202a1b : ¬ HaltUniversal ⟨[[1,2,2],[3,1,4]],[[5,1,1],[6,3,1],[7,5,5]]⟩ := renews _ ⟨[0,5,1,7,5],[[6,3,1]]⟩ (by decide)
+#print axioms rule_e3afec644e22df1655a8f9a04d68e6c69e896ad8ed18b9646efb8ce944202a1b
+def goal_e3b2d00d256fb2949c921f1a1f242f42e45ca531293570d1021dc3328d7a3911 : Prop := Universal ⟨[[1,2],[2,3],[3,4]],[[1,2],[1,3],[2,2],[3,3]]⟩
+def goal_e3b31cfeeadfb185d72de1906c9b693e8e1e6e99306bc7507b2a38b8d17f161d : Prop := Universal ⟨[[1,2,1],[3,2,4]],[[2,4,2],[5,1,4],[6,2,2]]⟩
+def goal_e3b4ecc6408223381c0e47c5b1835f0ea1e1826b1abb71e5d39381859a6e147e : Prop := Universal ⟨[[1,2,3],[1,4,3]],[[2,4,5],[3,2,6],[6,3,7]]⟩
+def goal_e3b6429f83ece08226ddc24c4a8cb7ec455fa4f65f0980ab5da1768ca4250afc : Prop := Universal ⟨[[1,2],[2,1]],[[1,1],[1,2],[3,2]]⟩
+def goal_e3b701bf00c067f489a121fb0969b660d47d029792b4727e00933d5578b3ddc8 : Prop := Universal ⟨[[1,2,3],[4,2,5]],[[1,6,7],[1,8,7],[6,3,9],[10,11,3]]⟩
+def goal_e3b736b05cef4985fddee1e5bf1c3078ffdbdad7e57c2d8723b5b021812aa321 : Prop := Universal ⟨[[1,2,3],[2,3,4]],[[1,5,4],[6,5,7],[8,8,4]]⟩
+theorem rule_e3b9a60b6b75f3952b83b6c64b1c60ab1aa29c7f6af7da92eb644137585e7adb : ¬ HaltUniversal ⟨[[1,2],[1,3]],[[1,1],[1,2],[2,1],[3,1]]⟩ := renews _ ⟨[0,1,1,2],[[2,1],[3,1]]⟩ (by decide)
+#print axioms rule_e3b9a60b6b75f3952b83b6c64b1c60ab1aa29c7f6af7da92eb644137585e7adb
+def goal_e3bada0d5eb1c6543ed5a3ec73fd4e356b9e05f40504243ed4c9c0cbc0c37ac0 : Prop := Universal ⟨[[1,2],[1,2],[3,1]],[[2,1],[2,3],[3,1],[3,3]]⟩
+def goal_e3bb75376402edaf03f855eef16ba1c5419ad76bf0d5c2d2213ebeb0b3775eb8 : Prop := Universal ⟨[[1,2,1],[3,4,1]],[[3,5,3],[6,2,2],[6,7,5]]⟩
+def goal_e3bbfe1a284ff37f35084681c4cf2266756b8679bf1dc620f8f693e2c84e0bae : Prop := Universal ⟨[[1,1],[1,2]],[[2,3],[2,4],[3,1],[4,4]]⟩
+theorem rule_e3bc4430bf76ff5da4592c3ab2f48ca114dd7f4bc0efa13bc056f1086115f6f0 : ¬ HaltUniversal ⟨[[1,2],[3,2]],[[2,1],[4,2],[4,2]]⟩ := renews _ ⟨[0,4,2,4],[[2,1]]⟩ (by decide)
+#print axioms rule_e3bc4430bf76ff5da4592c3ab2f48ca114dd7f4bc0efa13bc056f1086115f6f0
+def goal_e3bc8ec15ece090a6231c3d074038f1b61cbf3965c7674922dd6c77535a08d8c : Prop := Universal ⟨[[1,2,3],[2,3,4]],[[1,5,3],[5,6,2],[7,7,5]]⟩
+theorem rule_e3bd404073b58ce51f166836d894c279b39ea36d18e57392c82a165fae4eb1d0 : ¬ HaltUniversal ⟨[[1,2,3],[2,4,5]],[[2,5,6],[4,7,8],[6,4,9],[8,9,9]]⟩ := renews _ ⟨[0,6,4,9,7,8],[[2,5,6],[8,9,9]]⟩ (by decide)
+#print axioms rule_e3bd404073b58ce51f166836d894c279b39ea36d18e57392c82a165fae4eb1d0
+theorem rule_e3bd7947f41570952a30139df667b838816f1d848b8274ce73a2f86776d0f49f : ¬ HaltUniversal ⟨[[1,2],[1,3],[2,3]],[[1,1],[2,2],[2,3],[3,2]]⟩ := renews _ ⟨[0,2,3,2],[[1,1]]⟩ (by decide)
+#print axioms rule_e3bd7947f41570952a30139df667b838816f1d848b8274ce73a2f86776d0f49f
+def goal_e3c0c7a661c00f99460910ef400ff66df4869a7616ef0b9b91ff2d9e314994e0 : Prop := Universal ⟨[[1,1,1],[2,2,1]],[[2,1,1],[3,2,2],[4,3,4]]⟩
+def goal_e3c7bcee1c34e69d60e2ceaa6d21d92349c426ba465e89ecfeb1536abc406442 : Prop := Universal ⟨[[1,2],[2,3],[3,4]],[[1,4],[2,4],[2,5],[6,4]]⟩
+def goal_e3ca6d4cf6d23ade6228c7fb48e8653bdb50221a62b8ba8b8974a908a367c9c8 : Prop := Universal ⟨[[1,2,3],[2,1,4]],[[1,2,4],[1,5,6],[1,6,7],[5,6,8]]⟩
+def goal_e3cac27eadc786b48409844511a7b0541b65cba62a73d96c22936afe98f02d14 : Prop := Universal ⟨[[1,2,2],[2,1,3]],[[1,4,5],[1,4,6],[7,3,4],[7,7,2]]⟩
+def goal_e3cbf6c17ed0ecb058bfb329e2558eb8b4296b67e013df9b4042f02994cd46b4 : Prop := Universal ⟨[[1,2],[1,3],[2,3]],[[1,1],[2,4],[2,4],[4,3]]⟩
+theorem rule_e3cc6360fd46c203c617cc216ffe2ee6ab0cd8e0f263fec73eeca7e89eb9aef6 : ¬ HaltUniversal ⟨[[1,2,3],[3,4,5]],[[2,2,1],[2,6,2],[3,7,8],[8,5,1]]⟩ := renews _ ⟨[0,2,6,2,2,1],[[3,7,8],[8,5,1]]⟩ (by decide)
+#print axioms rule_e3cc6360fd46c203c617cc216ffe2ee6ab0cd8e0f263fec73eeca7e89eb9aef6
+def goal_e3cc650b4d424325052d8fee18546d7234967471d1608a5f321511a03627229c : Prop := Universal ⟨[[1,2],[1,2]],[[3,1],[3,4],[5,3],[6,3]]⟩
+theorem rule_e3cd98c6751ee24b358cc64242579472b68351160983e52a50bd4e05c0a65113 : ¬ HaltUniversal ⟨[[1,2],[2,3],[4,2]],[[3,5],[5,2],[5,6],[6,5]]⟩ := renews _ ⟨[0,3,5,2,6],[[5,6]]⟩ (by decide)
+#print axioms rule_e3cd98c6751ee24b358cc64242579472b68351160983e52a50bd4e05c0a65113
+def goal_e3cdae5adf7addf89a9f37a2b6744709361aaee27813213bd700c175eb65b653 : Prop := Universal ⟨[[1,2],[1,2]],[[1,1],[1,3],[3,4]]⟩
+theorem rule_e3cf975a115ba7c56b30704331e64609b426a2fc5f35cb1e654fc9bd3d2addbe : ¬ HaltUniversal ⟨[[1,2],[1,2]],[[1,1],[1,2],[1,2]]⟩ := renews _ ⟨[0,1,2],[[1,1]]⟩ (by decide)
+#print axioms rule_e3cf975a115ba7c56b30704331e64609b426a2fc5f35cb1e654fc9bd3d2addbe
+theorem rule_e3d135f3410312bd4f49ac6eedafb680b88d102435efca1248dc151d4488c861 : ¬ HaltUniversal ⟨[[1,2],[2,1]],[[1,1],[1,2],[2,1],[2,2]]⟩ := renews _ ⟨[0,1,2],[[1,1],[2,2]]⟩ (by decide)
+#print axioms rule_e3d135f3410312bd4f49ac6eedafb680b88d102435efca1248dc151d4488c861
+theorem rule_e3d3574c79d0c17fb1ab82ea73c6213ec4b76d6b39ba4ff59aaf042c62e184e3 : ¬ HaltUniversal ⟨[[1,2,2],[2,1,3]],[[1,1,3],[2,3,3],[3,2,2],[3,3,2]]⟩ := renews _ ⟨[0,2,3,2],[[1,1,3],[3,3,2]]⟩ (by decide)
+#print axioms rule_e3d3574c79d0c17fb1ab82ea73c6213ec4b76d6b39ba4ff59aaf042c62e184e3
+theorem rule_e3d4e1b3766df770cc88803cc6146e8f40353acf69363d48b523646d7003919b : ¬ HaltUniversal ⟨[[1,2],[1,3]],[[2,2],[2,2],[2,4],[3,4]]⟩ := renews _ ⟨[0,2,2,2],[[2,4],[3,4]]⟩ (by decide)
+#print axioms rule_e3d4e1b3766df770cc88803cc6146e8f40353acf69363d48b523646d7003919b
+def goal_e3d534ba7e1860f8773617f4a06464cca27f41c063d10bd47ced60cf30d39b11 : Prop := Universal ⟨[[1,2,2],[3,4,2]],[[2,3,3],[2,4,1],[3,2,4],[3,4,1]]⟩
+def goal_e3d5b9687957035e5a8093cfc979349fcf3b823255d6f57ee5720a8f36b6ee5d : Prop := Universal ⟨[[1,2,2],[3,4,1]],[[1,3,2],[2,1,5],[6,1,1]]⟩
+def goal_e3d623bd59643a1a823b7e77d3e96cfd2453a3ab5abe1979dc29de00cd4b9425 : Prop := Universal ⟨[[1,2],[1,3],[2,1]],[[1,4],[4,2],[4,3],[4,4]]⟩
+def goal_e3d6597fa7a8481b7555c980d02e7e6e5e30e6f47b3d70919238c04519ae218b : Prop := Universal ⟨[[1,2,3],[1,4,5]],[[1,6,2],[4,7,5],[8,3,9],[9,10,2]]⟩
+def goal_e3db0d4311cb536f135f4a141ed9402dbfc4793c2e3e3e9106bfc6e985c02d2f : Prop := Universal ⟨[[1,2],[3,2]],[[1,4],[1,5],[6,3]]⟩
+theorem rule_e3db4a1c867d79fece4325c124e5ce30a5ff948c4a6ec60dccd36b097afd2c69 : ¬ HaltUniversal ⟨[[1,2],[2,3]],[[2,3],[2,3],[3,4],[3,5]]⟩ := renews _ ⟨[0,2,3,4],[[2,3],[3,5]]⟩ (by decide)
+#print axioms rule_e3db4a1c867d79fece4325c124e5ce30a5ff948c4a6ec60dccd36b097afd2c69
+theorem rule_e3dbb327841d20ed888eb5dfbecfb83eb64a1696df6a01c40b017a4293ede0a8 : ¬ HaltUniversal ⟨[[1,2],[2,3],[3,4]],[[2,3],[3,4],[4,1],[4,1]]⟩ := renews _ ⟨[0,2,3,4,1],[[4,1]]⟩ (by decide)
+#print axioms rule_e3dbb327841d20ed888eb5dfbecfb83eb64a1696df6a01c40b017a4293ede0a8
+def goal_e3dc47143074566f698883187ff6c7c33f5467a955dcd281993be0341ea299d5 : Prop := Universal ⟨[[1,2],[3,2],[4,2]],[[1,3],[2,1],[2,2],[4,1]]⟩
+theorem rule_e3dcc942842e3d98037de6d3c23c60b814a348f94b714fe508ab45d899f087ef : ¬ HaltUniversal ⟨[[1,2],[2,3]],[[1,2],[1,3],[1,4],[3,1]]⟩ := renews _ ⟨[0,1,3,1],[[1,2],[1,4]]⟩ (by decide)
+#print axioms rule_e3dcc942842e3d98037de6d3c23c60b814a348f94b714fe508ab45d899f087ef
+def goal_e3de598bc86b7f40caf4ecf65043bf7c687db948ad8497cad2db5f260cc7b9e0 : Prop := Universal ⟨[[1,2,2],[1,3,4]],[[1,5,2],[4,4,5],[4,6,5]]⟩
+theorem rule_e3de88c1b8bcdc9f48dc5370b56496772b81acebdcd992324d37aa8280b52e65 : ¬ HaltUniversal ⟨[[1,2,3],[3,4,5]],[[5,4,6],[6,1,4],[7,8,3]]⟩ := renews _ ⟨[0,5,4,6,1,4],[[7,8,3]]⟩ (by decide)
+#print axioms rule_e3de88c1b8bcdc9f48dc5370b56496772b81acebdcd992324d37aa8280b52e65
+def goal_e3e2474d03e9e1777e86e58d265eaed8c23b0a86ce21bf2d1f373858626688a2 : Prop := Universal ⟨[[1,1],[1,2]],[[1,3],[2,3],[3,3],[4,2]]⟩
+def goal_e3e34f50856129ab42be1b4e8b57f20ce5490934339746c17f1e9ec0c2408461 : Prop := Universal ⟨[[1,2,2],[1,2,3]],[[3,4,5],[4,6,3],[6,7,8],[9,8,8]]⟩
+theorem rule_e3e3e8dd6aed72bfc49c935dfb1f915547f9ebb0110b2cee699e09f0d3d4a661 : ¬ HaltUniversal ⟨[[1,2],[1,3],[4,1]],[[2,4],[4,2],[4,3],[5,2]]⟩ := renews _ ⟨[0,4,2,3,2],[[5,2]]⟩ (by decide)
+#print axioms rule_e3e3e8dd6aed72bfc49c935dfb1f915547f9ebb0110b2cee699e09f0d3d4a661
+theorem rule_e3e5214b2060d11e8977eec7eb2eb8704a3e759d2cd013e2f8f7cebb1ccb8183 : ¬ HaltUniversal ⟨[[1,2],[1,3]],[[1,4],[1,4],[2,2],[2,2]]⟩ := renews _ ⟨[0,1,4,4],[[2,2],[2,2]]⟩ (by decide)
+#print axioms rule_e3e5214b2060d11e8977eec7eb2eb8704a3e759d2cd013e2f8f7cebb1ccb8183
+def goal_e3e601cdba675d7cd7ebf20efcd7cfe7b427da64aece5e992fb906e63e38c48b : Prop := Universal ⟨[[1,2,3],[3,4,5]],[[2,1,3],[2,3,1],[5,5,1],[5,5,4]]⟩
+theorem rule_e3e8dad44e66953612020578d5e7c6fd26e805e853ca408b9a1fa0ccfe8443ab : ¬ HaltUniversal ⟨[[1,1,1],[1,1,2]],[[1,1,1],[1,1,1],[1,2,2],[2,2,1]]⟩ := renews _ ⟨[0,1,1],[[1,2,2],[2,2,1]]⟩ (by decide)
+#print axioms rule_e3e8dad44e66953612020578d5e7c6fd26e805e853ca408b9a1fa0ccfe8443ab
+theorem rule_e3eb029d2d93f736d6a87fb2e2fc963f230f78c9945d3631a8c0a210d07a522c : ¬ HaltUniversal ⟨[[1,2],[1,3]],[[1,2],[2,1],[4,2],[4,4]]⟩ := renews _ ⟨[0,4,2,4],[[1,2],[2,1]]⟩ (by decide)
+#print axioms rule_e3eb029d2d93f736d6a87fb2e2fc963f230f78c9945d3631a8c0a210d07a522c
+theorem rule_e3eb7ab5ac9436238fa3ce03321c63f8abf1f34674750fdc520b1add537c10cc : ¬ HaltUniversal ⟨[[1,2],[1,3]],[[1,1],[1,4],[1,4],[4,4]]⟩ := renews _ ⟨[0,1,1,4],[[1,4],[4,4]]⟩ (by decide)
+#print axioms rule_e3eb7ab5ac9436238fa3ce03321c63f8abf1f34674750fdc520b1add537c10cc
+theorem rule_e3ecae04ec42b21dcba5e37b53c3df6a15ff664c038ec7a62fecfbd304668739 : ¬ HaltUniversal ⟨[[1,2],[1,3]],[[2,1],[4,1],[4,5],[5,6]]⟩ := renews _ ⟨[0,4,1,5],[[2,1],[5,6]]⟩ (by decide)
+#print axioms rule_e3ecae04ec42b21dcba5e37b53c3df6a15ff664c038ec7a62fecfbd304668739
+theorem rule_e3edc1df2bb51e14e0e6e57d53f7761befd6ecdec14c2e0a1aa602e06ab54611 : ¬ HaltUniversal ⟨[[1,2],[1,3]],[[1,2],[1,4],[2,3],[2,4]]⟩ := renews _ ⟨[0,1,2,4],[[2,3],[2,4]]⟩ (by decide)
+#print axioms rule_e3edc1df2bb51e14e0e6e57d53f7761befd6ecdec14c2e0a1aa602e06ab54611
+theorem rule_e3edc9612b91f4f4bddb4b11da7cb37797c5a22806eec2d428d6c3eaa240fb2f : ¬ HaltUniversal ⟨[[1,2],[2,3]],[[2,3],[2,4],[3,1]]⟩ := renews _ ⟨[0,2,3,1],[[2,4]]⟩ (by decide)
+#print axioms rule_e3edc9612b91f4f4bddb4b11da7cb37797c5a22806eec2d428d6c3eaa240fb2f
+def goal_e3f04093d1279eef9361bea36bce37a43373fba71657d57b3e799c61280361ca : Prop := Universal ⟨[[1,2,3],[3,2,4]],[[3,5,3],[6,1,7],[8,7,9],[9,10,4]]⟩
+def goal_e3f0b1e59131cf0281fb8075ec93d5cb487e8f172412303bf1274aca4126087b : Prop := Universal ⟨[[1,1,1],[2,1,3]],[[1,2,1],[2,1,3],[3,1,2],[3,3,2]]⟩
+theorem rule_e3f0d9e200a250613ff5746bc6a33ebd638e48ea458767e284b525f70dc60544 : ¬ HaltUniversal ⟨[[1,1],[2,1]],[[1,1],[1,3],[2,2],[3,1]]⟩ := renews _ ⟨[0,1,3],[[1,3],[2,2]]⟩ (by decide)
+#print axioms rule_e3f0d9e200a250613ff5746bc6a33ebd638e48ea458767e284b525f70dc60544
+theorem rule_e3f399cc7fd27924a12029b6cd3d10f80d4a38d8e7208725fcc3ecda43062c56 : ¬ HaltUniversal ⟨[[1,2],[3,2]],[[1,1],[2,2],[4,2]]⟩ := renews _ ⟨[0,2,2,4],[[1,1]]⟩ (by decide)
+#print axioms rule_e3f399cc7fd27924a12029b6cd3d10f80d4a38d8e7208725fcc3ecda43062c56
+def goal_e3f454eef68bdf9f9cb48f3e1f62f618f1886a531aaa824b6978ffb28044ef25 : Prop := Universal ⟨[[1,1],[2,1],[3,2]],[[2,1],[2,2],[3,3],[3,3]]⟩
+def goal_e3f4de7f0fad62a620f3d339121f938829008e35d3afaa1c847b844b906493f3 : Prop := Universal ⟨[[1,2],[1,3],[4,2]],[[1,3],[2,1],[3,4],[3,4]]⟩
+theorem rule_e3f53e4574f3791b3314281b3bd4094fcef23461d8e7ab3ebfe35cc4213201ae : ¬ HaltUniversal ⟨[[1,2],[2,3]],[[1,4],[3,5],[5,6]]⟩ := renews _ ⟨[0,3,5,6],[[1,4]]⟩ (by decide)
+#print axioms rule_e3f53e4574f3791b3314281b3bd4094fcef23461d8e7ab3ebfe35cc4213201ae
+def goal_e3f5f6223b99534e87f885c70218c0cdefff31bc2a3bf5191c24da9c5a27b4f2 : Prop := Universal ⟨[[1,2],[2,1]],[[3,1],[3,3],[4,1]]⟩
+def goal_e3f6899024b16801f594bf96b4a3f8630fb885253eb7ac0b857d122d92d9008a : Prop := Universal ⟨[[1,2,1],[1,2,1]],[[1,2,1],[2,1,1],[2,1,2]]⟩
+def goal_e3f7e2fb63484184616a68b65a09655b464405f0ce9f053a78cb226568cd6682 : Prop := Universal ⟨[[1,1,2],[1,2,1]],[[1,1,1],[1,1,2],[3,3,2],[3,3,3]]⟩
+theorem rule_e3f8ba82fd729293a432d51e10a629f381449f2fb8484f7789b878b154c476f6 : ¬ HaltUniversal ⟨[[1,1],[2,1]],[[2,3],[3,3],[3,3]]⟩ := renews _ ⟨[0,3,2],[[3,3]]⟩ (by decide)
+#print axioms rule_e3f8ba82fd729293a432d51e10a629f381449f2fb8484f7789b878b154c476f6
+theorem rule_e3f9088734e1b4f8d05874faad59d0cb97cdc815601913122b4fc0cf3156a268 : ¬ HaltUniversal ⟨[[1,1],[1,2],[3,2]],[[1,1],[3,4],[5,4],[5,5]]⟩ := renews _ ⟨[0,5,4,3],[[1,1]]⟩ (by decide)
+#print axioms rule_e3f9088734e1b4f8d05874faad59d0cb97cdc815601913122b4fc0cf3156a268
+def goal_e3f9a524c3d53f371af7c575dd4ad704e8ead93e15186db986a3dfcc1d0e6234 : Prop := Universal ⟨[[1,2,2],[3,4,2]],[[1,5,1],[4,1,2],[4,3,5],[5,1,2]]⟩
+def goal_e3fab1bac7eac9bed9b23515484b84a6fba7c17811f7a4942068d0860949eb53 : Prop := Universal ⟨[[1,1,2],[3,1,4]],[[2,3,5],[3,1,3],[6,5,4]]⟩
+theorem rule_e3fc132adf040d44c1d10de25dfff9a8dbf1c7ecf078bcc11cacfcd89a194d60 : ¬ HaltUniversal ⟨[[1,2],[2,3]],[[1,1],[1,3],[1,4],[2,4]]⟩ := renews _ ⟨[0,1,1,3],[[1,4],[2,4]]⟩ (by decide)
+#print axioms rule_e3fc132adf040d44c1d10de25dfff9a8dbf1c7ecf078bcc11cacfcd89a194d60
+def goal_e3fd9cdfe1366ee910889b3a408c2634501bc966a019721bbf613306d6cabb24 : Prop := Universal ⟨[[1,1,2],[2,1,3]],[[2,1,2],[2,3,2],[2,4,3],[4,1,1]]⟩
+theorem rule_e3fefd3b43695eadd41c30a222b77965d87dd9839985a834a10d33170b51225f : ¬ HaltUniversal ⟨[[1,2,2],[3,2,2]],[[1,2,3],[1,3,2],[1,3,3],[1,3,3]]⟩ := renews _ ⟨[0,1,3,1],[[1,2,3],[1,3,2]]⟩ (by decide)
+#print axioms rule_e3fefd3b43695eadd41c30a222b77965d87dd9839985a834a10d33170b51225f
