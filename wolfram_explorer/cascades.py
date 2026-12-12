@@ -34,8 +34,8 @@ def parents(archive):
     return tuple(selected[:12]) or braids.parents(archive)
 
 
-def _build(rng):
-    delay, length, feedback, mode = rng.choice(
+def _build(rng, preset=None):
+    delay, length, feedback, mode = preset or rng.choice(
         (
             (11, 6, 10, 3),
             (11, 6, 10, 1),

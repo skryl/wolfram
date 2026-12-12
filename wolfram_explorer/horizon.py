@@ -137,7 +137,7 @@ def cohort(archive, n, seed, workers=4):
     )
 
 
-def _estimate(rule):
+def _estimate(rule, *, spatial=False):
     """Estimate deep-budget behavior independently of the official random stream."""
     code, events, _, width, _, norm, vis, bal, inner = branch(rule)
     if code:
@@ -160,7 +160,27 @@ def _estimate(rule):
         # Price long, thin intervals conservatively, without fitting a
         # large eigenproblem for every speculative proposal.
         field_proxy = 1.0
-    return int(events), int(width), round(q, 7), round(field_proxy, 5), size
+    transfer = int(events), int(width), round(q, 7), round(field_proxy, 5), size
+    if not spatial:
+        return transfer
+
+    # Geometry at 16,384 events can be misleading about the eventual scale.
+    # Use the same independent pilot history for both geometry and field.
+    from . import _native, geometry
+
+    values, _ = geometry.evaluate(sim, 64, seed, parents=parents)
+    # A single pilot cannot measure stability or schedule agreement. Use
+    # fixed priors for ranking only. The published records get no priors.
+    values.update(stability=0.9, invariance=0.95)
+    space = score(values, fill=0.5)["space"]
+    window = _native.CausalClosure(parents[:2048], 2047, "auto")
+    support = len(window.fronts(list(range(2048))))
+    return (*transfer, round(space, 5), support)
+
+
+def long_estimate(rule):
+    """Forecast a long spatial trajectory as well as the other two tests."""
+    return _estimate(rule, spatial=True)
 
 
 def _recommend(archive, candidates, predictions, n):

@@ -16,6 +16,7 @@ from . import (
     bridges,
     cascades,
     crossings,
+    echoes,
     horizon,
     lags,
     markers,
@@ -45,7 +46,16 @@ POLICIES = {
     "cascades": cascades.sample,
     "signals": signals.sample,
     "ports": ports.sample,
+    "echoes": echoes.sample,
 }
+
+
+def _examples(archive, policy):
+    if policy == "ports":
+        return tuple((rule, "new", op, []) for rule, op in ports.examples())
+    if policy == "echoes":
+        return echoes.examples(archive)
+    return ()
 
 
 def cohort(archive, n, seed, workers, policy):
@@ -56,19 +66,22 @@ def cohort(archive, n, seed, workers, policy):
         donors = cascades.parents
     elif policy in ("signals", "ports"):
         donors = signals.parents
+    elif policy == "echoes":
+        donors = echoes.parents
+    pilots = _examples(archive, policy)
     for fraction, parents, stream in (
         ((n + 1) // 2, donors(archive), 0),
         (n // 2, (), 1),
     ):
-        if stream and policy == "ports":
-            for rule, op in ports.examples():
-                if (
-                    fraction
-                    and rule.id not in archive.attempts["screening"]
-                    and rule.id not in selected
-                ):
-                    selected[rule.id] = (rule, "new", op, [])
-                    fraction -= 1
+        for rule, source, op, lineage in pilots:
+            if (
+                fraction
+                and source == ("new" if stream else "leaders")
+                and rule.id not in archive.attempts["screening"]
+                and rule.id not in selected
+            ):
+                selected[rule.id] = (rule, source, op, lineage)
+                fraction -= 1
         if not fraction:
             continue
         # A canonical rule can occur in both streams. Draw enough distinct
@@ -82,7 +95,8 @@ def cohort(archive, n, seed, workers, policy):
             (
                 parents,
                 64
-                if policy in ("rendezvous", "waves", "cascades", "signals", "ports")
+                if policy
+                in ("rendezvous", "waves", "cascades", "signals", "ports", "echoes")
                 else 384,
             ),
             copies=2,
@@ -110,7 +124,13 @@ def _forecast(row, prediction, deep):
     if prediction is None:
         return None
     if deep:
-        events, width, q, expected, _ = prediction
+        events, width, q, expected, _, *geometry = prediction
+        if geometry:
+            # Prefer trajectories where locality can be measured reliably.
+            # 22 eligible origins give roughly 50% coverage for 64 draws
+            # from the 2,048-event pilot window.
+            space, origins = geometry
+            s = (0.4 * s + 0.6 * space) * (0.9 + 0.1 * min(origins / 22, 1))
         f = 0.85 * expected + 0.15 * f
     else:
         events, width, q, _, _ = prediction
@@ -193,6 +213,8 @@ def select(archive, stage, n, workers, policy=None):
     if len(candidates) < n:
         raise ValueError(f"Only {len(candidates)} eligible candidates for {stage}")
     forecast = horizon._estimate if deep else prospect._lookahead
+    if deep and policy == "echoes":
+        forecast = horizon.long_estimate
     with ProcessPoolExecutor(workers, initializer=_init_history_worker) as pool:
         predictions = pool.map(
             forecast, (r["rule"] for r in candidates), chunksize=3 if deep else 8
@@ -203,13 +225,14 @@ def select(archive, stage, n, workers, policy=None):
     viable = [p for p in measured if p is not None]
     front = pareto.front(archive.rows[stage].values())
     selected = {}
+    pilots = _examples(archive, policy)
     for name, count in (("leaders", (n + 1) // 2), ("new", n // 2)):
         # Follow the named pilots through every eligible budget, counting
         # them against their stream. Incomplete refinements cannot advance.
-        if policy == "ports" and name == "new":
+        if pilots:
             eligible = {r["id"] for r in candidates if archive.streams[r["id"]] == name}
-            for rule, _ in ports.examples():
-                if count and rule.id in eligible:
+            for rule, source, _, _ in pilots:
+                if count and name == source and rule.id in eligible:
                     selected[rule.id] = rule
                     count -= 1
         group = [

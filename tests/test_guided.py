@@ -27,6 +27,7 @@ LEADER = Rule(
         "cascades",
         "signals",
         "ports",
+        "echoes",
     ],
 )
 def test_balanced_rules_are_deterministic_across_worker_counts(policy):
@@ -143,3 +144,27 @@ def test_named_pilots_are_new_distinct_and_reproducible():
     cases = ports.examples()
     assert [r.id[:10] for r, op in cases] == ["2e3cafd470", "990185f048"]
     assert len({op for r, op in cases}) == len(cases)
+
+
+def test_echo_permutation_and_forecast_use_independent_measurements():
+    from random import Random
+
+    from wolfram_explorer import echoes, horizon
+
+    p = echoes.route(Random(311), 12, 6, 10, 2)
+    swapped = echoes.swap(p, 0)
+    assert swapped.id.startswith("1b5f2e8170")
+    assert echoes.swap(swapped, 0) == p
+    estimate = horizon.long_estimate(swapped)
+    assert estimate[:5] == horizon._estimate(swapped)
+    assert estimate[0:3] == (183, 16, 92.0)
+    assert 0 < estimate[5] <= 100 and 0 < estimate[6] <= 2048
+    row = {
+        "rule": swapped,
+        "id": swapped.id,
+        "scores": {"space": 51.0, "field": 28.2},
+    }
+    rich = _forecast(row, (*estimate[:5], 60, 24), True)
+    sparse = _forecast(row, (*estimate[:5], 60, 8), True)
+    assert rich["combined"] > sparse["combined"]
+    assert row["scores"] == {"space": 51.0, "field": 28.2}
