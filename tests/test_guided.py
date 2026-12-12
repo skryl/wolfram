@@ -34,6 +34,7 @@ LEADER = Rule(
         "relays",
         "siblings",
         "chords",
+        "counterflow",
     ],
 )
 def test_balanced_rules_are_deterministic_across_worker_counts(policy):
@@ -257,3 +258,26 @@ def test_secondary_registers_follow_their_pilot_ids():
     for p, _ in examples:
         assert len(p.rhs) == 12
         assert all(len(row) == len(p.lhs[0]) <= 32 for row in p.lhs + p.rhs)
+
+
+def test_guarded_delays_and_extra_contacts_use_the_pilot_rules():
+    import json
+    from pathlib import Path
+
+    from wolfram_explorer.counterflow import PARENT, examples
+
+    data = json.loads((Path("results/promising") / f"{PARENT}.json").read_bytes())
+    parent = Rule(data["lhs"], data["rhs"])
+    archive = SimpleNamespace(rows={"validation": {PARENT: {"rule": parent}}})
+    rows = examples(archive)
+    assert [p.id[:10] for p, *_ in rows] == [
+        "8b242cc063",
+        "b5e71c972e",
+        "6835631b00",
+        "8db8b963e6",
+        "05a7d73194",
+        "38133136c7",
+    ]
+    for rule, stream, operation, lineage in rows:
+        assert lineage == ([PARENT] if stream == "leaders" else [])
+        assert all(len(e) == 32 for e in rule.lhs + rule.rhs)
