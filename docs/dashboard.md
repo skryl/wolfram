@@ -16,6 +16,10 @@ Open [Physics Pareto](https://skryl.github.io/wolfram/#/leaderboards/frontier) t
 
 Rotate the chart, switch stages to compare screening and refinement, or expand a row for the estimated dimensions and quantum diagnostics. Follow a rule to the live evolution. Diagnostics include its proposal generation and any parents for rules from the [adaptive search](frontier.md). Download the filtered members as CSV or JSON. Select [All attempts · ZIP](https://skryl.github.io/wolfram/data/physics.zip) to get the complete CSV and the three-stage report, including incomplete observations.
 
+### Read the test scores
+
+Open **Diagnostics** and expand **Physics component scores** to inspect all 16 tests. Compare two rules at the same stage. Check how many histories support each result and how many pairs the interference calculation tested. **Gain** shows how much the combined score would improve if just that test reached 100 with everything else held fixed. These gains overlap. The [review](score-review.md) explains the controls, known failures and suggested improvements.
+
 ## Inspect a proof
 
 The [Universality leaderboard](https://skryl.github.io/wolfram/#/leaderboards/universality) groups rules by what has been proved. Filter by status alone or combine it with complexity and physics thresholds in the explorer. Click the status beside a rule, or open **Diagnostics → Formal Proof**, for the exact Lean declaration, assumptions and score breakdown. An open goal has no proven answer. “Global halt excluded” leaves signal-based computation open. See the [formal model](../formal/README.md) for the two readouts.
@@ -78,6 +82,8 @@ Open the printed local URL under `/wolfram/`. To recompute the catalog from scra
 python scripts/reproduce.py --workers 4
 wolfram-explorer search --preset fixed --database results/fixed.sqlite --workers 4
 wolfram-explorer frontier-search --results results --workers 4
+python -c "import json; from wolfram_explorer.release import frozen_rounds; print(json.dumps(frozen_rounds()))" > release-plan.json
+wolfram-explorer frontier-extend --results results --workers 4 --plan release-plan.json
 wolfram-explorer frontier-report --results results
 python scripts/catalog.py --workers 4
 ```

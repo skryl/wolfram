@@ -2,6 +2,18 @@
 
 [Open Physics Pareto](https://skryl.github.io/wolfram/#/leaderboards/frontier) · [Machine-readable report](../results/frontier.json) · [Benchmark definitions](protocol.md)
 
+## Audited catalog through round 29
+
+This snapshot includes all three original ledgers, the first ten adaptive batches and 19 continuation rounds. The [live discoveries](../results/discoveries.json) can extend beyond this release. The [test review](score-review.md) explains why these scores depend on the measurement protocol.
+
+| Stage | Complete / attempted | Pareto rules | Coverage | Best combined |
+|---|---:|---:|---:|---:|
+| Screening | 27,328 / 179,164 | 27 | 13.36491% | 50.046 |
+| Refinement | 9,906 / 12,208 | 48 | 8.60746% | 43.504 |
+| Validation | 661 / 870 | 31 | 7.54847% | 41.683 |
+
+The best validation in the audited catalog is [69465b0cd0](https://skryl.github.io/wolfram/#/explore/69465b0cd0). The campaign replay checks the proposal IDs, promotion decisions, aggregates and frontier against the stored observations. Its catalog digest is `1b6f275dbc3d010340ed7b1882320c83a7182e399babf632fd27d81afcde9913`. The replay reuses the observations. Independent trials use separate seeds.
+
 ## Ongoing discovery rounds
 
 [Discoveries](https://skryl.github.io/wolfram/#/leaderboards/discoveries) tracks every candidate that joined the seed-zero validation frontier after the first ten batches. In [the checkpoint](../results/discoveries.json) each record contains its generation, rule ID, three scores, combined estimate, interval, cumulative coverage and marginal gain. Coverage there is a fraction. Multiply by 100 for a percentage. Earlier discoveries stay on the list even if a later candidate dominates them.
@@ -114,6 +126,8 @@ Use the [editable installation](../README.md#install). On a clean checkout first
 python scripts/reproduce.py --workers 4
 wolfram-explorer search --preset fixed --database results/fixed.sqlite --workers 4
 wolfram-explorer frontier-search --results results --workers 4
+python -c "import json; from wolfram_explorer.release import frozen_rounds; print(json.dumps(frozen_rounds()))" > release-plan.json
+wolfram-explorer frontier-extend --results results --workers 4 --plan release-plan.json
 wolfram-explorer frontier-report --results results --csv
 ```
 
@@ -140,7 +154,7 @@ wolfram-explorer frontier-search --workers 2 --partition 0/2
 wolfram-explorer frontier-search --workers 2 --partition 1/2
 ```
 
-For a new release, freeze the full audited proposal archive, rebuild certificates with the [pinned Lean installation](../formal/README.md#reproduce), and export. These steps use a source checkout. The release requires exactly 95,264 IDs, 1,288 physics refinement attempts and 125 validation attempts. The browser [build and deployment guide](dashboard.md) covers the remaining checks.
+For a new release, freeze the full audited proposal archive, rebuild certificates with the [pinned Lean installation](../formal/README.md#reproduce), and export. These steps use a source checkout. The release requires exactly 179,164 IDs, 12,208 physics refinement attempts and 870 validation attempts. The browser [build and deployment guide](dashboard.md) covers the remaining checks.
 
 ```bash
 wolfram-explorer frontier-report --results results --release

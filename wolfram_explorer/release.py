@@ -24,7 +24,7 @@ FRONTIER = PACKAGE / "frontier.json.gz"
 BASELINE = 45_264
 BASELINE_DIGEST = "e8568122112ea5901aed3dafc3c67f5efd060442271d5cbe4aa008de0a98438a"
 # Freeze a prefix, so appending a search plan never changes the last release.
-PUBLISHED_ROUNDS = 0
+PUBLISHED_ROUNDS = 19
 
 
 def frozen_rounds():

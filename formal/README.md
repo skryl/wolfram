@@ -8,8 +8,8 @@ For each exact ordered rule the question is whether **one fixed rule can simulat
 |---|---:|---|
 | `universal` | 0 | A positive simulation theorem would be required |
 | `excluded` | 2,778 | Neither of the two permitted readouts suffices |
-| `partial` | 46,460 | Global halting is excluded. A local signal remains open |
-| `unknown` | 46,026 | A well-formed proposition only. No universality conclusion |
+| `partial` | 127,700 | Global halting is excluded. A local signal remains open |
+| `unknown` | 48,686 | A well-formed proposition only. No universality conclusion |
 
 The result for an unknown rule is an open definition named `goal_<id>`. Every classified rule has a theorem named `rule_<id>`. The [verification receipt](../wolfram_explorer/verification.json) contains the SHA-256 digests of the 256 generated source files. The [finite search](../docs/discovery.md) produces experimental leads separately. Only a positive theorem earns [complexity credit](../docs/complexity.md).
 
@@ -28,7 +28,7 @@ The diagonal argument uses mathlib's `Code.fixed_point₂`. For any proposed com
 
 - **Fixed size** covers 562 rules. Each event preserves the number of live edges.
 - **Decreasing measure** covers 2,216 more. Each event strictly decreases the number of edges containing repeated vertices. The bound accounts for aliases between different variables. The initial graph size bounds the number of events and therefore bounds final output size.
-- **Renewal** covers 46,460 more. A witness identifies distinct output occurrences forming another full input match. After any nonempty sequence the last event leaves a match, so a globally stuck output could only be the initial graph. This argument says nothing about first-signal output.
+- **Renewal** covers 127,700 more. A witness identifies distinct output occurrences forming another full input match. After any nonempty sequence the last event leaves a match, so a globally stuck output could only be the initial graph. This argument says nothing about first-signal output.
 
 ### One operation proved for all inputs
 
