@@ -1,10 +1,12 @@
 # Wolfram Physics Explorer
 
-[**Open the live 3D explorer**](https://skryl.github.io/wolfram/) · [Leaderboards](https://skryl.github.io/wolfram/#/leaderboards) · [Universality](https://skryl.github.io/wolfram/#/leaderboards/universality) · [Dashboard guide](docs/dashboard.md)
+[**Open the live 3D explorer**](https://skryl.github.io/wolfram/) · [Leaderboards](https://skryl.github.io/wolfram/#/leaderboards) · [Physics Pareto](https://skryl.github.io/wolfram/#/leaderboards/frontier) · [Universality](https://skryl.github.io/wolfram/#/leaderboards/universality) · [Dashboard guide](docs/dashboard.md)
 
-Search **45,264 rules**, play spatial hypergraphs and causal histories, and filter by [visual complexity](docs/complexity.md) and physics. Open **Diagnostics** to inspect a score, compare two rules, or replay a particular starting graph and schedule. The complexity ranking favors persistent local patterns that move or interact.
+Search **95,264 rules**, play spatial hypergraphs and causal histories, and filter by [visual complexity](docs/complexity.md) and physics. Open **Diagnostics** to inspect a score, compare two rules, or replay a particular starting graph and schedule. The complexity ranking favors persistent local patterns that move or interact.
 
-**Can a rule compute anything a Turing machine can?** Open **Formal Proof** for a rule's [Lean theorem or open goal](formal/README.md). With oldest-first generations and unary output, the results exclude 2,778 rules under both readouts and 17,012 more under global halting alone. Another 25,474 are unclassified. No rule has a verified universal simulation, so none received the universality bonus. [Replay rule 1773b431](https://skryl.github.io/wolfram/#/explore/1773b431?demo=successor&input=3) to see a smaller result that Lean proves for all natural inputs. It computes n + 1.
+**The [physics search](docs/frontier.md) increased validation coverage by 33.98%**, from 2.1572% to 2.8902% of the three-score cube. The best combined score rose from 29.63 to 32.69. [Run the new leader](https://skryl.github.io/wolfram/#/explore/3f05a234), [compare tradeoffs](https://skryl.github.io/wolfram/#/leaderboards/frontier) or [download all physics attempts](https://skryl.github.io/wolfram/data/physics.zip). None of the 60 complete validation results met both dimension targets.
+
+**Can a rule compute anything a Turing machine can?** Open **Formal Proof** for a rule's [Lean theorem or open goal](formal/README.md). With oldest-first generations and unary output, the results exclude 2,778 rules under both readouts and 46,460 more under global halting alone. Another 46,026 are unclassified. No rule has a verified universal simulation, so none received the universality bonus. [Replay rule 1773b431](https://skryl.github.io/wolfram/#/explore/1773b431?demo=successor&input=3) to see a smaller result that Lean proves for all natural inputs. It computes n + 1.
 
 [![Live 3D spatial evolution of rule 1b3ea377 alongside the searchable catalog](docs/explorer.png)](https://skryl.github.io/wolfram/)
 
@@ -33,7 +35,7 @@ The [formal verification guide](formal/README.md) explains how to reproduce the 
 
 The [complexity ranking](results/complexity.json), [behavior checks](results/behavior.json) and [fixed-edge physics run](results/fixed.json) accompany the [dashboard guide](docs/dashboard.md).
 
-The repository includes [reference](results/reference.json) and [extended](results/extended.json) summaries, [controls](results/controls.json) and [kernel timings](results/benchmark.json). To generate the full databases, CSV files and offline reports, run `python scripts/reproduce.py` from the repository root. Use `--reference-only` to skip the extended campaign.
+The repository includes [reference](results/reference.json) and [extended](results/extended.json) summaries, [controls](results/controls.json) and [kernel timings](results/benchmark.json). To generate the original reference and extended databases, CSV files and offline reports, run `python scripts/reproduce.py` from the repository root. Use `--reference-only` to skip the extended campaign. For the 50,000 additional rules, see the [adaptive search guide](docs/frontier.md#reproduction).
 
 Open `results/reference.html` directly in a browser. The report works without a server. Pick a stage, click any row, then pin it to compare with another row. Use the controls to filter, rotate the Pareto plot and export selected records. Complete, partial, degenerate, resource-limited and terminated runs are kept separate. The potential column is an optimistic ceiling obtained by filling missing measurements with full credit.
 

@@ -1,0 +1,127 @@
+# Adaptive search for better physics scores
+
+[Open Physics Pareto](https://skryl.github.io/wolfram/#/leaderboards/frontier) · [Machine-readable report](../results/frontier.json) · [Benchmark definitions](protocol.md)
+
+## Measured gains
+
+The 50,000 new proposals increased coverage at all three stages. At validation, the primary objective, the increase was **0.73303 percentage points** or **33.98% relative to baseline**. The best combined score rose by 3.05 points using unrounded values.
+
+| Budget | Complete / attempted | Frontier size | Coverage | Best combined |
+|---|---:|---:|---:|---:|
+| Screening | 1,851 / 45,264 → 11,366 / 95,264 | 20 → 42 | 6.15829% → 9.98458% | 37.375 → 43.417 |
+| Refinement | 221 / 288 → 728 / 1,288 | 12 → 22 | 3.41174% → 5.10321% | 33.709 → 37.670 |
+| Validation | 9 / 25 → 60 / 125 | 5 → 11 | 2.15719% → 2.89021% | 29.633 → 32.688 |
+
+Of the 100 additional validation attempts, 51 completed, 48 hit resource limits and one was partial. All five prior frontier members were displaced. Adding only observations of new rule IDs to the baseline covers 2.890195% at validation. Including deeper measurements of earlier rules brings that to 2.890213%. The gain came almost entirely from new IDs.
+
+Coverage was still just 2.15734% after batch 6. The largest increase came in batch 8. Batch 10 added [10cdff58](https://skryl.github.io/wolfram/#/explore/10cdff58), which scored 45.84 in spacetime, 11.71 in field and 24.78 in interference. Its combined score of 27.94 trails the leader. Its higher spacetime score nevertheless accounts for 0.12964 percentage points of unique coverage.
+
+The best lower bootstrap bound improved from 28.40 to 31.30. The individual maxima rose from 41.38 to 65.98 in spacetime, 18.09 to 21.88 in field and 30.50 to 88.06 in interference. Different rules achieved these maxima. No complete validation result met both dimension bands. Eight had root weight within 0.1 of one and nonzero complementary transfer above the reporting threshold.
+
+[Download all 96,677 physics attempts and the report](https://skryl.github.io/wolfram/data/physics.zip). The CSV includes incomplete results and proposal lineage. The JSON compares the frontier at each budget.
+
+[![Physics Pareto view with the validation frontier and coverage by generation](frontier.png)](https://skryl.github.io/wolfram/#/leaderboards/frontier)
+
+## What changed in batch 8
+
+[Rule 3f05a234](https://skryl.github.io/wolfram/#/explore/3f05a234) is a ternary variant of the previous validation leader [eeb4c734](https://skryl.github.io/wolfram/#/explore/eeb4c734). It has the following rewrite.
+
+```text
+[[1,2,3], [4,3,5]] → [[2,6,2], [3,6,3], [4,3,5]]
+```
+
+Drop the first position from every edge and rename variables. This recovers the binary parent. The extra position records another vertex without adding an input equality. These rules share structure, so they provide little independent evidence about the frequency of good solutions. Both lacked a locality estimate at screening. Retesting the child at refinement produced 33.24 and established eligibility for validation.
+
+| Validation rule | Spacetime | Field | Interference | Combined | Conditional 95% interval |
+|---|---:|---:|---:|---:|---:|
+| eeb4c734 | 37.38 | 18.09 | 30.50 | 29.63 | 28.40–30.74 |
+| 3f05a234 | 41.36 | 21.88 | 30.50 | 32.69 | 31.30–33.90 |
+
+Most of the spacetime increase came from better agreement across update orders. Both rules had median spatial and spacetime dimension 1, far from the targets of 3 and 4. Entropy and cutoff credits accounted for most of the field gain. The child's correlation credit was 3.94 × 10⁻¹⁰ and spectrum credit was 0.0525 on a unit scale. Both multiway experiments used 33,216 channels with complementary transfer 0.1343 but total root weight around 24,574, far from 1. The gain is a change in finite benchmark coverage. It leaves dimensionality, correlation and weight conservation unresolved.
+
+## What the frontier measures
+
+For each complete result construct a box from the origin to its three scores in spacetime, free scalar field and multiway interference. Divide the volume of the union by 1,000,000, the volume of the 0–100 score cube. This **normalized hypervolume** is the primary search objective at validation. Exact slicing along the axes counts shared coverage once. For example, a single point at (50, 50, 50) covers 12.5%. Adding (25, 75, 50) increases coverage to 15.625%.
+
+A point is nondominated if no complete result equals or exceeds all three scores and exceeds at least one. Ties remain visible. A new point can displace several old ones, so the number of frontier members can decrease while coverage increases. The separate combined score retains the protocol's geometric mean and the physics leaderboard still ranks by its lower bootstrap bound. A high score says how the rule performed on these finite benchmarks. It gives no experimental probability.
+
+Generation zero pools the fixed, reference and extended campaigns **within each stage**. The original 45,264 screens produced 1,851 complete scores and 20 nondominated rules. There were 221 complete refinements out of 288, and 9 complete validations out of 25. Every subsequent point uses the original protocol 1.0, evaluation seed zero, history counts, spatial probes, field intervals, multiway depths and resource caps. Each rule has at most one result at any given stage. A limited validation cannot fall back to a screening score in the validation comparison.
+
+## How the search works
+
+The campaign runs ten search generations. These are proposal batches, independent of the simulation generations inside a graph history. Select up to 40 parents from each budget's complete results, then take the union. Each new batch contains exactly 5,000 previously unseen canonical rules.
+
+| Strategy | Per batch | Operation |
+|---|---:|---|
+| Mutation | 2,000 | Rewire positions, change the input, split a variable, exchange slots or change output count |
+| Crossover | 1,000 | Splice two parents' outputs, mapping bound and fresh variables by role |
+| Targeted | 1,000 | Bias toward paths and forks, ternary inputs and repeated use of a fresh junction |
+| Exploration | 1,000 | Draw from nine growing binary and ternary signatures with two or three inputs and up to five outputs |
+
+Require a connected input, connected full rule, at least one fresh output variable and a second legal event from the standard loop seed. Rejected proposals never become catalog entries. This filters out some unproductive searches and biases the sample. The results cannot estimate the prevalence of good rules in unrestricted rule space. A rule's ID, search generation, strategy, operation, parent IDs and proposal seed are in the [release archive](../wolfram_explorer/frontier.json.gz). The seed starts at 1729 and advances by one per batch. Reproduce the entire batch to recover a particular draw.
+
+Promote 100 rules to refinement each generation, then 20 to validation every second generation. Revisit the original frontier's eight unrefined screens and nine unvalidated refinements first. For the remaining slots, give four in five, rounded down, to complete results with fewer than 180 channels at screening or 1,000 at refinement, with unrestricted backfill. This preference is based on earlier resource stops. It does not change any evaluation cap.
+
+The first four batches use the broad search above. After the first validation round many interference leaders lost almost all field credit. We used that pilot observation and the channel counts of earlier successful rules to focus batches 5–10.
+
+- Up to 400 of the 2,000 mutation slots per batch lift a validated binary rule with field score at least 6 into a ternary one. A new, independent variable in each input preserves the original binary match when projected. A shared choice of slot across the rule and randomly chosen output bindings vary the spatial graph. After eight failed draws the slot falls back to ordinary mutation. Canonical ordering can change oldest-first schedules. Related variants can have highly correlated results.
+- Within the low-channel allocation, reserve up to half of all promotion slots for promising field histories. For refinement this means a screening field score above 9, 8–60 channels and 2–12 distinct states in the final multiway layer. For validation it means a refinement field score at least 6. Unfilled places revert to the broad selection. This changes which rules are tested without changing the benchmark scores.
+
+The original validation leader had a partial screen with exactly one missing metric, locality. From batch 7 onward, up to 20 of the 100 refinement places retest screens with the same omission, 8–60 channels, 2–12 final states and a field score of at least 12. Give up to five of these slots to the original catalog and fill the rest from the pooled candidates, ordered by fringe visibility credit, field score and ID. These partial observations never rank or supply parents. Their deeper tests can qualify on their own. Apply the channel and field quotas above to the remaining complete candidates.
+
+The expansion screened exactly 2,400 ternary lifts within the 20,000 mutations. Of the 1,000 refinements, 945 tested new rules and 55 tested earlier rules. The locality reserve accounted for 80 of these refinements and produced 58 complete results. Of the 100 validations, 78 tested new rules and 22 tested earlier rules.
+
+Order eligible complete candidates within each group by Pareto layer. Within a layer cycle through exclusive hypervolume contribution, the lower confidence bound, each of the three family scores, crowding distance, and representation of rare signatures. Break ties deterministically using scores and the full rule ID. Each stage finishes before the next selection. Complexity, tags, and Lean classifications never enter selection. The expansion adds complexity screening for every new rule and preserves the original complexity refinement and validation cohorts.
+
+## Reading the display
+
+- **New**, **retained** and **displaced** describe frontier membership relative to generation zero. A newly promoted earlier catalog rule can join a later frontier. The table labels whether its rule ID was added in this expansion.
+- **All generation values** includes the counterfactual hypervolume obtained by adding only new IDs to the original observations, excluding extra measurements of earlier rules. This separates the effect of broader search from additional testing. Changes in coverage can overlap and should not be summed across cohorts.
+- Sort by **Unique coverage** to find the points whose removal would reduce final hypervolume most. This recalculates coverage using all other complete results, including dominated alternatives. Tied points have zero unique coverage.
+- Expand a row for median spatial and spacetime dimensions, field correlation and spectrum credit, root weight and complementary transfer. Entropy and cutoff credits alone can contribute 28 points to the field score. The targets are dimensions 3 and 4 and unit weight. Large interference-family values can occur even without complementary transfer. The report records how many complete results meet both dimension bands (±0.5) and how many combine root weight within 0.1 of unity with complementary transfer above 10⁻¹⁰.
+- Validation feeds the next generation. The validation frontier describes adaptive search at the largest tested budget. Claims about generalization would require independent new tests. Bootstrap intervals condition on the observed multiway experiment and do not correct for selection.
+
+## Reproduction
+
+Use the [editable installation](../README.md#install). On a clean checkout first create the original physics ledgers. Skip the first two commands when they already exist. The search reads those ledgers without modifying them.
+
+```bash
+python scripts/reproduce.py --workers 4
+wolfram-explorer search --preset fixed --database results/fixed.sqlite --workers 4
+wolfram-explorer frontier-search --results results --workers 4
+wolfram-explorer frontier-report --results results --csv
+```
+
+The optional `--csv` flag also writes `results/frontier.csv` with every attempt, including incomplete ones. Join on the full rule ID and stage. `generation` records the evaluation batch, while `proposal_generation` records when the rule was added. Zero denotes an original observation or rule. `frontier_change` compares the baseline to the final frontier and is blank for nonmembers. Filter to `status=complete` for equal-stage rankings.
+
+The CLI defaults to the full campaign. Repeat the same search command to resume. The ledger `results/frontier.sqlite` contains only supplemental measurements. Change the results directory for a different configuration. Keep all three original databases there. Use `--limit 25` to checkpoint after at most 25 local evaluations or `--retry-errors` after correcting an evaluation error. The report independently replays proposal and promotion decisions, reconstructs scores, compares stored rankings and checks frontier membership against a second implementation before writing `results/frontier.json`.
+
+```python
+from wolfram_explorer import FrontierCampaign
+from wolfram_explorer.frontier_report import report
+from wolfram_explorer.release import provenance
+
+campaign = FrontierCampaign("results")
+campaign.run(workers=4, progress=True)
+data = report("results")
+print(data["stages"]["validation"]["history"][-1])
+print(len(provenance()))
+```
+
+To partition the adaptive run on one machine, use two shells with the same directory. The groups own disjoint rule IDs and synchronize through the shared SQLite ledger at each selection boundary. If one stops, restart that partition or stop both and resume unpartitioned. Ordinary independent physics campaigns still use separate database files and the existing merge command.
+
+```bash
+wolfram-explorer frontier-search --workers 2 --partition 0/2
+wolfram-explorer frontier-search --workers 2 --partition 1/2
+```
+
+For a new release, freeze the full audited proposal archive, rebuild certificates with the [pinned Lean installation](../formal/README.md#reproduce), and export. These steps use a source checkout. The release requires exactly 95,264 IDs, 1,288 physics refinement attempts and 125 validation attempts. The browser [build and deployment guide](dashboard.md) covers the remaining checks.
+
+```bash
+wolfram-explorer frontier-report --results results --release
+wolfram-explorer prove --all
+wolfram-explorer verify-proofs
+python scripts/catalog.py --workers 4
+python tests/lean_parity.py --extended
+python tests/wasm_parity.py --extended
+```

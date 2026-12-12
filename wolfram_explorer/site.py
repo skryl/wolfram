@@ -3,24 +3,16 @@
 import gzip
 import hashlib
 import json
+import math
 import sqlite3
 import zlib
 from collections import defaultdict
 from contextlib import ExitStack, closing
 from pathlib import Path
 
-from . import proofs
-from .complexity import (
-    PROOF_FIELDS,
-    VERSION,
-    _eligible,
-    _rating,
-    adjusted,
-    states,
-    summarize,
-)
+from . import pareto, proofs, release
+from .proofs import PROOF_FIELDS
 from .rules import Rule
-from .search import mark_front
 
 # This rule exhibits moving structure and has a complete physics screen.
 FEATURED = "1b3ea377ad7c30db3b9acfb9b38518f78066d2cd570c59d2df4f52730ebe2fea"
@@ -54,6 +46,101 @@ FIELDS = (
     *PROOF_FIELDS,
 )
 STAGES = ("screening", "refinement", "validation")
+# The original follow-ups remain frozen. Adaptive promotions only add physics
+# observations, including new measurements for previously screened rules.
+BASE_PHYSICS = {"refinement": 288, "validation": 25}
+EXTRA_PHYSICS = {"refinement": 1000, "validation": 100}
+BASE_COMPLEXITY = {"refinement": 926, "validation": 50}
+
+
+def check_stages(physics, complexity, ids, baseline):
+    """Check release coverage in both the exporter and deployment gate."""
+    for family in (physics, complexity):
+        if set(family) != set(STAGES) or family["screening"] != ids:
+            raise ValueError("Expected exactly one screening for each release ID")
+        if not family["validation"] <= family["refinement"] <= ids:
+            raise ValueError("A follow-up is missing its earlier stage")
+    for stage, expected in BASE_PHYSICS.items():
+        if ids != baseline:
+            expected += EXTRA_PHYSICS[stage]
+        if len(physics[stage]) != expected:
+            raise ValueError(f"Unexpected physics {stage} count")
+        if (
+            len(complexity[stage]) != BASE_COMPLEXITY[stage]
+            or not complexity[stage] <= baseline
+        ):
+            raise ValueError(f"Expected frozen baseline complexity {stage} cohort")
+
+
+def check_frontier(payload, ids, baseline):
+    """Validate the published trajectory and return final Pareto IDs by stage."""
+    report = json.loads(payload)
+    manifest = release.info()
+    if any(report.get(k) != manifest[k] for k in ("total", "baseline", "digest")):
+        raise ValueError("Frontier report does not match the release manifest")
+    if set(report["stages"]) != set(STAGES):
+        raise ValueError("Incomplete frontier report")
+    initial, final = {}, {}
+    for stage, data in report["stages"].items():
+        history = data["history"]
+        start = BASE_PHYSICS.get(stage, len(baseline))
+        end = start + EXTRA_PHYSICS.get(stage, len(ids) - len(baseline))
+        if (
+            [s["generation"] for s in history] != list(range(11))
+            or history[0]["attempted"] != start
+            or history[-1]["attempted"] != end
+            or any(s["bestId"] is not None and s["bestId"] not in ids for s in history)
+        ):
+            raise ValueError(f"Invalid {stage} frontier history")
+        members = {}
+        for point in data["members"]:
+            key, change = point["id"], point["change"]
+            if (
+                key in members
+                or key not in ids
+                or point["added"] != (key not in baseline)
+                or change not in ("new", "retained", "displaced")
+                or (change != "new" and key not in baseline)
+            ):
+                raise ValueError(f"Invalid {stage} frontier member {key}")
+            members[key] = change
+        initial[stage] = {k for k, c in members.items() if c != "new"}
+        final[stage] = {k for k, c in members.items() if c != "displaced"}
+        if (
+            len(initial[stage]) != history[0]["frontSize"]
+            or len(final[stage]) != history[-1]["frontSize"]
+        ):
+            raise ValueError(f"Inconsistent {stage} frontier size")
+    return initial, final
+
+
+def _check_ledgers(dbs, ids, baseline, complexity):
+    """Catch stale or overlapping ledgers before writing any diagnostics."""
+    physics = {s: set() for s in STAGES}
+    for name, db in dbs.items():
+        counts = defaultdict(int)
+        for key, stage, status, missing in db.execute(
+            "SELECT id,stage,status,result IS NULL FROM jobs WHERE name=?", (name,)
+        ):
+            if (
+                stage not in STAGES
+                or key not in ids
+                or missing
+                or status in ("pending", "error")
+            ):
+                raise ValueError(f"Missing or invalid {stage} physics record {key}")
+            if key in physics[stage]:
+                raise ValueError(f"Duplicate {stage} physics record {key}")
+            if stage == "screening" and (name == "frontier") != (key not in baseline):
+                raise ValueError(f"Wrong screening campaign for {key}")
+            physics[stage].add(key)
+            counts[stage] += 1
+        if name == "frontier" and counts != {
+            "screening": len(ids) - len(baseline),
+            **EXTRA_PHYSICS,
+        }:
+            raise ValueError("Incomplete frontier campaign")
+    check_stages(physics, complexity, ids, baseline)
 
 
 def _dump(obj):
@@ -69,6 +156,8 @@ def _ro(path):
 
 
 def _runs(raw):
+    from .complexity import _eligible, _rating
+
     keys = ("seed", "order", "rng", "events", "status", "perturbed")
     return [
         {
@@ -171,20 +260,33 @@ def _summary(key, rule, physics, complexity):
 
 def export_site(root, output, *, preview=False, featured=None):
     root, output = Path(root), Path(output)
+    manifest = release.info()
+    names = ["reference", "extended", "fixed"]
+    expanded = manifest["total"] != manifest["baseline"]
+    if expanded and (root / "frontier.sqlite").is_file():
+        names.append("frontier")
     with ExitStack() as pool:
         cx = pool.enter_context(closing(_ro(root / "complexity.sqlite")))
         dbs = {
             name: pool.enter_context(closing(_ro(root / f"{name}.sqlite")))
-            for name in ("reference", "extended", "fixed")
+            for name in names
         }
-        return _export(cx, dbs, output, preview, featured)
+        return _export(cx, dbs, root, output, preview, featured, manifest)
 
 
-def _export(cx, dbs, output, preview, featured):
+def _export(cx, dbs, root, output, preview, featured, manifest):
+    # Keep the deployment verifier usable without the simulation extension.
+    from .complexity import VERSION, adjusted, select, states, summarize
+    from .search import mark_front
+
     verified = proofs.load_verified()
+    proposals = (
+        release.provenance() if manifest["total"] != manifest["baseline"] else {}
+    )
     all_rows = {}
     initial = {}
     lookup = defaultdict(list)
+    complexity = {s: set() for s in STAGES}
     # Index inputs by prefix; process heavy JSON one bucket at a time.
     for key, stage, rule, result, raw in cx.execute(
         "SELECT id,stage,rule,result,CASE WHEN result IS NULL THEN raw END FROM probes WHERE version=? ORDER BY id,stage",
@@ -196,46 +298,60 @@ def _export(cx, dbs, output, preview, featured):
             if not raw:
                 continue
             result = _dump(summarize(json.loads(zlib.decompress(raw)), stage))
+        record = json.loads(result)
+        if record["stage"] != stage or stage not in STAGES:
+            raise ValueError(f"Mismatched complexity stage for {key}")
+        if key in all_rows:
+            if rule != all_rows[key] and json.loads(rule) != json.loads(all_rows[key]):
+                raise ValueError(f"Mismatched complexity rule for {key}")
+        elif Rule.ordered(**json.loads(rule)).id != key:
+            raise ValueError(f"Wrong complexity rule ID {key}")
         all_rows[key] = rule
+        complexity[stage].add(key)
         # Hash the same verified metadata and scores published in each shard.
-        lookup[key].append(adjusted(json.loads(result), verified.get(key)))
+        lookup[key].append(adjusted(record, verified.get(key)))
     if not all_rows:
         raise ValueError("No scored candidates")
-    if not preview and len(all_rows) != 45264:
-        raise ValueError("Expected all 45,264 catalog rules")
+    report = None
+    initial_front = final = None
+    ids = set(all_rows)
     if not preview:
-        count = {stage: 0 for stage in STAGES}
-        for history in lookup.values():
-            for row in history:
-                count[row["stage"]] += 1
-        if (
-            count["screening"] != 45264
-            or count["refinement"] < 906
-            or count["validation"] < 50
+        if len(ids) != manifest["total"] or ids != release.ids():
+            raise ValueError(
+                f"Expected all {manifest['total']:,} catalog rules including "
+                f"the {manifest['baseline']:,} baseline rules"
+            )
+        baseline = release.baseline_ids()
+        if proposals.keys() != ids - baseline:
+            raise ValueError("Missing or unexpected proposal provenance")
+        if verified.keys() != ids:
+            raise ValueError("Missing verified release inventory")
+        if ids != baseline:
+            if "frontier" not in dbs or not (root / "frontier.json").is_file():
+                raise ValueError("Missing frontier ledger or frontier.json")
+            report = (root / "frontier.json").read_bytes()
+            initial_front, final = check_frontier(report, ids, baseline)
+        _check_ledgers(dbs, ids, baseline, complexity)
+        for stage, previous, limit in (
+            ("refinement", "screening", math.ceil(len(baseline) * 0.02)),
+            ("validation", "refinement", BASE_COMPLEXITY["validation"]),
         ):
-            raise ValueError("Complete all three complexity stages before publication")
+            if complexity[stage] != {
+                r.id for r in select(cx, previous, limit, allowed=baseline)
+            }:
+                raise ValueError(f"Unexpected complexity {stage} cohort")
     version = hashlib.sha256()
     version.update(VERSION.encode())
     version.update(_dump(FIELDS))
+    if proposals:
+        version.update(_dump(proposals))
+    if report is not None:
+        version.update(report)
     for key in sorted(all_rows):
         version.update(key.encode())
         version.update(_dump(lookup[key]))
     front = set()
     for name, db in dbs.items():
-        for stage in STAGES:
-            mini = [
-                {
-                    "id": i,
-                    "status": "complete",
-                    "scores": {"space": s, "field": f, "interference": q},
-                }
-                for i, s, f, q in db.execute(
-                    "SELECT id,space,field,interference FROM ratings WHERE name=? AND stage=? AND status='complete'",
-                    (name, stage),
-                )
-            ]
-            mark_front(mini)
-            front.update((r["id"], stage) for r in mini if r["pareto"])
         version.update(
             _dump(
                 db.execute(
@@ -243,6 +359,53 @@ def _export(cx, dbs, output, preview, featured):
                 ).fetchone()
             )
         )
+    for stage in STAGES:
+        combined = []
+        for name, db in dbs.items():
+            mini = [
+                {
+                    "id": i,
+                    "campaign": name,
+                    "status": "complete",
+                    "scores": {"space": s, "field": f, "interference": q},
+                }
+                for i, s, f, q in db.execute(
+                    "SELECT id,space,field,interference FROM ratings WHERE name=? AND stage=? AND status='complete'",
+                    (name, stage),
+                )
+                if i in ids
+            ]
+            if "frontier" in dbs:
+                combined.extend(mini)
+            else:
+                mark_front(mini)
+                front.update((r["id"], stage) for r in mini if r["pareto"])
+        if "frontier" in dbs:
+            members = {row["id"] for row in pareto.front(combined)}
+            if final is not None:
+                original = pareto.front(
+                    r for r in combined if r["campaign"] != "frontier"
+                )
+                if (
+                    members != final[stage]
+                    or {r["id"] for r in original} != initial_front[stage]
+                ):
+                    raise ValueError(f"Stale {stage} frontier membership")
+                data = json.loads(report)["stages"][stage]
+                observed = {r["id"]: r["scores"] for r in combined}
+                if any(
+                    point.get(axis) != observed[point["id"]][axis]
+                    for point in data["members"]
+                    for axis in pareto.AXES
+                ) or any(
+                    snapshot.get("hypervolume") != pareto.hypervolume(rows)
+                    for snapshot, rows in [
+                        (data["history"][0], original),
+                        (data["history"][-1], combined),
+                    ]
+                ):
+                    raise ValueError(f"Stale {stage} frontier scores")
+            front.update((key, stage) for key in members)
     version = version.hexdigest()[:12]
     directory = output / version
     directory.mkdir(exist_ok=True, parents=True)
@@ -252,13 +415,25 @@ def _export(cx, dbs, output, preview, featured):
         rows = defaultdict(list)
         for name, db in dbs.items():
             for stage in STAGES:
-                for key, blob in db.execute(
-                    "SELECT id,result FROM jobs WHERE name=? AND stage=? AND id>=? AND id<? AND result IS NOT NULL",
+                for key, blob, status, raw_rule in db.execute(
+                    "SELECT id,result,status,rule FROM jobs WHERE name=? AND stage=? AND id>=? AND id<?",
                     (name, stage, chunk, chunk + "g"),
                 ):
-                    if key not in all_rows:
+                    if key not in ids or blob is None:
                         continue
+                    if preview and any(r["stage"] == stage for r in rows[key]):
+                        raise ValueError(f"Duplicate {stage} physics record {key}")
                     value = json.loads(zlib.decompress(blob))
+                    rule = json.loads(all_rows[key])
+                    if (
+                        value["id"] != key
+                        or value["stage"] != stage
+                        or value["status"] != status
+                        or json.loads(raw_rule) != rule
+                        or value["lhs"] != rule["lhs"]
+                        or value["rhs"] != rule["rhs"]
+                    ):
+                        raise ValueError(f"Mismatched physics record for {key}")
                     value["pareto"] = (key, stage) in front
                     rows[key].append(value)
         runs = {
@@ -274,11 +449,12 @@ def _export(cx, dbs, output, preview, featured):
             rule = json.loads(all_rows[key])
             phys = _physics(histories)
             comp = sorted(lookup[key], key=lambda x: STAGES.index(x["stage"]))
-            if not preview and (
-                phys[0]["stage"] != "screening"
-                or any(p["status"] == "error" for p in phys)
+            if not preview and any(
+                len(runs.get((key, c["stage"]), ()))
+                != (15 if c["stage"] == "validation" else 10)
+                for c in comp
             ):
-                raise ValueError(f"Incomplete physics evaluation for {key}")
+                raise ValueError(f"Incomplete complexity trials for {key}")
             summary = _summary(key, rule, phys, comp)
             index.append(summary)
             size, arity = len(rule["lhs"]), len(rule["lhs"][0])
@@ -287,6 +463,8 @@ def _export(cx, dbs, output, preview, featured):
                 "physics": phys,
                 "complexity": [{**c, "trials": runs[key, c["stage"]]} for c in comp],
             }
+            if key in proposals:
+                shard[key]["proposal"] = proposals[key]
         if shard:
             _write(directory / f"{chunk}.bin", shard)
     if len(index) != len(all_rows):
@@ -305,7 +483,14 @@ def _export(cx, dbs, output, preview, featured):
             "rows": index,
             "version": version,
             "featured": chosen,
+            "frontierHash": hashlib.sha256(report).hexdigest() if report else None,
         },
     )
+    if report is not None:
+        from .frontier_report import export_bundle
+
+        export_bundle(root, report, output)
+        (output / ".frontier.tmp").write_bytes(report)
+        (output / ".frontier.tmp").replace(output / "frontier.json")
     (output / ".index.tmp").replace(output / "index.bin")
     return {"rules": len(index), "version": version, "featured": chosen}

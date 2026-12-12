@@ -1,0 +1,26 @@
+{
+  "baseline": 45264,
+  "digest": "9541565687bd5bafb775d30733551420f1960e12aa964d4622c697acfaa566f7",
+  "expansion": 50000,
+  "expansionHash": "087458fd6ade4af83b462cf41afb835c0a797af066b74fca3042cf181fbf7863",
+  "generationCounts": {
+    "1": 5000,
+    "10": 5000,
+    "2": 5000,
+    "3": 5000,
+    "4": 5000,
+    "5": 5000,
+    "6": 5000,
+    "7": 5000,
+    "8": 5000,
+    "9": 5000
+  },
+  "strategyCounts": {
+    "crossover": 10000,
+    "exploration": 10000,
+    "mutation": 20000,
+    "targeted": 10000
+  },
+  "total": 95264,
+  "version": 1
+}

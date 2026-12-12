@@ -2,6 +2,12 @@
 
 [Open the 3D viewer](https://skryl.github.io/wolfram/) or [browse the leaderboards](https://skryl.github.io/wolfram/#/leaderboards). The site runs on GitHub Pages. A WebAssembly worker applies the selected rule in the browser using the same C++ matcher as the native simulator. The rankings come from recorded experiments. Changing the playback settings leaves the measurements intact.
 
+## Compare physics results
+
+Open [Physics Pareto](https://skryl.github.io/wolfram/#/leaderboards/frontier) to compare the three physics scores at the same budget. Start with validation. Look for changes in the occupied fraction of the score cube, then inspect the best combined score separately. A larger number of points alone says little about the improvement.
+
+Rotate the chart, switch stages to compare screening and refinement, or expand a row for the estimated dimensions and quantum diagnostics. Follow a rule to the live evolution. Diagnostics include its proposal generation and any parents for rules from the [adaptive search](frontier.md). Download the filtered members as CSV or JSON. Select [All attempts · ZIP](https://skryl.github.io/wolfram/data/physics.zip) to get the complete CSV and the three-stage report, including incomplete observations.
+
 ## Inspect a proof
 
 The [Universality leaderboard](https://skryl.github.io/wolfram/#/leaderboards/universality) groups rules by what has been proved. Filter by status alone or combine it with complexity and physics thresholds in the explorer. Click the status beside a rule, or open **Diagnostics → Formal Proof**, for the exact Lean declaration, assumptions and score breakdown. An open goal has no proven answer. “Global halt excluded” leaves signal-based computation open. See the [formal model](../formal/README.md) for the two readouts.
@@ -24,7 +30,7 @@ The browser simulates up to 65,536 events. Very large graphs show a labeled samp
 
 The [complexity score](complexity.md) is a separate 0–100 ranking for sustained, structured change. The [behavior checks](controls.md) include moving and colliding cellular automaton patterns. A computation candidate is a lead for testing information transport. No tag establishes Turing completeness. The [physics score](protocol.md) requires spacetime, field and interference evidence. Its default leaderboard order uses the lower bootstrap bound. A blank score means insufficient evidence.
 
-The catalog uses the deepest available score for each family separately. On Leaderboards, select a stage for equal-budget comparisons, including earlier scores of promoted rules. The two-score Pareto plot uses point estimates. Diagnostics also display the physics-only frontier within the original campaign. Each score has a stage selector and exports. The schedule table shows individual complexity trials, including companion-run status. The observed score range across trials has a different meaning from the physics bootstrap interval.
+The catalog uses the deepest available score for each family separately. On Leaderboards, select a stage for equal-budget comparisons, including earlier scores of promoted rules. The two-score Pareto plot uses point estimates. The separate Physics Pareto view pools campaigns within each stage. Each score has a stage selector and exports. The schedule table shows individual complexity trials, including companion-run status. The observed score range across trials has a different meaning from the physics bootstrap interval.
 
 Evaluate a rule through the CLI or Python after [installation](../README.md#install).
 
@@ -54,10 +60,13 @@ npm ci --prefix web
 npm run dev --prefix web
 ```
 
-Open the printed local URL under `/wolfram/`. To recompute the catalog from scratch, start in a clean checkout with the Python environment active. Use the same results folder for both scripts. The second script evaluates the 562 fixed-edge rules for physics, runs the complexity stages and writes the compressed index and diagnostics.
+Open the printed local URL under `/wolfram/`. To recompute the catalog from scratch, start in a clean checkout with the Python environment active. Use the same results folder throughout. Keep the published Lean sources from the archive above, or regenerate them before export. The final script runs the complexity stages and writes the compressed index and diagnostics.
 
 ```bash
 python scripts/reproduce.py --workers 4
+wolfram-explorer search --preset fixed --database results/fixed.sqlite --workers 4
+wolfram-explorer frontier-search --results results --workers 4
+wolfram-explorer frontier-report --results results
 python scripts/catalog.py --workers 4
 ```
 
@@ -72,7 +81,7 @@ wolfram-explorer leaderboard --database results/complexity.sqlite --family compl
 wolfram-explorer export-site --results results --output web/public/data
 ```
 
-The probes and raw trials stay in SQLite. The site reads `index.bin`, the matching version directory of 256 gzip-compressed JSON shards, and 256 Lean source files in `web/public/proofs`. Reuse the source files from the archive above or generate them with [the Lean toolchain](../formal/README.md#reproduce) and `wolfram-explorer prove --all`. Each shard is keyed by the first byte of the canonical rule ID. The deployment script publishes just the version referenced by the index.
+The probes and raw trials stay in SQLite. The site reads `index.bin`, the physics comparison in `frontier.json`, the matching version directory of 256 gzip-compressed JSON shards, and 256 Lean source files in `web/public/proofs`. Reuse the source files from the archive above or generate them with [the Lean toolchain](../formal/README.md#reproduce) and `wolfram-explorer prove --all`. Each shard is keyed by the first byte of the canonical rule ID. The deployment script publishes just the version referenced by the index.
 
 For native changes, rebuild the Python extension and use Emscripten 4.0.23 for the browser module. To test the generated site, run the preview server and point the smoke test at it from another shell.
 

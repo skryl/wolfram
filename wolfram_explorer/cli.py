@@ -48,6 +48,50 @@ def _options():
         "--count", type=int, default=10000, help="Proposals per larger signature"
     )
     search.add_argument("--limit", type=int)
+    frontier = cmd.add_parser(
+        "frontier-search",
+        parents=[compute],
+        help="Run or resume adaptive physics search",
+    )
+    frontier.add_argument(
+        "--results", default="results", help="Directory with frozen baseline ledgers"
+    )
+    frontier.add_argument("--generations", type=int, default=10)
+    frontier.add_argument("--batch-size", type=int, default=5000)
+    frontier.add_argument(
+        "--refinements", type=int, default=100, help="Each generation"
+    )
+    frontier.add_argument(
+        "--validations", type=int, default=20, help="Every second generation"
+    )
+    frontier.add_argument(
+        "--seed",
+        type=int,
+        default=1729,
+        help="Proposal seed, independent of evaluation",
+    )
+    frontier.add_argument(
+        "--limit", type=int, help="Maximum local evaluations before stopping"
+    )
+    frontier.add_argument("--retry-errors", action="store_true")
+    frontier.add_argument(
+        "--partition",
+        default="0/1",
+        metavar="I/N",
+        help="Run partition I of N concurrently against the same frontier ledger",
+    )
+    summary = cmd.add_parser(
+        "frontier-report", help="Audit the adaptive search and write frontier.json"
+    )
+    summary.add_argument("--results", default="results")
+    summary.add_argument(
+        "--csv", action="store_true", help="Also write all attempts to frontier.csv"
+    )
+    summary.add_argument(
+        "--release",
+        action="store_true",
+        help="Also freeze the 50,000 new proposals into the package for Lean and Pages",
+    )
     resume = cmd.add_parser("resume", parents=[use_db, compute])
     resume.add_argument("--limit", type=int)
     resume.add_argument("--retry-errors", action="store_true")
@@ -217,6 +261,26 @@ def main():
     a = p.parse_args()
     action = a.action
     try:
+        if action == "frontier-search":
+            from .frontier import FrontierCampaign
+
+            part, total = map(int, a.partition.split("/"))
+            task = FrontierCampaign(
+                a.results,
+                generations=a.generations,
+                batch=a.batch_size,
+                refine=a.refinements,
+                validate=a.validations,
+                seed=a.seed,
+            )
+            _print(task.run(a.workers, (part, total), a.limit, True, a.retry_errors))
+            return
+        if action == "frontier-report":
+            from .frontier_report import report
+
+            result = report(a.results, publish=a.release, export=a.csv)
+            _print({k: v["history"][-1] for k, v in result["stages"].items()})
+            return
         if action == "validate":
             from .checks import validate
 

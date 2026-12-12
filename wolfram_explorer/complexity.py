@@ -12,8 +12,8 @@ from functools import lru_cache
 from hashlib import sha256
 from statistics import median
 
-from . import _native, proofs
-from .rules import SIGNATURES, Rule, enumerate_rules, sample_rules
+from . import _native, proofs, release
+from .rules import Rule
 from .tags import extra_tags
 
 VERSION = "1.0"
@@ -28,13 +28,7 @@ WEIGHTS = {
     "perturbation": 0.1,
 }
 SEEDS = ("loops", "perturbed", "ring", "mesh", "irregular")
-PROOF_FIELDS = (
-    "behavioralComplexity",
-    "proofBonus",
-    "universality",
-    "proofKind",
-    "proofAttempt",
-)
+PROOF_FIELDS = proofs.PROOF_FIELDS
 
 
 def adjusted(row, certificate):
@@ -79,10 +73,7 @@ def states(inputs: int, arity: int):
 
 
 def catalog():
-    yield from enumerate_rules(2, 2)
-    yield from enumerate_rules()
-    for i, sig in enumerate(SIGNATURES):
-        yield from sample_rules(sig, 10000, i)
+    yield from release.catalog()
 
 
 def _trials(rule, stage):
@@ -331,14 +322,16 @@ def aggregate(db, stage):
             )
 
 
-def select(db, previous, k):
+def select(db, previous, k, *, allowed=None):
     rows = db.execute(
-        "SELECT rule,result FROM probes WHERE version=? AND stage=? AND score IS NOT NULL ORDER BY score DESC, id",
+        "SELECT id,rule,result FROM probes WHERE version=? AND stage=? AND score IS NOT NULL ORDER BY score DESC, id",
         (VERSION, previous),
     )
     selected = []
     represented = set()
-    for rule, result in rows:
+    for key, rule, result in rows:
+        if allowed is not None and key not in allowed:
+            continue
         r = Rule(**json.loads(rule))
         record = json.loads(result)
         if record["score"] <= 0:
@@ -370,10 +363,16 @@ def campaign(path, stage="screening", workers=4, top=None):
             ).fetchone()
             if not total or pending:
                 raise ValueError(f"Complete {base} first")
+            # Freeze the original promotion cohorts. The adaptive expansion
+            # received screening-only complexity measurements.
+            allowed = release.baseline_ids() if release.info()["expansion"] else None
+            if allowed is not None and stage == "refinement":
+                total = len(allowed)
             rules = select(
                 db,
                 base,
                 top or (math.ceil(total * 0.02) if stage == "refinement" else 50),
+                allowed=allowed,
             )
         measure(db, rules, stage, workers)
         aggregate(db, stage)

@@ -12,6 +12,7 @@ type Index = {
   featured: string
   initial: Record<string, Record<Seed, Graph>>
   version: string
+  frontierHash?: string
 }
 let manifest: Index
 export async function loadRules(): Promise<Rule[]> {
@@ -32,6 +33,19 @@ export async function loadRules(): Promise<Rule[]> {
   })
   manifest.rows = []
   return rules
+}
+export async function loadFrontier(signal: AbortSignal): Promise<unknown> {
+  const hash = manifest.frontierHash
+  const url = base + 'frontier.json' + (hash ? '?v=' + hash.slice(0, 12) : '')
+  const response = await fetch(url, { signal })
+  if (!response.ok) throw new Error('No frontier data')
+  const bytes = await response.arrayBuffer()
+  if (hash && crypto.subtle) {
+    const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))
+    const hex = [...digest].map((b) => b.toString(16).padStart(2, '0')).join('')
+    if (hex !== hash) throw new Error('Stale frontier data')
+  }
+  return JSON.parse(new TextDecoder().decode(bytes))
 }
 export function initialState(rule: Rule, seed: Seed): Graph {
   return manifest.initial[rule.lhs.length + '-' + rule.lhs[0].length][seed]

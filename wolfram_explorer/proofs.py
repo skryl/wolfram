@@ -11,8 +11,16 @@ from functools import lru_cache
 from pathlib import Path
 
 from . import certificates as cert
+from . import release
 from .rules import Rule
 
+PROOF_FIELDS = (
+    "behavioralComplexity",
+    "proofBonus",
+    "universality",
+    "proofKind",
+    "proofAttempt",
+)
 PACKAGE = Path(__file__).resolve().parent
 RECEIPT = PACKAGE / "verification.json"
 INDEX = PACKAGE / "verified.json.gz"
@@ -36,6 +44,14 @@ def _discovery_version():
     for name in ("discovery.py", "rules.py", "simulator.py"):
         protocol += cert.digest((PACKAGE / name).read_bytes()).encode()
     return cert.digest(protocol)
+
+
+def _check_catalog(data):
+    """Require the exact released IDs even when another set has the same size."""
+    catalog = release.info()
+    if len(data) != catalog["total"] or release.digest(data) != catalog["digest"]:
+        raise ValueError("Proof inventory does not match released catalog IDs")
+    return catalog
 
 
 def _checked_rows(receipt, payload):
@@ -70,6 +86,12 @@ def _checked_rows(receipt, payload):
         receipt["statuses"]
     ):
         raise ValueError("Certificate counts do not agree with receipt")
+    catalog = _check_catalog(data)
+    # Original receipts predate the expansion, but their IDs are checked above.
+    if (catalog["expansion"] or "catalogDigest" in receipt) and receipt.get(
+        "catalogDigest"
+    ) != catalog["digest"]:
+        raise ValueError("Proof receipt catalog digest mismatch")
     return rows
 
 
@@ -168,8 +190,16 @@ def candidates(database, complexity, workers=4):
 
 def _inventory(chunks, hashes):
     data = {key: kind for rows in chunks.values() for key, kind, _ in rows}
-    if len(data) != 45264 or len(chunks) != 256:
-        raise ValueError("Incomplete catalog")
+    if (
+        set(chunks) != {f"{i:02x}" for i in range(256)}
+        or hashes.keys() != chunks.keys()
+        or sum(map(len, chunks.values())) != len(data)
+        or any(
+            not key.startswith(p) for p, rows in chunks.items() for key, _, _ in rows
+        )
+    ):
+        raise ValueError("Incomplete or inconsistent catalog shards")
+    catalog = _check_catalog(data)
     packed = gzip.compress(cert.literal(data).encode(), compresslevel=5, mtime=0)
     statuses = Counter(cert.STATUS[kind] for kind in data.values())
     receipt = {
@@ -182,6 +212,8 @@ def _inventory(chunks, hashes):
         "kinds": dict(Counter(k or "open" for k in data.values())),
         "shards": hashes,
     }
+    if catalog["expansion"]:
+        receipt["catalogDigest"] = catalog["digest"]
     return receipt, packed
 
 
@@ -192,8 +224,6 @@ def campaign(
     verify=False,
 ):
     """Compile exact rule declarations, or independently rebuild and compare the release."""
-    from .complexity import catalog
-
     database = Path(database)
     database.parent.mkdir(exist_ok=True, parents=True)
     out = Path(output)
@@ -201,7 +231,9 @@ def campaign(
         closing(cert.connect(database)) as db,
         tempfile.TemporaryDirectory() as scratch,
     ):
-        chunks, hashes = cert.certify(db, catalog(), scratch, workers, force=verify)
+        chunks, hashes = cert.certify(
+            db, release.catalog(), scratch, workers, force=verify
+        )
         receipt, packed = _inventory(chunks, hashes)
         if verify:
             stored = json.loads(RECEIPT.read_text())

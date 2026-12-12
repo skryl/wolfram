@@ -85,9 +85,20 @@ def main():
     parser.add_argument(
         "--featured", help="Optional full ID to feature on the landing page"
     )
-    parser.add_argument("--export-only", action="store_true")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--export-only", action="store_true")
+    modes.add_argument(
+        "--screen-only",
+        action="store_true",
+        help="Resume missing complexity screens without promoting rules or exporting",
+    )
     args = parser.parse_args()
     root = args.folder
+    path = root / "complexity.sqlite"
+    if args.screen_only:
+        root.mkdir(parents=True, exist_ok=True)
+        print(campaign(path, "screening", args.workers))
+        return
     if not all(
         (root / f"{name}.sqlite").is_file() for name in ("reference", "extended")
     ):
@@ -103,8 +114,9 @@ def main():
         write(root / "fixed.json", stats)
         if not stats["passed"] or stats["meta"]["expected"] != 562:
             raise RuntimeError("Fixed-size physics run did not pass its audit")
-    path = root / "complexity.sqlite"
     if not args.export_only:
+        # The complexity campaign restricts refinement and validation to
+        # the original release. Frontier promotions are physics jobs only.
         for stage in BUDGETS:
             print(campaign(path, stage, args.workers))
     write(root / "complexity.json", snapshot(path))

@@ -14,6 +14,7 @@ const readings = [
   ['Complexity protocol', 'Scoring, seed graphs and long runs', repo + 'complexity.md'],
   ['Behavior controls', 'Reference systems for structural comparisons', repo + 'controls.md'],
   ['Experimental protocol', 'Observation schedules, budgets and scoring weights', repo + 'protocol.md'],
+  ['Physics search', 'Selection, hypervolume and per-stage results', repo + 'frontier.md'],
   ['Run summary', 'Reference and extended campaigns', repo + 'results.md'],
   [
     'Wolfram Physics Project',
@@ -195,6 +196,24 @@ export default function Research({ rules, onDetails, onSelect }: PageProps) {
           nine recovered the target dimensions. Fifteen reached the multiway channel cap and one reached the
           match limit.
         </p>
+        <h3>Three physics objectives</h3>
+        <p>
+          The expansion searched for rules that improve spacetime, field or interference while preserving
+          tradeoffs between them. A rule leaves the frontier when another complete rule at that stage matches
+          or improves every score and does strictly better on at least one. Hypervolume measures the part of
+          the three-score cube covered by the frontier. Neither visual complexity nor a Lean proof affects
+          this search.
+        </p>
+        <p>
+          A high combined score can still hide a poor dimension estimate or a failure to conserve weight.
+          Expand a frontier row to inspect these measurements. The validation set includes earlier rules
+          promoted for the first time as well as newly generated rules.
+        </p>
+        <p>
+          <a href="#/leaderboards/frontier" className="dash-link">
+            Compare the original and expanded frontiers <ArrowUpRight size={16} />
+          </a>
+        </p>
         {finalist && (
           <button className="dash-link" onClick={() => (onDetails ?? onSelect)(finalist)}>
             Inspect reference finalist {ruleLabel(finalist)} <ArrowUpRight size={16} />
@@ -226,7 +245,8 @@ export default function Research({ rules, onDetails, onSelect }: PageProps) {
         <p>
           Of 37 validation candidates, 26 computed the successor on every tested input. None passed the full
           counter-machine controller test. For rule 1773b431, Lean also proves that the first signal gives
-          <i> n</i> + 1 for every natural input. This proves one operation. Universal computation remains open.
+          <i> n</i> + 1 for every natural input. This proves one operation. Universal computation remains
+          open.
         </p>
         <div className="dash-flex">
           <a className="dash-link" href="#/explore/1773b431?demo=successor&input=3">

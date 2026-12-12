@@ -105,7 +105,17 @@ export type Physics = {
   details: Record<string, any>
   pareto: boolean
 }
-export type Detail = { physics: Physics[]; complexity: Complexity[] }
+export type Detail = {
+  physics: Physics[]
+  complexity: Complexity[]
+  proposal?: {
+    generation: number
+    strategy: string
+    operation: string
+    parents: string[]
+    seed: number
+  }
+}
 export type Panel = 'measurements' | 'proof'
 export type PageProps = {
   onDetails?: (rule: Rule, panel?: Panel) => void

@@ -17,7 +17,7 @@ The [physics protocol](protocol.md) is separate.
 ## Catalog and replay
 
 The catalog combines 562 fixed-edge-count binary rules, 4,702 growing
-binary rules and 40,000 larger binary and ternary proposals. Keeping edge
+binary rules, 40,000 sampled rules and 50,000 from the [physics search](frontier.md). Keeping edge
 count fixed still permits vertices to appear or disappear. Complexity
 measurements are stored separately from physics runs. Rule identifiers
 join the two catalogs, so a missing physics score never removes a
@@ -43,10 +43,10 @@ matching the initial edge order. Every trial includes a companion run.
 | Stage | Event budget per run | Paired trials per rule | Selection |
 |---|---:|---:|---|
 | Screening | 2,048 | 10 | Full catalog |
-| Refinement | 32,768 | 10 | Leading 2% plus positive-scoring representatives of uncovered signature and tag combinations |
+| Refinement | 32,768 | 10 | Leading 2% of the original 45,264 plus positive-scoring representatives of uncovered signature and tag combinations |
 | Validation | 262,144 | 15 | Top 50 positive-scoring refined rules |
 
-Larger stages use fresh scheduling seeds. The candidate pool is selected
+The physics expansion adds 50,000 complexity screens. It leaves the original 926 complexity refinements and 50 validations unchanged. Larger stages use fresh scheduling seeds. The candidate pool is selected
 at each stage, so direct comparisons make sense within one stage. A
 validation score identifies the most repeatable of the shortlisted
 behaviors under this procedure.

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowUpRight, ChartNoAxesColumn, ChevronLeft, ChevronRight, Download, Play } from 'lucide-react'
 import { ProofBadge, ProofFilter, ProofStats } from './ProofBadge'
 import { compareCases, kindNames, proofCounts, statusNames } from './proof'
@@ -17,6 +17,8 @@ import {
 import Tradeoffs from './diagnosticsPlot'
 import './diagnostics.css'
 
+const PhysicsFrontier = lazy(() => import('./PhysicsFrontier'))
+
 const tabs = {
   complexity: ['Complexity', 'Structured activity, recurring patterns and local interactions.'],
   physics: ['Physics', 'The default ranking uses the lower end of the conditional 95% bootstrap interval.'],
@@ -33,6 +35,7 @@ const tabs = {
     'Pareto frontier',
     'Trade-offs between complexity and the physics point estimate. Only rules with both scores enter the comparison.',
   ],
+  frontier: ['Physics Pareto', 'Compare the three physics benchmarks.'],
 }
 type Tab = keyof typeof tabs
 const limit = 20
@@ -47,7 +50,71 @@ function Meter({ value, warm = false }: { value: number | null; warm?: boolean }
   )
 }
 
-export default function Leaderboards({ rules, onSelect, onDetails, section }: PageProps & { section: string }) {
+function Header({ tab, children }: { tab: Tab; children?: React.ReactNode }) {
+  const nav = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const bar = nav.current
+    const active = bar?.querySelector('button[aria-pressed=true]')
+    if (!bar || !active) return
+    const visible = () => {
+      const bounds = bar.getBoundingClientRect()
+      const item = active.getBoundingClientRect()
+      if (item.right > bounds.right) bar.scrollLeft += item.right - bounds.right + 10
+      if (item.left < bounds.left) bar.scrollLeft -= bounds.left - item.left + 10
+    }
+    const resize = new ResizeObserver(visible)
+    resize.observe(bar)
+    visible()
+    return () => resize.disconnect()
+  }, [tab])
+  return (
+    <>
+      <div className="dash-row dash-head">
+        <div>
+          <div className="dash-eyebrow">Catalog analysis</div>
+          <h1>Leaderboards</h1>
+        </div>
+        {children}
+      </div>
+      <div className="dash-tabs" ref={nav}>
+        {(Object.keys(tabs) as Tab[]).map((k) => (
+          <button
+            type="button"
+            key={k}
+            aria-label={tabs[k][0]}
+            aria-pressed={tab === k}
+            onClick={() => {
+              location.hash = k === 'complexity' ? '#/leaderboards' : '#/leaderboards/' + k
+            }}
+          >
+            {tabs[k][0]}
+          </button>
+        ))}
+      </div>
+    </>
+  )
+}
+
+export default function Leaderboards({ section, ...props }: PageProps & { section: string }) {
+  if (section === 'frontier')
+    return (
+      <div className="dash-page">
+        <Header tab="frontier" />
+        <Suspense
+          fallback={
+            <div className="dash-message" role="status">
+              Loading Physics Pareto…
+            </div>
+          }
+        >
+          <PhysicsFrontier {...props} />
+        </Suspense>
+      </div>
+    )
+  return <Rankings {...props} section={section} />
+}
+
+function Rankings({ rules, onSelect, onDetails, section }: PageProps & { section: string }) {
   const tab: Tab = Object.hasOwn(tabs, section) ? (section as Tab) : 'complexity'
   const [order, setOrder] = useState('lower')
   const [stage, setStage] = useState<Stage | ''>('')
@@ -182,11 +249,7 @@ export default function Leaderboards({ rules, onSelect, onDetails, section }: Pa
   }
   return (
     <div className="dash-page">
-      <div className="dash-row dash-head">
-        <div>
-          <div className="dash-eyebrow">Catalog analysis</div>
-          <h1>Leaderboards</h1>
-        </div>
+      <Header tab={tab}>
         <div className="dash-flex">
           {['CSV', 'JSON'].map((x) => (
             <button className="dash-btn" key={x} disabled={!ranked.length} onClick={() => save(x)}>
@@ -195,25 +258,19 @@ export default function Leaderboards({ rules, onSelect, onDetails, section }: Pa
             </button>
           ))}
         </div>
-      </div>
-      <div className="dash-tabs">
-        {(Object.keys(tabs) as Tab[]).map((k) => (
-          <button
-            type="button"
-            key={k}
-            aria-pressed={tab === k}
-            onClick={() => {
-              location.hash = k === 'complexity' ? '#/leaderboards' : '#/leaderboards/' + k
-            }}
-          >
-            {tabs[k][0]}
-          </button>
-        ))}
-      </div>
+      </Header>
       {tab === 'universality' && <ProofStats counts={counts} />}
       <div className="dash-row dash-filters">
         <p>
           {tabs[tab][1]} {!stage && 'Latest scores can span different observation budgets.'}
+          {tab === 'pareto' && (
+            <>
+              {' '}
+              <a className="dash-link" href="#/leaderboards/frontier">
+                View Physics Pareto <ArrowUpRight size={13} />
+              </a>
+            </>
+          )}
           {rankedCount < ranked.length && (
             <>
               {' '}

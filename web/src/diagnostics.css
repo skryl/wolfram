@@ -744,3 +744,11 @@ select.dash-btn {
   text-decoration: none;
   gap: 6px;
 }
+
+.dash-lineage {
+  color: #a6bacb;
+  font-size: 12px;
+  margin: 6px 0 10px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}

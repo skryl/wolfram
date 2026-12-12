@@ -240,6 +240,27 @@ function ComplexitySummary({ c }: { c?: Complexity }) {
     </div>
   )
 }
+function Lineage({ proposal }: { proposal: NonNullable<Detail['proposal']> }) {
+  return (
+    <div className="dash-flex dash-lineage">
+      <span>
+        Generation {proposal.generation} · {cap(proposal.strategy)} ·{' '}
+        {proposal.operation.replaceAll('_', ' ')} · seed {proposal.seed}
+      </span>
+      {!!proposal.parents.length && (
+        <>
+          <span>{proposal.parents.length > 1 ? 'Parents' : 'Parent'}</span>
+          {proposal.parents.map((id) => (
+            <a key={id} href={'#/explore/' + id} title={id} className="dash-link">
+              {id.slice(0, 10)}
+            </a>
+          ))}
+        </>
+      )}
+    </div>
+  )
+}
+
 function PhysicsSummary({ p }: { p?: Physics }) {
   if (!p)
     return (
@@ -254,7 +275,14 @@ function PhysicsSummary({ p }: { p?: Physics }) {
       <span> / 100</span>
       <div>
         {cap(p.status)}
-        {p.pareto ? ' · Physics frontier' : ''}
+        {p.pareto && (
+          <>
+            {' · '}
+            <a className="dash-link" href="#/leaderboards/frontier">
+              Physics Pareto
+            </a>
+          </>
+        )}
       </div>
       {p.lower != null && <div>95% interval {interval(p.lower, p.upper)}</div>}
       <div>
@@ -487,7 +515,7 @@ function Breakdown({
   return (
     <>
       <div className="dash-rule-pair">
-        {samples.map(({ rule }, index) => (
+        {samples.map(({ rule, detail }, index) => (
           <div key={rule.id}>
             <div className="dash-rule-name">
               {ruleLabel(rule)} · {rule.signature}
@@ -495,6 +523,7 @@ function Breakdown({
             <div className="dash-expression">
               {JSON.stringify(rule.lhs)} <ArrowRight size={15} /> {JSON.stringify(rule.rhs)}
             </div>
+            {detail.proposal && <Lineage proposal={detail.proposal} />}
             <div className="dash-flex">
               <ProofBadge status={rule.universality} />
               {(complexities[index]?.tags ?? rule.tags).map((s) => (

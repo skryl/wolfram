@@ -1,6 +1,10 @@
 # Run summary · 12 December 2026
 
-**No reference finalist reproduced the target spacetime dimensions.** Under protocol 1.0 the highest-ranked fully evaluated validation candidate was `eeb4c7346a` with 29.63/100. The ranking indicates relative performance under a finite test battery. The score has no probability interpretation.
+**The 95,264-rule catalog covers 2.8902% of the validation score cube**, up from 2.1572% across the original campaigns. The [adaptive physics search](frontier.md) added 50,000 screens, 1,000 refinements and 100 validation attempts. All five previous validation frontier points were displaced. The new frontier contains ten newly generated rules and one earlier rule tested at a higher budget.
+
+[3f05a234](https://skryl.github.io/wolfram/#/explore/3f05a234) improved the best combined validation score from 29.63 to 32.69. The ranking describes performance on finite reference systems. None of the 60 complete validations recovered both target dimensions within ±0.5. [Full comparison](../results/frontier.json) · [All attempts as CSV and report as JSON](https://skryl.github.io/wolfram/data/physics.zip)
+
+The reference and extended sections below describe the original experiments under protocol 1.0.
 
 ## Reference campaign
 
@@ -45,15 +49,15 @@ The extended report includes 307 screening rows chosen from the top 250, 50 prov
 
 ## Visual complexity campaign
 
-The [3D dashboard](https://skryl.github.io/wolfram/) includes 562 fixed-edge binary rules, 4,702 growing binary rules and 40,000 larger binary and ternary proposals. The [complexity protocol](complexity.md) runs independently of the physics tests. Scores describe finite histories. None of the tags establishes Turing completeness.
+The [3D dashboard](https://skryl.github.io/wolfram/) includes 562 fixed-edge binary rules, 4,702 growing binary rules and 40,000 larger binary and ternary proposals, plus the 50,000 new rules. The [complexity protocol](complexity.md) runs independently of the physics tests. Scores describe finite histories. None of the tags establishes Turing completeness.
 
 | Complexity stage | Attempts | Scored | Positive | Computation candidates | Event budget per run |
 |---|---:|---:|---:|---:|---:|
-| Screening | 45,264 | 42,319 | 28,206 | 725 | 2,048 |
+| Screening | 95,264 | 90,719 | 70,630 | 2,856 | 2,048 |
 | Refinement | 926 | 924 | 924 | 361 | 32,768 |
 | Validation | 50 | 50 | 50 | 37 | 262,144 |
 
-Screening and refinement used 10 paired trials per rule. Validation used 15, with a second independent random order on each starting graph. Every pair has a baseline and a single-endpoint perturbation. The shortlist took the 906 strongest screening rules and 20 more to represent other behaviors and signatures. The top 50 refined rules advanced to validation.
+Screening and refinement used 10 paired trials per rule. Validation used 15, with a second independent random order on each starting graph. Every pair has a baseline and a single-endpoint perturbation. The complexity shortlist remains fixed to the original catalog. It took the 906 strongest screening rules and 20 more to represent other behaviors and signatures. The top 50 refined rules advanced to validation.
 
 | Validation rank | Rule | Complexity | Observed trial range | Representative preparation |
 |---|---|---:|---:|---|
@@ -70,13 +74,13 @@ The [score summary](../results/complexity.json) includes each stage’s top ten.
 
 ## Formal computation results
 
-Under [unary-oldest-v1](../formal/README.md), Lean checked 19,790 rule-specific exclusion theorems. The 562 fixed-size rules and 2,216 with a decreasing measure cannot support universal computation with either allowed readout. In 17,012 additional cases every event leaves a match, excluding global halting alone. The other 25,474 have open propositions. Zero verified universal simulations means zero bonuses and no change to the complexity ranking.
+Under [unary-oldest-v1](../formal/README.md), Lean checked 49,238 rule-specific exclusion theorems. The 562 fixed-size rules and 2,216 with a decreasing measure cannot support universal computation with either allowed readout. In 46,460 additional cases every event leaves a match, excluding global halting alone. The other 46,026 have open propositions. Zero verified universal simulations means zero bonuses and no change to the complexity ranking.
 
 The [bounded search](discovery.md) tested all 37 validation-stage computation candidates. No candidate passed the complete controller restart test. Of 26 first-signal successor matches, one now has an [all-input Lean theorem](../formal/Examples.lean). [Replay 1773b431](https://skryl.github.io/wolfram/#/explore/1773b431?demo=successor&input=3) to inspect the input, output and signal.
 
 ## Engineering checks
 
-The Lean and native interpreters agreed on 186,352 generation snapshots across the full catalog and six targeted examples. Native and WebAssembly histories agreed in 50,532 comparisons, including every rule in the catalog. The original search had 47 automated tests. They include the per-rule differential tests, known registry counts, confluence counterexamples, analytic controls, missing-data behavior, deterministic resumption, partition merging, database audits and report serialization. Both HTML snapshots were rendered with Chromium and checked at 390-pixel width. The independent audit reconstructed all stored aggregate scores and verified both campaign databases.
+The Lean and native interpreters agreed on 386,400 generation snapshots across 95,282 cases. Native and WebAssembly histories agreed in 100,556 comparisons, including every rule in the catalog. The original search had 47 automated tests. They include the per-rule differential tests, known registry counts, confluence counterexamples, analytic controls, missing-data behavior, deterministic resumption, partition merging, database audits and report serialization. Both HTML snapshots were rendered with Chromium and checked at 390-pixel width. The independent audit reconstructed all stored aggregate scores and verified both campaign databases.
 
 The Linux machine provided four CPU cores of quota and 16 GiB of memory. For 32 independent randomized 16,384-event wm3467 histories, the native simulation kernel achieved 1.38 million events/s with one thread and 3.60 million with four, a 2.62× increase. The 256-event indexed engine took 0.165 ms versus 250 ms for the intentionally simple Python scan oracle, with matching edges and parent histories. This microbenchmark reflects different matching algorithms as well as language overhead. It excludes the cost of analysis, database writes and multiway expansion. See `results/benchmark.json`.
 

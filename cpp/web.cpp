@@ -58,14 +58,16 @@ const int* run_history(const int* data, int length, uint32_t seed, int order, in
     try {
         Input in{data, data + length};
         auto lhs = in.graph(3);
-        auto rhs = in.graph(4);
+        auto rhs = in.graph(5);
         auto state = in.graph(4096);
         if (in.pos != in.end) return nullptr;
         auto history = Simulation(std::move(lhs), std::move(rhs), std::move(state),
                                   seed, order, events, 1000000, 2000000, 2000000,
                                   std::max(100000, 200 * events)).run();
         words.clear();
-        words.reserve(7 + history.all_edges.size() * 4 + history.parents.size() * 13);
+        // Up to three inputs, five outputs, three parents, three length words
+        // and one generation boundary per event for the release signatures.
+        words.reserve(7 + history.all_edges.size() * 4 + history.parents.size() * 15);
         words.push_back(0);
         words.push_back(status_code(history.status));
         pack(history.generations);

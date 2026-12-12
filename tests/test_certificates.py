@@ -6,7 +6,7 @@ import shutil
 
 import pytest
 
-from wolfram_explorer import Rule, proofs
+from wolfram_explorer import Rule, proofs, release
 from wolfram_explorer import certificates as cert
 from wolfram_explorer.cli import _options
 
@@ -47,7 +47,9 @@ def test_axiom_audit_is_complete():
         cert.check_axioms(text, {RENEW.id})
 
 
-def test_mismatched_receipt_and_shard(tmp_path):
+def test_mismatched_receipt_and_shard(tmp_path, monkeypatch):
+    identity = {"total": 1, "digest": release.digest([RENEW.id]), "expansion": 0}
+    monkeypatch.setattr(release, "info", lambda: identity)
     payload = gzip.compress(json.dumps({RENEW.id: "renewal"}).encode())
     receipt = {
         "version": cert.VERSION,
@@ -58,6 +60,15 @@ def test_mismatched_receipt_and_shard(tmp_path):
         "shards": {"ab": cert.digest(b"correct")},
     }
     assert proofs._checked_rows(receipt, payload)[RENEW.id]["universality"] == "partial"
+    identity["expansion"] = 1
+    with pytest.raises(ValueError, match="catalog digest"):
+        proofs._checked_rows(receipt, payload)
+    with pytest.raises(ValueError, match="catalog digest"):
+        proofs._checked_rows({**receipt, "catalogDigest": "old"}, payload)
+    proofs._checked_rows({**receipt, "catalogDigest": identity["digest"]}, payload)
+    swapped = gzip.compress(json.dumps({OPEN.id: "renewal"}).encode())
+    with pytest.raises(ValueError, match="catalog IDs"):
+        proofs._checked_rows({**receipt, "indexHash": cert.digest(swapped)}, swapped)
     with pytest.raises(ValueError, match="Invalid proof index"):
         proofs._checked_rows(receipt, payload + b"0")
     with pytest.raises(ValueError, match="Proof sources"):
@@ -121,9 +132,13 @@ def test_forged_positive_entry_with_matching_checksum_is_rejected():
 def test_proof_inventory_and_discovery_are_separate():
     receipt = json.loads(proofs.RECEIPT.read_text())
     rows = proofs.load_verified()
-    assert len(rows) == receipt["total"] == 45264
+    meta = release.info()
+    assert len(rows) == receipt["total"] == meta["total"]
+    assert release.digest(rows) == meta["digest"]
+    if meta["expansion"]:
+        assert receipt["catalogDigest"] == meta["digest"]
     assert len(receipt["shards"]) == 256
-    assert len(proofs.leaderboard(limit=45264, status="universal")) == len(
+    assert len(proofs.leaderboard(limit=len(rows), status="universal")) == len(
         json.loads((cert.FORMAL / "solutions.json").read_text())
     )
     example = Rule([[1, 2], [2, 3]], [[1, 2], [3, 2], [4, 2]])

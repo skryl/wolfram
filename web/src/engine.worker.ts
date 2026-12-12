@@ -17,12 +17,18 @@ export function simulatePacked(kernel: Kernel, input: SimInput): Int32Array<Arra
     throw new Error('Use a 32-bit unsigned simulation seed')
   if (!Number.isInteger(maxEvents) || maxEvents < 1 || maxEvents > 262144)
     throw new Error('Use an event limit from 1 to 262,144')
+  if (!lhs.length || lhs.length > 3 || rhs.length > 5 || initial.length > 4096)
+    throw new Error('Use 1–3 input edges, up to 5 output edges and at most 4,096 initial edges')
 
   const data: number[] = []
   for (const graph of [lhs, rhs, initial]) {
     data.push(graph.length)
     for (const edge of graph) {
-      if (edge.length > 16 || edge.some((v) => !Number.isInteger(v) || v < 0 || v > 0x7fffffff))
+      if (
+        !edge.length ||
+        edge.length > 16 ||
+        edge.some((v) => !Number.isInteger(v) || v < 0 || v > 0x7fffffff)
+      )
         throw new Error('Invalid edge in the catalog')
       data.push(edge.length, ...edge)
     }

@@ -2,19 +2,44 @@
 # Deploy a fully built static catalog without changing the current branch.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-version=$(python3 - <<'PY'
-import gzip, json, re, sys
+build=$(python3 - <<'PY'
+import csv, gzip, io, json, re, sys, zipfile
 from pathlib import Path
+from wolfram_explorer import release
 from wolfram_explorer.proofs import check_sources, load_verified
+from wolfram_explorer.site import FIELDS, STAGES, _summary, check_frontier, check_stages
 from wolfram_explorer.certificates import digest, literal
 dist = Path("web/dist")
 for item in ("index.html", "engine/engine.wasm", "engine/engine.mjs", "data/index.bin"):
     if not (dist/item).is_file():
         raise SystemExit(f"Missing {item}. Build the dashboard first.")
 catalog=json.loads(gzip.decompress((dist/"data/index.bin").read_bytes()))
-ids={r[0] for r in catalog["rows"]}
-if len(ids)!=45264 or catalog["featured"] not in ids:
-    raise SystemExit("Incomplete catalog")
+index={r[0]:r for r in catalog["rows"]}
+ids=release.ids()
+baseline=release.baseline_ids()
+expanded=ids!=baseline
+proposals=release.provenance()
+if proposals.keys()!=ids-baseline:
+    raise SystemExit("Proposal inventory does not match release")
+if len(catalog["rows"])!=len(ids) or index.keys()!=ids or catalog["featured"] not in ids:
+    raise SystemExit("Catalog IDs do not match the release")
+if catalog["columns"]!=list(FIELDS):
+    raise SystemExit("Outdated index columns")
+if expanded:
+    report=(dist/"data/frontier.json").read_bytes()
+    if digest(report)!=catalog.get("frontierHash"):
+        raise SystemExit("Missing or stale frontier report")
+    _,final=check_frontier(report, ids, baseline)
+    with zipfile.ZipFile(dist/"data/physics.zip") as bundle:
+        if bundle.read("frontier.json") != report:
+            raise SystemExit("Stale download report")
+        attempts=set()
+        with bundle.open("frontier.csv") as stream:
+            for row in csv.DictReader(io.TextIOWrapper(stream, encoding="utf-8")):
+                pair=row["id"],row["stage"]
+                if pair in attempts or (row["status"]=="complete")!=bool(row["overall"]):
+                    raise SystemExit("Invalid CSV ranking")
+                attempts.add(pair)
 check_sources(dist/"proofs")
 verified=load_verified()
 if verified.keys()!=ids:
@@ -37,29 +62,46 @@ for row in catalog["rows"]:
 data=dist/"data"/catalog["version"]
 if not re.fullmatch("[a-f0-9]{12}",catalog["version"]):
     raise SystemExit("Unexpected catalog version")
-from collections import Counter
-stages=Counter()
+physics={s:set() for s in STAGES}
+complexity={s:set() for s in STAGES}
+prefixes={f"{i:02x}":set() for i in range(256)}
+for key in ids:
+    prefixes[key[:2]].add(key)
 for i in range(256):
     prefix=f"{i:02x}"
     chunk=json.loads(gzip.decompress((data/(prefix+".bin")).read_bytes()))
-    if {k for k in ids if k.startswith(prefix)}!=chunk.keys():
+    if prefixes[prefix]!=chunk.keys():
         raise SystemExit(f"Catalog mismatch in {prefix}")
     for rule_id,record in chunk.items():
-        for key in ("physics","complexity"):
-            if record[key][0]["stage"]!="screening":
-                raise SystemExit(f"Missing {key} screening")
+        if ("proposal" in record)!=(rule_id in proposals) or record.get("proposal")!=proposals.get(rule_id):
+            raise SystemExit(f"Mismatched proposal provenance for {rule_id}")
+        for family,seen in (("physics",physics),("complexity",complexity)):
+            stages=[row["stage"] for row in record[family]]
+            if not stages or stages[0]!="screening" or stages!=[s for s in STAGES if s in stages]:
+                raise SystemExit(f"Missing or duplicate {family} stage for {rule_id}")
+            for stage in stages:
+                seen[stage].add(rule_id)
+        for row in record["physics"]:
+            if row["status"] in ("pending","error"):
+                raise SystemExit(f"Unfinished physics for {rule_id}")
+            if expanded and row["pareto"]!=(rule_id in final[row["stage"]]):
+                raise SystemExit(f"Stale frontier status for {rule_id}")
+        rule=dict(zip(FIELDS,index[rule_id],strict=True))
+        if index[rule_id]!=_summary(rule_id,rule,record["physics"],record["complexity"]):
+            raise SystemExit(f"Index and diagnostics disagree for {rule_id}")
         for trial in record["complexity"]:
             check_view(rule_id, trial, "score")
-            stages[trial["stage"]]+=1
             if len(trial["trials"])!=(15 if trial["stage"]=="validation" else 10):
                 raise SystemExit("Incomplete paired trials")
-if stages["screening"]!=45264 or stages["refinement"]<906 or stages["validation"]<50:
-    raise SystemExit("Complete the full screening and both follow-up stages before deployment.")
+check_stages(physics,complexity,ids,baseline)
+if expanded and attempts!={(k,s) for s,keys in physics.items() for k in keys}:
+    raise SystemExit("Incomplete CSV download")
 print("Verified",len(ids),"rules in",catalog["version"],file=sys.stderr)
-print(catalog["version"])
+print(catalog["version"],int(expanded))
 PY
 )
 if [[ ${1-} == --check ]]; then exit 0; fi
+read -r version expanded <<<"$build"
 git fetch --quiet origin gh-pages
 temp=$(mktemp -d)
 git worktree add --quiet --detach "$temp" FETCH_HEAD
@@ -69,6 +111,7 @@ git -C "$temp" rm -qr --ignore-unmatch -- index.html mark.svg assets data engine
 cp -R web/dist/{index.html,mark.svg,assets,engine,proofs} "$temp/"
 mkdir -p "$temp/data"
 cp -R "web/dist/data/$version" web/dist/data/index.bin "$temp/data/"
+if [[ $expanded == 1 ]]; then cp web/dist/data/{frontier.json,physics.zip} "$temp/data/"; fi
 touch "$temp/.nojekyll"
 git -C "$temp" add -A
 if ! git -C "$temp" diff --quiet --cached; then

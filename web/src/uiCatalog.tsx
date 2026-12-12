@@ -109,13 +109,22 @@ export default function Catalog({
   const host = useRef<HTMLElement>(null)
   const body = useRef<HTMLDivElement>(null)
   const search = useRef<HTMLInputElement>(null)
-  const { signatures, tags, haystack } = useMemo(() => {
+  const { signatures, tags } = useMemo(() => {
     const sigs = new Set<string>(),
       tags = new Set<string>()
-    const haystack = rules.map((r) => {
+    for (const r of rules) {
       sigs.add(r.signature)
       r.tags.forEach((t) => tags.add(t))
-      return clean(
+    }
+    return { signatures: [...sigs].sort(), tags: [...tags].sort() }
+  }, [rules])
+  // Visiting a rule or pasting an ID needs no expression index. Build the
+  // larger text index only while a visitor is using general text search.
+  const needsText = !!term && !/^[a-f0-9]{8,64}$/.test(term)
+  const haystack = useMemo(() => {
+    if (!needsText) return null
+    return rules.map((r) =>
+      clean(
         [
           r.id,
           r.registry || '',
@@ -125,17 +134,16 @@ export default function Catalog({
           statusNames[r.universality],
           r.proofKind ?? '',
         ].join('|'),
-      )
-    })
-    return { signatures: [...sigs].sort(), tags: [...tags].sort(), haystack }
-  }, [rules])
+      ),
+    )
+  }, [rules, needsText])
   const requiredBookmarks = bookmarks ? saved : null
   const filtered = useMemo(
     () =>
       sortRules(
         rules.filter(
           (r, i) =>
-            (!term || haystack[i].includes(term)) &&
+            (!term || (haystack ? haystack[i] : r.id).includes(term)) &&
             (!requiredBookmarks || requiredBookmarks.has(r.id)) &&
             (!sig || sig === r.signature) &&
             (!tag || r.tags.includes(tag)) &&

@@ -2,7 +2,7 @@
 
 Build the Python package and run scripts/build-wasm.sh with Emscripten 4.0.23.
 From the repository root run `python tests/wasm_parity.py` with Node 24 on PATH.
-Include all extended screening rules using `--extended`. This intentionally runs
+Include the full release catalog using `--extended`. This intentionally runs
 outside ordinary pytest because it requires the optional web build toolchain.
 """
 
@@ -15,14 +15,31 @@ from wolfram_explorer import Rule, Simulator, enumerate_rules, sample_rules
 from wolfram_explorer.rules import SIGNATURES
 
 
-def cases(extended):
+def catalog_rules(extended):
+    if extended:
+        from wolfram_explorer.release import catalog
+
+        yield from catalog()
+        return
     for n in (2, 3):
-        for i, rule in enumerate(enumerate_rules(2, n)):
+        yield from enumerate_rules(2, n)
+    for j, signature in enumerate(SIGNATURES):
+        yield from sample_rules(signature, 32, j)
+
+
+def cases(extended):
+    for i, rule in enumerate(catalog_rules(extended)):
+        if len(rule.lhs) == 2 and len(rule.lhs[0]) == 2 and len(rule.rhs) in (2, 3):
             yield rule, rule.initial(), "oldest", 0, 16
             yield rule, rule.initial() + ((0, 1), (1, 0)), "random", 0xFFFFFFFF - i, 16
-    for j, signature in enumerate(SIGNATURES):
-        for i, rule in enumerate(sample_rules(signature, 10000 if extended else 32, j)):
+        else:
             yield rule, rule.initial(), "random", i, 16
+    # Exercise new output widths and ternary joins on both schedules even
+    # without a full release catalog. Include a partially packed generation.
+    for signature in ((2, 5, 2), (2, 5, 3), (3, 4, 3), (3, 5, 3)):
+        for rule in sample_rules(signature, 3, 41):
+            yield rule, rule.initial() * 2, "oldest", 0, 31
+            yield rule, rule.initial() * 2, "random", 0xFFFFFFFF, 3
     # Force a growing WebAssembly heap and test a generator cut mid-step.
     wm3467 = Rule([[1, 2], [1, 3]], [[1, 4], [2, 4], [3, 4]])
     yield wm3467, wm3467.initial(), "oldest", 0, 32768
@@ -37,7 +54,9 @@ def main():
     parser.add_argument("--extended", action="store_true")
     args = parser.parse_args()
     driver = Path(__file__).with_suffix(".mjs")
-    with subprocess.Popen(["node", driver], stdin=subprocess.PIPE, text=True) as process:
+    with subprocess.Popen(
+        ["node", driver], stdin=subprocess.PIPE, text=True
+    ) as process:
         for rule, initial, order, seed, events in cases(args.extended):
             sim = Simulator(rule).run(
                 initial,
@@ -61,7 +80,10 @@ def main():
                 "created": sim.created,
                 "parents": sim.parents,
             }
-            print(json.dumps(dict(request=request, expected=expected)), file=process.stdin)
+            print(
+                json.dumps({"request": request, "expected": expected}),
+                file=process.stdin,
+            )
     if process.returncode:
         raise SystemExit(process.returncode)
 

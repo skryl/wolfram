@@ -7,9 +7,11 @@ Playwright keeps downloads in an ephemeral browser context.
 
 import argparse
 import base64
+import io
 import json
 import re
 import shutil
+import zipfile
 from pathlib import Path
 
 from playwright.sync_api import Page, expect, sync_playwright
@@ -195,6 +197,75 @@ def published_results(page: Page):
     print("PASS full catalog, validation rankings and fifteen-schedule replay")
 
 
+def frontier_results(page: Page):
+    """Require actual agreement with release data and replay a new rule."""
+    expected = json.loads(Path("results/frontier.json").read_text())
+    page.get_by_role("link", name="Leaderboards").click()
+    button(page, "Physics Pareto").click()
+    expect(page).to_have_url(re.compile(r"#/leaderboards/frontier$"))
+    board = page.locator(".pf-dashboard")
+    selector = board.get_by_label("Score stage")
+    expect(selector).to_have_value("validation")
+    expect(board.locator(".pf-plot .main-svg").first).to_be_visible()
+    expect(board.get_by_label("Physics axes")).to_have_value("xyz")
+    best = expected["stages"]["validation"]["history"][-1]["bestId"]
+    leader = board.locator(".pf-leader").get_by_role("button")
+    expect(leader).to_have_text(best[:10])
+    leader.click()
+    expect(diagnostics(page).get_by_label("Physics stage")).to_have_value("validation")
+    page.keyboard.press("Escape")
+    raw = download(page, board.get_by_role("link", name="All attempts · ZIP"))
+    with zipfile.ZipFile(io.BytesIO(raw)) as files:
+        assert json.loads(files.read("frontier.json")) == expected
+        attempts = sum(
+            s["history"][-1]["attempted"] for s in expected["stages"].values()
+        )
+        assert files.read("frontier.csv").count(b"\n") == attempts + 1
+    for stage in ("validation", "refinement", "screening"):
+        selector.select_option(stage)
+        snapshot = json.loads(download(page, button(board, "JSON")))
+        assert snapshot["digest"] == expected["digest"]
+        assert snapshot["stage"] == stage
+        data = expected["stages"][stage]
+        assert data["history"] == snapshot["history"]
+        assert {r["id"] for r in snapshot["members"]} == {
+            r["id"] for r in data["members"]
+        }
+        assert all(r["lhs"] and r["rhs"] for r in snapshot["members"])
+    seek = board.get_by_label("Search generation")
+    seek.press("Home")
+    expect(board.locator(".pf-gen")).to_have_text("Generation 0")
+    seek.press("End")
+    expect(board.locator(".pf-gen")).to_have_text("Generation 10")
+    board.get_by_label("Physics axes").select_option("xy")
+    expect(board.get_by_label("Projected score plot")).to_be_visible()
+    board.get_by_label("Frontier membership").select_option("new")
+    new = [r for r in snapshot["members"] if r["change"] == "new"]
+    csv = download(page, button(board, "CSV")).decode()
+    assert new and all(r["id"] in csv for r in new)
+    row = board.locator(".pf-table tbody tr").first
+    row.get_by_role("button", name=re.compile("^Inspect ")).click()
+    dialog = diagnostics(page)
+    expect(dialog.get_by_label("Physics stage")).to_have_value("screening")
+    expect(dialog.locator(".dash-lineage")).to_contain_text("Generation ")
+    page.keyboard.press("Escape")
+    row.get_by_role("button", name=re.compile("^Run ")).click()
+    expect(page.get_by_label("Event timeline")).to_be_enabled()
+    # Explicitly exercise the extended WebAssembly bridge with a real five-output rule.
+    sample = next((r for r in new if len(r["rhs"]) == 5), None)
+    if sample:
+        page.goto(
+            page.url.split("#")[0]
+            + "#/explore/"
+            + sample["id"]
+            + "?initial=loops&limit=512&event=1"
+        )
+        expect(page.get_by_label("Event timeline")).to_have_value("1")
+    print(
+        "PASS expanded frontier, stage exports, history, projections, lineage and replay"
+    )
+
+
 def formal_results(page: Page):
     """Load real Lean declarations and replay a verified single operation."""
     page.get_by_role("link", name="Leaderboards").click()
@@ -283,7 +354,7 @@ def main():
     parser.add_argument(
         "--published",
         action="store_true",
-        help="Require a completed 45,264-rule release",
+        help="Require the full release matching the local verification receipt",
     )
     args = parser.parse_args()
     errors = []
@@ -314,12 +385,19 @@ def main():
                 mobile(page)
             else:
                 if args.published:
-                    expect(page.locator(".ui-catalog-count")).to_have_text("45,264")
+                    receipt = json.loads(
+                        Path("wolfram_explorer/verification.json").read_text()
+                    )
+                    expect(page.locator(".ui-catalog-count")).to_have_text(
+                        f"{receipt['total']:,}"
+                    )
                 playback(page)
                 catalog(page)
                 leaderboards(page)
                 if args.published:
                     published_results(page)
+                    if "catalogDigest" in receipt:
+                        frontier_results(page)
                     formal_results(page)
             page.context.close()
         browser.close()

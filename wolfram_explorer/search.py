@@ -252,7 +252,16 @@ class Search:
             )
         return self.resume(workers, limit, progress)
 
-    def resume(self, workers=4, limit=None, progress=False, retry_errors=False):
+    def resume(
+        self,
+        workers=4,
+        limit=None,
+        progress=False,
+        retry_errors=False,
+        *,
+        partition=(0, 1),
+        wave=None,
+    ):
         if workers < 1 or (limit is not None and limit < 0):
             raise ValueError("Invalid worker count or task limit")
         meta = self.meta()
@@ -267,7 +276,18 @@ class Search:
                 "UPDATE campaigns SET workers=? WHERE name=?", (workers, self.campaign)
             )
         query = "SELECT id,stage,rule FROM jobs WHERE name=? AND status='pending' ORDER BY stage,id"
-        jobs = self.db.execute(query, (self.campaign,)).fetchall()
+        params = (self.campaign,)
+        if wave is not None:
+            # A fast partition may already have queued the next generation.
+            query = """SELECT j.id,j.stage,j.rule FROM jobs j JOIN batches b USING(stage,id)
+                       WHERE j.name=? AND j.status='pending' AND b.generation=? AND j.stage=? ORDER BY j.id"""
+            params += wave
+        jobs = self.db.execute(query, params).fetchall()
+        part, total = partition
+        if total < 1 or not 0 <= part < total:
+            raise ValueError("Invalid work partition")
+        if total > 1:
+            jobs = [job for job in jobs if int(job[0][:16], 16) % total == part]
         folder = (
             Path(self.database).with_suffix(".traces") / meta["config_hash"][:16]
             if self.database != ":memory:"

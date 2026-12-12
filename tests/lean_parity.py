@@ -1,7 +1,7 @@
 """Compare Lean and native oldest-first simulation at full generation boundaries.
 
 Run after installing the Python package and building WolframProofs.Engine
-in formal/. Use python tests/lean_parity.py --extended for all 45,264 rules.
+in formal/. Use python tests/lean_parity.py --extended for the full release.
 """
 
 import argparse
@@ -11,6 +11,18 @@ from pathlib import Path
 
 from wolfram_explorer import Rule, Simulator, enumerate_rules, sample_rules
 from wolfram_explorer.rules import SIGNATURES
+
+
+def catalog_rules(extended):
+    if extended:
+        from wolfram_explorer.release import catalog
+
+        yield from catalog()
+        return
+    for width in (2, 3):
+        yield from enumerate_rules(2, width)
+    for i, signature in enumerate(SIGNATURES):
+        yield from sample_rules(signature, 32, i)
 
 
 def cases(extended):
@@ -26,11 +38,14 @@ def cases(extended):
     mixed = Rule.ordered([[1], [1, 2], [2, 3, 3]], [[5], [5, 2], [2, 3, 3]])
     yield mixed, [[0], [0, 4], [4, 9, 8], [4, 9, 9], [0, 4], [9]], 4
     yield Rule([[1, 1]], []), [[1, 1], [1, 2], [2, 2]], 3
-    for width in (2, 3):
-        for rule in enumerate_rules(2, width):
+    # Multiple disjoint matches with five outputs and ternary joins.
+    for signature in ((2, 5, 2), (2, 5, 3), (3, 4, 3), (3, 5, 3)):
+        for rule in sample_rules(signature, 3, 41):
+            yield rule, rule.initial() * 2, 3
+    for rule in catalog_rules(extended):
+        if len(rule.lhs) == 2 and len(rule.lhs[0]) == 2 and len(rule.rhs) in (2, 3):
             yield rule, rule.initial() + ((0, 1), (1, 0)), 4
-    for i, signature in enumerate(SIGNATURES):
-        for rule in sample_rules(signature, 10_000 if extended else 32, i):
+        else:
             yield rule, rule.initial(), 3
 
 
