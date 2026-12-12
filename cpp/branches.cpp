@@ -10,7 +10,7 @@
 
 namespace {
 using Atom = uint16_t;
-constexpr int max_arity = 6;
+constexpr int max_arity = 8;
 using Tuple = std::array<Atom, max_arity>;
 using State = std::vector<Tuple>;
 using Ampl = std::complex<double>;

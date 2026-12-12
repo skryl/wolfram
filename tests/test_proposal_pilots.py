@@ -21,10 +21,13 @@ FRESH = Rule([[1, 2], [2, 3]], [[4, 5], [5, 6], [6, 7], [7, 1]])
 TRIPLE = Rule([[1, 2], [1, 3], [1, 4]], [[5, 2], [5, 3], [4, 1], [5, 1]])
 TRIANGLE = Rule([[1, 2], [2, 3], [3, 1]], [[1, 4], [4, 2], [2, 5], [5, 3], [3, 1]])
 WIDE = Rule(*_relay(LEADER, Random(16), 6)[:2])
+SEVEN = Rule(*_relay(LEADER, Random(16), 7)[:2])
+EIGHT = Rule(*_relay(LEADER, Random(16), 8)[:2])
 
 
 @pytest.mark.parametrize(
-    "rule", [LEADER, FOUR, REPEATED, SYMMETRIC, FRESH, WIDE, TRIPLE, TRIANGLE]
+    "rule",
+    [LEADER, FOUR, REPEATED, SYMMETRIC, FRESH, WIDE, SEVEN, EIGHT, TRIPLE, TRIANGLE],
 )
 def test_scout_matches_simulator(rule):
     n, g, joins, far, early, live, large, r2, r5, r10 = _native.scout(
@@ -45,7 +48,8 @@ def test_scout_matches_simulator(rule):
 
 
 @pytest.mark.parametrize(
-    "rule", [LEADER, FOUR, REPEATED, SYMMETRIC, FRESH, WIDE, TRIPLE, TRIANGLE]
+    "rule",
+    [LEADER, FOUR, REPEATED, SYMMETRIC, FRESH, WIDE, SEVEN, EIGHT, TRIPLE, TRIANGLE],
 )
 @pytest.mark.parametrize("depth", [1, 5, 7])
 def test_branch_probe_matches_independent_incidence_graphs(rule, depth):
@@ -83,6 +87,7 @@ def test_pilot_bounds():
     for lhs, rhs in [
         ([], []),
         ([[1], [1]], [[1], [2], [2]]),
+        ([[1] * 9] * 2, [[1] * 9] * 3),
         ([[1, 2]] * 2, [[1, 2]] * 2),
         ([[1, 2]] * 2, [[1, 2], [3, 4], [4, 5, 1]]),
         ([[1, 2]] * 2, [[3, 4], [5, 6], [7, 8], [9, 10], [11, 12]]),
@@ -93,7 +98,7 @@ def test_pilot_bounds():
         _native.scout([[1, 2]] * 2, [[1, 2]] * 3, 0, True, 0)
 
 
-@pytest.mark.parametrize("a", [2, 3, 4, 5, 6])
+@pytest.mark.parametrize("a", [2, 3, 4, 5, 6, 7, 8])
 def test_mesh_extends_ordered_positions(a):
     groups = complexity.states(2, a)
     assert all(len(e) == a for edges in groups.values() for e in edges)

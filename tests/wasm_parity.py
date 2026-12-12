@@ -44,6 +44,9 @@ def cases(extended):
         (2, 3, 5),
         (2, 4, 6),
         (3, 6, 6),
+        (2, 3, 7),
+        (2, 3, 8),
+        (3, 4, 8),
     ):
         for rule in sample_rules(signature, 3, 41):
             yield rule, rule.initial() * 2, "oldest", 0, 31

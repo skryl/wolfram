@@ -12,5 +12,6 @@
   {"policy": "arcs", "screening": 4800, "refinement": 720, "validation": 44, "seed": 1749},
   {"policy": "strands", "screening": 4000, "refinement": 600, "validation": 40, "seed": 1750},
   {"policy": "lags", "screening": 4000, "refinement": 600, "validation": 40, "seed": 1751},
-  {"policy": "strands", "screening": 4000, "refinement": 600, "validation": 40, "seed": 1752}
+  {"policy": "strands", "screening": 4000, "refinement": 600, "validation": 40, "seed": 1752},
+  {"policy": "braids", "screening": 4000, "refinement": 600, "validation": 40, "seed": 1753}
 ]

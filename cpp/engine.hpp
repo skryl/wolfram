@@ -323,7 +323,7 @@ class Simulation {
         std::unordered_map<Edge,Edge,Hash> index;
         // Compact uniform data can use one stable counting-sort index
         // per position. Retain the map for sparse labels and mixed arities.
-        constexpr int max_indexed_arity = 6;
+        constexpr int max_indexed_arity = 8;
         std::array<Edge,max_indexed_arity> offsets, ids;
         size_t arity = lhs[0].size();
         bool dense = arity <= max_indexed_arity && next_id < 4000000

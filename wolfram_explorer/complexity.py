@@ -61,10 +61,12 @@ def states(inputs: int, arity: int):
         # Retain the previous directed pairs and triangles as exact prefixes.
         east = (x // 4) * 4 + (x + 2) % 4
         south = (x + 8) % 16
+        west = (x // 4) * 4 + (x + 3) % 4
+        north = (x + 12) % 16
         mesh.extend(
             [
-                (x, a, b, diagonal, east, south)[:arity],
-                (x, b, diagonal, a, south, east)[:arity],
+                (x, a, b, diagonal, east, south, west, north)[:arity],
+                (x, b, diagonal, a, south, east, north, west)[:arity],
             ]
         )
     # A fixed ring with irregular chords. Reproducible across Python and WASM.
@@ -286,10 +288,10 @@ def evaluate(rule: Rule, stage: str = "screening"):
     """Evaluate one catalog-compatible rule and return every paired observation."""
     if stage not in BUDGETS:
         raise ValueError("Choose screening, refinement or validation")
-    if not 2 <= len(rule.lhs[0]) <= 6 or any(
+    if not 2 <= len(rule.lhs[0]) <= 8 or any(
         len(e) != len(rule.lhs[0]) for e in rule.lhs + rule.rhs
     ):
-        raise ValueError("Complexity probes require uniform arity from two through six")
+        raise ValueError("Complexity probes require uniform arity from two through eight")
     trials = list(_trials(rule, stage))
     return {
         "id": rule.id,
