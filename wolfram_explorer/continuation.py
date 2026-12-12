@@ -125,6 +125,34 @@ def plan(db, base):
     return extra
 
 
+def require_validations(db, through):
+    """Require the complete validation roster through a given round, including partial results."""
+    raw = db.execute("SELECT config FROM campaigns WHERE name=?", (NAME,)).fetchone()
+    if not raw or type(through) is not int or through < 1:
+        raise ValueError("Expected a frontier campaign and a positive generation")
+    cfg = json.loads(raw[0])
+    base = cfg["generations"]
+    expected = {g: cfg["validate"] for g in range(2, min(base, through) + 1, 2)}
+    if through > base:
+        rounds = plan(db, base)
+        if through not in rounds:
+            raise ValueError("Validation round is not registered")
+        expected.update({g: v.validation for g, v in rounds.items() if g <= through})
+    completed = {}
+    for g, planned, done in db.execute(
+        """SELECT generation,count(*),
+              sum(CASE WHEN j.status NOT IN ('pending','error') AND j.result IS NOT NULL THEN 1 ELSE 0 END)
+           FROM batches b LEFT JOIN jobs j ON j.name=? AND j.stage=b.stage AND j.id=b.id
+           WHERE b.stage='validation' AND generation<=? GROUP BY generation""",
+        (NAME, through),
+    ):
+        if done != planned:
+            raise ValueError(f"Unfinished validation round {g}")
+        completed[g] = done
+    if not expected or completed != expected:
+        raise ValueError("Validation roster differs from campaign plan")
+
+
 def _schedule(db, base, extensions):
     with db:
         db.execute("BEGIN IMMEDIATE")

@@ -11,6 +11,7 @@ from types import SimpleNamespace
 
 from wolfram_explorer import Rule, complexity, site
 from wolfram_explorer.audit import _check
+from wolfram_explorer.continuation import require_validations
 from wolfram_explorer.frontier import BASE, NAME, _record, read_db
 from wolfram_explorer.frontier_report import _members, snapshot
 
@@ -57,14 +58,15 @@ def _view(key, sources, archive):
     return {"rule": summary, "detail": detail}
 
 
-def build(root, output):
+def build(root, output, *, through=None):
     discovery = json.loads((output / "discoveries.json").read_text())
     released = json.loads((output / "frontier.json").read_text())
     last = released["stages"]["validation"]["history"][-1]["generation"]
     indexed = {r["id"]: r for r in discovery["discoveries"] if r["generation"] > last}
     path = output / "live.json"
     previous = json.loads(path.read_bytes())["items"] if path.exists() else {}
-    if not indexed:
+    closed = through is not None
+    if not indexed and not closed:
         path.write_text('{"version":1,"items":{}}\n')
         return
     with ExitStack() as stack:
@@ -105,7 +107,13 @@ def build(root, output):
         snap, old = snapshot(archive, "validation", 0)
         history.append(snap)
         db = sources[-1]
-        through = max(r["generation"] for r in indexed.values())
+        latest = max((r["generation"] for r in indexed.values()), default=last)
+        if closed:
+            if through < latest:
+                raise ValueError("Requested round precedes a committed discovery")
+            require_validations(db, through)
+        else:
+            through = latest
         for g in range(1, through + 1):
             collect(
                 db.execute(
@@ -117,7 +125,7 @@ def build(root, output):
             )
             snap, current = snapshot(archive, "validation", g)
             history.append(snap)
-        if current != set(discovery["frontier"]):
+        if not closed and current != set(discovery["frontier"]):
             # A newer candidate has just completed. Stop at the saved discovery
             # in the last round (a one-host validation ledger runs in ID order).
             final = discovery["discoveries"][-1]["id"]
@@ -175,5 +183,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results", type=Path, default=Path("results"))
     parser.add_argument("--output", type=Path, default=Path("results"))
+    parser.add_argument(
+        "--through",
+        type=int,
+        help="Include fully completed rounds after the last discovery",
+    )
     args = parser.parse_args()
-    build(args.results, args.output)
+    build(args.results, args.output, through=args.through)

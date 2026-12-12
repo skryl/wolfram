@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 
 from wolfram_explorer import repeats
+from wolfram_explorer.continuation import require_validations
 from wolfram_explorer.evaluation import CONFIG
 from wolfram_explorer.frontier import NAME, read_db
 
@@ -19,15 +20,7 @@ def _freeze(root, through):
     from checkpoint_physics import observations
 
     with closing(read_db(root / (NAME + ".sqlite"))) as db:
-        planned, finished = db.execute(
-            "SELECT count(*),count(j.result) FROM batches b JOIN jobs j USING(stage,id) WHERE b.generation<=? AND j.stage='validation'",
-            (through,),
-        ).fetchone()
-        highest = db.execute(
-            "SELECT max(generation) FROM batches WHERE stage='validation'"
-        ).fetchone()[0]
-        if not planned or finished != planned or highest < through:
-            raise ValueError("Finish all requested rounds before selecting finalists")
+        require_validations(db, through)
     selected = repeats.shortlist(
         r for r in observations(root) if r["generation"] <= through
     )
