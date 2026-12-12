@@ -2,7 +2,24 @@
 
 [Open Physics Pareto](https://skryl.github.io/wolfram/#/leaderboards/frontier) · [Machine-readable report](../results/frontier.json) · [Benchmark definitions](protocol.md)
 
-## Measured gains
+## Ongoing discovery rounds
+
+[Discoveries](https://skryl.github.io/wolfram/#/leaderboards/discoveries) tracks every candidate that joined the seed-zero validation frontier after the first ten batches. In [the checkpoint](../results/discoveries.json) each record contains its generation, rule ID, three scores, combined estimate, interval, cumulative coverage and marginal gain. Coverage there is a fraction. Multiply by 100 for a percentage. Earlier discoveries stay on the list even if a later candidate dominates them.
+
+For a fresh run, reproduce the first ten batches below. Then append the [recorded continuation plan](../wolfram_explorer/rounds.json).
+
+```sh
+wolfram-explorer frontier-extend --results results --workers 4
+wolfram-explorer frontier-extend --results results --workers 4 --resume-only
+```
+
+The first command also resumes interrupted work. The second resumes just the rounds registered in the database. To extend a plan, supply the complete array with `--plan path.json` and append new rounds with fresh proposal seeds. Do not edit registered rounds. Multiple workers on a shared database can take disjoint `--partition 0/2` and `--partition 1/2` segments. Add `--traces` to retain large event streams. Every result includes the original diagnostic measurements regardless of this flag.
+
+Proposals can use a native structural probe, a bounded multiway calculation and a separate one-history forecast to spend the expensive validation budget. Forecasts cannot enter the ranking. Every selected rule runs the unchanged three-benchmark protocol from scratch at each stage. The pilots and proposal seeds are distinct from the official evaluations. Repeated adaptive searches can still favor finite-budget artifacts. Inspect the dimension estimates, field correlation and transfer normalization before interpreting a score.
+
+To export an incremental checkpoint from the database, run `python scripts/checkpoint_physics.py --results results --next` and then `python scripts/live_physics.py --results results`. The first command writes one new discovery in generation and ID order. Run after the preceding IDs in a round have finished if using partitions. Keep the discovery ledger, corresponding rule file and feed together in each commit. See the [dashboard guide](dashboard.md#find-new-candidates) for the boundary between live and full-release data.
+
+## Measured gains in the first ten batches
 
 The 50,000 new proposals increased coverage at all three stages. At validation, the primary objective, the increase was **0.73303 percentage points** or **33.98% relative to baseline**. The best combined score rose by 3.05 points using unrounded values.
 

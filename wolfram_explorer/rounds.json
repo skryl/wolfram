@@ -5,5 +5,6 @@
   {"policy": "horizon", "screening": 3000, "refinement": 400, "validation": 35, "seed": 1742},
   {"policy": "wider", "screening": 5000, "refinement": 600, "validation": 36, "seed": 1743},
   {"policy": "forks", "screening": 3000, "refinement": 420, "validation": 32, "seed": 1744},
-  {"policy": "triples", "screening": 1200, "refinement": 200, "validation": 14, "seed": 1745}
+  {"policy": "triples", "screening": 1200, "refinement": 200, "validation": 14, "seed": 1745},
+  {"policy": "wider", "screening": 4200, "refinement": 640, "validation": 38, "seed": 1746}
 ]

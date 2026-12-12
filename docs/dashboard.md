@@ -2,6 +2,14 @@
 
 [Open the 3D viewer](https://skryl.github.io/wolfram/) or [browse the leaderboards](https://skryl.github.io/wolfram/#/leaderboards). The site runs on GitHub Pages. A WebAssembly worker applies the selected rule in the browser using the same C++ matcher as the native simulator. The rankings come from recorded experiments. Changing the playback settings leaves the measurements intact.
 
+## Find new candidates
+
+Open [Discoveries](https://skryl.github.io/wolfram/#/leaderboards/discoveries) to see rules that joined the three-score validation frontier after round 10. Sort by **Newest round** for the latest entries. Select a rule ID for its diagnostics, or the play button to run the rule. The CSV and JSON buttons export all filtered discoveries across pages. This list preserves earlier discoveries even after a stronger candidate overtakes them. [Physics Pareto](https://skryl.github.io/wolfram/#/leaderboards/frontier) shows current membership.
+
+In Explore, click **New discoveries** at the top of the rule catalog or the adjacent best score to play the validation leader. On a phone, open the catalog with the panel icon at top left. You can also use a link of the form `#/explore/<unique ID prefix>` with at least eight digits.
+
+The site bundles the checked feed at build time. On GitHub Pages it checks the [repository feed](../results/live.json) again when the page opens, every 90 seconds while visible and on return to the tab. GitHub caching can add a delay. An unavailable or incompatible feed leaves the bundled snapshot usable. Live discoveries include full physics diagnostics, behavioral screening and an unverified proof status until the next Lean audit. The release ZIP and stage-wide screening and refinement plots cover the last full release. The live validation chart includes experiments through the indicated checkpoint.
+
 ## Compare physics results
 
 Open [Physics Pareto](https://skryl.github.io/wolfram/#/leaderboards/frontier) to compare the three physics scores at the same budget. Start with validation. Look for changes in the occupied fraction of the score cube, then inspect the best combined score separately. A larger number of points alone says little about the improvement.
