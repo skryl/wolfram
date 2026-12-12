@@ -41,6 +41,7 @@ LEADER = Rule(
         "confluences",
         "satellites",
         "transits",
+        "orbits",
     ],
 )
 def test_balanced_rules_are_deterministic_across_worker_counts(policy):
@@ -414,3 +415,33 @@ def test_transits_keep_both_sets_of_delays():
             assert all(len(e) == d + 10 for e in p.lhs + p.rhs)
     with pytest.raises(ValueError):
         transits.make(23)
+
+
+def test_orbits_include_distinct_launch_times_and_recurrent_routes():
+    from wolfram_explorer import orbits
+    from wolfram_explorer.expansion import branch
+    from wolfram_explorer.rules import connected
+
+    examples = orbits.examples()
+    assert [p.id[:10] for p, _ in examples] == [
+        "4e6c38189a",
+        "5c9a441c79",
+        "2f23e9acdb",
+        "5b59c793e8",
+    ]
+    for p, _ in examples:
+        code, _, _, _, norm, *values = branch(p)
+        assert code == 0 and (norm, *values) == pytest.approx((1.0,) * 5)
+        assert connected(p.lhs + p.rhs)
+        assert len(p.lhs) == 2 and len(p.rhs) == 12
+        assert 31 <= len(p.lhs[0]) <= 32
+    for options in [
+        {"ports": (1, 1, 3)},
+        {"lags": (6, 1)},
+        {"advance": 13},
+        {"delay": 15},
+        {"axes": (0, 1, 0)},
+        {"route": "isolated"},
+    ]:
+        with pytest.raises(ValueError):
+            orbits.make(**options)
