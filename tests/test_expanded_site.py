@@ -263,3 +263,19 @@ def test_catalog_screen_only_does_not_promote_or_export(tmp_path, monkeypatch):
     catalog.main()
     assert calls == [(tmp_path / "complexity.sqlite", "screening", 2)]
     assert not list(tmp_path.iterdir())
+
+
+def test_component_support_survives_detail_export():
+    record = {
+        "stage": "screening",
+        "status": "partial",
+        "scores": {},
+        "metrics": {},
+        "lower": None,
+        "upper": None,
+        "pareto": False,
+        "details": {"histories": [{}, {}, {}], "observed": {"locality": 1}},
+    }
+    details = site._physics([record])[0]["details"]
+    assert len(details["histories"]) == 3
+    assert details["observed"] == {"locality": 1}

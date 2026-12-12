@@ -202,7 +202,7 @@ def _physics(rows):
         }
         data["details"] = {
             k: row["details"].get(k)
-            for k in ("geometry", "multiway", "field", "histories", "events")
+            for k in ("geometry", "multiway", "field", "histories", "events", "observed")
         }
         out.append(data)
     return sorted(out, key=lambda d: STAGES.index(d["stage"]))
