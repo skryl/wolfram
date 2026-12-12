@@ -298,11 +298,11 @@ def evaluate(rule: Rule, stage: str = "screening"):
     """Evaluate one catalog-compatible rule and return every paired observation."""
     if stage not in BUDGETS:
         raise ValueError("Choose screening, refinement or validation")
-    if not 2 <= len(rule.lhs[0]) <= 24 or any(
+    if not 2 <= len(rule.lhs[0]) <= 32 or any(
         len(e) != len(rule.lhs[0]) for e in rule.lhs + rule.rhs
     ):
         raise ValueError(
-            "Complexity probes require uniform arity from two through twenty-four"
+            "Complexity probes require uniform arity from two through thirty-two"
         )
     trials = list(_trials(rule, stage))
     return {

@@ -91,8 +91,8 @@ Stats scout(Graph left, Graph right, unsigned seed, bool random, int generations
         throw std::invalid_argument("Unsupported scout budget or edge count");
     for (const auto *side : {&left, &right})
         for (const auto &edge : *side)
-            if (edge.empty() || edge.size() > 24)
-                throw std::invalid_argument("Expected one to twenty-four vertices per occurrence");
+            if (edge.empty() || edge.size() > 32)
+                throw std::invalid_argument("Expected one to thirty-two vertices per occurrence");
     Graph state;
     for (const Edge &e : left)
         state.emplace_back(e.size(), 0);

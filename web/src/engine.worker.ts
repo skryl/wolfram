@@ -26,7 +26,7 @@ export function simulatePacked(kernel: Kernel, input: SimInput): Int32Array<Arra
     for (const edge of graph) {
       if (
         !edge.length ||
-        edge.length > 24 ||
+        edge.length > 32 ||
         edge.some((v) => !Number.isInteger(v) || v < 0 || v > 0x7fffffff)
       )
         throw new Error('Invalid edge in the catalog')

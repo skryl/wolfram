@@ -24,6 +24,7 @@ WIDE = Rule(*_relay(LEADER, Random(16), 6)[:2])
 SEVEN = Rule(*_relay(LEADER, Random(16), 7)[:2])
 EIGHT = Rule(*_relay(LEADER, Random(16), 8)[:2])
 SIXTEEN = Rule(*_relay(LEADER, Random(16), 16)[:2])
+THIRTY_TWO = Rule(*_relay(LEADER, Random(16), 32)[:2])
 TWENTY_FOUR = Rule(*_relay(LEADER, Random(16), 24)[:2])
 
 
@@ -40,6 +41,7 @@ TWENTY_FOUR = Rule(*_relay(LEADER, Random(16), 24)[:2])
         EIGHT,
         SIXTEEN,
         TWENTY_FOUR,
+        THIRTY_TWO,
         TRIPLE,
         TRIANGLE,
     ],
@@ -75,6 +77,7 @@ def test_scout_matches_simulator(rule):
         EIGHT,
         SIXTEEN,
         TWENTY_FOUR,
+        THIRTY_TWO,
         TRIPLE,
         TRIANGLE,
     ],
@@ -139,7 +142,7 @@ def test_pilot_bounds():
         ([], []),
         ([[1, 2]] * 2, [[1, 2]] * 13),
         ([[1], [1]], [[1], [2], [2]]),
-        ([[1] * 25] * 2, [[1] * 25] * 3),
+        ([[1] * 33] * 2, [[1] * 33] * 3),
         ([[1, 2]] * 2, [[1, 2]] * 2),
         ([[1, 2]] * 2, [[1, 2], [3, 4], [4, 5, 1]]),
         ([[1, 2]] * 2, [[3, 4], [5, 6], [7, 8], [9, 10], [11, 12]]),
@@ -150,7 +153,7 @@ def test_pilot_bounds():
         _native.scout([[1, 2]] * 2, [[1, 2]] * 3, 0, True, 0)
 
 
-@pytest.mark.parametrize("a", [2, 3, 4, 5, 6, 7, 8, 9, 12, 16, 17, 24])
+@pytest.mark.parametrize("a", [2, 3, 4, 5, 6, 7, 8, 9, 12, 16, 17, 24, 25, 32])
 def test_mesh_extends_ordered_positions(a):
     groups = complexity.states(2, a)
     assert all(len(e) == a for edges in groups.values() for e in edges)

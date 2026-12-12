@@ -18,7 +18,7 @@ struct Input {
     Graph graph(int cap) {
         Graph graph(length(cap));
         for (auto& edge : graph) {
-            int n = length(24);
+            int n = length(32);
             if (!n || n > end - pos) throw std::invalid_argument("Malformed edge");
             edge.assign(pos, pos + n);
             pos += n;

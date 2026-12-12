@@ -246,7 +246,7 @@ in single-process CPU seconds. The total has its own median.
 | Spatial and causal geometry | 4.630 | 2.134 | 2.17× |
 | Both together | 8.065 | 4.518 | 1.78× |
 
-The benchmark includes one 16-position case and three 21-position cases
+The benchmark includes one 16-position case and three 20–21-position cases
 from the round 37 search. For every repetition it checks hashes of the
 ordered final edge matrix, generation boundaries, and all geometry metrics
 and diagnostics. These timings exclude the field, multiway, and bootstrap

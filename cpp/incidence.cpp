@@ -24,7 +24,7 @@ py::object canonical_incidence(py::tuple raw, int fixed, const py::function& lab
     for (auto e : raw) {
         if (!py::isinstance<py::tuple>(e)) return py::none();
         auto edge = py::reinterpret_borrow<py::tuple>(e);
-        if (edge.empty() || edge.size() > 24) return py::none();
+        if (edge.empty() || edge.size() > 32) return py::none();
         binary = binary && edge.size() == 2;
         for (auto atom : edge) {
             if (!PyLong_CheckExact(atom.ptr())) return py::none();

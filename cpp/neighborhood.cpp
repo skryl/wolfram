@@ -311,7 +311,7 @@ py::object compact_projection(const int* cells, int count, int width, int high,
         std::vector<int> offset(high + 2, 0), index(high + 1, -1), rows;
         rows.reserve(count / 2);
         for (int i = 0; i < count; i += width) {
-            int unique[24], n = 0;
+            int unique[32], n = 0;
             for (int j = 0; j < width; ++j) {
                 int v = cells[i + j];
                 if (index[v] == i) continue;
@@ -385,7 +385,7 @@ py::object project(const py::array_t<std::int32_t, py::array::c_style>& edges,
         throw std::invalid_argument("Expected a rectangular edge matrix");
     const auto count = edges.size();
     const auto width = edges.shape(1);
-    if (!count || width < 2 || width > 24 ||
+    if (!count || width < 2 || width > 32 ||
         count > std::numeric_limits<std::int32_t>::max() / (width - 1))
         return py::none();
     const auto* cells = edges.data();
