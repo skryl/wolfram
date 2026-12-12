@@ -125,7 +125,7 @@ def controls(seed=240124):
     return {"seed": seed, **results}
 
 
-def audit(report, workers=1, *, progress=None):
+def audit(report, workers=1, *, progress=None, evidence=False):
     if workers < 1 or report["protocol"] != CONFIG or tuple(report["seeds"]) != SEEDS:
         raise ValueError("Invalid worker count, protocol or seed set")
     roster, jobs = [], []
@@ -141,9 +141,12 @@ def audit(report, workers=1, *, progress=None):
         or sha256(encoded(roster).encode()).hexdigest() != report["rosterSha256"]
     ):
         raise ValueError("The roster does not match the published digest")
+    measure = _measure
+    if evidence:
+        from .evidence import measure
     records = []
     with ProcessPoolExecutor(workers, initializer=_init_history_worker) as pool:
-        for record in pool.map(_measure, jobs):
+        for record in pool.map(measure, jobs):
             records.append(record)
             if progress:
                 progress(len(records), len(jobs), record)

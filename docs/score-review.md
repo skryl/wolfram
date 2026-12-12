@@ -133,6 +133,37 @@ is unknown there.
    of 100 is the algebraic maximum. Even independent flat controls
    typically score well below it. No current test fits experimental data.
 
+## Check which histories support a result
+
+The optional evidence replay checks the full score, uncertainty endpoints,
+status, event count and representative diagnostics for each selected rule
+and seed. It stops on a mismatch. It writes a separate file with the same
+shortlist digest as the repeatability report, without changing ranking.
+
+```bash
+python scripts/field_samples.py --report results/repeatability.json --output samples.json --evidence evidence.json --workers 4
+```
+
+* `joint` counts histories with all seven spacetime and four scalar
+  measurements. The first history of each of the three starting-state
+  groups is a reference for schedule comparisons and lacks that score.
+  The maximum is therefore 29 of 32 per validation. `jointExceptSchedule`
+  also allows the schedule comparison to be missing and can reach 32.
+  Interference is a single separate multiway experiment per trial.
+* `earlyFallback` records use of the first 2,048 events of a longer run.
+  `fitRadii` is the number of radii in the volume fit. `frontSpeeds`
+  counts shell depths used by the locality proxy. These measures have
+  different sample sizes even for the same 131,072-event evolution.
+* `population` is the open field interval before thinning. `size` and
+  `incomparablePairs` describe the actual order used by the field test.
+  `binPairs` counts comparable pairs with 0, 1, 2–3 or at least 4 events
+  between them. `distinctRegions` compares the two strict past sets.
+* Each row of `modeCounts` holds the retained positive global mode count
+  followed by the retained local mode counts of both signs in each
+  available region. `cutoffRanksChanged` counts observed cutoff scores
+  for which the ranks differ. Equal counts alone cannot establish that
+  the resulting field gives a meaningful test of regulator dependence.
+
 ## Reproduce the review
 
 Run the controls alone with the installed package. For the historical

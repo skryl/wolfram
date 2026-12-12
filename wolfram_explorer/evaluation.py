@@ -319,7 +319,7 @@ class Evaluator:
 
         return collect
 
-    def _history(self, rule, seed, i):
+    def _history(self, rule, seed, i, *, inspect=None):
         """Run one isolated history, passing only bounded diagnostics back."""
         b = self.b
         state, group = _state(rule, self.stage, i)
@@ -347,6 +347,10 @@ class Evaluator:
         fm, fd = field.evaluate(
             parents, b.interval, rseed, cache=self.backend != "reference"
         )
+        if inspect is not None:
+            # An opt-in replay can inspect the sample before it is released.
+            # The normal evaluation path retains no extra histories.
+            inspect(parents, rseed, gd, fd)
         report = dict(
             group=group,
             status=sim.status,
