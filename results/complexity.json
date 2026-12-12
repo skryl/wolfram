@@ -1,0 +1,2096 @@
+{
+  "version": "1.0",
+  "weights": {
+    "activity": 0.1,
+    "diversity": 0.15,
+    "novelty": 0.15,
+    "persistence": 0.2,
+    "propagation": 0.15,
+    "interaction": 0.15,
+    "perturbation": 0.1
+  },
+  "budgets": {
+    "screening": 2048,
+    "refinement": 32768,
+    "validation": 262144
+  },
+  "stages": {
+    "screening": {
+      "attempted": 45264,
+      "ranked": 42319,
+      "positive": 28206,
+      "unranked": 2945,
+      "tags": {
+        "Chaotic": 635,
+        "Computation candidate": 725,
+        "Expanding": 15891,
+        "Fractal-like": 355,
+        "Fragmented": 7573,
+        "Interacting structures": 9140,
+        "Limited": 2104,
+        "Periodic": 73,
+        "Persistent motifs": 24139,
+        "Propagating patterns": 14661,
+        "Replication candidate": 4126,
+        "Static": 22,
+        "Terminated": 17819
+      },
+      "leaders": [
+        {
+          "id": "b09fe319fdc126dc17c4281ad3aa714f7279b637890fb41460791f8db49fee60",
+          "lhs": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "rhs": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "stage": "screening",
+          "score": 88.9316783929714,
+          "low": 78.93610201761267,
+          "high": 90.4354804023844,
+          "budget": 2048,
+          "coverage": 1.0,
+          "metrics": {
+            "activity": 1.0,
+            "diversity": 0.9215301465920106,
+            "novelty": 0.891247539955839,
+            "persistence": 0.8263075086805556,
+            "propagation": 1.0,
+            "interaction": 1.0,
+            "perturbation": 0.6717664930555555
+          },
+          "events": 2048,
+          "seed": "perturbed",
+          "order": "oldest",
+          "rng": 2102619722,
+          "penalty": 1.0,
+          "tags": [
+            "Expanding",
+            "Persistent motifs",
+            "Propagating patterns",
+            "Interacting structures",
+            "Computation candidate"
+          ],
+          "generations": 14,
+          "vertices": 2050,
+          "edges": 4100,
+          "representative": 90.4354804023844,
+          "repeatable": 90.29627381149236,
+          "median": 87.56708297445044
+        },
+        {
+          "id": "b751cabb19d1eb59552dd25339f20cf0cd1c27b1a50ab982971288c7c203ca65",
+          "lhs": [
+            [
+              1,
+              2,
+              1
+            ],
+            [
+              3,
+              1,
+              4
+            ]
+          ],
+          "rhs": [
+            [
+              2,
+              5,
+              4
+            ],
+            [
+              3,
+              1,
+              1
+            ],
+            [
+              3,
+              1,
+              3
+            ],
+            [
+              4,
+              6,
+              4
+            ]
+          ],
+          "stage": "screening",
+          "score": 88.10708905403777,
+          "low": 36.93623529722776,
+          "high": 91.1678154805935,
+          "budget": 2048,
+          "coverage": 1.0,
+          "metrics": {
+            "activity": 1.0,
+            "diversity": 0.9282313601196674,
+            "novelty": 0.9488851580310111,
+            "persistence": 0.6744791666666666,
+            "propagation": 1.0,
+            "interaction": 1.0,
+            "perturbation": 0.9521484375
+          },
+          "events": 2048,
+          "seed": "irregular",
+          "order": "oldest",
+          "rng": 3642971535,
+          "penalty": 1.0,
+          "tags": [
+            "Expanding",
+            "Persistent motifs",
+            "Propagating patterns",
+            "Interacting structures",
+            "Computation candidate"
+          ],
+          "generations": 13,
+          "vertices": 4120,
+          "edges": 4134,
+          "representative": 91.1678154805935,
+          "repeatable": 89.25275424161582,
+          "median": 86.96142386645974
+        },
+        {
+          "id": "a18077db633222e4d28f8a44e410f551e1e31e58a3d52ef9f427a2621b39faa9",
+          "lhs": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              1,
+              3,
+              4
+            ]
+          ],
+          "rhs": [
+            [
+              1,
+              4,
+              3
+            ],
+            [
+              4,
+              4,
+              3
+            ],
+            [
+              5,
+              3,
+              2
+            ]
+          ],
+          "stage": "screening",
+          "score": 86.76996284572006,
+          "low": 12.044372050782243,
+          "high": 91.60929437404184,
+          "budget": 2048,
+          "coverage": 1.0,
+          "metrics": {
+            "activity": 1.0,
+            "diversity": 0.8112742140535252,
+            "novelty": 0.8959108044011154,
+            "persistence": 0.8157552083333336,
+            "propagation": 1.0,
+            "interaction": 1.0,
+            "perturbation": 0.9686414930555557
+          },
+          "events": 2048,
+          "seed": "mesh",
+          "order": "oldest",
+          "rng": 931774807,
+          "penalty": 1.0,
+          "tags": [
+            "Expanding",
+            "Persistent motifs",
+            "Propagating patterns",
+            "Interacting structures",
+            "Computation candidate"
+          ],
+          "generations": 1024,
+          "vertices": 2064,
+          "edges": 2082,
+          "representative": 91.60929437404184,
+          "repeatable": 89.51628250285322,
+          "median": 84.0236431885869
+        },
+        {
+          "id": "845b779191f4d472079ed990701d5811b89184196ac3544992bc3488769460a7",
+          "lhs": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "rhs": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "stage": "screening",
+          "score": 86.33191264328231,
+          "low": 71.29665227084882,
+          "high": 89.9089767949391,
+          "budget": 2048,
+          "coverage": 1.0,
+          "metrics": {
+            "activity": 1.0,
+            "diversity": 1.0,
+            "novelty": 0.9990496972089031,
+            "persistence": 0.6485595703124999,
+            "propagation": 1.0,
+            "interaction": 1.0,
+            "perturbation": 0.6952039930555557
+          },
+          "events": 2048,
+          "seed": "irregular",
+          "order": "random",
+          "rng": 119594327,
+          "penalty": 1.0,
+          "tags": [
+            "Expanding",
+            "Persistent motifs",
+            "Propagating patterns",
+            "Interacting structures",
+            "Computation candidate",
+            "Replication candidate",
+            "Fractal-like"
+          ],
+          "generations": 8,
+          "vertices": 2072,
+          "edges": 4134,
+          "representative": 89.9089767949391,
+          "repeatable": 86.1428418043443,
+          "median": 86.52098348222032
+        },
+        {
+          "id": "adbaeed952e1477d9ea32c6957b28e030bdd2c23480ebb25414a7fd90a463f25",
+          "lhs": [
+            [
+              1,
+              2,
+              2
+            ],
+            [
+              3,
+              1,
+              4
+            ]
+          ],
+          "rhs": [
+            [
+              2,
+              4,
+              1
+            ],
+            [
+              2,
+              5,
+              5
+            ],
+            [
+              3,
+              1,
+              1
+            ],
+            [
+              4,
+              6,
+              1
+            ]
+          ],
+          "stage": "screening",
+          "score": 86.00428408388605,
+          "low": 59.76214039936115,
+          "high": 89.55248838728868,
+          "budget": 2048,
+          "coverage": 1.0,
+          "metrics": {
+            "activity": 1.0,
+            "diversity": 0.8611198459351572,
+            "novelty": 0.8866068104396432,
+            "persistence": 0.6885308159722222,
+            "propagation": 1.0,
+            "interaction": 1.0,
+            "perturbation": 0.9565972222222222
+          },
+          "events": 2048,
+          "seed": "irregular",
+          "order": "random",
+          "rng": 1503152151,
+          "penalty": 1.0,
+          "tags": [
+            "Expanding",
+            "Persistent motifs",
+            "Propagating patterns",
+            "Interacting structures",
+            "Computation candidate"
+          ],
+          "generations": 78,
+          "vertices": 4120,
+          "edges": 4134,
+          "representative": 89.55248838728868,
+          "repeatable": 89.07506918177552,
+          "median": 82.93349898599658
+        },
+        {
+          "id": "1b3ea377ad7c30db3b9acfb9b38518f78066d2cd570c59d2df4f52730ebe2fea",
+          "lhs": [
+            [
+              1,
+              2,
+              2
+            ],
+            [
+              3,
+              1,
+              4
+            ]
+          ],
+          "rhs": [
+            [
+              2,
+              1,
+              2
+            ],
+            [
+              3,
+              5,
+              5
+            ],
+            [
+              4,
+              5,
+              1
+            ],
+            [
+              4,
+              5,
+              4
+            ]
+          ],
+          "stage": "screening",
+          "score": 85.95327846182082,
+          "low": 80.77898967212455,
+          "high": 89.44318436996956,
+          "budget": 2048,
+          "coverage": 1.0,
+          "metrics": {
+            "activity": 1.0,
+            "diversity": 1.0,
+            "novelty": 0.9687437654892164,
+            "persistence": 0.6835530598958331,
+            "propagation": 1.0,
+            "interaction": 1.0,
+            "perturbation": 0.5962456597222221
+          },
+          "events": 2048,
+          "seed": "mesh",
+          "order": "oldest",
+          "rng": 1630729257,
+          "penalty": 1.0,
+          "tags": [
+            "Expanding",
+            "Persistent motifs",
+            "Propagating patterns",
+            "Interacting structures",
+            "Computation candidate",
+            "Replication candidate"
+          ],
+          "generations": 686,
+          "vertices": 2064,
+          "edges": 4130,
+          "representative": 89.16467427747713,
+          "repeatable": 86.85616118795657,
+          "median": 85.05039573568504
+        },
+        {
+          "id": "1625ba3652d90fc85fa2922c5bfbd7f395339a9b4aad778b1ab2e6ff92483663",
+          "lhs": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "rhs": [
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "stage": "screening",
+          "score": 85.90442263187731,
+          "low": 72.07206202127891,
+          "high": 90.94043420550199,
+          "budget": 2048,
+          "coverage": 1.0,
+          "metrics": {
+            "activity": 1.0,
+            "diversity": 1.0,
+            "novelty": 0.9964667121004148,
+            "persistence": 0.7888183593749999,
+            "propagation": 1.0,
+            "interaction": 1.0,
+            "perturbation": 0.5129123263888888
+          },
+          "events": 2048,
+          "seed": "irregular",
+          "order": "oldest",
+          "rng": 1417400281,
+          "penalty": 1.0,
+          "tags": [
+            "Expanding",
+            "Persistent motifs",
+            "Propagating patterns",
+            "Interacting structures",
+            "Computation candidate"
+          ],
+          "generations": 9,
+          "vertices": 2072,
+          "edges": 4134,
+          "representative": 90.85249113289511,
+          "repeatable": 87.80694919887415,
+          "median": 84.00189606488046
+        },
+        {
+          "id": "3d2046383e9b6e26dba04fe2e90f97de472766d8cea46046ddf1c52c4f21633b",
+          "lhs": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "rhs": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "stage": "screening",
+          "score": 85.70875017147408,
+          "low": 79.45715620606735,
+          "high": 91.02814288628902,
+          "budget": 2048,
+          "coverage": 1.0,
+          "metrics": {
+            "activity": 1.0,
+            "diversity": 0.8230788535443012,
+            "novelty": 0.6976265577203404,
+            "persistence": 0.8108995225694445,
+            "propagation": 1.0,
+            "interaction": 1.0,
+            "perturbation": 0.7394748263888888
+          },
+          "events": 2048,
+          "seed": "perturbed",
+          "order": "oldest",
+          "rng": 1578669792,
+          "penalty": 1.0,
+          "tags": [
+            "Expanding",
+            "Persistent motifs",
+            "Propagating patterns",
+            "Interacting structures",
+            "Computation candidate"
+          ],
+          "generations": 68,
+          "vertices": 2050,
+          "edges": 4100,
+          "representative": 86.4233198842474,
+          "repeatable": 86.33732075202968,
+          "median": 85.08017959091848
+        },
+        {
+          "id": "bb09ff621db605aa0eaf859059e62b840722265437f00aa18e6c743fa8be0549",
+          "lhs": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              3,
+              1,
+              1
+            ]
+          ],
+          "rhs": [
+            [
+              1,
+              1,
+              3
+            ],
+            [
+              3,
+              1,
+              1
+            ],
+            [
+              3,
+              2,
+              2
+            ],
+            [
+              4,
+              2,
+              1
+            ]
+          ],
+          "stage": "screening",
+          "score": 85.67635714866273,
+          "low": 80.9501853892348,
+          "high": 92.18176114620982,
+          "budget": 2048,
+          "coverage": 1.0,
+          "metrics": {
+            "activity": 1.0,
+            "diversity": 0.9539984397258199,
+            "novelty": 0.9781999885400199,
+            "persistence": 0.7342122395833333,
+            "propagation": 1.0,
+            "interaction": 1.0,
+            "perturbation": 0.8514539930555555
+          },
+          "events": 2048,
+          "seed": "loops",
+          "order": "oldest",
+          "rng": 1960042790,
+          "penalty": 1.0,
+          "tags": [
+            "Expanding",
+            "Persistent motifs",
+            "Propagating patterns",
+            "Interacting structures",
+            "Computation candidate"
+          ],
+          "generations": 41,
+          "vertices": 2049,
+          "edges": 4098,
+          "representative": 92.18176114620982,
+          "repeatable": 87.68549308167121,
+          "median": 83.66722121565427
+        },
+        {
+          "id": "09381db47e905e45d14084347ffa1b0894195abb97294b8f22b7544f278a3c8f",
+          "lhs": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              1,
+              3,
+              4
+            ]
+          ],
+          "rhs": [
+            [
+              2,
+              2,
+              2
+            ],
+            [
+              2,
+              3,
+              3
+            ],
+            [
+              3,
+              4,
+              3
+            ],
+            [
+              3,
+              5,
+              3
+            ]
+          ],
+          "stage": "screening",
+          "score": 85.51504246561862,
+          "low": 80.15433109087876,
+          "high": 94.20053891816742,
+          "budget": 2048,
+          "coverage": 1.0,
+          "metrics": {
+            "activity": 1.0,
+            "diversity": 1.0,
+            "novelty": 0.9823471257944949,
+            "persistence": 0.7955322265625001,
+            "propagation": 0.96875,
+            "interaction": 1.0,
+            "perturbation": 0.90234375
+          },
+          "events": 2048,
+          "seed": "perturbed",
+          "order": "oldest",
+          "rng": 1724562703,
+          "penalty": 1.0,
+          "tags": [
+            "Expanding",
+            "Persistent motifs",
+            "Propagating patterns",
+            "Interacting structures",
+            "Computation candidate"
+          ],
+          "generations": 16,
+          "vertices": 2051,
+          "edges": 4100,
+          "representative": 94.20053891816742,
+          "repeatable": 87.89532030195288,
+          "median": 83.13476462928435
+        }
+      ]
+    },
+    "refinement": {
+      "attempted": 926,
+      "ranked": 924,
+      "positive": 924,
+      "unranked": 2,
+      "tags": {
+        "Chaotic": 5,
+        "Computation candidate": 361,
+        "Expanding": 916,
+        "Fractal-like": 56,
+        "Fragmented": 4,
+        "Interacting structures": 561,
+        "Persistent motifs": 914,
+        "Propagating patterns": 914,
+        "Replication candidate": 386,
+        "Terminated": 5
+      },
+      "leaders": [
+        {
+          "id": "b65d8b002762482e85e95f1e9ce44f7ba467d756c1f2d66b719e432996918136",
+          "lhs": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              3,
+              4,
+              5
+            ]
+          ],
+          "rhs": [
+            [
+              2,
+              3,
+              5
+            ],
+            [
+              2,
+              5,
+              4
+            ],
+            [
+              6,
+              3,
+              1
+            ]
+          ],
+          "stage": "refinement",
+          "score": 88.54564156207685,
+          "low": 44.08230427204366,
+          "high": 89.55712626516171,
+          "budget": 32768,
+          "coverage": 1.0,
+          "metrics": {
+            "activity": 1.0,
+            "diversity": 0.9235464769172184,
+            "novelty": 0.9333218365935623,
+            "persistence": 0.6594780815972221,
+            "propagation": 1.0,
+            "interaction": 1.0,
+            "perturbation": 0.8514539930555555
+          },
+          "events": 32768,
+          "seed": "irregular",
+          "order": "oldest",
+          "rng": 3146919285,
+          "penalty": 1.0,
+          "tags": [
+            "Expanding",
+            "Persistent motifs",
+            "Propagating patterns",
+            "Interacting structures",
+            "Computation candidate"
+          ],
+          "generations": 26,
+          "vertices": 32792,
+          "edges": 32806,
+          "representative": 89.55712626516171,
+          "repeatable": 89.22067379398352,
+          "median": 87.87060933017018
+        },
+        {
+          "id": "1b3ea377ad7c30db3b9acfb9b38518f78066d2cd570c59d2df4f52730ebe2fea",
+          "lhs": [
+            [
+              1,
+              2,
+              2
+            ],
+            [
+              3,
+              1,
+              4
+            ]
+          ],
+          "rhs": [
+            [
+              2,
+              1,
+              2
+            ],
+            [
+              3,
+              5,
+              5
+            ],
+            [
+              4,
+              5,
+              1
+            ],
+            [
+              4,
+              5,
+              4
+            ]
+          ],
+          "stage": "refinement",
+          "score": 87.0404690304317,
+          "low": 82.47354354371966,
+          "high": 89.87014455807152,
+          "budget": 32768,
+          "coverage": 1.0,
+          "metrics": {
+            "activity": 1.0,
+            "diversity": 1.0,
+            "novelty": 0.9760073223899537,
+            "persistence": 0.7337239583333333,
+            "propagation": 1.0,
+            "interaction": 1.0,
+            "perturbation": 0.5555555555555555
+          },
+          "events": 32768,
+          "seed": "irregular",
+          "order": "oldest",
+          "rng": 3498938188,
+          "penalty": 1.0,
+          "tags": [
+            "Expanding",
+            "Persistent motifs",
+            "Propagating patterns",
+            "Interacting structures",
+            "Computation candidate",
+            "Replication candidate"
+          ],
+          "generations": 10925,
+          "vertices": 32792,
+          "edges": 65574,
+          "representative": 89.87014455807152,
+          "repeatable": 88.26009994076513,
+          "median": 85.82083812009827
+        },
+        {
+          "id": "1da5f89c3c43cd39d5f8bc500ccb29e247746b0a8c217756bb6f08382f7587e9",
+          "lhs": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          "rhs": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              4
+            ],
+            [
+              1,
+              3,
+              2
+            ],
+            [
+              2,
+              2,
+              3
+            ]
+          ],
+          "stage": "refinement",
+          "score": 86.2062738129978,
+          "low": 79.4288489722841,
+          "high": 88.97050488764826,
+          "budget": 32768,
+          "coverage": 1.0,
+          "metrics": {
+            "activity": 1.0,
+            "diversity": 0.928745738591237,
+            "novelty": 0.9654395409556844,
+            "persistence": 0.7861870659722222,
+            "propagation": 1.0,
+            "interaction": 1.0,
+            "perturbation": 0.4833984375
+          },
+          "events": 32768,
+          "seed": "loops",
+          "order": "random",
+          "rng": 3862360899,
+          "penalty": 1.0,
+          "tags": [
+            "Expanding",
+            "Persistent motifs",
+            "Propagating patterns",
+            "Interacting structures",
+            "Computation candidate"
+          ],
+          "generations": 664,
+          "vertices": 32769,
+          "edges": 65538,
+          "representative": 88.97050488764826,
+          "repeatable": 88.47886395618877,
+          "median": 83.93368366980681
+        },
+        {
+          "id": "3d2046383e9b6e26dba04fe2e90f97de472766d8cea46046ddf1c52c4f21633b",
+          "lhs": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "rhs": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "stage": "refinement",
+          "score": 85.78556256838391,
+          "low": 73.26414788647729,
+          "high": 89.54505789160791,
+          "budget": 32768,
+          "coverage": 1.0,
+          "metrics": {
+            "activity": 1.0,
+            "diversity": 0.8147839395257773,
+            "novelty": 0.8064944388986526,
+            "persistence": 0.8108995225694445,
+            "propagation": 1.0,
+            "interaction": 1.0,
+            "perturbation": 0.6474609375
+          },
+          "events": 32768,
+          "seed": "perturbed",
+          "order": "oldest",
+          "rng": 1777221851,
+          "penalty": 1.0,
+          "tags": [
+            "Expanding",
+            "Persistent motifs",
+            "Propagating patterns",
+            "Interacting structures",
+            "Computation candidate"
+          ],
+          "generations": 1028,
+          "vertices": 32770,
+          "edges": 65540,
+          "representative": 87.01177550275534,
+          "repeatable": 86.41839148351836,
+          "median": 85.15273365324944
+        },
+        {
+          "id": "1625ba3652d90fc85fa2922c5bfbd7f395339a9b4aad778b1ab2e6ff92483663",
+          "lhs": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "rhs": [
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "stage": "refinement",
+          "score": 85.46305290289962,
+          "low": 72.44480074326283,
+          "high": 90.70200362421394,
+          "budget": 32768,
+          "coverage": 1.0,
+          "metrics": {
+            "activity": 1.0,
+            "diversity": 1.0,
+            "novelty": 0.9992351188437942,
+            "persistence": 0.7516818576388888,
+            "propagation": 1.0,
+            "interaction": 1.0,
+            "perturbation": 0.3228081597222221
+          },
+          "events": 32768,
+          "seed": "ring",
+          "order": "random",
+          "rng": 2592353243,
+          "penalty": 1.0,
+          "tags": [
+            "Expanding",
+            "Persistent motifs",
+            "Propagating patterns",
+            "Interacting structures",
+            "Computation candidate"
+          ],
+          "generations": 17,
+          "vertices": 32792,
+          "edges": 65562,
+          "representative": 88.25024553265692,
+          "repeatable": 85.93452882482325,
+          "median": 84.99157698097598
+        },
+        {
+          "id": "b751cabb19d1eb59552dd25339f20cf0cd1c27b1a50ab982971288c7c203ca65",
+          "lhs": [
+            [
+              1,
+              2,
+              1
+            ],
+            [
+              3,
+              1,
+              4
+            ]
+          ],
+          "rhs": [
+            [
+              2,
+              5,
+              4
+            ],
+            [
+              3,
+              1,
+              1
+            ],
+            [
+              3,
+              1,
+              3
+            ],
+            [
+              4,
+              6,
+              4
+            ]
+          ],
+          "stage": "refinement",
+          "score": 85.29850851073549,
+          "low": 36.781288031564536,
+          "high": 88.51905820249326,
+          "budget": 32768,
+          "coverage": 1.0,
+          "metrics": {
+            "activity": 1.0,
+            "diversity": 0.6450897139791987,
+            "novelty": 0.8864615041499813,
+            "persistence": 0.7838541666666665,
+            "propagation": 1.0,
+            "interaction": 1.0,
+            "perturbation": 0.9868706597222222
+          },
+          "events": 32768,
+          "seed": "irregular",
+          "order": "oldest",
+          "rng": 3569451260,
+          "penalty": 1.0,
+          "tags": [
+            "Expanding",
+            "Persistent motifs",
+            "Propagating patterns",
+            "Interacting structures",
+            "Computation candidate"
+          ],
+          "generations": 21,
+          "vertices": 65560,
+          "edges": 65574,
+          "representative": 88.51905820249326,
+          "repeatable": 85.58615728063472,
+          "median": 85.01085974083625
+        },
+        {
+          "id": "7ea873196f574b860a1dae21a02721e7e23b78004737f3e98cc48e99df25fd1b",
+          "lhs": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "rhs": [
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              1
+            ]
+          ],
+          "stage": "refinement",
+          "score": 85.25614547878212,
+          "low": 76.92956302523353,
+          "high": 91.44992577920064,
+          "budget": 32768,
+          "coverage": 1.0,
+          "metrics": {
+            "activity": 1.0,
+            "diversity": 1.0,
+            "novelty": 0.9971439954076015,
+            "persistence": 0.6606174045138887,
+            "propagation": 1.0,
+            "interaction": 1.0,
+            "perturbation": 0.2524956597222224
+          },
+          "events": 32768,
+          "seed": "ring",
+          "order": "random",
+          "rng": 1309589635,
+          "penalty": 1.0,
+          "tags": [
+            "Expanding",
+            "Persistent motifs",
+            "Propagating patterns",
+            "Interacting structures",
+            "Computation candidate"
+          ],
+          "generations": 448,
+          "vertices": 32792,
+          "edges": 65562,
+          "representative": 85.69446461861402,
+          "repeatable": 85.65778531330837,
+          "median": 84.85450564425585
+        },
+        {
+          "id": "6ee4eb9c2247b32bc52cb4be052c8069f7bbeec9b72c5ad0b76db451643b4b8a",
+          "lhs": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              2,
+              4,
+              5
+            ]
+          ],
+          "rhs": [
+            [
+              1,
+              3,
+              4
+            ],
+            [
+              2,
+              2,
+              3
+            ],
+            [
+              5,
+              4,
+              3
+            ],
+            [
+              6,
+              3,
+              3
+            ]
+          ],
+          "stage": "refinement",
+          "score": 84.92664713639802,
+          "low": 22.204361831126835,
+          "high": 86.98435742391148,
+          "budget": 32768,
+          "coverage": 1.0,
+          "metrics": {
+            "activity": 1.0,
+            "diversity": 0.7063785778486741,
+            "novelty": 0.9058019633750536,
+            "persistence": 0.6557617187499999,
+            "propagation": 1.0,
+            "interaction": 1.0,
+            "perturbation": 0.9686414930555557
+          },
+          "events": 32768,
+          "seed": "irregular",
+          "order": "oldest",
+          "rng": 212100125,
+          "penalty": 1.0,
+          "tags": [
+            "Expanding",
+            "Persistent motifs",
+            "Propagating patterns",
+            "Interacting structures",
+            "Computation candidate"
+          ],
+          "generations": 11,
+          "vertices": 32792,
+          "edges": 65574,
+          "representative": 86.98435742391148,
+          "repeatable": 86.21500385229632,
+          "median": 83.63829042049971
+        },
+        {
+          "id": "bb09ff621db605aa0eaf859059e62b840722265437f00aa18e6c743fa8be0549",
+          "lhs": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              3,
+              1,
+              1
+            ]
+          ],
+          "rhs": [
+            [
+              1,
+              1,
+              3
+            ],
+            [
+              3,
+              1,
+              1
+            ],
+            [
+              3,
+              2,
+              2
+            ],
+            [
+              4,
+              2,
+              1
+            ]
+          ],
+          "stage": "refinement",
+          "score": 84.74601193690981,
+          "low": 77.5753703177011,
+          "high": 87.9492480521897,
+          "budget": 32768,
+          "coverage": 1.0,
+          "metrics": {
+            "activity": 1.0,
+            "diversity": 1.0,
+            "novelty": 0.9918639326459802,
+            "persistence": 0.618896484375,
+            "propagation": 1.0,
+            "interaction": 1.0,
+            "perturbation": 0.5693359375
+          },
+          "events": 32768,
+          "seed": "loops",
+          "order": "random",
+          "rng": 1454548586,
+          "penalty": 1.0,
+          "tags": [
+            "Expanding",
+            "Persistent motifs",
+            "Propagating patterns",
+            "Interacting structures",
+            "Computation candidate"
+          ],
+          "generations": 56,
+          "vertices": 32769,
+          "edges": 65538,
+          "representative": 87.9492480521897,
+          "repeatable": 87.44407691492331,
+          "median": 82.04794695889632
+        },
+        {
+          "id": "a18077db633222e4d28f8a44e410f551e1e31e58a3d52ef9f427a2621b39faa9",
+          "lhs": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              1,
+              3,
+              4
+            ]
+          ],
+          "rhs": [
+            [
+              1,
+              4,
+              3
+            ],
+            [
+              4,
+              4,
+              3
+            ],
+            [
+              5,
+              3,
+              2
+            ]
+          ],
+          "stage": "refinement",
+          "score": 84.68317245841388,
+          "low": 12.044372050782243,
+          "high": 89.41694578391525,
+          "budget": 32768,
+          "coverage": 1.0,
+          "metrics": {
+            "activity": 1.0,
+            "diversity": 1.0,
+            "novelty": 0.9936818022610164,
+            "persistence": 0.7119140624999999,
+            "propagation": 1.0,
+            "interaction": 1.0,
+            "perturbation": 0.52734375
+          },
+          "events": 32768,
+          "seed": "irregular",
+          "order": "random",
+          "rng": 1295905099,
+          "penalty": 1.0,
+          "tags": [
+            "Expanding",
+            "Persistent motifs",
+            "Propagating patterns",
+            "Interacting structures",
+            "Computation candidate"
+          ],
+          "generations": 31443,
+          "vertices": 32792,
+          "edges": 32806,
+          "representative": 89.41694578391525,
+          "repeatable": 88.784315034293,
+          "median": 80.58202988253475
+        }
+      ]
+    },
+    "validation": {
+      "attempted": 50,
+      "ranked": 50,
+      "positive": 50,
+      "unranked": 0,
+      "tags": {
+        "Computation candidate": 37,
+        "Expanding": 50,
+        "Interacting structures": 50,
+        "Persistent motifs": 50,
+        "Propagating patterns": 50,
+        "Replication candidate": 12
+      },
+      "leaders": [
+        {
+          "id": "b65d8b002762482e85e95f1e9ce44f7ba467d756c1f2d66b719e432996918136",
+          "lhs": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              3,
+              4,
+              5
+            ]
+          ],
+          "rhs": [
+            [
+              2,
+              3,
+              5
+            ],
+            [
+              2,
+              5,
+              4
+            ],
+            [
+              6,
+              3,
+              1
+            ]
+          ],
+          "stage": "validation",
+          "score": 88.29234523454365,
+          "low": 43.793565396119014,
+          "high": 90.05093254451862,
+          "budget": 262144,
+          "coverage": 1.0,
+          "metrics": {
+            "activity": 1.0,
+            "diversity": 0.9443373106180889,
+            "novelty": 0.9542043150350042,
+            "persistence": 0.6569824218749999,
+            "propagation": 1.0,
+            "interaction": 1.0,
+            "perturbation": 0.8433159722222223
+          },
+          "events": 262144,
+          "seed": "irregular",
+          "order": "random",
+          "rng": 3410502131,
+          "penalty": 1.0,
+          "tags": [
+            "Expanding",
+            "Persistent motifs",
+            "Propagating patterns",
+            "Interacting structures",
+            "Computation candidate"
+          ],
+          "generations": 34,
+          "vertices": 262168,
+          "edges": 262182,
+          "representative": 90.05093254451862,
+          "repeatable": 88.83443692360501,
+          "median": 87.75025354548228
+        },
+        {
+          "id": "3d2046383e9b6e26dba04fe2e90f97de472766d8cea46046ddf1c52c4f21633b",
+          "lhs": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "rhs": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "stage": "validation",
+          "score": 86.78008246553591,
+          "low": 78.90777598792755,
+          "high": 90.7259748344104,
+          "budget": 262144,
+          "coverage": 1.0,
+          "metrics": {
+            "activity": 1.0,
+            "diversity": 0.969719170495011,
+            "novelty": 0.8893164492527188,
+            "persistence": 0.7084825303819444,
+            "propagation": 1.0,
+            "interaction": 1.0,
+            "perturbation": 0.8670789930555557
+          },
+          "events": 262144,
+          "seed": "ring",
+          "order": "oldest",
+          "rng": 1256864312,
+          "penalty": 1.0,
+          "tags": [
+            "Expanding",
+            "Persistent motifs",
+            "Propagating patterns",
+            "Interacting structures",
+            "Computation candidate"
+          ],
+          "generations": 3054,
+          "vertices": 262168,
+          "edges": 524314,
+          "representative": 90.7259748344104,
+          "repeatable": 88.06962344119198,
+          "median": 85.49054148987986
+        },
+        {
+          "id": "7ea873196f574b860a1dae21a02721e7e23b78004737f3e98cc48e99df25fd1b",
+          "lhs": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "rhs": [
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              1
+            ]
+          ],
+          "stage": "validation",
+          "score": 85.47543986006755,
+          "low": 72.33224499063039,
+          "high": 91.42890762318596,
+          "budget": 262144,
+          "coverage": 1.0,
+          "metrics": {
+            "activity": 1.0,
+            "diversity": 1.0,
+            "novelty": 0.9878657331311761,
+            "persistence": 0.7373046875,
+            "propagation": 1.0,
+            "interaction": 1.0,
+            "perturbation": 0.5415581597222223
+          },
+          "events": 262144,
+          "seed": "ring",
+          "order": "random",
+          "rng": 2306988107,
+          "penalty": 1.0,
+          "tags": [
+            "Expanding",
+            "Persistent motifs",
+            "Propagating patterns",
+            "Interacting structures",
+            "Computation candidate"
+          ],
+          "generations": 851,
+          "vertices": 262168,
+          "edges": 524314,
+          "representative": 89.97966134418986,
+          "repeatable": 86.07804753315894,
+          "median": 84.87283218697618
+        },
+        {
+          "id": "1b3ea377ad7c30db3b9acfb9b38518f78066d2cd570c59d2df4f52730ebe2fea",
+          "lhs": [
+            [
+              1,
+              2,
+              2
+            ],
+            [
+              3,
+              1,
+              4
+            ]
+          ],
+          "rhs": [
+            [
+              2,
+              1,
+              2
+            ],
+            [
+              3,
+              5,
+              5
+            ],
+            [
+              4,
+              5,
+              1
+            ],
+            [
+              4,
+              5,
+              4
+            ]
+          ],
+          "stage": "validation",
+          "score": 85.31591597412852,
+          "low": 82.17696331207942,
+          "high": 91.00250382797299,
+          "budget": 262144,
+          "coverage": 1.0,
+          "metrics": {
+            "activity": 1.0,
+            "diversity": 1.0,
+            "novelty": 0.9258337804796848,
+            "persistence": 0.7204861111111109,
+            "propagation": 1.0,
+            "interaction": 1.0,
+            "perturbation": 0.6349826388888888
+          },
+          "events": 262144,
+          "seed": "mesh",
+          "order": "oldest",
+          "rng": 1979016126,
+          "penalty": 1.0,
+          "tags": [
+            "Expanding",
+            "Persistent motifs",
+            "Propagating patterns",
+            "Interacting structures",
+            "Computation candidate",
+            "Replication candidate"
+          ],
+          "generations": 87385,
+          "vertices": 262160,
+          "edges": 524322,
+          "representative": 89.64705531830639,
+          "repeatable": 86.37859289215746,
+          "median": 84.25323905609957
+        },
+        {
+          "id": "b751cabb19d1eb59552dd25339f20cf0cd1c27b1a50ab982971288c7c203ca65",
+          "lhs": [
+            [
+              1,
+              2,
+              1
+            ],
+            [
+              3,
+              1,
+              4
+            ]
+          ],
+          "rhs": [
+            [
+              2,
+              5,
+              4
+            ],
+            [
+              3,
+              1,
+              1
+            ],
+            [
+              3,
+              1,
+              3
+            ],
+            [
+              4,
+              6,
+              4
+            ]
+          ],
+          "stage": "validation",
+          "score": 85.18230006305266,
+          "low": 36.44066533897539,
+          "high": 89.14701394844286,
+          "budget": 262144,
+          "coverage": 1.0,
+          "metrics": {
+            "activity": 1.0,
+            "diversity": 0.6749160944810422,
+            "novelty": 0.9303998817114452,
+            "persistence": 0.7587890625,
+            "propagation": 1.0,
+            "interaction": 1.0,
+            "perturbation": 0.9891493055555557
+          },
+          "events": 262144,
+          "seed": "irregular",
+          "order": "oldest",
+          "rng": 3480058420,
+          "penalty": 1.0,
+          "tags": [
+            "Expanding",
+            "Persistent motifs",
+            "Propagating patterns",
+            "Interacting structures",
+            "Computation candidate"
+          ],
+          "generations": 27,
+          "vertices": 524312,
+          "edges": 524326,
+          "representative": 89.14701394844286,
+          "repeatable": 86.02770255884816,
+          "median": 84.33689756725717
+        },
+        {
+          "id": "ca84998e33d2fcff4f7cef40233b9dd6cfc84a86211fd175406cf37ef9ece3b0",
+          "lhs": [
+            [
+              1,
+              2,
+              1
+            ],
+            [
+              3,
+              2,
+              4
+            ]
+          ],
+          "rhs": [
+            [
+              2,
+              2,
+              1
+            ],
+            [
+              2,
+              2,
+              4
+            ],
+            [
+              5,
+              1,
+              4
+            ],
+            [
+              6,
+              1,
+              5
+            ]
+          ],
+          "stage": "validation",
+          "score": 84.89012124810631,
+          "low": 77.36513762261158,
+          "high": 88.94289006023332,
+          "budget": 262144,
+          "coverage": 1.0,
+          "metrics": {
+            "activity": 1.0,
+            "diversity": 0.8884917709687942,
+            "novelty": 0.8782682082417439,
+            "persistence": 0.7587890624999998,
+            "propagation": 1.0,
+            "interaction": 1.0,
+            "perturbation": 0.4217664930555556
+          },
+          "events": 262144,
+          "seed": "ring",
+          "order": "oldest",
+          "rng": 864589648,
+          "penalty": 1.0,
+          "tags": [
+            "Expanding",
+            "Persistent motifs",
+            "Propagating patterns",
+            "Interacting structures",
+            "Replication candidate"
+          ],
+          "generations": 21583,
+          "vertices": 436928,
+          "edges": 524314,
+          "representative": 85.89484586871362,
+          "repeatable": 85.042329321364,
+          "median": 84.73791317484864
+        },
+        {
+          "id": "a18077db633222e4d28f8a44e410f551e1e31e58a3d52ef9f427a2621b39faa9",
+          "lhs": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              1,
+              3,
+              4
+            ]
+          ],
+          "rhs": [
+            [
+              1,
+              4,
+              3
+            ],
+            [
+              4,
+              4,
+              3
+            ],
+            [
+              5,
+              3,
+              2
+            ]
+          ],
+          "stage": "validation",
+          "score": 84.84779433248985,
+          "low": 12.044372050782243,
+          "high": 89.14815048510731,
+          "budget": 262144,
+          "coverage": 1.0,
+          "metrics": {
+            "activity": 1.0,
+            "diversity": 1.0,
+            "novelty": 0.9879756114843634,
+            "persistence": 0.6820068359374999,
+            "propagation": 1.0,
+            "interaction": 1.0,
+            "perturbation": 0.5129123263888888
+          },
+          "events": 262144,
+          "seed": "irregular",
+          "order": "oldest",
+          "rng": 3605027973,
+          "penalty": 1.0,
+          "tags": [
+            "Expanding",
+            "Persistent motifs",
+            "Propagating patterns",
+            "Interacting structures",
+            "Computation candidate"
+          ],
+          "generations": 89547,
+          "vertices": 262168,
+          "edges": 262182,
+          "representative": 88.58889415490434,
+          "repeatable": 87.81390809363565,
+          "median": 81.88168057134405
+        },
+        {
+          "id": "cf581d2c734828684ccc887559f9f2266fc28a7cdad9b526c6805bdca38cfdd3",
+          "lhs": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              4,
+              2
+            ]
+          ],
+          "rhs": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              5,
+              3
+            ]
+          ],
+          "stage": "validation",
+          "score": 84.71219073116345,
+          "low": 53.30536404381784,
+          "high": 87.96755112843375,
+          "budget": 262144,
+          "coverage": 1.0,
+          "metrics": {
+            "activity": 1.0,
+            "diversity": 0.7919289983554706,
+            "novelty": 0.8845680444660391,
+            "persistence": 0.7074652777777777,
+            "propagation": 1.0,
+            "interaction": 1.0,
+            "perturbation": 0.8670789930555557
+          },
+          "events": 262144,
+          "seed": "mesh",
+          "order": "random",
+          "rng": 1486254433,
+          "penalty": 1.0,
+          "tags": [
+            "Expanding",
+            "Persistent motifs",
+            "Propagating patterns",
+            "Interacting structures",
+            "Computation candidate"
+          ],
+          "generations": 33,
+          "vertices": 65624,
+          "edges": 262179,
+          "representative": 87.96755112843375,
+          "repeatable": 86.96096889227405,
+          "median": 82.46341257005282
+        },
+        {
+          "id": "1625ba3652d90fc85fa2922c5bfbd7f395339a9b4aad778b1ab2e6ff92483663",
+          "lhs": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "rhs": [
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "stage": "validation",
+          "score": 84.58474953949221,
+          "low": 72.46446560903372,
+          "high": 92.85284510545391,
+          "budget": 262144,
+          "coverage": 1.0,
+          "metrics": {
+            "activity": 1.0,
+            "diversity": 1.0,
+            "novelty": 0.9950399341135943,
+            "persistence": 0.8123779296875,
+            "propagation": 1.0,
+            "interaction": 0.9895833333333334,
+            "perturbation": 0.68359375
+          },
+          "events": 262144,
+          "seed": "mesh",
+          "order": "oldest",
+          "rng": 4158164384,
+          "penalty": 1.0,
+          "tags": [
+            "Expanding",
+            "Persistent motifs",
+            "Propagating patterns",
+            "Interacting structures",
+            "Computation candidate"
+          ],
+          "generations": 19,
+          "vertices": 262160,
+          "edges": 524322,
+          "representative": 92.85284510545391,
+          "repeatable": 87.26887836453125,
+          "median": 81.90062071445318
+        },
+        {
+          "id": "1da5f89c3c43cd39d5f8bc500ccb29e247746b0a8c217756bb6f08382f7587e9",
+          "lhs": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          "rhs": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              4
+            ],
+            [
+              1,
+              3,
+              2
+            ],
+            [
+              2,
+              2,
+              3
+            ]
+          ],
+          "stage": "validation",
+          "score": 84.45693616358426,
+          "low": 78.5982720643029,
+          "high": 89.21812789109205,
+          "budget": 262144,
+          "coverage": 1.0,
+          "metrics": {
+            "activity": 1.0,
+            "diversity": 0.9053993211861099,
+            "novelty": 0.9327391817385453,
+            "persistence": 0.7908528645833329,
+            "propagation": 1.0,
+            "interaction": 1.0,
+            "perturbation": 0.5828993055555557
+          },
+          "events": 262144,
+          "seed": "loops",
+          "order": "random",
+          "rng": 2899070477,
+          "penalty": 1.0,
+          "tags": [
+            "Expanding",
+            "Persistent motifs",
+            "Propagating patterns",
+            "Interacting structures",
+            "Computation candidate"
+          ],
+          "generations": 1753,
+          "vertices": 262145,
+          "edges": 524290,
+          "representative": 89.21812789109205,
+          "repeatable": 84.98183692076591,
+          "median": 83.9320354064026
+        }
+      ]
+    }
+  }
+}

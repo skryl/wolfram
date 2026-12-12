@@ -43,9 +43,34 @@ Of 1,566 completed extended screens, 44 had median spatial dimensions within 0.5
 
 The extended report includes 307 screening rows chosen from the top 250, 50 provisional candidates, the Pareto frontier and the retested set, with duplicates removed. It also includes all 28 refinement rows. The full 40,028 evaluations are in `results/extended.csv` and `results/extended.sqlite`. Each campaign's JSON audit lists the leading rules, dimension counts and coverage.
 
+## Visual complexity campaign
+
+The [3D dashboard](https://skryl.github.io/wolfram/) includes 562 fixed-edge binary rules, 4,702 growing binary rules and 40,000 larger binary and ternary proposals. The [complexity protocol](complexity.md) runs independently of the physics tests. Scores describe finite histories. None of the tags establishes Turing completeness.
+
+| Complexity stage | Attempts | Scored | Positive | Computation candidates | Event budget per run |
+|---|---:|---:|---:|---:|---:|
+| Screening | 45,264 | 42,319 | 28,206 | 725 | 2,048 |
+| Refinement | 926 | 924 | 924 | 361 | 32,768 |
+| Validation | 50 | 50 | 50 | 37 | 262,144 |
+
+Screening and refinement used 10 paired trials per rule. Validation used 15, with a second independent random order on each starting graph. Every pair has a baseline and a single-endpoint perturbation. The shortlist took the 906 strongest screening rules and 20 more to represent other behaviors and signatures. The top 50 refined rules advanced to validation.
+
+| Validation rank | Rule | Complexity | Observed trial range | Representative preparation |
+|---|---|---:|---:|---|
+| 1 | [b65d8b00](https://skryl.github.io/wolfram/#/explore/b65d8b00) | 88.29 | 43.79–90.05 | Irregular, random |
+| 2 | [3d204638](https://skryl.github.io/wolfram/#/explore/3d204638) | 86.78 | 78.91–90.73 | Ring, oldest first |
+| 3 | [7ea87319](https://skryl.github.io/wolfram/#/explore/7ea87319) | 85.48 | 72.33–91.43 | Ring, random |
+| 4 | [1b3ea377](https://skryl.github.io/wolfram/#/explore/1b3ea377) | 85.32 | 82.18–91.00 | Mesh, oldest first |
+
+The leading rule replaces `[[1,2,3],[3,4,5]]` with `[[2,3,5],[2,5,4],[6,3,1]]`. It scored highly for organized activity despite a degenerate physics screen. The featured fourth rule completed the physics screen at 22.85. All 15 of its trials scored above 82. Trial ranges summarize the tested preparations and schedules. They are not confidence intervals.
+
+All 562 fixed-edge rules received complexity scores and 373 had positive scores. The physics protocol starts from minimal loops, where 325 terminated and 237 were degenerate. Richer initial states let [fdb6767d](https://skryl.github.io/wolfram/#/explore/fdb6767d) reach 56.99 in complexity screening and 58.48 at refinement. Edge conservation allows substantial rewiring.
+
+The [score summary](../results/complexity.json) includes each stage’s top ten. See also the [fixed-edge physics audit](../results/fixed.json), [behavior controls](../results/behavior.json) and [reproduction guide](dashboard.md).
+
 ## Engineering checks
 
-Forty-seven automated tests passed. They include the per-rule differential tests, known registry counts, confluence counterexamples, analytic controls, missing-data behavior, deterministic resumption, partition merging, database audits and report serialization. Both HTML snapshots were rendered with Chromium and checked at 390-pixel width. The independent audit reconstructed all stored aggregate scores and verified both campaign databases.
+The updated suite passed 71 Python tests and three scene tests. Native and WebAssembly histories agreed in 50,532 comparisons, including every rule in the catalog. The original search had 47 automated tests. They include the per-rule differential tests, known registry counts, confluence counterexamples, analytic controls, missing-data behavior, deterministic resumption, partition merging, database audits and report serialization. Both HTML snapshots were rendered with Chromium and checked at 390-pixel width. The independent audit reconstructed all stored aggregate scores and verified both campaign databases.
 
 The Linux machine provided four CPU cores of quota and 16 GiB of memory. For 32 independent randomized 16,384-event wm3467 histories, the native simulation kernel achieved 1.38 million events/s with one thread and 3.60 million with four, a 2.62× increase. The 256-event indexed engine took 0.165 ms versus 250 ms for the intentionally simple Python scan oracle, with matching edges and parent histories. This microbenchmark reflects different matching algorithms as well as language overhead. It excludes the cost of analysis, database writes and multiway expansion. See `results/benchmark.json`.
 

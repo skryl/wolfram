@@ -1,6 +1,12 @@
 # Wolfram Physics Explorer
 
-A CPU research framework for ordered hypergraph rewriting, exhaustive and sampled rule search, and comparisons with finite spacetime and quantum reference models. It runs locally without Mathematica, a cloud account or a GPU.
+[**Open the live 3D explorer**](https://skryl.github.io/wolfram/) · [Leaderboards](https://skryl.github.io/wolfram/#/leaderboards) · [Dashboard guide](docs/dashboard.md)
+
+Search **45,264 rules**, play spatial hypergraphs and causal histories, and filter by [visual complexity](docs/complexity.md) and physics. Open **Diagnostics** to inspect a score, compare two rules, or replay a particular starting graph and schedule. The independent complexity ranking favors persistent local patterns that move or interact. It cannot establish Turing completeness.
+
+[![Live 3D spatial evolution of rule 1b3ea377 alongside the searchable catalog](docs/explorer.png)](https://skryl.github.io/wolfram/)
+
+The CPU framework supports ordered hypergraph rewriting, exhaustive and sampled rule search, and comparisons with finite spacetime and quantum reference models. It runs locally without Mathematica, a cloud account or a GPU.
 
 **Interpretation matters.** A rank belongs to a rule under a specified observation protocol. The numerical targets come from analytic or simulated systems. The quantum field and transition phase are imposed hypotheses. No experimental dataset was fitted. A leaderboard entry is a candidate for closer inspection, never a probability of describing our universe.
 
@@ -20,6 +26,8 @@ wolfram-explorer benchmark --workers 4
 If you have another compiler, select it with CXX. Reinstall after editing C++ sources. See [the run summary](docs/results.md), [research review](docs/research.md) and [protocol](docs/protocol.md).
 
 ## Inspect the results
+
+The new [complexity ranking](results/complexity.json), [behavior checks](results/behavior.json) and [fixed-edge physics run](results/fixed.json) accompany the [dashboard guide](docs/dashboard.md).
 
 The repository includes [reference](results/reference.json) and [extended](results/extended.json) summaries, [controls](results/controls.json) and [kernel timings](results/benchmark.json). To generate the full databases, CSV files and offline reports, run `python scripts/reproduce.py` from the repository root. Use `--reference-only` to skip the extended campaign.
 
@@ -99,7 +107,8 @@ For a custom single evaluation pass a `wolfram_explorer.evaluation.Budget` to `E
 
 ## Implementation map
 
-- `cpp/engine.cpp` and `simulator.py` implement indexed matching, scheduling and provenance. A two-input join uses the shared-variable tuple as its key, with priority queues and lazy removal. Larger joins choose position indexes constrained by previously bound variables. The native kernel releases the GIL.
+- `cpp/engine.hpp` and `simulator.py` implement indexed matching, scheduling and provenance. A two-input join uses the shared-variable tuple as its key, with priority queues and lazy removal. Larger joins choose position indexes constrained by previously bound variables. The native kernel releases the GIL.
+- `cpp/complexity.hpp` measures local patterns and causal interactions. `complexity.py` runs the paired histories and maintains a separate ledger. `site.py` joins results by canonical rule ID for the React and Three.js application in `web/`.
 - `rules.py` uses restricted-growth strings to enumerate partitions. A lexicographic search over tied edge prefixes gives the exact canonical representative. Larger rules use biased seeded proposals and deduplication.
 - [Geometry](docs/geometry.md), [field](docs/field.md) and [multiway](docs/multiway.md) document the tests. [The research note](docs/research.md) gives the sources and explains which aspects remain conjectural.
 - `search.py` runs a bounded process pool with one numerical thread per worker. A coordinator commits one compressed result and scalar rating per task in SQLite WAL mode. `SELECT * FROM best_candidates WHERE name='reference' AND stage='validation'` reads the materialized results. `audit` checks score reconstruction, counts and database integrity.
