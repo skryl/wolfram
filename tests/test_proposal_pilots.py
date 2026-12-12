@@ -145,7 +145,7 @@ def test_pilot_bounds():
         ([[1] * 33] * 2, [[1] * 33] * 3),
         ([[1, 2]] * 2, [[1, 2]] * 2),
         ([[1, 2]] * 2, [[1, 2], [3, 4], [4, 5, 1]]),
-        ([[1, 2]] * 2, [[3, 4], [5, 6], [7, 8], [9, 10], [11, 12]]),
+        ([[1, 2]] * 2, [[k, k + 1] for k in range(3, 19, 2)]),
     ]:
         with pytest.raises(ValueError):
             _native.branch_pilot(lhs, rhs, 5, 1024, 30720)
@@ -254,3 +254,20 @@ def test_scout_ordered_clique_volumes(rule):
                 if depth <= radius:
                     sizes[j + 2] += len(layer)
     assert sizes == list(measured[5:])
+
+
+def test_fifteen_new_vertices_at_maximum_pilot_depth():
+    # Only the two constant edges can supply the next step. The third
+    # product distinguishes all new vertices up to label 210 at depth 14.
+    rule = Rule([[1] * 16] * 2, [[2] * 16, [2] * 16, [*range(2, 17), 2]])
+    measured, data = multiway.evaluate(rule, rule.initial(), 14, 256, 0, reference=True)
+    code, steps, states, _, norm, *metrics = branch(rule, 14)
+    assert code == 0 and not data["truncated"]
+    assert (steps, states) == (data["channels"], data["states"])
+    assert norm == pytest.approx(data["root_norm"])
+    assert metrics == pytest.approx(
+        [
+            measured[k]
+            for k in ("norm", "interference", "complementary", "inner_product")
+        ]
+    )

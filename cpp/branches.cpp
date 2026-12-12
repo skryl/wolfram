@@ -14,9 +14,9 @@ constexpr int max_arity = 32;
 using Tuple = std::array<Atom, max_arity>;
 using State = std::vector<Tuple>;
 using Ampl = std::complex<double>;
-// A pilot reaches at most 127 vertex labels and 142 edge occurrences.
+// A pilot reaches at most 211 vertex labels and 142 edge occurrences.
 // Occurrence indices must stay distinct even past the first 64 edges.
-constexpr int max_arms = 8, max_vertices = 128, max_outputs = 12, max_fresh = 9;
+constexpr int max_arms = 8, max_vertices = 212, max_outputs = 12, max_fresh = 15;
 using Occurrences = std::bitset<2 + 14 * (max_outputs - 2)>;
 static_assert(1 + 14 * max_fresh < max_vertices && max_vertices <= UINT8_MAX);
 using Wave = std::array<Ampl, max_arms + 1>;
@@ -150,7 +150,7 @@ struct Model {
         nvars = int(renaming.size());
         nfresh = nvars - first;
         if (nfresh > max_fresh)
-            throw std::invalid_argument("At most nine new variables in branch pilot");
+            throw std::invalid_argument("At most fifteen new variables in branch pilot");
     }
 
     Result run(int depth, int channels, int matches, int max_states) const {

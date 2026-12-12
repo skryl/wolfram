@@ -39,6 +39,7 @@ LEADER = Rule(
         "junctions",
         "recirculation",
         "confluences",
+        "satellites",
     ],
 )
 def test_balanced_rules_are_deterministic_across_worker_counts(policy):
@@ -348,3 +349,39 @@ def test_confluences_reach_a_non_chain_field_interval():
         history.parent_rows, 256, np.random.default_rng(1007)
     )
     assert population == 24 and len(order) == 16 and int(order.sum()) == 119
+
+
+def test_satellites_preserve_the_expected_transfer_at_validation_depth():
+    from wolfram_explorer import multiway, satellites
+    from wolfram_explorer.expansion import branch
+    from wolfram_explorer.rules import connected
+
+    pilots = satellites.examples()
+    assert [p.id[:10] for p, _ in pilots] == [
+        "a67e143769",
+        "c059166359",
+        "350a1ceef2",
+        "edcd8c3216",
+        "d782f145b5",
+        "a01e32f427",
+        "4e79b37508",
+        "013663362a",
+        "7930d79b88",
+    ]
+    sample = pilots[1][0]
+    assert connected(sample.lhs + sample.rhs)
+    assert (
+        len({v for e in sample.rhs for v in e} - {v for e in sample.lhs for v in e})
+        == 13
+    )
+    code, steps, states, _, root, *metrics = branch(sample)
+    official, details = multiway.evaluate(sample, sample.initial(), 14, 32768, 0)
+    assert not code and not details["truncated"]
+    assert (steps, states) == (details["channels"], details["states"])
+    assert root == pytest.approx(details["root_norm"])
+    assert metrics == pytest.approx(
+        [
+            official[k]
+            for k in ("norm", "interference", "complementary", "inner_product")
+        ]
+    )

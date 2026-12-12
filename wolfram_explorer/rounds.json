@@ -43,5 +43,6 @@
   {"policy": "shuttles", "screening": 10240, "refinement": 540, "validation": 16, "seed": 1780},
   {"policy": "junctions", "screening": 680, "refinement": 120, "validation": 16, "seed": 1781},
   {"policy": "recirculation", "screening": 1920, "refinement": 260, "validation": 36, "seed": 1782},
-  {"policy": "confluences", "screening": 960, "refinement": 144, "validation": 24, "seed": 1783}
+  {"policy": "confluences", "screening": 960, "refinement": 144, "validation": 24, "seed": 1783},
+  {"policy": "satellites", "screening": 1360, "refinement": 192, "validation": 32, "seed": 1784}
 ]
