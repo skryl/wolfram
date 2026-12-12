@@ -12,6 +12,7 @@ from . import (
     circuits,
     expansion,
     forks,
+    guided,
     horizon,
     pareto,
     prospect,
@@ -44,7 +45,11 @@ class Round:
     seed: int
 
     def __post_init__(self):
-        if self.policy not in ("survey", "quaternary") and self.policy not in _STREAMS:
+        if (
+            self.policy not in ("survey", "quaternary")
+            and self.policy not in _STREAMS
+            and self.policy not in guided.POLICIES
+        ):
             raise ValueError("Unknown search policy")
         if not all(
             type(x) is int
@@ -54,6 +59,8 @@ class Round:
 
     def propose(self, archive, workers):
         n = self.screening
+        if self.policy in guided.POLICIES:
+            return guided.cohort(archive, n, self.seed, workers, self.policy)
         if self.policy == "survey":
             return expansion.survey(archive, n, self.seed)
         if self.policy == "quaternary":
@@ -61,6 +68,8 @@ class Round:
         return _STREAMS[self.policy](archive, n, self.seed, workers)
 
     def select(self, archive, stage, workers):
+        if self.policy in guided.POLICIES and stage in ("refinement", "validation"):
+            return guided.select(archive, stage, getattr(self, stage), workers)
         if stage == "refinement":
             if self.policy == "survey":
                 return expansion.pilot_refine(archive, self.refinement)

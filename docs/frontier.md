@@ -19,6 +19,14 @@ Proposals can use a native structural probe, a bounded multiway calculation and 
 
 To export an incremental checkpoint from the database, run `python scripts/checkpoint_physics.py --results results --next` and then `python scripts/live_physics.py --results results`. The first command writes one new discovery in generation and ID order. Run after the preceding IDs in a round have finished if using partitions. Keep the discovery ledger, corresponding rule file and feed together in each commit. See the [dashboard guide](dashboard.md#find-new-candidates) for the boundary between live and full-release data.
 
+## Combined-score search from round 22
+
+The starting validation record was [2885971a45](https://skryl.github.io/wolfram/#/explore/2885971a45), scoring 40.8969. Round 21 ended with 147,164 screens, 7,408 refinements, 550 validation attempts and 7.1867% coverage. The next objective is the highest reproducible overall score. A perfect score would require simultaneous agreement across all 16 finite diagnostics. Even simulated flat-spacetime controls vary around their calibration targets.
+
+Each new round reserves half its screens for mutations of validated performers and half for independently drawn proposals. Canonical IDs never repeat. Within each half, four in five promotions favor the predicted combined score. The remaining slots alternate between marginal hypervolume and individual benchmark extremes. Caps on near-identical predicted transfers limit duplication on the first pass. If one side has too few eligible predictions, fill from the other side before reconsidering failed pilots. A complete evaluation is required for ranking.
+
+Round 22 explores independent chains of copies across the positions of a hyperedge. The measured-parent stream alters slots outside the equality tests more often, with a smaller chance of changing those tests' inputs. Depth-10 and depth-14 forecasts guide allocation. For incomplete screens the selection estimate counts unmeasured components as zero. The persisted measurements keep the missing values. Seeds for the final repeatability check are 104729, 130363 and 155921. They have no role in proposal selection.
+
 ## Measured gains in the first ten batches
 
 The 50,000 new proposals increased coverage at all three stages. At validation, the primary objective, the increase was **0.73303 percentage points** or **33.98% relative to baseline**. The best combined score rose by 3.05 points using unrounded values.

@@ -1,0 +1,169 @@
+"""Combined-score promotion with a separate allocation for Pareto exploration.
+
+Keep the earlier hypervolume-first selection rules available for exact replay.
+Each new cohort is split between mutations of validated performers and separate
+proposals. Fixed pilot schedules are used only to allocate the next budget.
+"""
+
+from __future__ import annotations
+
+from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
+from itertools import chain
+
+from . import horizon, pareto, prospect, strands
+from .evaluation import _init_history_worker
+
+POLICIES = {"strands": strands.sample}
+
+
+def cohort(archive, n, seed, workers, policy):
+    """Draw two disjoint cohorts without double-counting a proposal."""
+    selected = {}
+    for fraction, parents, stream in (
+        ((n + 1) // 2, strands.parents(archive), 0),
+        (n // 2, (), 1),
+    ):
+        if not fraction:
+            continue
+        # A canonical rule can occur in both streams. Draw enough distinct
+        # proposals to absorb the maximum possible overlap.
+        records = prospect.blocked_cohort(
+            archive,
+            fraction + len(selected),
+            seed * 2 + stream,
+            workers,
+            POLICIES[policy],
+            (parents, 384),
+            copies=2,
+        )
+        for item in records:
+            if item[0].id in selected:
+                continue
+            selected[item[0].id] = item
+            fraction -= 1
+            if not fraction:
+                break
+        records.close()
+    return list(selected.values())
+
+
+def _forecast(row, prediction, deep):
+    """Return a proxy in benchmark units. No pilot sets a measured score."""
+    observed = row["scores"]
+    s = observed["space"]
+    if s is None:
+        # Unmeasured locality is frequent at screening. Keep such candidates
+        # eligible, using the known components only to allocate retests.
+        s = row["spaceProxy"]
+    f = observed["field"]
+    if prediction is None:
+        return None
+    if deep:
+        events, width, q, expected, _ = prediction
+        f = 0.85 * expected + 0.15 * f
+    else:
+        events, width, q, _, _ = prediction
+        q *= min(1, 1350 / max(1, events), 320 / max(width, 1))
+    return {
+        "id": row["id"],
+        "rule": row["rule"],
+        "status": "complete",
+        "scores": {"space": s, "field": f, "interference": q},
+        "combined": round((s * s * f * q) ** 0.25, 7),
+        "shape": (events, width, round(q, 1), round(f, 1)),
+    }
+
+
+def _rank(rows, n, front):
+    """Use four combined-score slots per Pareto slot, breaking ties by ID."""
+    if not n:
+        return []
+    ordered = sorted(rows, key=lambda p: (-p["combined"], p["id"]))
+    selected = {}
+    counts = Counter()
+    target = n - n // 5
+    # Limit replicas with essentially identical predicted transfers on the
+    # first pass. If the batch is homogeneous, fill in combined-score order.
+    for cap in (max(2, (target + 3) // 4), target):
+        for p in ordered:
+            if len(selected) >= target:
+                break
+            if p["id"] in selected or counts[p["shape"]] >= cap:
+                continue
+            selected[p["id"]] = p
+            counts[p["shape"]] += 1
+
+    # A small screening forecast uses a different resolution to the measured
+    # front. Retain diversity along all axes when no positive gain is available.
+    candidates = [p for p in ordered if p["id"] not in selected]
+    if candidates and len(selected) < n:
+        base = pareto.hypervolume(front)
+        for p in candidates:
+            p["gain"] = round(pareto.hypervolume([*front, p]) - base, 11)
+        gains = sorted(candidates, key=lambda p: (-p["gain"], -p["combined"], p["id"]))
+        streams = [iter(gains)]
+        for kind in ("field", "interference", "space"):
+            streams.append(
+                iter(
+                    sorted(
+                        candidates,
+                        key=lambda p: (-p["scores"][kind], -p["combined"], p["id"]),
+                    )
+                )
+            )
+        for turn in range(n - len(selected)):
+            # Alternate hypervolume with per-axis extremes.
+            channel = 0 if turn % 2 == 0 else 1 + (turn // 2) % 3
+            chosen = next(
+                (p for p in streams[channel] if p["id"] not in selected), None
+            )
+            if chosen is None:
+                break
+            selected[chosen["id"]] = chosen
+    return [p["rule"] for p in selected.values()]
+
+
+def select(archive, stage, n, workers):
+    deep = stage == "validation"
+    if not deep and stage != "refinement":
+        raise ValueError("Unknown promotion stage")
+    previous = "refinement" if deep else "screening"
+    groups = archive.rows[previous].values()
+    if not deep:
+        groups = chain(groups, archive.incomplete.values())
+    candidates = sorted(
+        (
+            r
+            for r in groups
+            if r["id"] in archive.streams and r["id"] not in archive.attempts[stage]
+        ),
+        key=lambda r: r["id"],
+    )
+    if len(candidates) < n:
+        raise ValueError(f"Only {len(candidates)} eligible candidates for {stage}")
+    forecast = horizon._estimate if deep else prospect._lookahead
+    with ProcessPoolExecutor(workers, initializer=_init_history_worker) as pool:
+        predictions = pool.map(
+            forecast, (r["rule"] for r in candidates), chunksize=3 if deep else 8
+        )
+        measured = [
+            _forecast(r, p, deep) for r, p in zip(candidates, predictions, strict=True)
+        ]
+    viable = [p for p in measured if p is not None]
+    front = pareto.front(archive.rows[stage].values())
+    selected = {}
+    for name, count in (("leaders", (n + 1) // 2), ("new", n // 2)):
+        group = [p for p in viable if archive.streams[p["id"]] == name]
+        for p in _rank(group, count, front):
+            selected[p.id] = p
+    # A censored pilot never enters the forecast ranking. Use remaining
+    # valid estimates first, then give failed pilots a real run if necessary.
+    fallback = sorted(
+        candidates, key=lambda r: (-(r["lower"] or 0), r["lastLayer"], r["id"])
+    )
+    for row in chain(sorted(viable, key=lambda p: (-p["combined"], p["id"])), fallback):
+        if len(selected) == n:
+            break
+        selected[row["id"]] = row["rule"]
+    return list(selected.values())

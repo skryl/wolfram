@@ -1,0 +1,68 @@
+from types import SimpleNamespace
+
+import pytest
+
+from wolfram_explorer import Round, Rule
+from wolfram_explorer.guided import _forecast, _rank
+
+LEADER = Rule(
+    [[1, 2, 1, 3, 4], [5, 1, 6, 7, 8]],
+    [[6, 9, 6, 9, 4], [6, 10, 9, 7, 9], [10, 9, 10, 3, 10]],
+)
+
+
+def test_balanced_rules_are_deterministic_across_worker_counts():
+    parent = {
+        "id": LEADER.id,
+        "rule": LEADER,
+        "scores": {"overall": 40.9, "field": 28.2, "interference": 45.98},
+        "lower": 40.28,
+        "lastLayer": 609,
+        "channels": 7096,
+    }
+    archive = SimpleNamespace(
+        attempts={"screening": {LEADER.id}},
+        rows={"validation": {LEADER.id: parent}},
+    )
+    config = Round("strands", 30, 10, 2, 1750)
+    a = config.propose(archive, 1)
+    b = config.propose(archive, 2)
+    assert a == b and len({r.id for r, *_ in a}) == 30
+    assert all(r.id != LEADER.id for r, *_ in a)
+    for i, (_, stream, _, lineage) in enumerate(a):
+        assert stream == ("leaders" if i < 15 else "new")
+        assert lineage == ([LEADER.id] if i < 15 else [])
+
+
+def test_promote_partial_only_with_a_forecast_and_keep_metrics_intact():
+    row = {
+        "rule": LEADER,
+        "id": LEADER.id,
+        "scores": {"space": None, "field": 20.0},
+        "spaceProxy": 30.0,
+    }
+    assert _forecast(row, None, False) is None
+    partial = _forecast(row, (400, 64, 40, 0, 0), False)
+    assert partial["combined"] == pytest.approx((30**2 * 20 * 40) ** 0.25)
+    deep = _forecast(row, (7000, 600, 45, 30.0, 16), True)
+    assert deep["scores"]["field"] == pytest.approx(28.5)
+    assert row["scores"] == {"space": None, "field": 20.0}
+
+
+def test_combined_first_then_frontier_exploration():
+    def point(i, s, f, q):
+        return {
+            "id": str(i),
+            "rule": i,
+            "status": "complete",
+            "scores": {"space": s, "field": f, "interference": q},
+            "combined": (s * s * f * q) ** 0.25,
+            "shape": (i,),
+        }
+
+    old = point(99, 50, 50, 50)
+    rows = [point(i, 50 - i, 50, 50) for i in range(10)]
+    rows += [point(10, 25, 25, 100), point(11, 5, 99, 10)]
+    assert _rank(rows, 10, [old]) == [*range(8), 10, 11]
+    assert _rank(rows[::-1], 10, [old]) == [*range(8), 10, 11]
+    assert _rank(rows, 0, []) == []

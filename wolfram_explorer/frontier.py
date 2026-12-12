@@ -12,7 +12,7 @@ from pathlib import Path
 from statistics import median
 
 from . import pareto
-from .evaluation import CONFIG, STAGES
+from .evaluation import CONFIG, STAGES, score
 from .proposals import generate
 from .rules import Rule
 from .search import Search, encoded
@@ -52,6 +52,9 @@ def _record(blob, generation):
         "causal": _median(histories, "time"),
         "rootNorm": multi["root_norm"],
         "fieldCorrelation": r["metrics"]["correlation"],
+        "spaceProxy": r["scores"]["space"]
+        if r["scores"]["space"] is not None
+        else score(r["metrics"], fill=0.0)["space"],
         "fieldSpectrum": r["metrics"]["spectrum"],
         "complementary": r["metrics"]["complementary"],
     }
@@ -149,6 +152,13 @@ class Archive:
                     }
 
     def load_batch(self, db, g, stage):
+        if stage == "screening":
+            self.streams = dict(
+                db.execute(
+                    "SELECT id,strategy FROM proposals WHERE generation=? AND strategy IN ('leaders','new')",
+                    (g,),
+                )
+            )
         self.ingest(
             db.execute(
                 """SELECT j.id,j.stage,j.status,CASE WHEN j.status IN ('complete','partial') THEN j.result END,b.generation
