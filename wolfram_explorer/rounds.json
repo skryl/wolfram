@@ -23,5 +23,6 @@
   {"policy": "transfers", "screening": 4000, "refinement": 600, "validation": 40, "seed": 1760},
   {"policy": "crossings", "screening": 4000, "refinement": 600, "validation": 40, "seed": 1761},
   {"policy": "markers", "screening": 4000, "refinement": 600, "validation": 40, "seed": 1762},
-  {"policy": "rendezvous", "screening": 320, "refinement": 64, "validation": 12, "seed": 1763}
+  {"policy": "rendezvous", "screening": 320, "refinement": 64, "validation": 12, "seed": 1763},
+  {"policy": "weaves", "screening": 4000, "refinement": 600, "validation": 40, "seed": 1764}
 ]

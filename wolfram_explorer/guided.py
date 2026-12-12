@@ -23,6 +23,7 @@ from . import (
     rendezvous,
     strands,
     transfers,
+    weaves,
 )
 from .evaluation import _init_history_worker
 
@@ -35,18 +36,14 @@ POLICIES = {
     "bridges": bridges.sample,
     "transfers": transfers.sample,
     "rendezvous": rendezvous.sample,
+    "weaves": weaves.sample,
 }
 
 
 def cohort(archive, n, seed, workers, policy):
     """Draw two disjoint cohorts without double-counting a proposal."""
     selected = {}
-    donors = (
-        braids.parents
-        if policy
-        in ("braids", "markers", "crossings", "bridges", "transfers", "rendezvous")
-        else strands.parents
-    )
+    donors = strands.parents if policy in ("strands", "lags") else braids.parents
     for fraction, parents, stream in (
         ((n + 1) // 2, donors(archive), 0),
         (n // 2, (), 1),

@@ -22,6 +22,7 @@ LEADER = Rule(
         "bridges",
         "transfers",
         "rendezvous",
+        "weaves",
     ],
 )
 def test_balanced_rules_are_deterministic_across_worker_counts(policy):
