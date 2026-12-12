@@ -196,6 +196,14 @@ def summarize(rows):
     }
 
 
+def sensitivity(metrics):
+    """Overall points gained by giving each test full credit in isolation."""
+    baseline = score(metrics)["overall"]
+    if baseline is None:
+        raise ValueError("Sensitivity requires all component scores")
+    return {key: score({**metrics, key: 1.0})["overall"] - baseline for key in KEYS}
+
+
 def audit(root, through):
     if __package__:
         from .verify_cpu import load_jobs
@@ -230,6 +238,7 @@ def audit(root, through):
         "allComplete": summarize(ranked),
         "topTenByOverall": summarize(ranked[:10]),
         "leader": {k: ranked[0][k] for k in ("id", "metrics", "scores")},
+        "leaderGainIfPerfect": sensitivity(ranked[0]["metrics"]),
     }
 
 

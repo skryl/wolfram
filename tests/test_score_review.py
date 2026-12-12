@@ -40,6 +40,9 @@ def test_frozen_audit_is_consistent():
     audit = report["validation"]
     assert audit["attempts"] == sum(audit["status"].values())
     assert score(audit["leader"]["metrics"]) == audit["leader"]["scores"]
+    assert audit["leaderGainIfPerfect"] == review.sensitivity(
+        audit["leader"]["metrics"]
+    )
     for key, n in (
         ("topTenByOverall", 10),
         ("allComplete", audit["status"]["complete"]),
@@ -49,3 +52,15 @@ def test_frozen_audit_is_consistent():
         assert n == sum(group["fieldSizesOnFirstHistory"].values())
         assert set(group["metrics"]) == set(KEYS)
         assert all(v["observed"] == n for v in group["metrics"].values())
+
+
+def test_gain_is_in_combined_points_and_requires_observations():
+    full = dict.fromkeys(KEYS, 1.0)
+    assert all(x == 0.0 for x in review.sensitivity(full).values())
+    probe = {**full, "spatial": 0.0}
+    gains = review.sensitivity(probe)
+    assert gains["spatial"] == pytest.approx(100 * (1 - (38 / 50) ** 0.5))
+    assert gains["spectrum"] == 0
+    assert probe["spatial"] == 0
+    with pytest.raises(ValueError):
+        review.sensitivity({**probe, "spatial": None})
