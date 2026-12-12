@@ -188,6 +188,23 @@ export default function App() {
     if (matches.length === 1) return matches[0]
   }, [rules, byId, nav.id])
   const missing = nav.page === 'explore' && /^[a-f0-9]{8,64}$/i.test(nav.id) && !requested
+  const retryId = missing && checked && ready ? nav.id : ''
+  useEffect(() => {
+    // A link shared immediately after a push can precede the CDN update.
+    // Try distinct URLs while that specific rule remains unresolved.
+    if (!retryId || location.hostname !== 'skryl.github.io') return
+    let current = true
+    const refresh = async () => {
+      if (document.visibilityState === 'hidden') return
+      const feed = await refreshRules(true)
+      if (current && feed) setRules((rows) => mergeRules(rows, feed))
+    }
+    const timers = [3000, 14500, 35000].map((delay) => window.setTimeout(refresh, delay))
+    return () => {
+      current = false
+      timers.forEach((timer) => window.clearTimeout(timer))
+    }
+  }, [retryId])
   const active = requested ?? selected
   useEffect(() => {
     if (requested) setSelected(requested)
@@ -236,8 +253,11 @@ export default function App() {
         ) : missing ? (
           <div className="ui-waiting ui-missing" role="status">
             <span>
-              This catalog has no unique match for <code>{nav.id.slice(0, 12)}</code>.
+              The catalog could not match <code>{nav.id.slice(0, 12)}</code>.
             </span>
+            {location.hostname === 'skryl.github.io' && (
+              <span>New discoveries may take a moment. This page checks again automatically.</span>
+            )}
             <a href="#/leaderboards/discoveries">View discoveries</a>
             <button onClick={() => location.reload()}>Retry</button>
           </div>

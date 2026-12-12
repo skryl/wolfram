@@ -46,9 +46,10 @@ export async function loadRules(): Promise<Rule[]> {
   return updates ? mergeRules(rules, updates) : rules
 }
 
-export async function refreshRules(): Promise<Updates | null> {
+export async function refreshRules(fresh = false): Promise<Updates | null> {
   if (location.hostname !== 'skryl.github.io') return null
-  const latest = await fetchUpdates(upstream + '?v=' + Math.floor(Date.now() / 60000), 7000)
+  const revision = fresh ? Date.now() : Math.floor(Date.now() / 60000)
+  const latest = await fetchUpdates(upstream + '?v=' + revision, 7000)
   if (
     !validUpdates(latest, releaseSize) ||
     (updates && latest.validation.history.at(-1)!.attempted <= updates.validation.history.at(-1)!.attempted)
