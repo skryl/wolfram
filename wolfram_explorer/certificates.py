@@ -226,6 +226,62 @@ def connect(path):
     return db
 
 
+def _source(rows):
+    return (HEADER + "".join(line for _, _, line in rows)).encode()
+
+
+def _changed(db, protocol, chunks, hashes, positives, force):
+    """Recover an old shard exactly before accepting any cached checks.
+
+    The generated declarations have disjoint names and depend solely on
+    the fingerprinted library. IDs identify the potential subset. Only a
+    byte-for-byte hash match on the *reconstructed source* authorizes reuse.
+    Changes to the header, library or an old declaration invalidate it.
+    Every shard with a positive claim is always checked in full.
+    """
+    if force:
+        return chunks
+    previous = dict(
+        db.execute("SELECT prefix,hash FROM checked WHERE protocol=?", (protocol,))
+    )
+    positive = {k[:2] for k in positives}
+    todo = {}
+    for p, rows in chunks.items():
+        if p in positive or p not in previous:
+            todo[p] = rows
+            continue
+        if hashes[p] == previous[p]:
+            continue
+        cached = {
+            row[0]
+            for row in db.execute(
+                "SELECT id FROM certificates WHERE protocol=? AND id>=? AND id<?",
+                (protocol, p, p + "g"),
+            )
+        }
+        old = [row for row in rows if row[0] in cached]
+        if old and digest(_source(old)) == previous[p]:
+            todo[p] = [row for row in rows if row[0] not in cached]
+        else:
+            todo[p] = rows
+    return todo
+
+
+def _batches(chunks, max_bytes=800_000):
+    """Bound peak Lean memory as the number and size of rules increase."""
+    group = []
+    size = 0
+    for p, rows in chunks.items():
+        cost = sum(len(line.encode()) for _, _, line in rows)
+        if group and (len(group) >= 4 or size + cost > max_bytes):
+            yield group
+            group, size = [], 0
+        group.append(p)
+        size += cost
+    if group:
+        yield group
+
+
 def certify(db, rules, output, workers=4, force=False):
     if workers < 1:
         raise ValueError("Use at least one worker")
@@ -237,24 +293,19 @@ def certify(db, rules, output, workers=4, force=False):
     output.mkdir(exist_ok=True, parents=True)
     hashes = {}
     for prefix, rows in chunks.items():
-        content = (HEADER + "".join(line for _, _, line in rows)).encode()
+        content = _source(rows)
         hashes[prefix] = digest(content)
         (output / (prefix + ".lean")).write_bytes(content)
-    done = (
-        {}
-        if force
-        else dict(
-            db.execute("SELECT prefix,hash FROM checked WHERE protocol=?", (protocol,))
-        )
+    todo = _changed(db, protocol, chunks, hashes, positives, force)
+    print(
+        f"Lean checking {sum(map(len, todo.values()))} declarations "
+        f"in {len(todo)} of {len(chunks)} shards",
+        flush=True,
     )
-    # Positive claims are never promoted from a cached database entry.
-    positive_shards = {k[:2] for k in positives}
-    todo = [p for p, h in hashes.items() if done.get(p) != h or p in positive_shards]
-    print(f"Lean checking {len(todo)} of {len(chunks)} shards", flush=True)
     with concurrent.futures.ThreadPoolExecutor(workers) as pool:
         tasks = [
-            pool.submit(verify_batch, todo[i : i + 4], chunks, lean, env)
-            for i in range(0, len(todo), 4)
+            pool.submit(verify_batch, batch, todo, lean, env)
+            for batch in _batches(todo)
         ]
         checked = 0
         for task in concurrent.futures.as_completed(tasks):

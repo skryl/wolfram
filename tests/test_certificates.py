@@ -145,3 +145,53 @@ def test_proof_inventory_and_discovery_are_separate():
     assert example.id.startswith("1773b431")
     assert rows[example.id]["proofAttempt"]
     assert sum(bool(r["proofAttempt"]) for r in rows.values()) == 37
+
+
+def test_incremental_lean_check_requires_matching_source(tmp_path, monkeypatch):
+    from contextlib import closing
+
+    prefix = "af"
+    keys = [prefix + ch * 62 for ch in "123"]
+    first, new, last = rows = [
+        (key, None, f"def goal_{key} : Prop := True\n") for key in keys
+    ]
+    protocol = "protocol"
+    with closing(cert.connect(tmp_path / "proofs.sqlite")) as db:
+        with db:
+            db.execute(
+                "INSERT INTO checked VALUES(?,?,?)",
+                (protocol, prefix, cert.digest(cert._source([first, last]))),
+            )
+            for k, kind, _ in (first, last):
+                db.execute(
+                    "INSERT INTO certificates VALUES(?,?,?,?)",
+                    (protocol, k, kind, cert.STATUS[kind]),
+                )
+
+        def changed(batch, positives=(), version=protocol, force=False):
+            return cert._changed(
+                db,
+                version,
+                {prefix: batch},
+                {prefix: cert.digest(cert._source(batch))},
+                positives,
+                force,
+            )
+
+        assert changed([first, last]) == {}
+        assert changed(rows) == {prefix: [new]}
+        assert changed(rows, [keys[0]]) == {prefix: rows}
+        assert changed(rows, version="new") == {prefix: rows}
+        assert changed(rows, force=True) == {prefix: rows}
+        assert changed([new, last]) == {prefix: [new, last]}
+        altered = [(keys[0], None, "def changed := 0\n"), new, last]
+        assert changed(altered) == {prefix: altered}
+        monkeypatch.setattr(cert, "HEADER", cert.HEADER + "\n")
+        assert changed(rows) == {prefix: rows}
+
+
+def test_lean_groups_respect_source_size_and_preserve_shards():
+    groups = {str(i): [("a", None, "α" * n)] for i, n in enumerate([1, 2, 1, 8, 2])}
+    assert list(cert._batches(groups, max_bytes=6)) == [["0", "1"], ["2"], ["3"], ["4"]]
+    assert list(cert._batches(groups)) == [["0", "1", "2", "3"], ["4"]]
+    assert not list(cert._batches({}))

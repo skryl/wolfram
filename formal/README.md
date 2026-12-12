@@ -51,6 +51,14 @@ wolfram-explorer verify-proofs --workers 4
 
 The last command regenerates every declaration, checks it with Lean independent of the SQLite checkpoints and compares the inventory to the release. When a local source directory exists it also checks those files. To write those files, or regenerate the release after changing proofs, run `wolfram-explorer prove --all --workers 4`. Its default checkpoint ledger is `results/proofs.sqlite`. The command reuses only matching source and shard fingerprints. It always rechecks shards containing positive claims.
 
+For an expanding catalog, `prove --all` reuses an old shard only after
+reconstructing its exact source from current declarations and checking its
+SHA-256 against the prior Lean receipt for the same proof library. The
+declarations refer only to the shared library and have distinct names. This
+lets Lean check just the additions. A removed or changed declaration causes
+a full check of that shard. Every shard containing a positive claim is
+always checked in full. Use `verify-proofs` to bypass all cached checks.
+
 To check just one shard after building the Lean library, run the following from the repository root. The first two hexadecimal digits of the full rule ID select the file.
 
 ```bash
