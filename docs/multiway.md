@@ -73,6 +73,8 @@ supported a locality measurement.
 | `2e4dbcbfbc` | 100.00 | 100.00 | 89.80 | 75.59 | 65.85* | 64.02* | 64.00* |
 | `990185f048` | 100.00 | 100.00 | 100.00 | 90.72 | 76.05 | 65.71* | 64.01* |
 | `a7a3700cc8` | 100.00 | 100.00 | 100.00 | 89.80 | 75.59 | 65.85* | 64.02* |
+| `3c1ca7fe8e` | 100.00 | 100.00 | 100.00 | 89.80 | 75.59 | 65.85* | 64.02* |
+| `659332a28c` | 100.00 | 100.00 | 100.00 | 89.80 | 75.59 | 65.85* | 64.02* |
 | `db823b51b2` | 100.00 | 100.00 | 89.80 | 75.59 | 65.85* | 64.02* | 64.00* |
 
 All entries use the loop input and a fixed validation detector seed per
@@ -88,6 +90,11 @@ The first complete validation to reach 100 for interference within
 rounding error was `a7a3700cc8` in round 43. Its combined score was
 49.96. It also lost norm preservation at larger depths.
 
+The next two leaders from round 50, `3c1ca7fe8e` and `659332a28c`,
+share the same interference trajectory as `a7a3700cc8` to two decimals
+at the displayed depths. All three score 100 at depth 14 and 64.02 at
+depth 18.
+
 For the round 49 combined-score leader `db823b51b2`, extending the test
 from depth 14 to 18 lowered interference from 89.80 to 64.00. The raw
 root norm reached 20.30 at depth 18 and the norm credit was below
@@ -101,5 +108,5 @@ physical experiment.
 
 ```bash
 python scripts/depth_sweep.py --output depth.json
-python scripts/depth_sweep.py 990185f048 2e4dbcbfbc a7a3700cc8 db823b51b2 --max-channels 3000000 --max-states 6000 --output extended_depth.json
+python scripts/depth_sweep.py 990185f048 2e4dbcbfbc a7a3700cc8 3c1ca7fe8e 659332a28c db823b51b2 --max-channels 3000000 --max-states 6000 --output extended_depth.json
 ```
