@@ -22,6 +22,7 @@ from . import (
     echoes,
     feedback,
     horizon,
+    junctions,
     lags,
     markers,
     pareto,
@@ -63,6 +64,7 @@ POLICIES = {
     "chords": chords.sample,
     "counterflow": counterflow.sample,
     "shuttles": shuttles.sample,
+    "junctions": junctions.sample,
 }
 
 
@@ -73,6 +75,7 @@ def _examples(archive, policy):
         "relays": relays,
         "siblings": siblings,
         "chords": chords,
+        "junctions": junctions,
     }.get(policy)
     if source is not None:
         return tuple((rule, "new", op, []) for rule, op in source.examples())
@@ -95,7 +98,7 @@ def cohort(archive, n, seed, workers, policy):
         donors = signals.parents
     elif policy in ("echoes", "feedback"):
         donors = echoes.parents
-    elif policy in ("registers", "relays", "siblings"):
+    elif policy in ("registers", "relays", "siblings", "junctions"):
         donors = registers.parents
     elif policy == "chords":
         donors = chords.parents
@@ -143,6 +146,7 @@ def cohort(archive, n, seed, workers, policy):
                     "chords",
                     "counterflow",
                     "shuttles",
+                    "junctions",
                 )
                 else 384,
             ),
@@ -269,6 +273,7 @@ def select(archive, stage, n, workers, policy=None):
         "chords",
         "counterflow",
         "shuttles",
+        "junctions",
     ):
         forecast = horizon.long_estimate
     with ProcessPoolExecutor(workers, initializer=_init_history_worker) as pool:

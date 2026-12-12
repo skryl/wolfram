@@ -36,6 +36,7 @@ LEADER = Rule(
         "chords",
         "counterflow",
         "shuttles",
+        "junctions",
     ],
 )
 def test_balanced_rules_are_deterministic_across_worker_counts(policy):
@@ -282,3 +283,23 @@ def test_guarded_delays_and_extra_contacts_use_the_pilot_rules():
     for rule, stream, operation, lineage in rows:
         assert lineage == ([PARENT] if stream == "leaders" else [])
         assert all(len(e) == 32 for e in rule.lhs + rule.rhs)
+
+
+def test_delayed_join_carries_incomparable_events():
+    import numpy as np
+
+    from wolfram_explorer import Simulator, field, junctions
+    from wolfram_explorer.rules import connected
+
+    rules = junctions.examples()
+    assert [p.id[:10] for p, _ in rules] == ["cab1f55d1b", "fbcc55aaa6", "88255def7e"]
+    assert all(connected(p.lhs + p.rhs) and len(p.lhs) == 3 for p, _ in rules)
+    # Check one observed interval on an independent fixed schedule. This
+    # witness makes no assumption about other schedules or field credit.
+    history = Simulator(rules[-1][0]).run(max_events=8192)
+    order, population = field.interval(
+        history.parent_rows, 512, np.random.default_rng(991)
+    )
+    assert history.event_count == 8192
+    assert population >= len(order) >= 16
+    assert 0 < order.sum() < len(order) * (len(order) - 1) // 2
