@@ -1,0 +1,149 @@
+# How much do the sixteen physics tests tell us?
+
+**Protocol 1.0, frozen at round 49.** The implementation recomputes every
+family and combined score exactly from the stored components in all 1,130
+complete validations. Another 259 attempts are partial and 87 reached a
+resource limit. These checks establish arithmetic consistency. The largest
+scientific uncertainty is whether the proxies distinguish physical structure
+from finite-size and selection effects.
+
+**The top ten have the same field and interference scores to two decimal
+places.** They all give a median Myrheim–Meyer dimension of 1 in every one
+of their 320 validation histories. Among all 30,559 measurable histories
+of complete rules, 26,757 give 1 within 0.000001. No measured value exceeds
+2.815. The [lattice and causal-diamond controls](../results/controls.json)
+give 2.96 for 3D space and 4.02 for 4D spacetime. The search has found
+genuine improvements on the scoring function but little evidence for
+four-dimensional causal geometry.
+
+The [machine-readable audit](../results/score_review.json) contains the
+control experiments, support counts and score distributions. Unless marked
+as points out of 100, individual credits in the file are fractions from
+zero to one. The populations were selected adaptively. Frequencies describe
+the search, with no claim of prevalence in rule space. A control that
+exposes a weakness in one test may fail other tests.
+
+## Spacetime
+
+The [geometry code](../wolfram_explorer/geometry.py) measures a final
+clique projection and a bounded causal sample. The [evaluator](../wolfram_explorer/evaluation.py)
+compares histories. Each row below explains the current interpretation,
+a failure mode and a testable improvement. Weights are the inputs to the
+within-family mean.
+
+| Test | Weight | What is supported and what can go wrong | Recommended check |
+|---|---:|---|---|
+| Spatial dimension | 12 | Volume growth distinguishes periodic 1D, 2D and 3D lattices. Clique projection loses order and multiplicity. Four fitted radii can suffice, the exponential check starts only at radius 7, and a missing random-walk estimate carries no penalty. | Fit on one radius range and predict volumes at larger radii. Require a stable estimate as the graph grows. Compare the clique and incidence graphs and report spectral coverage. |
+| Causal dimension | 10 | Ordering fraction and midpoint scaling use matched finite flat controls. A small ancestor set can send the measurement back to the first 2,048 events. This occurred on 1,048 of 1,130 first histories. The shortest-hop cone term changes under redundant causal edges even when the partial order is fixed. | Sample early, middle and late intervals with independent tips and matched volumes. Publish fallback rates and compare the order-based estimates to the cone term on the transitive reduction. |
+| Schedule agreement | 8 | Exact DAG isomorphism is informative on the inspected cuts. Comparing at most ten nontrivial generation boundaries through event 256 misses a late fork. That synthetic pair gets 100% prefix agreement and 0% terminal agreement. A long terminal history is reduced to a prefix before the comparison. | Keep actual terminal lengths and statuses. Compare several independent schedule pairs at logarithmically spaced cuts and compare terminal spatial states as a separate diagnostic. Reserve claims of causal invariance for a proof. |
+| Homogeneity | 6 | Degree and small-ball variation measure local regularity. The 4 × 32 × 256 periodic slab gets full credit, just like the 32³ lattice, although their fitted dimensions are 2.03 and 2.95. | Test large-scale volume dispersion and directional diffusion separately. Include elongated, modular and hub-dominated controls. |
+| Locality | 5 | The proxy maps event counts into radii in a different, final spatial graph. It never follows a disturbance through space. Only 83 of 1,130 complete rules have all 32 histories measurable and 134 meet the minimum of 16 exactly. | Track the affected vertices of a localized perturbation using matched random priorities and time-matched spatial slices. Measure front speed, tail mass and directional spread. Report the fraction of unobservable fronts. |
+| Curvature | 4 | The transport calculation is exact on the sampled supports. Sampling 12 neighbors, skipping high-degree neighborhoods and using at most 24 origins can bias the result. The RMS target favors local flatness. | Compare sampled and exact transport on tractable graphs. Report signed distributions by degree and scale, with skipped probes. A gravitational test would additionally need a relation between curvature and a source. |
+| Stability | 5 | The median-based statistic measures repeatability. A repeatable wrong dimension can score perfectly. The median credit is 99.97/100 although the median spatial credit is only 0.17. | Separate schedule variation from initial-state variation. Test convergence on larger budgets and unseen starting graphs. Publish precision separately from closeness to the target. |
+
+For one controlled example, a chain and the same chain with extra edges
+to the 16th previous event have identical order and midpoint estimates.
+The cone dimension changes from 1.00 to 1.62. Direct dependencies and
+causal reachability answer different questions.
+
+## Free massless scalar field
+
+The [field implementation](../wolfram_explorer/field.py) assumes a
+four-dimensional link kernel and the Sorkin–Johnston state. It compares a
+single sampled interval per history with 24 fixed-size flat sprinklings.
+This is a conditional field experiment. It cannot independently derive
+the assumed field, spacetime dimension or vacuum.
+
+| Test | Weight | What is supported and what can go wrong | Recommended check |
+|---|---:|---|---|
+| Correlation | 12 | Trace-normalized sums of the real two-point function mix pair abundance with signal amplitude. The maximum credit across complete rules is only 0.00000113 points out of 100. The exponential transform obscures differences in the tail. | Keep raw standardized distances, bin occupancies and conditional correlations. Test spacelike as well as timelike separation, with uncertainty by bin. Use raw residuals to explore the tail while retaining the fixed validation metric. |
+| Spectrum | 6 | Six eigenvalue quantiles separate some flat and chain controls. At small sizes ties and zero modes dominate. The maximum validated credit is 9.55/100. | Measure effective rank, zero-mode mass and a distance across the full normalized spectral distribution. Calibrate by size and dimension on independent samples. |
+| Entropy | 4 | The restricted generalized eigenproblem measures a specific finite entropy density. Two subregions can be identical. In 64 independent flat 16-event trials, 29 selected the same region twice and only 39 yielded both subregion metrics. A 16-chain earns 87.51/100. | Require distinct, sufficiently large regions and retained modes. Compare entropy scaling over multiple volumes to controls, including chains and low-dimensional orders. |
+| Cutoff stability | 3 | Two cutoffs can retain exactly the same modes. At 16 events both the chain and the measurable flat controls get 100/100. In the campaign, 752 complete rules score within 0.000001 of full credit. | Record the modes removed by each cut. Test a range of cutoffs and report an uninformative result when none changes the effective rank. |
+
+### A finite-size check
+
+All values here use fresh control seeds. Each flat score averages observable
+metrics over the 64 trials under the same 50% coverage rule. The chain is
+a deterministic negative control. Its repetitions are not independent
+examples. At 16 events the flat result is sensitive to the available
+subregions. A separate [32-trial calibration](field.md) fell below the
+coverage threshold there.
+
+| Events | Chain field score | Flat field score | Flat trials with all four measurements |
+|---:|---:|---:|---:|
+| 16 | 28.20 | 65.40 | 39/64 |
+| 32 | 6.21 | 53.60 | 61/64 |
+| 64 | 8.74 | 49.15 | 64/64 |
+| 128 | 10.96 | 47.33 | 64/64 |
+
+The chain score falls by 22 points when the interval doubles from 16 to
+32. All ten leading rules have 16-event field samples in their first
+history. The earlier [all-history replay](../results/field_samples.json)
+also documents how little causal diversity survived interval selection.
+A reasonable first experiment is to require at least 64 events and
+distinct subregions for an evidence-qualified field result. Select a
+threshold using larger independent controls before adopting it. Keep
+insufficient evidence visible even if no rule qualifies.
+
+## Multiway interference
+
+The [multiway engine](../wolfram_explorer/multiway.py) enumerates whole
+layers. The imposed complex transfer law can give interference by
+construction. It uses the first distinct split and one standard starting
+graph. In 1,080 of the 1,130 complete validations there is just one pair
+in the experiment. The five credits reuse the same transfer columns.
+
+| Test | Weight | What is supported and what can go wrong | Recommended check |
+|---|---:|---|---|
+| Norm | 7 | Raw norms include the root, both columns and worst equal-amplitude superposition drift. Good behavior at one endpoint can hide transient amplification and errors outside the pair. | Compute the largest deviation of the full reachable Gram matrix from identity at each feasible layer. Use randomized input vectors and error bounds on larger subspaces. |
+| Interference | 7 | The normalized sum of absolute cross terms measures overlap. Identical columns earn full visibility even though they erase the distinction between the inputs. | Compare coherent output distributions with phase-scrambled and dephased controls at preselected detectors and phases. Require simultaneous norm and distinguishability checks. |
+| Complementary response | 5 | Cancellation of global overlap relative to local overlap rewards redistribution across outputs. The same cross terms already drive visibility and inner product. | Measure opposite detector responses over a phase sweep with a held-out phase set. Test whether this statistic predicts anything beyond the other two before giving separate weight. |
+| Inner product | 4 | Orthogonality of two columns is necessary for isometric transfer. Disjoint routes get perfect credit and have no visible interference. | Inspect singular values for multiple inputs. Publish reconvergence coverage separately and include orthogonal disjoint negative controls. |
+| Phase stability | 2 | Two hand-chosen phase laws and a zero-phase visibility check are a narrow sensitivity analysis. An ideal balanced map with complete failure under the degree law can still score 92/100 in this family. | Freeze phase perturbations and starting states before selection. Report depth curves, lower quantiles and censoring under common resource budgets. |
+
+The two-column controls give 100 for a balanced map, 44 for disjoint
+orthogonal outputs and 38.30 for identical columns, assuming unit root
+weight. These are algebraic controls on the scoring function. The
+[actual depth experiment](multiway.md#how-sensitive-is-the-diagnostic-to-depth)
+tests whole rewrite histories. A result that hits a cap at a deeper layer
+is unknown there.
+
+## Recommended order of changes
+
+1. **Add an evidence report alongside v1.** Report joint history coverage,
+   interval sizes before and after thinning, incomparable pairs, causal
+   fallback, usable radii, mode counts and split counts. The component-wise
+   50% gate permits a synthetic aggregate of 100 when the observable space
+   and field sets are disjoint. The audit demonstrates this property of
+   the aggregator. It does not establish that a real rule did so.
+2. **Choose controls and freeze a second protocol before selecting winners.**
+   Include negative controls as well as independent flat references. Check
+   power, false promotion and sensitivity to size. Test non-overlapping
+   spacetime windows and multiple depths. Keep the existing scores and
+   Pareto frontier for comparison.
+3. **Reserve a blind test set.** Split by rule family as well as by random
+   seed. Hold out initial-state variants, schedules, budgets, phase laws and
+   controls. Retest all selected finalists including failures. Bootstrap
+   whole families and start-state groups. The current intervals condition
+   on the multiway run and fitted references, and omit selection bias.
+4. **Separate physical hypotheses from engineering scores.** Check
+   propagation and Lorentz-sensitive observables in a common emergent
+   geometry before interpreting a score as physical agreement. A value
+   of 100 is the algebraic maximum. Even independent flat controls
+   typically score well below it. No current test fits experimental data.
+
+## Reproduce the review
+
+Run the controls alone with the installed package. For the historical
+audit, supply local copies of the campaign ledgers through round 49.
+The script reads the ledgers in read-only mode. It refuses mismatched
+protocols, duplicate rule IDs and inconsistent stored scores.
+
+```bash
+python scripts/review_physics.py --output controls-only.json
+python scripts/review_physics.py --results results --through 49 --output review.json
+```
+
+See [protocol 1.0](protocol.md), [geometry](geometry.md), [the field prescription](field.md),
+[the transfer law](multiway.md) and [research sources](research.md) for definitions.

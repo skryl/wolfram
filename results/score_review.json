@@ -1,0 +1,684 @@
+{
+  "protocol": "1.0",
+  "controls": {
+    "spatial": [
+      {
+        "shape": [
+          512
+        ],
+        "estimate": 1.0,
+        "spectral": 0.9513086954108864,
+        "radii": [
+          2,
+          32
+        ],
+        "spatial": 0.0011384000917195375,
+        "curvature": 1.0,
+        "homogeneity": 1.0
+      },
+      {
+        "shape": [
+          96,
+          96
+        ],
+        "estimate": 1.9976758846906089,
+        "spectral": 2.02297427235439,
+        "radii": [
+          2,
+          32
+        ],
+        "spatial": 0.17915709549324868,
+        "curvature": 1.0,
+        "homogeneity": 1.0
+      },
+      {
+        "shape": [
+          32,
+          32,
+          32
+        ],
+        "estimate": 2.9458494209123787,
+        "spectral": 3.286496545219,
+        "radii": [
+          2,
+          22
+        ],
+        "spatial": 0.9777984607932219,
+        "curvature": 1.0,
+        "homogeneity": 1.0
+      },
+      {
+        "shape": [
+          4,
+          32,
+          256
+        ],
+        "estimate": 2.0262334936835926,
+        "spectral": 2.847370393080499,
+        "radii": [
+          2,
+          32
+        ],
+        "spatial": 0.15345766189520935,
+        "curvature": 1.0,
+        "homogeneity": 1.0
+      },
+      {
+        "shape": [
+          16,
+          16,
+          16,
+          16
+        ],
+        "estimate": 3.740507802774475,
+        "spectral": 4.117400907465123,
+        "radii": [
+          2,
+          14
+        ],
+        "spatial": 0.3634534474137278,
+        "curvature": 1.0,
+        "homogeneity": 1.0
+      }
+    ],
+    "causal": {
+      "chain": {
+        "score": 0.011408685177665004,
+        "fronts": 64,
+        "spacetime_dimension": 1.0,
+        "midpoint_dimension": 1.0,
+        "cone_dimension": 1.0000000000000002
+      },
+      "transitiveEdges": {
+        "score": 0.032733329195278264,
+        "fronts": 64,
+        "spacetime_dimension": 1.0,
+        "midpoint_dimension": 1.0,
+        "cone_dimension": 1.6181080597012998
+      },
+      "lateFork": {
+        "prefixAgreement": 1.0,
+        "fullTerminalAgreementAt32": 0.0
+      }
+    },
+    "field": [
+      {
+        "size": 16,
+        "source": "chain",
+        "trials": 64,
+        "completeHistories": 64,
+        "sameRegionTwice": 0,
+        "metrics": {
+          "correlation": 7.001399918201214e-10,
+          "spectrum": 0.0917710926304089,
+          "entropy": 0.8751205128024414,
+          "cutoff": 1.0
+        },
+        "score": 28.20443446157559
+      },
+      {
+        "size": 16,
+        "source": "flat",
+        "trials": 64,
+        "completeHistories": 39,
+        "sameRegionTwice": 29,
+        "metrics": {
+          "correlation": 0.7014280875883412,
+          "spectrum": 0.5792721500135701,
+          "entropy": 0.3640777617262882,
+          "cutoff": 1.0
+        },
+        "score": 65.39632399218668
+      },
+      {
+        "size": 32,
+        "source": "chain",
+        "trials": 64,
+        "completeHistories": 64,
+        "sameRegionTwice": 0,
+        "metrics": {
+          "correlation": 7.151506704808869e-31,
+          "spectrum": 0.000921670875075431,
+          "entropy": 0.38668309884205476,
+          "cutoff": 1.3800634628290042e-09
+        },
+        "score": 6.2090496990354485
+      },
+      {
+        "size": 32,
+        "source": "flat",
+        "trials": 64,
+        "completeHistories": 61,
+        "sameRegionTwice": 19,
+        "metrics": {
+          "correlation": 0.39847702818251973,
+          "spectrum": 0.5555919001204752,
+          "entropy": 0.6243427642540746,
+          "cutoff": 0.9287431997429083
+        },
+        "score": 53.595505580632455
+      },
+      {
+        "size": 64,
+        "source": "chain",
+        "trials": 64,
+        "completeHistories": 64,
+        "sameRegionTwice": 0,
+        "metrics": {
+          "correlation": 3.6412836784935383e-22,
+          "spectrum": 4.602158468729369e-15,
+          "entropy": 0.1368259824674403,
+          "cutoff": 0.5456371894170688
+        },
+        "score": 8.73686199248398
+      },
+      {
+        "size": 64,
+        "source": "flat",
+        "trials": 64,
+        "completeHistories": 64,
+        "sameRegionTwice": 2,
+        "metrics": {
+          "correlation": 0.5054879212380279,
+          "spectrum": 0.4540138885091614,
+          "entropy": 0.5607632034297694,
+          "cutoff": 0.41827568403456794
+        },
+        "score": 49.151273006936336
+      },
+      {
+        "size": 128,
+        "source": "chain",
+        "trials": 64,
+        "completeHistories": 64,
+        "sameRegionTwice": 0,
+        "metrics": {
+          "correlation": 2.1195120348319596e-29,
+          "spectrum": 2.7027894669601e-59,
+          "entropy": 0.02111517031869405,
+          "cutoff": 0.8851475165768443
+        },
+        "score": 10.959612924021236
+      },
+      {
+        "size": 128,
+        "source": "flat",
+        "trials": 64,
+        "completeHistories": 64,
+        "sameRegionTwice": 0,
+        "metrics": {
+          "correlation": 0.46548826069580007,
+          "spectrum": 0.4362530437519049,
+          "entropy": 0.5883853607857362,
+          "cutoff": 0.42554231287208416
+        },
+        "score": 47.33418309048091
+      }
+    ],
+    "pairs": {
+      "orthogonalDisjoint": {
+        "metrics": {
+          "norm": 1.0,
+          "interference": 0.0,
+          "complementary": 0.0,
+          "inner_product": 1.0,
+          "phase_stability": 0.0
+        },
+        "score": 44.0
+      },
+      "balanced": {
+        "metrics": {
+          "norm": 0.9999999999999998,
+          "interference": 1.0,
+          "complementary": 1.0,
+          "inner_product": 1.0,
+          "phase_stability": 0.9999999999999998
+        },
+        "score": 99.99999999999999
+      },
+      "balancedDegreeFails": {
+        "metrics": {
+          "norm": 0.9999999999999998,
+          "interference": 1.0,
+          "complementary": 1.0,
+          "inner_product": 1.0,
+          "phase_stability": 0.0
+        },
+        "score": 92.0
+      },
+      "identicalColumns": {
+        "metrics": {
+          "norm": 0.36787944117144233,
+          "interference": 1.0,
+          "complementary": 0.0,
+          "inner_product": 0.0,
+          "phase_stability": 0.0
+        },
+        "score": 38.300624352800384
+      }
+    },
+    "disjointHistoryCoverage": {
+      "space": 100.0,
+      "field": 100.0,
+      "interference": 100.0,
+      "overall": 100.0
+    }
+  },
+  "validation": {
+    "throughGeneration": 49,
+    "summarySHA256": "e2479afbb430db4142531ab399ce854c45130cf177ca1cefc669b3046afd8d8d",
+    "attempts": 1476,
+    "status": {
+      "complete": 1130,
+      "limited": 87,
+      "partial": 259
+    },
+    "allComplete": {
+      "count": 1130,
+      "metrics": {
+        "spatial": {
+          "observed": 1130,
+          "min": 0.0,
+          "median": 0.0016968342177655178,
+          "max": 0.9262395002024161,
+          "nearZero": 35,
+          "nearOne": 0
+        },
+        "causal": {
+          "observed": 1130,
+          "min": 0.01139378785178871,
+          "median": 0.07092183212817446,
+          "max": 0.16493993418561645,
+          "nearZero": 0,
+          "nearOne": 0
+        },
+        "invariance": {
+          "observed": 1130,
+          "min": 0.0950191570881226,
+          "median": 0.8620689655172413,
+          "max": 1.0,
+          "nearZero": 0,
+          "nearOne": 169
+        },
+        "homogeneity": {
+          "observed": 1130,
+          "min": 8.282536044331042e-139,
+          "median": 0.7429438977486631,
+          "max": 0.9999890181348374,
+          "nearZero": 21,
+          "nearOne": 0
+        },
+        "locality": {
+          "observed": 1130,
+          "min": 0.0,
+          "median": 0.5385127811895822,
+          "max": 0.9727410070970776,
+          "nearZero": 10,
+          "nearOne": 0
+        },
+        "curvature": {
+          "observed": 1130,
+          "min": 0.16591103293248174,
+          "median": 0.5780253623161445,
+          "max": 1.0,
+          "nearZero": 0,
+          "nearOne": 30
+        },
+        "stability": {
+          "observed": 1130,
+          "min": 0.6720449274206878,
+          "median": 0.9997287985725997,
+          "max": 1.0,
+          "nearZero": 0,
+          "nearOne": 19
+        },
+        "correlation": {
+          "observed": 1130,
+          "min": 2.5252851433243434e-54,
+          "median": 7.001399918201214e-10,
+          "max": 1.1259075468470839e-08,
+          "nearZero": 1130,
+          "nearOne": 0
+        },
+        "spectrum": {
+          "observed": 1130,
+          "min": 2.9962087842010343e-247,
+          "median": 0.0917710926304089,
+          "max": 0.09544319834515164,
+          "nearZero": 72,
+          "nearOne": 0
+        },
+        "entropy": {
+          "observed": 1130,
+          "min": 7.126748606940185e-24,
+          "median": 0.8751205128024414,
+          "max": 0.8751205128024414,
+          "nearZero": 53,
+          "nearOne": 0
+        },
+        "cutoff": {
+          "observed": 1130,
+          "min": 1.3800634628290042e-09,
+          "median": 1.0,
+          "max": 1.0,
+          "nearZero": 92,
+          "nearOne": 752
+        },
+        "norm": {
+          "observed": 1130,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 1.0,
+          "nearZero": 970,
+          "nearOne": 62
+        },
+        "interference": {
+          "observed": 1130,
+          "min": 0.0,
+          "median": 0.8801485894640046,
+          "max": 1.0,
+          "nearZero": 27,
+          "nearOne": 128
+        },
+        "complementary": {
+          "observed": 1130,
+          "min": 0.0,
+          "median": 0.4956821239034293,
+          "max": 1.0,
+          "nearZero": 295,
+          "nearOne": 110
+        },
+        "inner_product": {
+          "observed": 1130,
+          "min": 0.0,
+          "median": 0.5764734024960607,
+          "max": 1.0,
+          "nearZero": 26,
+          "nearOne": 160
+        },
+        "phase_stability": {
+          "observed": 1130,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.9999999999999987,
+          "nearZero": 1037,
+          "nearOne": 13
+        }
+      },
+      "localitySupport": {
+        "16": 134,
+        "17": 144,
+        "18": 135,
+        "19": 147,
+        "20": 107,
+        "21": 76,
+        "22": 55,
+        "23": 34,
+        "24": 31,
+        "25": 35,
+        "26": 23,
+        "27": 25,
+        "28": 24,
+        "29": 23,
+        "30": 26,
+        "31": 28,
+        "32": 83
+      },
+      "fieldSizesOnFirstHistory": {
+        "16": 758,
+        "32": 261,
+        "64": 24,
+        "128": 8,
+        "256": 2,
+        "512": 77
+      },
+      "intervalsOnFirstHistory": {
+        "observed": 1130,
+        "min": 64.0,
+        "median": 64.0,
+        "max": 64.0,
+        "nearZero": 0,
+        "nearOne": 0
+      },
+      "allHistoriesMM": {
+        "observed": 30559,
+        "min": 1.0,
+        "median": 1.0,
+        "max": 2.814432409709128,
+        "nearZero": 0,
+        "nearOne": 26757
+      },
+      "allHistoriesSpatial": {
+        "observed": 36126,
+        "min": 0.967367163608398,
+        "median": 1.083226737444368,
+        "max": 7.526394013723996,
+        "nearZero": 0,
+        "nearOne": 815
+      },
+      "firstHistoryMM": {
+        "observed": 1130,
+        "min": 1.0,
+        "median": 1.0,
+        "max": 1.7525044503962734,
+        "nearZero": 0,
+        "nearOne": 1034
+      },
+      "initial2048OnFirstHistory": 1048,
+      "noPair": 8,
+      "onePair": 1080,
+      "disjoint": 19,
+      "zeroVisibility": 27
+    },
+    "topTenByOverall": {
+      "count": 10,
+      "metrics": {
+        "spatial": {
+          "observed": 10,
+          "min": 0.540700900184184,
+          "median": 0.5634545195602978,
+          "max": 0.5868854542504118,
+          "nearZero": 0,
+          "nearOne": 0
+        },
+        "causal": {
+          "observed": 10,
+          "min": 0.06356067194155142,
+          "median": 0.07707212579582354,
+          "max": 0.0955254171968349,
+          "nearZero": 0,
+          "nearOne": 0
+        },
+        "invariance": {
+          "observed": 10,
+          "min": 0.9655172413793104,
+          "median": 0.9827586206896552,
+          "max": 1.0,
+          "nearZero": 0,
+          "nearOne": 5
+        },
+        "homogeneity": {
+          "observed": 10,
+          "min": 0.21964132835811673,
+          "median": 0.22704948269931202,
+          "max": 0.25329277776034903,
+          "nearZero": 0,
+          "nearOne": 0
+        },
+        "locality": {
+          "observed": 10,
+          "min": 0.5123723935990039,
+          "median": 0.6043368220259422,
+          "max": 0.6960731044426857,
+          "nearZero": 0,
+          "nearOne": 0
+        },
+        "curvature": {
+          "observed": 10,
+          "min": 0.38841833417953764,
+          "median": 0.4405704281626177,
+          "max": 0.4564354178143229,
+          "nearZero": 0,
+          "nearOne": 0
+        },
+        "stability": {
+          "observed": 10,
+          "min": 0.9753305828701775,
+          "median": 0.9800552921607114,
+          "max": 0.9853781505985985,
+          "nearZero": 0,
+          "nearOne": 0
+        },
+        "correlation": {
+          "observed": 10,
+          "min": 7.001399918201214e-10,
+          "median": 7.001399918201214e-10,
+          "max": 7.001399918201214e-10,
+          "nearZero": 10,
+          "nearOne": 0
+        },
+        "spectrum": {
+          "observed": 10,
+          "min": 0.0917710926304089,
+          "median": 0.0917710926304089,
+          "max": 0.0917710926304089,
+          "nearZero": 0,
+          "nearOne": 0
+        },
+        "entropy": {
+          "observed": 10,
+          "min": 0.8751205128024414,
+          "median": 0.8751205128024414,
+          "max": 0.8751205128024414,
+          "nearZero": 0,
+          "nearOne": 0
+        },
+        "cutoff": {
+          "observed": 10,
+          "min": 1.0,
+          "median": 1.0,
+          "max": 1.0,
+          "nearZero": 0,
+          "nearOne": 10
+        },
+        "norm": {
+          "observed": 10,
+          "min": 0.7165313105737904,
+          "median": 0.7165313105737906,
+          "max": 0.7165313105737906,
+          "nearZero": 0,
+          "nearOne": 0
+        },
+        "interference": {
+          "observed": 10,
+          "min": 1.0,
+          "median": 1.0,
+          "max": 1.0,
+          "nearZero": 0,
+          "nearOne": 10
+        },
+        "complementary": {
+          "observed": 10,
+          "min": 1.0,
+          "median": 1.0,
+          "max": 1.0,
+          "nearZero": 0,
+          "nearOne": 10
+        },
+        "inner_product": {
+          "observed": 10,
+          "min": 1.0,
+          "median": 1.0,
+          "max": 1.0,
+          "nearZero": 0,
+          "nearOne": 10
+        },
+        "phase_stability": {
+          "observed": 10,
+          "min": 0.7165313105737902,
+          "median": 0.7165313105737907,
+          "max": 0.716531310573791,
+          "nearZero": 0,
+          "nearOne": 0
+        }
+      },
+      "localitySupport": {
+        "16": 1,
+        "17": 1,
+        "18": 3,
+        "19": 1,
+        "20": 1,
+        "21": 1,
+        "22": 1,
+        "23": 1
+      },
+      "fieldSizesOnFirstHistory": {
+        "16": 10
+      },
+      "intervalsOnFirstHistory": {
+        "observed": 10,
+        "min": 64.0,
+        "median": 64.0,
+        "max": 64.0,
+        "nearZero": 0,
+        "nearOne": 0
+      },
+      "allHistoriesMM": {
+        "observed": 320,
+        "min": 1.0,
+        "median": 1.0,
+        "max": 1.0,
+        "nearZero": 0,
+        "nearOne": 320
+      },
+      "allHistoriesSpatial": {
+        "observed": 320,
+        "min": 2.386112274844508,
+        "median": 2.5427922882151366,
+        "max": 2.8860559773290446,
+        "nearZero": 0,
+        "nearOne": 0
+      },
+      "firstHistoryMM": {
+        "observed": 10,
+        "min": 1.0,
+        "median": 1.0,
+        "max": 1.0,
+        "nearZero": 0,
+        "nearOne": 10
+      },
+      "initial2048OnFirstHistory": 10,
+      "noPair": 0,
+      "onePair": 10,
+      "disjoint": 0,
+      "zeroVisibility": 0
+    },
+    "leader": {
+      "id": "db823b51b272900f921b130a3e274c7d9ea0bbfe86fd50647b414749ced733a4",
+      "metrics": {
+        "causal": 0.0955254171968349,
+        "complementary": 1.0,
+        "correlation": 7.001399918201214e-10,
+        "curvature": 0.4120502451863555,
+        "cutoff": 1.0,
+        "entropy": 0.8751205128024414,
+        "homogeneity": 0.22306674781000843,
+        "inner_product": 1.0,
+        "interference": 1.0,
+        "invariance": 1.0,
+        "locality": 0.6037851753833153,
+        "norm": 0.7165313105737906,
+        "phase_stability": 0.7165313105737905,
+        "spatial": 0.5843060166425739,
+        "spectrum": 0.0917710926304089,
+        "stability": 0.9786397866996367
+      },
+      "scores": {
+        "field": 28.20443446157559,
+        "interference": 89.79512718065648,
+        "overall": 52.000346434654084,
+        "space": 53.73130529939894
+      }
+    }
+  }
+}

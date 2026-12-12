@@ -126,6 +126,7 @@ For a custom single evaluation pass a `wolfram_explorer.evaluation.Budget` to `E
 - `cpp/complexity.hpp` measures local patterns and causal interactions. `complexity.py` runs the paired histories and maintains a separate ledger. `site.py` joins results by canonical rule ID for the React and Three.js application in `web/`.
 - `rules.py` uses restricted-growth strings to enumerate partitions. A lexicographic search over tied edge prefixes gives the exact canonical representative. Larger rules use biased seeded proposals and deduplication.
 - [Geometry](docs/geometry.md), [field](docs/field.md) and [multiway](docs/multiway.md) document the tests. [The research note](docs/research.md) gives the sources and explains which aspects remain conjectural.
+- [Review of all 16 physics tests](docs/score-review.md) includes failure cases, controls, validation coverage and proposed improvements.
 - `search.py` runs a bounded process pool with one numerical thread per worker. A coordinator commits one compressed result and scalar rating per task in SQLite WAL mode. `SELECT * FROM best_candidates WHERE name='reference' AND stage='validation'` reads the materialized results. `audit` checks score reconstruction, counts and database integrity.
 - `report.py` embeds the complete snapshot in HTML. For large experiments the CLI leaderboard and CSV use less browser memory. The generated extended report is a clearly labeled shortlist. Run `report --campaign extended --database results/extended.sqlite` for the full snapshot.
 
