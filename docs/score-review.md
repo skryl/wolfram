@@ -133,6 +133,54 @@ weight. These are algebraic controls on the scoring function. The
 tests whole rewrite histories. A result that hits a cap at a deeper layer
 is unknown there.
 
+### A 100 on interference can hide complete loss of a state
+
+Of the 14 examples in the [depth study](multiway.md#how-sensitive-is-the-diagnostic-to-depth)
+through round 54, eight reach 100 within rounding at depth 14. Seven of
+those are validation records and `990185f048` is a pilot. Each uses a
+single pair. **All eight preserve the norm of the starting state at
+every step through 14, yet fail to preserve arbitrary states at step 5.**
+Tracking the starting state at more depths would miss this problem.
+
+For each step, the [matrix check](../scripts/transfer_check.py) puts one
+column per reachable input and one row per distinct canonical successor.
+Parallel events add coherently with the prescribed amplitudes. A stopped
+input goes to its own orthogonal output. Under the hypothesis that distinct
+states at a layer are orthogonal, this transition `T` preserves all squared
+norms exactly when `T†T = I`. The smallest and largest eigenvalues of
+`T†T` give the range of squared output norms for unit inputs. The test
+allows the number of outputs to grow.
+
+* On all eight examples, the transition from layer 4 to 5 maps eight states
+  to eight states. Squared output norms range from **0 to 2** within
+  numerical error. Some input superpositions disappear, others double
+  their total probability weight. No renormalization is applied.
+* Under two alternative phase increments per repeated slot, 84.375° and
+  95.625° instead of 90°, the squared norm from the root at depth 14
+  becomes 1.307 and 0.873. This is a sensitivity check on an imposed
+  phase law. The alternative angles have no special physical status.
+* The starting state and the first split span only a subset of possible
+  inputs at later layers. The failed test concerns the stronger hypothesis
+  of isometric evolution over the full layer. It does not establish that
+  every such superposition is preparable from the default seed, or exclude
+  models with a different inner product or additional states.
+
+**Recommendation.** Publish the worst layer error and first failure
+alongside the two-arm result. For protocols that posit this orthogonal
+state space, require an isometry check at every measured step before
+giving full credit. Preserve a separate measure of whether the arms mix.
+Calibrate the tolerance and handling of large matrices before using it
+for selection.
+
+The [per-layer results](../results/transfer_check.json) record all three
+phase laws, including the unmodified one. Reproduce with
+`python -m scripts.transfer_check --output transfer_check.json` from the
+repository root. The script checks recorded validation scores when
+available and compares the root prediction from explicit matrices with
+the ordinary propagator. It stops on incomplete expansion or layers larger
+than 1,024 rows or columns. These are related, adaptively chosen examples.
+They do not estimate the frequency of this failure in rule space.
+
 ## Recommended order of changes
 
 1. **Add an evidence report alongside v1.** Report joint history coverage,
