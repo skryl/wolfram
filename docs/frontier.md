@@ -150,3 +150,33 @@ python scripts/catalog.py --workers 4
 python tests/lean_parity.py --extended
 python tests/wasm_parity.py --extended
 ```
+
+### Independent repeats after selection
+
+Freeze the ten highest complete challengers by combined validation score,
+breaking ties by lower confidence bound and then rule ID. Retain the
+round-21 incumbent `2885971a45` as a separate comparison. For each finalist
+rerun all 32 histories and the depth-14 multiway experiment with each of
+three additional seeds (104729, 130363 and 155921). The selection uses
+only seed zero. Keep the repeats in their own database, outside candidate
+promotion, official scores and Pareto coverage.
+
+```bash
+python scripts/retest_physics.py --results results --through 27 \
+  --cache repeats.sqlite --output repeats.json --workers 4
+python scripts/retest_physics.py --replay repeats.json \
+  --cache reproduction.sqlite --output reproduced.json --workers 4
+```
+
+Use the last completed round of interest for `--through`. The replay mode
+needs the frozen report and the installed evaluator. It checks the new runs
+against the report without requiring the original search database. A rerun
+with an existing cache verifies rule identity, schedule seed, protocol and
+score consistency before reuse. Use a fresh cache for a full recomputation.
+
+A median or range is shown only for three complete repeats. The original
+score and its conditional interval remain separate. Three seeds measure
+sensitivity to the schedules and finite samples in this protocol. They cannot
+estimate the probability of a rule describing nature. The interference
+experiment is deterministic for rules whose entire set of branch pairs is
+tested, so identical interference values across repeats are expected.
