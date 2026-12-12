@@ -24,6 +24,7 @@ LEADER = Rule(
         "rendezvous",
         "weaves",
         "waves",
+        "cascades",
     ],
 )
 def test_balanced_rules_are_deterministic_across_worker_counts(policy):
@@ -83,7 +84,9 @@ def test_combined_first_then_frontier_exploration():
     assert _rank(rows, 0, []) == []
 
 
-@pytest.mark.parametrize(("kind", "outputs"), [("rendezvous", 9), ("waves", 11)])
+@pytest.mark.parametrize(
+    ("kind", "outputs"), [("rendezvous", 9), ("waves", 11), ("cascades", 12)]
+)
 def test_delayed_outputs_actually_activate_and_recombine(kind, outputs):
     from wolfram_explorer import Simulator, guided, multiway, prospect
     from wolfram_explorer.expansion import branch

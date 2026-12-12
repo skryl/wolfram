@@ -26,5 +26,7 @@
   {"policy": "rendezvous", "screening": 320, "refinement": 64, "validation": 12, "seed": 1763},
   {"policy": "weaves", "screening": 4000, "refinement": 600, "validation": 40, "seed": 1764},
   {"policy": "waves", "screening": 400, "refinement": 128, "validation": 24, "seed": 1765},
-  {"policy": "crossings", "screening": 4000, "refinement": 600, "validation": 40, "seed": 1766}
+  {"policy": "crossings", "screening": 4000, "refinement": 600, "validation": 40, "seed": 1766},
+  {"policy": "cascades", "screening": 600, "refinement": 128, "validation": 24, "seed": 1767},
+  {"policy": "weaves", "screening": 4000, "refinement": 600, "validation": 40, "seed": 1768}
 ]
