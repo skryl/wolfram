@@ -40,6 +40,7 @@ LEADER = Rule(
         "recirculation",
         "confluences",
         "satellites",
+        "transits",
     ],
 )
 def test_balanced_rules_are_deterministic_across_worker_counts(policy):
@@ -389,3 +390,27 @@ def test_satellites_preserve_the_expected_transfer_at_validation_depth():
             for k in ("norm", "interference", "complementary", "inner_product")
         ]
     )
+
+
+def test_transits_keep_both_sets_of_delays():
+    from wolfram_explorer import transits
+    from wolfram_explorer.expansion import branch
+    from wolfram_explorer.rules import connected
+
+    examples = transits.examples()
+    assert [p.id[:10] for p, _ in examples] == [
+        "44d306cef9",
+        "980090142c",
+        "de3f123603",
+        "c61bbe1af7",
+    ]
+    for p, _ in examples:
+        assert branch(p)[0] == 0
+        assert connected(p.lhs + p.rhs)
+        assert len(p.lhs) == 2 and len(p.rhs) == 9
+    for d in [8, 22]:
+        for scheme in [0, 1]:
+            p = transits.make(d, scheme)
+            assert all(len(e) == d + 10 for e in p.lhs + p.rhs)
+    with pytest.raises(ValueError):
+        transits.make(23)
