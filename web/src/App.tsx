@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback, lazy, Suspense, useMemo } from 'react'
 import { ArrowUpRight, BookOpen, Compass, LoaderCircle, Trophy, PanelLeft } from 'lucide-react'
 import type { Panel, Rule } from './types'
-import { loadRules, featured } from './data'
+import { loadRules, featured, refreshRules } from './data'
 import { Tool } from './uiHelpers'
 import Catalog, { type CatalogResults } from './uiCatalog'
 import Player from './uiPlayer'
@@ -136,6 +136,22 @@ export default function App() {
       mounted = false
     }
   }, [])
+  useEffect(() => {
+    if (!rules.length) return
+    let mounted=true
+    const update=()=> {
+      if (document.visibilityState === 'hidden') return
+      refreshRules(rules).then(items=>{if(mounted && items) setRules(items)})
+    }
+    update()
+    const timer = window.setInterval(update, 90000)
+    document.addEventListener('visibilitychange',update)
+    return () => {
+      mounted=false
+      window.clearInterval(timer)
+      document.removeEventListener('visibilitychange',update)
+    }
+  }, [rules])
   const byId = useMemo(() => new Map(rules.map((r) => [r.id, r])), [rules])
   useEffect(() => {
     const change = () => {

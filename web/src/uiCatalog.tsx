@@ -94,6 +94,10 @@ export default function Catalog({
   onClose,
   onRandom,
 }: CatalogProps) {
+  const [recent,setRecent] = useState(false)
+  const discoveries = useMemo(()=>rules.filter(r=>r.discovery),[rules])
+  const leader = useMemo(()=>discoveries.reduce<Rule|undefined>(
+    (best,r)=> (best?.physics ?? -1) >= (r.physics ?? -1) ? best : r,undefined),[discoveries])
   const [query, setQuery] = useState('')
   const term = clean(useDeferredValue(query))
   const [bookmarks, setBookmarks] = useState(false)
@@ -143,6 +147,7 @@ export default function Catalog({
       sortRules(
         rules.filter(
           (r, i) =>
+            (!recent || !!r.discovery) &&
             (!term || (haystack ? haystack[i] : r.id).includes(term)) &&
             (!requiredBookmarks || requiredBookmarks.has(r.id)) &&
             (!sig || sig === r.signature) &&
@@ -154,7 +159,7 @@ export default function Catalog({
         sort,
         desc,
       ),
-    [rules, term, haystack, requiredBookmarks, sig, tag, proof, minC, minP, sort, desc],
+    [rules, recent, term, haystack, requiredBookmarks, sig, tag, proof, minC, minP, sort, desc],
   )
   useEffect(() => {
     // Choose a high-complexity pool independent of the column being sorted.
@@ -194,6 +199,7 @@ export default function Catalog({
   const section = filtered.slice(shown * size, (shown + 1) * size)
   function reset() {
     setPage(0)
+    setRecent(false)
     setBookmarks(false)
     setSig('')
     setTag('')
@@ -233,6 +239,14 @@ export default function Catalog({
               <X size={18} />
             </Tool>
           </div>
+          {leader && <div className="ui-updates">
+            <button type="button" aria-pressed={recent}
+              onClick={()=>{reset();setRecent(!recent);if(!recent)setSort('physics')}}>
+              <i aria-hidden="true" />{recent?'Show all rules': 'New discoveries · '+discoveries.length}
+            </button>
+            <button type="button" title={'Run validation leader '+leader.id.slice(0,10)}
+              onClick={()=>onSelect(leader)}>Best {leader.physics?.toFixed(2)} ↗</button>
+          </div>}
           <div className="ui-searchbar">
             <label>
               <Search size={16} />

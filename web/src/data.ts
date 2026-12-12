@@ -1,5 +1,10 @@
 import type { Rule, Detail, Graph, Seed } from './types'
 
+import { fetchUpdates, validUpdates, mergeRules, type Updates } from './live'
+
+let updates: Updates | null = null
+let releaseSize = 0
+const upstream = 'https://raw.githubusercontent.com/skryl/wolfram/main/results/live.json'
 const base = import.meta.env.BASE_URL + 'data/'
 async function read<T>(file: string): Promise<T> {
   const r = await fetch(base + file + '.bin')
@@ -16,6 +21,7 @@ type Index = {
 }
 let manifest: Index
 export async function loadRules(): Promise<Rule[]> {
+  const bundled = fetchUpdates(base+'live.json', 4500)
   manifest = await read<Index>('index')
   const { columns, rows } = manifest
   const rules = rows.map((values) => {
@@ -32,7 +38,19 @@ export async function loadRules(): Promise<Rule[]> {
     return row as Rule
   })
   manifest.rows = []
-  return rules
+  releaseSize = rules.length
+  const local = await bundled
+  if (validUpdates(local, releaseSize)) updates = local
+  return updates ? mergeRules(rules,updates) : rules
+}
+
+export async function refreshRules(rules: Rule[]): Promise<Rule[] | null> {
+  if (location.hostname !== 'skryl.github.io') return null
+  const latest = await fetchUpdates(upstream+'?v='+Math.floor(Date.now()/60000), 7000)
+  if (!validUpdates(latest,releaseSize) ||
+    (updates && latest.validation.history.at(-1)!.attempted <= updates.validation.history.at(-1)!.attempted)) return null
+  updates=latest
+  return mergeRules(rules,latest)
 }
 export async function loadFrontier(signal: AbortSignal): Promise<unknown> {
   const hash = manifest.frontierHash
@@ -45,20 +63,30 @@ export async function loadFrontier(signal: AbortSignal): Promise<unknown> {
     const hex = [...digest].map((b) => b.toString(16).padStart(2, '0')).join('')
     if (hex !== hash) throw new Error('Stale frontier data')
   }
-  return JSON.parse(new TextDecoder().decode(bytes))
+  const report = JSON.parse(new TextDecoder().decode(bytes))
+  if (updates && updates.validation.history.at(-1)!.attempted > report.stages.validation.history.at(-1).attempted) {
+    report.stages.validation = updates.validation
+    report.discoveries = Object.keys(updates.items).length
+  }
+  return report
 }
 export function initialState(rule: Rule, seed: Seed): Graph {
-  return manifest.initial[rule.lhs.length + '-' + rule.lhs[0].length][seed]
+  const key=rule.lhs.length + '-' + rule.lhs[0].length
+  return (manifest.initial[key] ?? updates?.initial[key])![seed]
 }
 export function featured(rules: Rule[]): Rule {
   return rules.find((r) => r.id === manifest.featured) ?? rules[0]
 }
 const cache = new Map<string, Record<string, Detail>>()
 export async function loadDetail(rule: Rule): Promise<Detail> {
+  if (updates?.items[rule.id]) return updates.items[rule.id].detail
   const key = manifest.version + '/' + rule.id.slice(0, 2)
   const shard = cache.get(key) ?? (await read<Record<string, Detail>>(key))
   if (cache.size >= 5) cache.delete(cache.keys().next().value!)
   cache.set(key, shard)
   if (!shard[rule.id]) throw new Error('No details for ' + rule.id)
-  return shard[rule.id]
+  const detail=shard[rule.id]
+  if (!updates) return detail
+  const member = updates.validation.members.some(p=>p.id===rule.id && p.change!=='displaced')
+  return {...detail,physics:detail.physics.map(p=>p.stage==='validation'?{...p,pareto:member}:p)}
 }

@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "prebuild": "node scripts/copy-updates.mjs",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "node --test src/*.test.mjs"

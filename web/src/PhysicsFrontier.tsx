@@ -352,6 +352,7 @@ function Dashboard({ report, rules, onDetails, onSelect }: PageProps & { report:
           <p>
             Baseline · {count(report.baseline)} rules <ArrowRight size={13} /> Expanded ·{' '}
             {count(report.total)} rules
+            {report.discoveries && stage==='validation' && <> · {report.discoveries} new discoveries</>}
           </p>
         </div>
         <div className="dash-flex">
@@ -380,12 +381,15 @@ function Dashboard({ report, rules, onDetails, onSelect }: PageProps & { report:
           </button>
           <a className="dash-btn" href={import.meta.env.BASE_URL + 'data/physics.zip'} download>
             <Download size={14} />
-            All attempts · ZIP
+            {report.discoveries ? 'Release ZIP' : 'All attempts · ZIP'}
           </a>
         </div>
       </div>
       {data?.history.length ? (
         <div key={stage}>
+          {report.discoveries && stage==='validation' && (
+            <p className="pf-caption">Live validation through round {latest?.generation}. Screening, refinement and the ZIP cover the last full catalog release.</p>
+          )}
           <Summary {...data} />
           {base && latest && leader && (
             <div className="dash-row pf-leader">
@@ -442,7 +446,7 @@ export default function PhysicsFrontier(props: PageProps) {
         if (!ctrl.signal.aborted) setReport(null)
       })
     return () => ctrl.abort()
-  }, [attempt])
+  }, [attempt, props.rules])
   if (report === undefined)
     return (
       <div className="dash-message" role="status">

@@ -1,0 +1,177 @@
+"""Build the incremental Pages feed from a checked validation checkpoint."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import zlib
+from contextlib import ExitStack, closing
+from pathlib import Path
+from types import SimpleNamespace
+
+from wolfram_explorer import Rule, complexity, site
+from wolfram_explorer.audit import _check
+from wolfram_explorer.frontier import BASE, NAME, _record, read_db
+from wolfram_explorer.frontier_report import _members, snapshot
+
+
+def _view(key, sources, archive):
+    jobs = []
+    for db in sources:
+        for (b,) in db.execute(
+            "SELECT result FROM jobs WHERE id=? AND result IS NOT NULL", (key,)
+        ):
+            row = json.loads(zlib.decompress(b))
+            if not _check(row) or row["id"] != key:
+                raise ValueError("Invalid checkpoint measurement")
+            row["pareto"] = False
+            jobs.append(row)
+    physics = site._physics(jobs)
+    if [r["stage"] for r in physics] != list(site.STAGES):
+        raise ValueError("Missing measurement")
+    p = archive.rows["validation"][key]["rule"]
+    trials = list(complexity._trials(p, "screening"))
+    c = complexity.adjusted(complexity._annotate(p, trials, "screening"), None)
+    c["trials"] = site._runs(zlib.compress(json.dumps(trials).encode()))
+    detail = {"physics": physics, "complexity": [c]}
+    proposal = (
+        sources[-1]
+        .execute(
+            "SELECT generation,strategy,operation,parents,seed FROM proposals WHERE id=?",
+            (key,),
+        )
+        .fetchone()
+    )
+    if proposal:
+        g, method, op, parents, seed = proposal
+        detail["proposal"] = {
+            "generation": g,
+            "strategy": method,
+            "operation": op,
+            "parents": json.loads(parents),
+            "seed": seed,
+        }
+    summary = dict(
+        zip(site.FIELDS, site._summary(key, p.as_dict(), physics, [c]), strict=True)
+    )
+    return {"rule": summary, "detail": detail}
+
+
+def build(root, output):
+    discovery = json.loads((output / "discoveries.json").read_text())
+    released = json.loads((output / "frontier.json").read_text())
+    last = released["stages"]["validation"]["history"][-1]["generation"]
+    indexed = {r["id"]: r for r in discovery["discoveries"] if r["generation"] > last}
+    path = output / "live.json"
+    previous = json.loads(path.read_bytes())["items"] if path.exists() else {}
+    if not indexed:
+        path.write_text('{"version":1,"items":{}}\n')
+        return
+    with ExitStack() as stack:
+        sources = [
+            stack.enter_context(closing(read_db(root / (c + ".sqlite"))))
+            for c in (*BASE, NAME)
+        ]
+        for db in sources:
+            db.execute("BEGIN")
+        attempts = {}
+        rows = {}
+        orig = set()
+        archive = SimpleNamespace(
+            rows={"validation": rows},
+            attempts={"validation": attempts},
+            original={"screening": orig},
+        )
+        history = []
+
+        def collect(rows_in, g):
+            for key, status, blob in rows_in:
+                if key in attempts:
+                    raise ValueError("Duplicate measurement")
+                attempts[key] = (status, g)
+                if status == "complete":
+                    rows[key] = _record(blob, g)
+
+        for db in sources[:-1]:
+            collect(
+                db.execute(
+                    "SELECT id,status,result FROM jobs WHERE stage='validation'"
+                ),
+                0,
+            )
+        orig.update(attempts)
+        snap, old = snapshot(archive, "validation", 0)
+        history.append(snap)
+        db = sources[-1]
+        through = max(r["generation"] for r in indexed.values())
+        for g in range(1, through + 1):
+            collect(
+                db.execute(
+                    """SELECT id,status,result FROM jobs JOIN batches USING(stage,id)
+              WHERE stage='validation' AND generation=? AND result IS NOT NULL AND status NOT IN ('error','pending')""",
+                    (g,),
+                ),
+                g,
+            )
+            snap, current = snapshot(archive, "validation", g)
+            history.append(snap)
+        if current != set(discovery["frontier"]):
+            # A newer candidate has just completed. Stop at the saved discovery
+            # in the last round (a one-host validation ledger runs in ID order).
+            final = discovery["discoveries"][-1]["id"]
+            for k, (_, g) in list(attempts.items()):
+                if g == through and k > final:
+                    attempts.pop(k)
+                    rows.pop(k, None)
+            history[-1], current = snapshot(archive, "validation", through)
+        if (
+            current != set(discovery["frontier"])
+            or history[-1]["hypervolume"] != discovery["coverage"]
+        ):
+            raise ValueError("Mismatched validation checkpoint")
+        items = {}
+        initial = {}
+        for key, d in indexed.items():
+            view = previous.get(key) or _view(key, sources, archive)
+            r = view["rule"]
+            if (
+                r["id"] != key
+                or Rule(r["lhs"], r["rhs"]).id != key
+                or r["physics"] != d["overall"]
+            ):
+                raise ValueError("Checkpoint identity or score mismatch")
+            view["detail"]["physics"][-1]["pareto"] = key in current
+            r["discovery"] = d["generation"]
+            items[key] = view
+            m, a = len(r["lhs"]), len(r["lhs"][0])
+            initial[f"{m}-{a}"] = complexity.states(m, a)
+        report = {
+            "version": 1,
+            "release": released["total"],
+            "initial": initial,
+            "validation": {
+                "history": history,
+                "members": list(_members(archive, "validation", old, current)),
+            },
+            "items": items,
+        }
+        tmp = path.with_suffix(".tmp")
+        tmp.write_text(
+            json.dumps(report, allow_nan=False, separators=(",", ":")) + "\n"
+        )
+        tmp.replace(path)
+        print(
+            len(items),
+            "discoveries",
+            through,
+            history[-1]["best"],
+            history[-1]["hypervolume"],
+        )
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--results", type=Path, default=Path("results"))
+    parser.add_argument("--output", type=Path, default=Path("results"))
+    args = parser.parse_args()
+    build(args.results, args.output)

@@ -111,6 +111,7 @@ git -C "$temp" rm -qr --ignore-unmatch -- index.html mark.svg assets data engine
 cp -R web/dist/{index.html,mark.svg,assets,engine,proofs} "$temp/"
 mkdir -p "$temp/data"
 cp -R "web/dist/data/$version" web/dist/data/index.bin "$temp/data/"
+if [[ -f web/dist/data/live.json ]]; then cp web/dist/data/live.json "$temp/data/"; fi
 if [[ $expanded == 1 ]]; then cp web/dist/data/{frontier.json,physics.zip} "$temp/data/"; fi
 touch "$temp/.nojekyll"
 git -C "$temp" add -A

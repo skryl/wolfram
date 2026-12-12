@@ -1267,3 +1267,26 @@ input:focus-visible {
     display: none;
   }
 }
+
+.ui-updates {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+  gap: 6px;
+}
+.ui-updates button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: none;
+  border: 0;
+  color: #8de6d5;
+  padding: 4px 0;
+  font-size: 12px;
+  font-weight: 550;
+}
+.ui-updates button:last-child { font: 11px var(--mono); color: #b6cfdf; }
+.ui-updates button:hover, .ui-updates button[aria-pressed="true"] { color: white; }
+.ui-updates i { height: 6px; width: 6px; border-radius: 50%; background: #6ce0ca; }
+.ui-updates + .ui-searchbar { margin-top: 7px; }

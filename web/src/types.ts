@@ -46,6 +46,7 @@ export type ProofResult = {
   proofAttempt?: string | null
 }
 export type Rule = ProofResult & {
+  discovery?: number
   stages?: Partial<Record<Stage, Partial<Rule>>> | null
   id: string
   lhs: Graph
