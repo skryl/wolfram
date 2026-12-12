@@ -11,7 +11,7 @@ LEADER = Rule(
 )
 
 
-@pytest.mark.parametrize("policy", ["strands", "lags", "braids"])
+@pytest.mark.parametrize("policy", ["strands", "lags", "braids", "markers"])
 def test_balanced_rules_are_deterministic_across_worker_counts(policy):
     parent = {
         "id": LEADER.id,

@@ -11,16 +11,21 @@ from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from itertools import chain
 
-from . import braids, horizon, lags, pareto, prospect, strands
+from . import braids, horizon, lags, markers, pareto, prospect, strands
 from .evaluation import _init_history_worker
 
-POLICIES = {"strands": strands.sample, "lags": lags.sample, "braids": braids.sample}
+POLICIES = {
+    "strands": strands.sample,
+    "lags": lags.sample,
+    "braids": braids.sample,
+    "markers": markers.sample,
+}
 
 
 def cohort(archive, n, seed, workers, policy):
     """Draw two disjoint cohorts without double-counting a proposal."""
     selected = {}
-    donors = braids.parents if policy == "braids" else strands.parents
+    donors = braids.parents if policy in ("braids", "markers") else strands.parents
     for fraction, parents, stream in (
         ((n + 1) // 2, donors(archive), 0),
         (n // 2, (), 1),
