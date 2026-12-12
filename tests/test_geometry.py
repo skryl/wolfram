@@ -93,7 +93,7 @@ def test_tree_not_rewarded_for_short_power_law_fit():
     assert metrics["spatial"] == 0
 
 
-@pytest.mark.parametrize("arity", range(2, 17))
+@pytest.mark.parametrize("arity", range(2, 25))
 def test_native_projection_matches_sorted_scipy_csr(arity):
     """Neighbor order affects the reproducible spectral walk."""
     rng = np.random.default_rng(506 + arity)
@@ -118,7 +118,7 @@ def test_native_projection_matches_sorted_scipy_csr(arity):
         np.empty((0, 2), dtype=np.int32),
         np.array([[-1, 2], [2, 3]], dtype=np.int32),
         np.array([[1, 2**30]], dtype=np.int32),
-        np.arange(17, dtype=np.int32).reshape((1, 17)),
+        np.arange(25, dtype=np.int32).reshape((1, 25)),
         np.ones((5, 1), dtype=np.int32),
     ],
 )

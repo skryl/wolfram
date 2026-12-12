@@ -10,15 +10,15 @@
 
 namespace {
 using Atom = uint8_t;
-constexpr int max_arity = 16;
+constexpr int max_arity = 24;
 using Tuple = std::array<Atom, max_arity>;
 using State = std::vector<Tuple>;
 using Ampl = std::complex<double>;
-// A pilot reaches at most 113 vertex labels and 114 edge occurrences.
+// A pilot reaches at most 127 vertex labels and 142 edge occurrences.
 // Occurrence indices must stay distinct even past the first 64 edges.
-constexpr int max_arms = 8, max_vertices = 128, max_outputs = 10;
+constexpr int max_arms = 8, max_vertices = 128, max_outputs = 12, max_fresh = 9;
 using Occurrences = std::bitset<2 + 14 * (max_outputs - 2)>;
-static_assert(1 + 14 * 8 < max_vertices && max_vertices <= UINT8_MAX);
+static_assert(1 + 14 * max_fresh < max_vertices && max_vertices <= UINT8_MAX);
 using Wave = std::array<Ampl, max_arms + 1>;
 using Color = std::array<U64, max_vertices>;
 using Index = std::unordered_map<U64, std::vector<int>>;
@@ -126,7 +126,7 @@ struct Model {
     Model(const Graph &left, const Graph &right) {
         nin = int(left.size());
         if ((nin != 2 && nin != 3) || right.size() <= left.size() || right.size() > max_outputs)
-            throw std::invalid_argument("Use 2 or 3 inputs and strictly more outputs (up to 10)");
+            throw std::invalid_argument("Use 2 or 3 inputs and strictly more outputs (up to 12)");
         arity = int(left.front().size());
         if (arity < 2 || arity > max_arity)
             throw std::invalid_argument("Unsupported pilot arity");
@@ -136,9 +136,12 @@ struct Model {
             for (size_t i = 0; i < edges.size(); ++i) {
                 if (int(edges[i].size()) != arity)
                     throw std::invalid_argument("Mixed arity");
-                for (int j = 0; j < arity; ++j)
-                    result[i][j] =
-                        renaming.emplace(edges[i][j], int(renaming.size())).first->second;
+                for (int j = 0; j < arity; ++j) {
+                    auto next = renaming.emplace(edges[i][j], int(renaming.size())).first;
+                    if (next->second >= 3 * max_arity + max_fresh)
+                        throw std::invalid_argument("Too many pilot labels");
+                    result[i][j] = static_cast<Atom>(next->second);
+                }
             }
         };
         convert(left, lhs);
@@ -146,8 +149,8 @@ struct Model {
         convert(right, rhs);
         nvars = int(renaming.size());
         nfresh = nvars - first;
-        if (nfresh > 8)
-            throw std::invalid_argument("At most eight new variables in branch pilot");
+        if (nfresh > max_fresh)
+            throw std::invalid_argument("At most nine new variables in branch pilot");
     }
 
     Result run(int depth, int channels, int matches, int max_states) const {
@@ -175,7 +178,7 @@ struct Model {
                 for (const auto &node : layer) {
                     const auto &s = node.edges;
                     std::vector<std::pair<int, Ampl>> outgoing;
-                    std::array<Atom, 3 * max_arity + 8> binding{};
+                    std::array<Atom, 3 * max_arity + max_fresh> binding{};
                     for (int k = first; k < nvars; ++k)
                         binding[k] = high + k - first + 1;
                     auto bind = [&](int slot, const Tuple &t, auto &values) {

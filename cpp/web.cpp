@@ -58,7 +58,7 @@ const int* run_history(const int* data, int length, uint32_t seed, int order, in
     try {
         Input in{data, data + length};
         auto lhs = in.graph(3);
-        auto rhs = in.graph(10);
+        auto rhs = in.graph(12);
         auto state = in.graph(4096);
         if (in.pos != in.end) return nullptr;
         auto history = Simulation(std::move(lhs), std::move(rhs), std::move(state),

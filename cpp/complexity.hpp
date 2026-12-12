@@ -19,16 +19,19 @@ inline Signature mix(Signature h, Signature x) {
 // One-hop position histogram, clipped so accumulating the same incidence
 // many times never manufactures new neighborhoods indefinitely.
 struct Roles {
-    static constexpr int count = 16;
+    static constexpr int count = 24;
     int slots[count] = {};
     Signature color() const {
         auto bin = [](int x) { return x <= 4 ? x : (x < 9 ? 5 : 6); };
         Signature result = 0;
         for (int i=0;i<8;++i) result |= Signature(bin(slots[i])) << (3*i);
-        // Keep every previous neighborhood signature exactly for widths 1–8.
-        Signature extra = 0;
-        for (int i=8;i<count;++i) extra |= Signature(bin(slots[i])) << (3*(i-8));
-        if (extra) result = mix(result, extra);
+        // Mixing only nonempty blocks preserves every previous signature.
+        for (int base=8; base<count; base+=8) {
+            Signature extra = 0;
+            for (int j=0;j<8;++j)
+                extra |= Signature(bin(slots[base + j])) << (3*j);
+            if (extra) result = mix(result, base == 8 ? extra : (extra | (1u << 24)));
+        }
         return result;
     }
 };

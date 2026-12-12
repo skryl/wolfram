@@ -24,6 +24,7 @@ WIDE = Rule(*_relay(LEADER, Random(16), 6)[:2])
 SEVEN = Rule(*_relay(LEADER, Random(16), 7)[:2])
 EIGHT = Rule(*_relay(LEADER, Random(16), 8)[:2])
 SIXTEEN = Rule(*_relay(LEADER, Random(16), 16)[:2])
+TWENTY_FOUR = Rule(*_relay(LEADER, Random(16), 24)[:2])
 
 
 @pytest.mark.parametrize(
@@ -38,6 +39,7 @@ SIXTEEN = Rule(*_relay(LEADER, Random(16), 16)[:2])
         SEVEN,
         EIGHT,
         SIXTEEN,
+        TWENTY_FOUR,
         TRIPLE,
         TRIANGLE,
     ],
@@ -72,6 +74,7 @@ def test_scout_matches_simulator(rule):
         SEVEN,
         EIGHT,
         SIXTEEN,
+        TWENTY_FOUR,
         TRIPLE,
         TRIANGLE,
     ],
@@ -107,21 +110,24 @@ def test_branch_censoring(channels, matches, states, expected):
 
 @pytest.mark.parametrize("inputs", [2, 3])
 def test_branch_probe_tracks_more_than_64_occurrences(inputs):
-    # Late matches consume the most recent equal triples. Eight new edges
+    # Late matches consume the most recent equal triples. Ten new edges
     # per step push both matched and unmatched indices past the first word.
     rule = Rule(
         [[1, 1, 2], [3, 1, 1], [1, 4, 1]][:inputs],
-        [[5, 5, 5]] * inputs + [[1, 6, 5]] * (10 - inputs),
+        [[5, 5, 5]] * inputs + [[1, 6, 5]] * (12 - inputs),
     )
-    assert _native.scout(rule.lhs, rule.rhs, 421, True, 96)[:2] == [96, 96]
+    assert _native.scout(rule.lhs, rule.rhs, 421, True, 32)[:2] == [32, 32]
     reference, data = multiway.evaluate(rule, rule.initial(), 14, 32768, 133)
     assert not data["truncated"] and data["layer_sizes"] == [1] * 15
     code, steps, states, _, root, *metrics = branch(rule)
     assert not code
-    assert (steps, states, root) == (data["channels"], data["states"], data["root_norm"])
+    assert (steps, states, root) == (
+        data["channels"],
+        data["states"],
+        data["root_norm"],
+    )
     assert metrics == [
-        reference[k]
-        for k in ("norm", "interference", "complementary", "inner_product")
+        reference[k] for k in ("norm", "interference", "complementary", "inner_product")
     ]
 
 
@@ -131,9 +137,9 @@ def test_pilot_bounds():
             branch(LEADER, depth)
     for lhs, rhs in [
         ([], []),
-        ([[1, 2]] * 2, [[1, 2]] * 11),
+        ([[1, 2]] * 2, [[1, 2]] * 13),
         ([[1], [1]], [[1], [2], [2]]),
-        ([[1] * 17] * 2, [[1] * 17] * 3),
+        ([[1] * 25] * 2, [[1] * 25] * 3),
         ([[1, 2]] * 2, [[1, 2]] * 2),
         ([[1, 2]] * 2, [[1, 2], [3, 4], [4, 5, 1]]),
         ([[1, 2]] * 2, [[3, 4], [5, 6], [7, 8], [9, 10], [11, 12]]),
@@ -144,7 +150,7 @@ def test_pilot_bounds():
         _native.scout([[1, 2]] * 2, [[1, 2]] * 3, 0, True, 0)
 
 
-@pytest.mark.parametrize("a", [2, 3, 4, 5, 6, 7, 8, 9, 12, 16])
+@pytest.mark.parametrize("a", [2, 3, 4, 5, 6, 7, 8, 9, 12, 16, 17, 24])
 def test_mesh_extends_ordered_positions(a):
     groups = complexity.states(2, a)
     assert all(len(e) == a for edges in groups.values() for e in edges)
@@ -153,7 +159,7 @@ def test_mesh_extends_ordered_positions(a):
         for x in range(16)
         for edge in ((x, x // 4 * 4 + (x + 1) % 4), (x, (x + 4) % 16))
     ]
-    if a == 16:
+    if a >= 16:
         assert all(set(e) == set(range(16)) for e in groups["mesh"][2:])
     if a >= 4:
         r = Rule(*_relay(LEADER, Random(4), a)[:2])

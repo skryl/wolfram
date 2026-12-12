@@ -55,8 +55,8 @@ def states(inputs: int, arity: int):
     ring = [tuple((i + j) % 24 for j in range(arity)) for i in range(24)]
     mesh = []
     for x in range(16):
-        # Each consecutive prefix retains the old orientation. At full
-        # width the two transposed orderings each visit every torus site.
+        # Preserve the old ordering, repeating the cycle after visiting
+        # every site on the 4×4 torus.
         offsets = (
             (0, 0),
             (1, 0),
@@ -75,10 +75,9 @@ def states(inputs: int, arity: int):
             (3, 2),
             (2, 2),
         )
+        prefix = (offsets * 2)[:arity]
         for transpose in (False, True):
-            ordered = (
-                ((b, a) for a, b in offsets[:arity]) if transpose else offsets[:arity]
-            )
+            ordered = ((b, a) for a, b in prefix) if transpose else prefix
             mesh.append(tuple(4 * ((x // 4 + b) % 4) + (x + a) % 4 for a, b in ordered))
     # A fixed ring with irregular chords. Reproducible across Python and WASM.
     irregular = ring + [
@@ -299,11 +298,11 @@ def evaluate(rule: Rule, stage: str = "screening"):
     """Evaluate one catalog-compatible rule and return every paired observation."""
     if stage not in BUDGETS:
         raise ValueError("Choose screening, refinement or validation")
-    if not 2 <= len(rule.lhs[0]) <= 16 or any(
+    if not 2 <= len(rule.lhs[0]) <= 24 or any(
         len(e) != len(rule.lhs[0]) for e in rule.lhs + rule.rhs
     ):
         raise ValueError(
-            "Complexity probes require uniform arity from two through sixteen"
+            "Complexity probes require uniform arity from two through twenty-four"
         )
     trials = list(_trials(rule, stage))
     return {
