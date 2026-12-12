@@ -59,7 +59,7 @@
     "best": 32.68763316000783
   },
   "leader": "d53fb454caa897c2caf1e5ebd7408eb04ea8bacdd9d130be0eda01e41e60f98f",
-  "coverage": 0.05839773667746708,
+  "coverage": 0.05839800938669113,
   "frontier": [
     "010d6734e9b3c6a7dd263bb47d8064070bf79aa1c44d6aba676a1ca43c4584ce",
     "090962a8d1bff5e220fbdc099360d903b04003d7b51be7ff3860d0e226e2fe56",
@@ -67,6 +67,7 @@
     "2049318c98a2d9a077ca0b0c7efd109f8631c2f34cdb31e84833587f799a448d",
     "2166e3c8f24b08e348f7af57790f6284be4a3e0476cdd4fe095fefb3f0661dcf",
     "2a2a115c8ad3accad9aaefdd30ac6a79a7f43e59166008aff2410c14dcd66206",
+    "2a2a875b041cc5c22aece2c1ac7b880e1a70ed04ab5f08518896d0f4a2f77e6a",
     "2e5ee244cac4cf19b27694a31c4c3488daf1565caff2e2c6d5a6b332b8791e45",
     "30bb8570b5ce30bdd618b3da32c5586e29ff2711d72a395e3defabdde4b03b09",
     "416d0a55748219fc5618e92a9bf0322ecbfb0989a8a834d7a7ee0021a2a67639",
@@ -682,6 +683,19 @@
       "upper": 28.58049736239962,
       "coverage": 0.05839773667746708,
       "gain": 2.169378385263876e-09,
+      "best": false
+    },
+    {
+      "generation": 19,
+      "id": "2a2a875b041cc5c22aece2c1ac7b880e1a70ed04ab5f08518896d0f4a2f77e6a",
+      "field": 6.2090496990354485,
+      "interference": 28.0,
+      "overall": 28.849274714067015,
+      "space": 63.12163138974331,
+      "lower": 28.70914626254149,
+      "upper": 28.99044681025152,
+      "coverage": 0.05839800938669113,
+      "gain": 2.727092240500939e-07,
       "best": false
     }
   ]
