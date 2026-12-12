@@ -2,7 +2,7 @@
 // the two ablation phases, fine diagnostics and event history. Official results
 // always use the complete independent igraph implementation in multiway.py.
 #include "engine.hpp"
-#include <bit>
+#include <bitset>
 #include <cmath>
 #include <complex>
 #include <pybind11/pybind11.h>
@@ -14,9 +14,10 @@ constexpr int max_arity = 16;
 using Tuple = std::array<Atom, max_arity>;
 using State = std::vector<Tuple>;
 using Ampl = std::complex<double>;
-// A pilot reaches at most 1+14*8=113 vertex labels and 2+14*(6-2)=58
-// occurrences. Labels fit in Color, occurrence masks in a 64-bit word.
-constexpr int max_arms = 8, max_vertices = 128;
+// A pilot reaches at most 113 vertex labels and 114 edge occurrences.
+// Occurrence indices must stay distinct even past the first 64 edges.
+constexpr int max_arms = 8, max_vertices = 128, max_outputs = 10;
+using Occurrences = std::bitset<2 + 14 * (max_outputs - 2)>;
 static_assert(1 + 14 * 8 < max_vertices && max_vertices <= UINT8_MAX);
 using Wave = std::array<Ampl, max_arms + 1>;
 using Color = std::array<U64, max_vertices>;
@@ -72,12 +73,12 @@ bool equivalent(const Node &a, const Node &b, int arity, int fixed, int &work) {
     std::array<Atom, max_vertices> forward{}, back{};
     for (int v = 0; v < fixed; ++v)
         forward[v] = back[v] = v + 1;
-    auto pair = [&](auto &&self, size_t i, U64 used) -> bool {
+    auto pair = [&](auto &&self, size_t i, Occurrences used) -> bool {
         if (i == a.edges.size())
             return true;
         const auto &x = a.edges[i];
         for (size_t j = 0; j < b.edges.size(); ++j) {
-            if ((used >> j) & 1)
+            if (used[j])
                 continue;
             if (--work < 0)
                 throw Cutoff{4};
@@ -93,7 +94,7 @@ bool equivalent(const Node &a, const Node &b, int arity, int fixed, int &work) {
                 back[v] = u + 1;
                 added[n++] = k;
             }
-            if (k == arity && self(self, i + 1, used | (U64(1) << j)))
+            if (k == arity && self(self, i + 1, Occurrences(used).set(j)))
                 return true;
             while (n) {
                 k = added[--n];
@@ -120,12 +121,12 @@ struct Pair {
 struct Model {
     int arity, nin, nout, nfresh, nvars, first;
     std::array<Tuple, 3> lhs{};
-    std::array<Tuple, 6> rhs{};
+    std::array<Tuple, max_outputs> rhs{};
 
     Model(const Graph &left, const Graph &right) {
         nin = int(left.size());
-        if ((nin != 2 && nin != 3) || right.size() <= left.size() || right.size() > 6)
-            throw std::invalid_argument("Use 2 or 3 inputs and strictly more outputs (up to 6)");
+        if ((nin != 2 && nin != 3) || right.size() <= left.size() || right.size() > max_outputs)
+            throw std::invalid_argument("Use 2 or 3 inputs and strictly more outputs (up to 10)");
         arity = int(left.front().size());
         if (arity < 2 || arity > max_arity)
             throw std::invalid_argument("Unsupported pilot arity");
@@ -193,13 +194,13 @@ struct Model {
                                 products[z][k] = env[rhs[z][k]] - 1;
                         return products;
                     };
-                    auto accept = [&](const auto &values, const State &out, U64 used) {
+                    auto accept = [&](const auto &values, const State &out, Occurrences used) {
                         if (++events > channels)
                             throw Cutoff{2};
                         State child;
                         child.reserve(s.size() + nout - nin);
                         for (size_t k = 0; k < s.size(); ++k)
-                            if (!(used & (U64(1) << k)))
+                            if (!used[k])
                                 child.push_back(s[k]);
                         child.insert(child.end(), out.begin(), out.end());
                         Node candidate(std::move(child), arity, high + nfresh);
@@ -228,20 +229,21 @@ struct Model {
                     // describe a duplicate event. For three inputs, remember
                     // at most six distinct products per set. Compare with the
                     // old atom names fixed, allowing a bijection of fresh ones.
-                    std::unordered_map<U64, std::vector<State>> emitted;
-                    auto match = [&](auto &&self, int slot, U64 used, const auto &env) -> void {
+                    std::unordered_map<Occurrences, std::vector<State>> emitted;
+                    auto match = [&](auto &&self, int slot, Occurrences used, const auto &env, size_t prev) -> void {
                         matches -= int(s.size());
                         if (matches < 0)
                             throw Cutoff{1};
                         for (size_t i = 0; i < s.size(); ++i) {
-                            U64 bit = U64(1) << i;
-                            if (used & bit)
+                            if (used[i])
                                 continue;
                             auto values = env;
                             if (!bind(slot, s[i], values))
                                 continue;
+                            auto inputs = used;
+                            inputs.set(i);
                             if (slot + 1 < nin) {
-                                self(self, slot + 1, used | bit, values);
+                                self(self, slot + 1, inputs, values, i);
                                 continue;
                             }
                             auto out = emit(values);
@@ -252,24 +254,23 @@ struct Model {
                                                   high, work);
                             };
                             if (nin == 2) {
-                                if (used > bit) {
+                                if (prev > i) {
                                     auto swapped = binding;
-                                    size_t j = std::countr_zero(used);
-                                    if (bind(0, s[i], swapped) && bind(1, s[j], swapped) &&
+                                    if (bind(0, s[i], swapped) && bind(1, s[prev], swapped) &&
                                         identical(emit(swapped)))
                                         continue;
                                 }
                             } else {
-                                auto &alternatives = emitted[used | bit];
+                                auto &alternatives = emitted[inputs];
                                 if (std::any_of(alternatives.begin(), alternatives.end(),
                                                 identical))
                                     continue;
                                 alternatives.push_back(out);
                             }
-                            accept(values, out, used | bit);
+                            accept(values, out, inputs);
                         }
                     };
-                    match(match, 0, 0, binding);
+                    match(match, 0, {}, binding, 0);
                     if (outgoing.empty()) {
                         finish(node.wave);
                         continue;

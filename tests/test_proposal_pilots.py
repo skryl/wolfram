@@ -105,12 +105,33 @@ def test_branch_censoring(channels, matches, states, expected):
     assert probe[4:] == [0.0] * 5
 
 
+@pytest.mark.parametrize("inputs", [2, 3])
+def test_branch_probe_tracks_more_than_64_occurrences(inputs):
+    # Late matches consume the most recent equal triples. Eight new edges
+    # per step push both matched and unmatched indices past the first word.
+    rule = Rule(
+        [[1, 1, 2], [3, 1, 1], [1, 4, 1]][:inputs],
+        [[5, 5, 5]] * inputs + [[1, 6, 5]] * (10 - inputs),
+    )
+    assert _native.scout(rule.lhs, rule.rhs, 421, True, 96)[:2] == [96, 96]
+    reference, data = multiway.evaluate(rule, rule.initial(), 14, 32768, 133)
+    assert not data["truncated"] and data["layer_sizes"] == [1] * 15
+    code, steps, states, _, root, *metrics = branch(rule)
+    assert not code
+    assert (steps, states, root) == (data["channels"], data["states"], data["root_norm"])
+    assert metrics == [
+        reference[k]
+        for k in ("norm", "interference", "complementary", "inner_product")
+    ]
+
+
 def test_pilot_bounds():
     for depth in [0, 15]:
         with pytest.raises(ValueError):
             branch(LEADER, depth)
     for lhs, rhs in [
         ([], []),
+        ([[1, 2]] * 2, [[1, 2]] * 11),
         ([[1], [1]], [[1], [2], [2]]),
         ([[1] * 17] * 2, [[1] * 17] * 3),
         ([[1, 2]] * 2, [[1, 2]] * 2),
