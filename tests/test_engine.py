@@ -183,3 +183,30 @@ def test_join_only_indexes_shared_columns(sparse):
     if sparse:
         state.extend([[1000000], [8, 4, 1, 1, 2, 0]])
     assert_same(p, state, 12)
+
+
+@pytest.mark.parametrize("order", ["oldest", "random", "least_recent"])
+@pytest.mark.parametrize("cap", [2, 7, 257, 1025])
+def test_two_inline_occurrences_and_stale_keys(order, cap):
+    # Keys have one, two and three viable instances on each side. An
+    # occurrence matched on the left can invalidate another key on the
+    # right. The two fresh equal outputs re-enter as a pair next round.
+    rule = Rule.ordered([[1, 2], [2, 3]], [[4, 4], [4, 4], [3, 5], [5, 1]])
+    state = [(1, 1), (1, 1), (1, 2), (2, 3), (2, 2), (4, 4), (4, 4), (6, 2)]
+    options = {"max_events": cap, "order": order, "seed": 1357}
+    dense = Simulator(rule).run(state, **options)
+    hashed = Simulator(rule).run(state, max_vertices=2_000_001, **options)
+    assert dense.event_count == cap
+    for name in (
+        "all_edges",
+        "consumed",
+        "created",
+        "parents",
+        "generations",
+        "status",
+    ):
+        assert getattr(dense, name) == getattr(hashed, name)
+    used = [occurrence for event in dense.consumed for occurrence in event]
+    assert len(used) == len(set(used))
+    if order == "oldest" and cap <= 7:
+        assert_same(rule, state, cap)

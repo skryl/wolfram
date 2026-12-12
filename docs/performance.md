@@ -283,3 +283,41 @@ separately when comparing campaign throughput.
 ```bash
 python scripts/benchmark_wide.py --observables --baseline ../old/bin/python --output samples.json
 ```
+
+### Two occurrences per join slot
+
+The two-input scheduler stores up to two ranked occurrence IDs per side
+directly in the join bucket. It allocates a heap on the third live insert.
+Lazy deletion still applies. When both sides contain exactly the same two
+occurrences, one match exhausts both. For a single shared vertex, dense
+vertex IDs index the bucket array directly. The array can grow between
+generations, when no queued match holds a pointer into it. Sparse inputs
+retain the hash table.
+
+On the four wide rules above, [six paired trials](../results/inline_benchmark.json)
+against the 7601728 kernel reduced median simulation CPU time from 2.085
+to 1.104 seconds (1.89×). Including geometry, the median fell from 4.502
+to 3.503 seconds (1.29×). Geometry alone was 2% slower. The causal and
+geometry checksums match. A second workload measures only the public
+simulator over different orders and starting graphs. Its [baseline](../results/inline_before.json)
+and [updated](../results/inline_after.json) results use five repetitions.
+
+| History length | Baseline ms | Updated ms | Speedup |
+| ---: | ---: | ---: | ---: |
+| 1,024 | 0.462 | 0.326 | 1.42× |
+| 16,384 | 11.640 | 7.188 | 1.62× |
+| 131,072 | 158.842 | 129.352 | 1.23× |
+
+The following parity check compares 6,000 additional randomized inputs,
+including sparse labels and repeated keys, across three scheduling orders.
+The reference digest includes all edge IDs, event parents, live edges,
+generations, probes and termination status. The scheduler figures describe
+those kernels only. Other costs include eigensolvers, multiway expansion,
+graph diagnostics and disk access.
+
+```bash
+python tests/scheduler_parity.py
+../old/bin/python scripts/benchmark_pairs.py --output before.json --repeat 5
+python scripts/benchmark_pairs.py --output after.json --repeat 5 --compare before.json
+python scripts/benchmark_wide.py --observables --baseline ../old/bin/python --output paired.json
+```

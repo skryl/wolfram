@@ -6,7 +6,6 @@
 #include <stdexcept>
 #include <string>
 #include <span>
-#include <deque>
 #include <tuple>
 #include <utility>
 #include <vector>
@@ -110,11 +109,14 @@ struct Hash {
         return h;
     }
 };
-// Most keys occur only once on each side of the join. Starting two
-// separately allocated heaps per key is expensive on expanding graphs.
+// Keep the two lowest-occupancy cases inline at no extra space per
+// bucket. A negative first index with a nonnegative second index
+// points to an overflow heap. Otherwise both IDs are in rank order.
 struct Slot {
-    int single = -1;
-    int heap = -1;
+    int first = -1;
+    int second = -1;
+    bool heap() const { return first < 0 && second >= 0; }
+    bool single() const { return second < 0; }
 };
 struct Bucket {
     std::array<Slot, 2> sides;
@@ -144,10 +146,9 @@ class Simulation {
     std::array<std::vector<std::pair<int, int>>, 2> equal_positions;
     std::unordered_map<Edge, Bucket, Hash> buckets;
     // A direct index avoids hashing single-vertex keys on compact graphs.
-    // Deque appends keep Bucket pointers valid for pending candidates.
-    bool scalar_key = false;
-    Edge bucket_ids;
-    std::deque<Bucket> scalar_buckets;
+    // Grow once between generations, when no queued pointer is live.
+    bool scalar_key = false, reserved_buckets = false;
+    std::vector<Bucket> scalar_buckets;
     std::vector<MinHeap<Rank>> overflow;
     std::vector<Candidate> initial, pending;
     int boundary = 0;
@@ -195,30 +196,47 @@ class Simulation {
     // product minus pairs reusing the same occurrence. Only the first two
     // live members on each side can be needed for the optimal pair.
     void insert(Slot& slot, int id) {
-        if (slot.heap < 0) {
-            if (slot.single < 0 || !live[slot.single]) {
-                slot.single = id;
+        if (!slot.heap()) {
+            if (slot.first < 0 || !live[slot.first]) {
+                slot.first = slot.second;
+                slot.second = -1;
+            }
+            if (slot.first < 0 || !live[slot.first]) {
+                slot.first = id;
                 return;
             }
-            slot.heap = static_cast<int>(overflow.size());
+            if (slot.second < 0 || !live[slot.second]) {
+                if (rank(id) < rank(slot.first)) std::swap(slot.first, id);
+                slot.second = id;
+                return;
+            }
+            int index = int(overflow.size());
             overflow.emplace_back();
-            overflow.back().push(rank(slot.single));
-            slot.single = -1;
+            auto& q = overflow.back();
+            q.push(rank(slot.first));
+            q.push(rank(slot.second));
+            slot = {-1, index};
         }
-        overflow[slot.heap].push(rank(id));
+        overflow[slot.second].push(rank(id));
     }
 
     void pop(Slot& slot) {
-        if (slot.heap < 0) slot.single = -1;
-        else overflow[slot.heap].pop();
+        if (slot.heap()) overflow[slot.second].pop();
+        else slot = {slot.second, -1};
     }
 
-    Rank top(const Slot& slot) {
+    Rank top(Slot& slot) {
         constexpr Rank none{UINT64_MAX, INT_MAX};
-        if (slot.heap < 0) {
-            return slot.single < 0 || !live[slot.single] ? none : rank(slot.single);
+        if (!slot.heap()) {
+            if (slot.first < 0) return none;
+            if (!live[slot.first]) {
+                slot.first = slot.second;
+                slot.second = -1;
+                if (slot.first < 0 || !live[slot.first]) return none;
+            }
+            return rank(slot.first);
         }
-        auto& q = overflow[slot.heap];
+        auto& q = overflow[slot.second];
         while (!q.empty() && !live[q.top().second]) q.pop();
         return q.empty() ? none : q.top();
     }
@@ -238,6 +256,14 @@ class Simulation {
         auto a = top(x), c = top(y);
         if (a.second == INT_MAX || c.second == INT_MAX) return;
         if (a == c) {
+            if (!x.heap() && !y.heap() && x.second == y.second) {
+                // Identical one- or two-occurrence sets have at most
+                // one match. A deletion cannot make another one possible.
+                if (x.single() || !live[x.second]) return;
+                queue.push_back({least_recent ? rank(x.second).first : a.first,
+                                 a.second, x.second, nullptr});
+                return;
+            }
             pop(x); pop(y);
             auto ax = top(x), cy = top(y);
             insert(x, a.second); insert(y, c.second);
@@ -251,7 +277,7 @@ class Simulation {
         // With two singleton slots, consuming either occurrence exhausts
         // this key for the entire generation. Only collisions need a retry.
         queue.push_back({least_recent ? hi.first : lo.first, a.second, c.second,
-                         x.heap < 0 && y.heap < 0 ? nullptr : b});
+                         x.single() && y.single() ? nullptr : b});
     }
 
     template<bool sample>
@@ -322,14 +348,7 @@ class Simulation {
     template<class E>
     Bucket& lookup(const E& e, int slot, Edge& key) {
         if (scalar_key) {
-            int vertex = e[key_positions[slot][0]];
-            if (size_t(vertex) >= bucket_ids.size()) bucket_ids.resize(size_t(vertex)+1, -1);
-            int& pos = bucket_ids[vertex];
-            if (pos == -1) {
-                pos = int(scalar_buckets.size());
-                scalar_buckets.emplace_back();
-            }
-            return scalar_buckets[pos];
+            return scalar_buckets[e[key_positions[slot][0]]];
         }
         key.clear();
         for (int p : key_positions[slot]) key.push_back(e[p]);
@@ -338,6 +357,16 @@ class Simulation {
 
     template<bool sample>
     void pair_generation(int end) {
+        if (scalar_key) {
+            if (events() >= 256 && !reserved_buckets) {
+                reserved_buckets = true;
+                auto fresh = values.size()-bound;
+                auto ahead = size_t(std::min(max_events-events(), 262144));
+                auto extra = std::min(fresh*ahead, size_t(max_vertices-nvertices));
+                scalar_buckets.reserve(size_t(next_id) + extra + 1);
+            }
+            scalar_buckets.resize(size_t(next_id)+1);
+        }
         std::vector<Bucket*> changed;
         Edge key;
         for (int id=boundary; id<end; ++id) {
@@ -583,7 +612,8 @@ public:
         if (vertices.size() > size_t(mv))
             throw std::invalid_argument("Initial state exceeds vertex limit");
         nvertices = int(vertices.size());
-        scalar_key = key_positions[0].size()==1 && next_id<100000 && max_vertices<=2000000;
+        scalar_key = key_positions[0].size()==1 && max_vertices<=2000000 &&
+                     next_id<100000 && next_id<=4*nvertices+256;
     }
 private:
     template<bool sample>
