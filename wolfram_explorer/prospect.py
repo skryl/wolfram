@@ -232,7 +232,10 @@ def scout_pool(archive, n, seed, workers=4):
 
 
 def _lookahead(p):
-    outcome = branch(p, depth=10, channels=2450, matches=120000)
+    # A high-output candidate has more occurrences to inspect even on a
+    # narrow layer. Retain the original cap for all earlier cohorts.
+    matches = 300000 if len(p.rhs) > 9 else 120000
+    outcome = branch(p, depth=10, channels=2450, matches=matches)
     code, events, _states, width, _root, norm, visibility, balance, orthogonal = outcome
     if code:
         return None

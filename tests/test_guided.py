@@ -23,6 +23,7 @@ LEADER = Rule(
         "transfers",
         "rendezvous",
         "weaves",
+        "waves",
     ],
 )
 def test_balanced_rules_are_deterministic_across_worker_counts(policy):
@@ -82,14 +83,16 @@ def test_combined_first_then_frontier_exploration():
     assert _rank(rows, 0, []) == []
 
 
-def test_delayed_outputs_actually_activate_and_recombine():
-    from wolfram_explorer import Simulator, multiway, rendezvous
+@pytest.mark.parametrize(("kind", "outputs"), [("rendezvous", 9), ("waves", 11)])
+def test_delayed_outputs_actually_activate_and_recombine(kind, outputs):
+    from wolfram_explorer import Simulator, guided, multiway, prospect
     from wolfram_explorer.expansion import branch
 
-    rows = rendezvous.sample((39921, (), 18))
+    rows = guided.POLICIES[kind]((39921, (), 18))
     assert rows
     (rule, stream, _, parents), _ = rows[0]
-    assert len(rule.rhs) == 9 and (stream, parents) == ("new", [])
+    assert prospect._lookahead(rule)
+    assert len(rule.rhs) == outputs and (stream, parents) == ("new", [])
     early = Simulator(rule).run(max_events=1024, seed=421, order="random")
     assert early.generations[:10] == list(range(1, 11))
     assert early.event_count == 1024 and len(early.generations) < 32
