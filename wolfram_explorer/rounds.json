@@ -18,5 +18,6 @@
   {"policy": "braids", "screening": 4000, "refinement": 600, "validation": 40, "seed": 1755},
   {"policy": "crossings", "screening": 4000, "refinement": 600, "validation": 40, "seed": 1756},
   {"policy": "bridges", "screening": 4000, "refinement": 600, "validation": 40, "seed": 1757},
-  {"policy": "crossings", "screening": 4000, "refinement": 600, "validation": 40, "seed": 1758}
+  {"policy": "crossings", "screening": 4000, "refinement": 600, "validation": 40, "seed": 1758},
+  {"policy": "strands", "screening": 4000, "refinement": 600, "validation": 40, "seed": 1759}
 ]
