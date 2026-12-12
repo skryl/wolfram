@@ -17,6 +17,14 @@ def _score(z):
     return math.exp(-0.5 * min(abs(z), 30) ** 2)
 
 
+def _csr(offsets, columns):
+    n = len(offsets) - 1
+    graph = csr_matrix((np.ones(len(columns)), columns, offsets), shape=(n, n))
+    graph.has_sorted_indices = True
+    graph.has_canonical_format = True
+    return graph
+
+
 def _projection(edges, backend="auto", *, with_component=False):
     """Optionally return the component count and largest component with the CSR."""
     graph = None
@@ -29,11 +37,7 @@ def _projection(edges, backend="auto", *, with_component=False):
     ):
         data = _native.project_edges(edges, with_component)
         if data is not None:
-            offsets, columns = data[:2]
-            n = len(offsets) - 1
-            graph = csr_matrix((np.ones(len(columns)), columns, offsets), shape=(n, n))
-            graph.has_sorted_indices = True
-            graph.has_canonical_format = True
+            graph = _csr(*data[:2])
             if len(data) == 4:
                 return graph, data[2], data[3]
     if graph is None:
@@ -390,10 +394,14 @@ def evaluate(sim, origins=16, seed=0, *, parents=None, backend="auto"):
     details.update(info)
     # The pybind properties materialize Python lists on access. Prefer the
     # read-only view, while supporting callers supplying a plain namespace.
-    edges = getattr(sim, "edge_array", None)
-    g, k, largest = _projection(
-        sim.edges if edges is None else edges, backend, with_component=True
-    )
+    if isinstance(sim, _native._MetricSample):
+        offsets, columns, k, largest = sim.project()
+        g = _csr(offsets, columns)
+    else:
+        edges = getattr(sim, "edge_array", None)
+        g, k, largest = _projection(
+            sim.edges if edges is None else edges, backend, with_component=True
+        )
     n = g.shape[0]
     details["vertices"] = n
     if n < 2:

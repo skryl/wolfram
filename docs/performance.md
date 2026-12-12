@@ -257,3 +257,29 @@ separate environments, using the script from the newer checkout.
 ```bash
 python scripts/benchmark_wide.py --baseline ../old/bin/python --output comparison.json
 ```
+
+### Storing the substitution once per event
+
+The evaluator uses a compact history when only the causal parents and final
+spatial projection are needed. Repeated positions refer to one binding in
+the producing event. For example, a product consisting entirely of the same
+new vertex can refer to that vertex 24 times in the matcher, then visit it
+once in projection. Event priorities, input order, multiplicities in the
+matching engine, and causal provenance all stay the same. The public
+simulator, the representative history, reference comparisons and traces
+retain the materialized rows.
+
+The default measurement path enables this for two-input rules with 6–12
+outputs and first input width 9–32, provided no edge exceeds 32 positions.
+The [paired experiment](../results/bindings_benchmark.json) used the four
+rules above. Compared with ca56f2e, storing substitutions reduced median
+simulation CPU time from 2.572 to 1.840 seconds. Simulation and geometry
+together took **4.039 seconds instead of 4.853** (1.20×). Both builds
+matched on every parent row, termination status, probe count, generation
+boundary and geometry diagnostic in all six paired repetitions. Each
+benchmark has its own baseline under concurrent load. Test the full pipeline
+separately when comparing campaign throughput.
+
+```bash
+python scripts/benchmark_wide.py --observables --baseline ../old/bin/python --output samples.json
+```

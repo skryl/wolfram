@@ -17,7 +17,7 @@ from .evaluation import STAGES, _init_history_worker, score
 from .expansion import _shape, branch
 from .proposals import _labels
 from .prospect import _cycle, _prepare, _round_robin, _vary, blocked_cohort
-from .simulator import Simulator
+from .simulator import _metric_history
 
 
 def _donors(archive):
@@ -145,9 +145,7 @@ def _estimate(rule):
     q = 28 * norm + 28 * vis + 20 * bal + 16 * inner
     seed = 203131
     b = STAGES["validation"]
-    sim = Simulator(rule).run(
-        max_events=b.events, order="random", seed=seed, max_matches=b.events * 200
-    )
+    sim = _metric_history(rule, None, seed, b.events)
     if sim.status != "limit":
         return None
     parents = sim.parent_rows

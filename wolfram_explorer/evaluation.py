@@ -14,7 +14,7 @@ import numpy as np
 from threadpoolctl import threadpool_limits
 
 from . import _native, field, geometry, multiway
-from .simulator import Simulator
+from .simulator import _metric_history
 
 
 @dataclass(frozen=True)
@@ -324,12 +324,13 @@ class Evaluator:
         b = self.b
         state, group = _state(rule, self.stage, i)
         rseed = (seed + i) % (2**32)
-        sim = Simulator(rule).run(
+        sim = _metric_history(
+            rule,
             state,
-            max_events=b.events,
-            seed=rseed,
+            rseed,
+            b.events,
             order="oldest" if i == 0 else "random",
-            max_matches=max(100000, b.events * 200),
+            full=i == 0 or self.backend == "reference",
         )
         parents = sim.parents if self.backend == "reference" else sim.parent_rows
         generations = sim.generations

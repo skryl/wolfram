@@ -9,6 +9,7 @@
 namespace py = pybind11;
 
 void bind_cpu(py::module_& m);
+py::object project_sample(const MetricSample& sample);
 void bind_scout(py::module_& m);
 void bind_branches(py::module_& m);
 void bind_incidence(py::module_& m);
@@ -143,6 +144,21 @@ PYBIND11_MODULE(_native, m) {
     m.def("probe_pair", &probe_pair, py::call_guard<py::gil_scoped_release>());
     m.def("complexity", &complexity, py::call_guard<py::gil_scoped_release>());
     m.def("_trace", &trace);
+    py::class_<MetricSample>(m, "_MetricSample")
+        .def_property_readonly("parent_rows", [](const MetricSample& s) -> const PackedRows& {
+            return s.parents;
+        }, py::return_value_policy::reference_internal)
+        .def_readonly("generations", &MetricSample::generations)
+        .def_readonly("status", &MetricSample::status)
+        .def_readonly("probes", &MetricSample::probes)
+        .def_property_readonly("event_count", [](const MetricSample& s){return s.parents.size();})
+        .def("project", &project_sample);
+    m.def("metric_sample", [](Graph left, Graph right, Graph state, U64 seed, int order,
+                              int me, int mg, int mv, int mx, U64 mm) {
+        py::gil_scoped_release release;
+        return Simulation(std::move(left),std::move(right),std::move(state),seed,order,
+                          me,mg,mv,mx,mm).sample();
+    });
     m.def("simulate", [](Graph left, Graph right, Graph state, U64 seed, int order,
                          int me, int mg, int mv, int mx, U64 mm) {
         py::gil_scoped_release release;

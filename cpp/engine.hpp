@@ -83,6 +83,26 @@ struct History {
     std::string status;
     U64 probes = 0;
 };
+// In metric-only runs a generated edge is a view into its producing
+// event's immutable substitution. Keep one binding per event instead
+// of storing every repeated slot twice, in the log and the live slice.
+struct MetricSample {
+    PackedRows initial, substitutions, parents;
+    Graph products;
+    Edge generations;
+    std::vector<char> live;
+    std::string status;
+    U64 probes;
+    int high;
+};
+struct SubstitutedRow {
+    Row pattern, values;
+    size_t size() const { return pattern.size(); }
+    int operator[](size_t j) const {
+        return values.empty() ? pattern[j] : values[pattern[j]];
+    }
+};
+
 struct Hash {
     size_t operator()(const Edge& key) const {
         size_t h = 0;
@@ -115,6 +135,7 @@ class Simulation {
     int max_events, max_generations, max_vertices, max_edges;
     U64 max_matches;
     History h;
+    PackedRows substitutions;
     Edge creator, values;
     std::vector<char> live;
     std::vector<U64> priorities; // deterministic scheduling uses the ID itself
@@ -137,7 +158,19 @@ class Simulation {
     std::vector<char> index_column;
 
     int events() const { return static_cast<int>(h.parents.size()); }
-    int count() const { return static_cast<int>(h.all_edges.size()); }
+    int count() const { return static_cast<int>(live.size()); }
+
+    template<bool sample>
+    auto occurrence(int id) const {
+        if constexpr (sample) {
+            int event = creator[id];
+            if (event < 0) return SubstitutedRow{h.all_edges[id], {}};
+            auto slot = size_t(id) - h.all_edges.size() - event * rhs.size();
+            return SubstitutedRow{rhs[slot], substitutions[event]};
+        } else {
+            return h.all_edges[id];
+        }
+    }
     bool probe() {
         if (h.probes < max_matches) { ++h.probes; return true; }
         h.status = "match_limit";
@@ -149,7 +182,8 @@ class Simulation {
         if (random) priorities.push_back(rng());
     }
     Rank rank(int id) const { return {random ? priorities[id] : U64(id), id}; }
-    bool accepts(int slot, Row edge) const {
+    template<class E>
+    bool accepts(int slot, const E& edge) const {
         if (lhs[slot].size() != edge.size()) return false;
         for (auto [a,b] : equal_positions[slot])
             if (edge[a] != edge[b]) return false;
@@ -220,23 +254,29 @@ class Simulation {
                          x.heap < 0 && y.heap < 0 ? nullptr : b});
     }
 
+    template<bool sample>
     void reserve_history() {
         // Avoid repeated reallocation of metadata for sustained evolutions.
         // Cap the reservation at the validation budget even for larger API runs.
         size_t max = std::min(262144, max_events);
         size_t edge_count = std::min({size_t(2'000'000), size_t(max_edges),
-                                      h.all_edges.size() + (max - events()) * rhs.size()});
-        h.all_edges.reserve(edge_count);
+                                      live.size() + (max - events()) * rhs.size()});
+        if constexpr (sample) {
+            substitutions.reserve(max);
+        } else {
+            h.all_edges.reserve(edge_count);
+            h.consumed.reserve(max, lhs.size());
+            h.created.reserve(max, rhs.size());
+        }
         creator.reserve(edge_count);
         if (random) priorities.reserve(edge_count);
         live.reserve(edge_count);
         h.parents.reserve(max, lhs.size());
-        h.consumed.reserve(max, lhs.size());
-        h.created.reserve(max, rhs.size());
     }
 
+    template<bool sample=false>
     bool apply(Row ids) {
-        if (h.all_edges.size() + rhs.size() > size_t(max_edges)) {
+        if (live.size() + rhs.size() > size_t(max_edges)) {
             h.status = "edge_limit"; return false;
         }
         int fresh = static_cast<int>(values.size()) - bound;
@@ -248,33 +288,39 @@ class Simulation {
         std::array<int,128> parents;
         auto last = parents.begin();
         int event = events();
-        if (event == 256 && max_events >= 1024) reserve_history();
+        if (event == 256 && max_events >= 1024) reserve_history<sample>();
         for (size_t i=0; i<ids.size(); ++i) {
             int id = ids[i];
             live[id] = false;
             int p = creator[id];
             if (p >= 0 && std::find(parents.begin(), last, p) == last)
                 *last++ = p;
-            const auto input = h.all_edges[id];
+            const auto input = occurrence<sample>(id);
             for (size_t j=0; j<lhs[i].size(); ++j)
                 values[lhs[i][j]] = input[j];
         }
         std::sort(parents.begin(), last);
         for (size_t i=bound; i<values.size(); ++i) values[i] = ++next_id;
         nvertices += fresh;
-        auto out = h.created.append(rhs.size());
-        std::iota(out.begin(), out.end(), count());
-        for (const Edge& pattern : rhs) {
-            register_edge(event);
-            auto e = h.all_edges.append(pattern.size());
-            for (size_t i=0; i<pattern.size(); ++i) e[i] = values[pattern[i]];
+        if constexpr (sample) {
+            substitutions.push_back(values);
+            for (size_t i=0; i<rhs.size(); ++i) register_edge(event);
+        } else {
+            auto out = h.created.append(rhs.size());
+            std::iota(out.begin(), out.end(), count());
+            for (const Edge& pattern : rhs) {
+                register_edge(event);
+                auto e = h.all_edges.append(pattern.size());
+                for (size_t i=0; i<pattern.size(); ++i) e[i] = values[pattern[i]];
+            }
+            h.consumed.push_back(ids);
         }
-        h.consumed.push_back(ids);
         h.parents.push_back(Row(parents.begin(), last));
         return true;
     }
 
-    Bucket& lookup(Row e, int slot, Edge& key) {
+    template<class E>
+    Bucket& lookup(const E& e, int slot, Edge& key) {
         if (scalar_key) {
             int vertex = e[key_positions[slot][0]];
             if (size_t(vertex) >= bucket_ids.size()) bucket_ids.resize(size_t(vertex)+1, -1);
@@ -290,11 +336,12 @@ class Simulation {
         return buckets[key];
     }
 
+    template<bool sample>
     void pair_generation(int end) {
         std::vector<Bucket*> changed;
         Edge key;
         for (int id=boundary; id<end; ++id) {
-            const auto& e = h.all_edges[id];
+            const auto e = occurrence<sample>(id);
             for (int slot=0; slot<2; ++slot) {
                 if (!accepts(slot,e)) continue;
                 auto& b = lookup(e,slot,key);
@@ -323,7 +370,7 @@ class Simulation {
             // Rechecking lazily is safe since deletion only lowers priority.
             if (live[match.left] && live[match.right]) {
                 if (events() >= max_events) { h.status = "limit"; return; }
-                if (!probe() || !apply(std::array{match.left,match.right})) return;
+                if (!probe() || !apply<sample>(std::array{match.left,match.right})) return;
             }
             if (match.remaining) {
                 size_t before = pending.size();
@@ -523,7 +570,7 @@ public:
             throw std::invalid_argument("Initial state exceeds edge limit");
         h.all_edges.load(state);
         std::unordered_set<int> vertices;
-        for (int id=0; id<count(); ++id) {
+        for (int id=0; id<int(h.all_edges.size()); ++id) {
             const auto& e = h.all_edges[id];
             if (e.empty()) throw std::invalid_argument("Empty initial edge");
             for (int v : e) {
@@ -538,18 +585,47 @@ public:
         nvertices = int(vertices.size());
         scalar_key = key_positions[0].size()==1 && next_id<100000 && max_vertices<=2000000;
     }
-    History run() {
+private:
+    template<bool sample>
+    void evolve() {
         while (h.status.empty()) {
             if (events() >= max_events) { h.status = "limit"; break; }
             if (h.generations.size() >= size_t(max_generations)) { h.status = "generation_limit"; break; }
             int end = count(), before = events();
-            if (lhs.size()==2) pair_generation(end);
+            if (lhs.size()==2) pair_generation<sample>(end);
             else general_generation(end);
             boundary = end;
             if (!h.status.empty()) break;
             if (events() == before) { h.status = "terminated"; break; }
             h.generations.push_back(events());
         }
+    }
+public:
+    MetricSample sample() {
+        // The simple clique projection uses int32 offsets, a direct index on
+        // vertex IDs, and at most 32*31 arcs per surviving edge.
+        if (lhs.size()!=2 || max_edges>2'000'000 || max_vertices>2'000'000 ||
+            next_id>=6'000'000)
+            throw std::invalid_argument("Metric sample exceeds supported limits");
+        for (const auto* side : {&lhs,&rhs})
+            for (const auto& row : *side)
+                if (row.size()>32) throw std::invalid_argument("Sample arity exceeds 32");
+        for (size_t i=0; i<h.all_edges.size(); ++i)
+            if (h.all_edges[i].size()>32)
+                throw std::invalid_argument("Sample arity exceeds 32");
+        evolve<true>();
+        // No more rewrites. Equal labels within a product now only need
+        // to be emitted once when constructing the spatial projection.
+        for (auto& pattern : rhs) {
+            std::sort(pattern.begin(), pattern.end());
+            pattern.erase(std::unique(pattern.begin(),pattern.end()),pattern.end());
+        }
+        return {std::move(h.all_edges), std::move(substitutions),
+                std::move(h.parents), std::move(rhs), std::move(h.generations),
+                std::move(live), std::move(h.status), h.probes, next_id};
+    }
+    History run() {
+        evolve<false>();
         h.edges.reserve(h.all_edges.size() - lhs.size()*h.parents.size(),
                         h.all_edges.uniform() ? h.all_edges.width() : 0);
         for (int i=0; i<count(); ++i)

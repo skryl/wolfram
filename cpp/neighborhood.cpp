@@ -2,6 +2,7 @@
 #include <pybind11/numpy.h>
 #include <pybind11/pybind11.h>
 #include "dispatch.hpp"
+#include "engine.hpp"
 
 #include <algorithm>
 #include <bit>
@@ -301,30 +302,32 @@ struct Components {
     }
 };
 
-py::object compact_projection(const int* cells, int count, int width, int high,
-                              bool with_component) {
+template<class Visit>
+py::object compact_projection(int high, size_t reserve, bool with_component, Visit visit) {
     std::vector<int> neighbors, pointers;
     std::vector<Count> largest;
     int components = 0;
     {
         py::gil_scoped_release release;
         std::vector<int> offset(high + 2, 0), index(high + 1, -1), rows;
-        rows.reserve(count / 2);
-        for (int i = 0; i < count; i += width) {
+        rows.reserve(reserve);
+        int i = -1;
+        visit([&](const auto& edge) {
+            ++i;
             int unique[32], n = 0;
-            for (int j = 0; j < width; ++j) {
-                int v = cells[i + j];
+            for (size_t j = 0; j < edge.size(); ++j) {
+                int v = edge[j];
                 if (index[v] == i) continue;
                 index[v] = i;
                 unique[n++] = v;
             }
-            if (n < 2) continue;
+            if (n < 2) return;
             rows.push_back(n);
             for (int j = 0; j < n; ++j) {
                 ++offset[unique[j]];
                 rows.push_back(unique[j]);
             }
-        }
+        });
         int n = 0, total = 0;
         for (int v = 0; v <= high; ++v) {
             if (index[v] >= 0) index[v] = n++;
@@ -403,7 +406,9 @@ py::object project(const py::array_t<std::int32_t, py::array::c_style>& edges,
         return py::none();
 
     if (width >= 9)
-        return compact_projection(cells, int(count), int(width), *high, with_component);
+        return compact_projection(*high, count/2, with_component, [&](auto emit) {
+            for (int i=0; i<count; i+=width) emit(Row(cells+i,width));
+        });
     std::vector<std::int32_t> neighbors;
     std::vector<std::int32_t> pointers;
     {
@@ -453,6 +458,19 @@ py::object project(const py::array_t<std::int32_t, py::array::c_style>& edges,
                           py::array_t<std::int32_t>(neighbors.size(), neighbors.data()));
 }
 }  // namespace
+
+py::object project_sample(const MetricSample& sample) {
+    return compact_projection(sample.high, sample.live.size()*5, true, [&](auto emit) {
+        size_t id = 0;
+        for (; id<sample.initial.size(); ++id)
+            if (sample.live[id]) emit(sample.initial[id]);
+        for (size_t i=0; i<sample.substitutions.size(); ++i) {
+            auto binding = sample.substitutions[i];
+            for (const auto& pattern : sample.products)
+                if (sample.live[id++]) emit(SubstitutedRow{pattern,binding});
+        }
+    });
+}
 
 void bind_neighborhood(py::module_& m) {
     m.def("project_edges", &project, py::arg("edges").noconvert(),

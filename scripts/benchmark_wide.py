@@ -30,8 +30,8 @@ def cases():
             yield Rule(**item["rule"])
 
 
-def sample():
-    from wolfram_explorer import Simulator, cpu_features, geometry
+def sample(observables):
+    from wolfram_explorer import Simulator, cpu_features, geometry, simulator
     from wolfram_explorer.evaluation import clean
     from wolfram_explorer.search import encoded
 
@@ -39,15 +39,25 @@ def sample():
     for rule in cases():
         gc.collect()
         start = time.process_time()
-        history = Simulator(rule).run(
-            max_events=131072, order="random", seed=4921, max_matches=200 * 131072
-        )
+        if observables and hasattr(simulator, "_metric_history"):
+            history = simulator._metric_history(rule, None, 4921, 131072)
+        else:
+            history = Simulator(rule).run(
+                max_events=131072, order="random", seed=4921, max_matches=200 * 131072
+            )
         simulated = time.process_time()
         metrics = geometry.evaluate(history, 256, 4921, parents=history.parent_rows)
         done = time.process_time()
         if history.event_count != 131072:
             raise ValueError(f"History incomplete for {rule.id}")
-        digest = hashlib.sha256(memoryview(history.edge_array))
+        if observables:
+            digest = hashlib.sha256(
+                encoded(
+                    [history.status, history.probes, history.parent_rows[:]]
+                ).encode()
+            )
+        else:
+            digest = hashlib.sha256(memoryview(history.edge_array))
         digest.update(encoded(clean([history.generations, *metrics])).encode())
         results[rule.id] = {
             "sha256": digest.hexdigest(),
@@ -58,14 +68,17 @@ def sample():
     print(json.dumps({"results": results, "cpu": cpu_features()}))
 
 
-def compare(before, after, repeat):
+def compare(before, after, repeat, observables):
     path = Path(__file__).resolve()
     reference = None
     times = {"baseline": [], "current": []}
     programs = [("baseline", before), ("current", after)]
     for _ in range(repeat):
         for name, exe in programs:
-            run = json.loads(subprocess.check_output([str(exe), str(path), "--sample"]))
+            command = [str(exe), str(path), "--sample"]
+            if observables:
+                command.append("--observables")
+            run = json.loads(subprocess.check_output(command))
             hashes = {k: r.pop("sha256") for k, r in run["results"].items()}
             item = {"cpu": run["cpu"], "sha256": hashes}
             if reference is not None and item != reference:
@@ -85,6 +98,9 @@ def compare(before, after, repeat):
     }
     return {
         **reference,
+        "check": "parents, termination, probes, generations, geometry"
+        if observables
+        else "live edges, generations, geometry",
         "events": 131072,
         "seed": 4921,
         "origins": 256,
@@ -99,6 +115,11 @@ def compare(before, after, repeat):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--sample", action="store_true", help=argparse.SUPPRESS)
+    p.add_argument(
+        "--observables",
+        action="store_true",
+        help="Compare the internal measurement path, checking causal parents instead of stored edges",
+    )
     p.add_argument("--baseline", type=Path, help="Python with the older build")
     p.add_argument("--current", type=Path, default=sys.executable)
     p.add_argument("--repeat", type=int, default=6)
@@ -107,11 +128,11 @@ def main():
     for name in ("OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "OMP_NUM_THREADS"):
         os.environ[name] = "1"
     if args.sample:
-        sample()
+        sample(args.observables)
         return
     if args.repeat < 1 or not args.baseline or not args.output:
         p.error("Provide --baseline, --output and a positive repetition count")
-    data = compare(args.baseline, args.current, args.repeat)
+    data = compare(args.baseline, args.current, args.repeat, args.observables)
     args.output.write_text(json.dumps(data, indent=2, allow_nan=False) + "\n")
     print(data["speedup"])
 
