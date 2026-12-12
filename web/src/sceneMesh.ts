@@ -159,7 +159,7 @@ export class MeshData {
     }
     const bendable = frame.relations.length <= 4500
     for (let j = 0; j < frame.relations.length; j++) {
-      const { key, nodes, bend } = frame.relations[j]
+      const { key, nodes, bend, spokes } = frame.relations[j]
       const offset = lines.count
       const a = nodes[0] * 3,
         c = this.colors[j],
@@ -214,13 +214,14 @@ export class MeshData {
         cy = cy / nodes.length + 0.12 * Math.sin(key)
         cz = cz / nodes.length + 0.12 * Math.cos(0.41 * key)
         dots.add(cx, cy, cz, c, 1.9)
-        for (let k = 0; k < nodes.length; k++) {
+        for (let slot = 0; slot < (spokes?.length ?? nodes.length); slot++) {
+          const k = spokes ? spokes[slot] : slot
           const n = nodes[k] * 3
           const weight = alpha * (0.55 + (0.65 * (k + 1)) / nodes.length)
           lines.add(cx, cy, cz, c, weight)
           lines.add(p[n], p[n + 1], p[n + 2], c, weight)
           // Port beads encode the slot in short relations.
-          if (frame.relations.length < 300) {
+          if (!spokes && frame.relations.length < 300) {
             const t = 0.22 + (0.5 * (k + 1)) / nodes.length
             dots.add(cx + (p[n] - cx) * t, cy + (p[n + 1] - cy) * t, cz + (p[n + 2] - cz) * t, c, 1.4)
           }

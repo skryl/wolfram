@@ -60,3 +60,41 @@ test('layout preserves IDs, remains finite and respects causal levels', () => {
     causal.levels,
   )
 })
+
+test('the point budget follows new occurrences and survives a reverse seek', () => {
+  const t = new Timeline({
+    allEdges: [[0], [1], [2], [3], [4], [5], [6], [7]],
+    created: [[2, 3], [4, 5], [6, 7]],
+    consumed: [[0], [1], [2]],
+    parents: [[], [], [0]],
+  })
+  assert.deepEqual([...t.frame(2, 'spatial', 2).input.ids], [5, 4])
+  const capped = t.frame(3, 'spatial', 2)
+  assert.deepEqual([...capped.input.ids], [7, 6])
+  assert.deepEqual(capped.stats, { vertices: 5, edges: 5, displayed: 2 })
+  assert.equal(capped.sampled, true)
+  const full = t.frame(3, 'spatial', 5)
+  assert.equal(full.sampled, false)
+  assert.equal(full.stats.displayed, 5)
+  assert.equal(t.frame(3, 'causal', 2).input.ids[0], 1)
+  t.frame(0, 'spatial', 3)
+  assert.deepEqual(t.frame(3, 'spatial', 2), capped)
+})
+
+test('wide relations keep every slot without counting repeated labels against the limit', () => {
+  const wide = Array.from({ length: 32 }, (_, i) => i % 3)
+  const t = new Timeline({ allEdges: [wide], created: [], consumed: [], parents: [] })
+  const f = t.frame(0, 'spatial', 3)
+  assert.equal(f.stats.displayed, 3)
+  assert.equal(f.relations[0].nodes.length, 32)
+  assert.deepEqual([...f.degree], [11, 11, 10])
+})
+
+test('wide dense frames do not submit coincident spokes 28 times', () => {
+  const edge = [0, 1, 2, ...Array(25).fill(1)]
+  const t = new Timeline({ allEdges: Array(300).fill(edge), created: [], consumed: [], parents: [] })
+  const f = t.frame(0, 'spatial')
+  assert.deepEqual(f.relations[0].spokes, [0, 2, 27])
+  assert.deepEqual(f.relations[0].nodes, edge)
+  assert.equal(f.degree[1], 26 * 300)
+})

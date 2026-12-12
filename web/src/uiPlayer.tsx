@@ -1,7 +1,6 @@
 import { useEffect, useState, useRef, useMemo, useCallback } from 'react'
 import type { CSSProperties } from 'react'
 import {
-  ArrowRight,
   Bookmark,
   Box,
   Camera,
@@ -35,7 +34,10 @@ import { ProofBadge } from './ProofBadge'
 import { statusNames } from './proof'
 import type { Panel, Color, History, Mode, Order, Rule, SceneHandle, Seed } from './types'
 import Scene from './Scene'
-import { num, expression, Popover, Tool } from './uiHelpers'
+import { num, Popover, Tool } from './uiHelpers'
+
+import { PointLimitControl, RuleExpression } from './DisplayControls'
+import { defaultPointLimit, initialPointLimit, savePointLimit } from './pointLimit'
 
 type Props = {
   rule: Rule
@@ -115,6 +117,8 @@ export default function Player({
   const [budget, setBudget] = useState(
     limits.includes(Number(params.get('limit'))) ? Number(params.get('limit')) : 4096,
   )
+  const [pointLimit, setPointLimit] = useState(() => initialPointLimit(params))
+  const [automatic, setAutomatic] = useState(() => defaultPointLimit(false, matchMedia('(pointer: coarse)').matches))
   const [byGeneration, setByGeneration] = useState(false)
   const [rotate, setRotate] = useState(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   const [speed, setSpeed] = useState(1)
@@ -288,6 +292,7 @@ export default function Player({
             limit: String(budget),
           },
     )
+    args.set('points', String(pointLimit))
     const url = location.href.split('#')[0] + '#/explore/' + rule.id + '?' + args
     try {
       await navigator.clipboard.writeText(url)
@@ -332,11 +337,7 @@ export default function Player({
               <Bookmark size={17} fill={isSaved ? 'currentColor' : 'none'} />
             </Tool>
           </div>
-          <p className="ui-expression">
-            <span>{expression(rule.lhs)}</span>
-            <ArrowRight size={15} />
-            <span>{expression(rule.rhs)}</span>
-          </p>
+          <RuleExpression lhs={rule.lhs} rhs={rule.rhs} />
         </div>
         <div className="ui-actions">
           <Tool label="Share simulation" className="ui-share" disabled={!history} onClick={share}>
@@ -377,6 +378,8 @@ export default function Player({
             color={color}
             rotate={rotate && !pausedByUI}
             resetKey={reset}
+            pointLimit={pointLimit}
+            onDefaultLimit={setAutomatic}
             onStats={setStats}
           />
         )}
@@ -602,6 +605,7 @@ export default function Player({
                       id: rule.id,
                       ...(demo === null ? { seed } : { demo: 'successor', n: demo, signal }),
                       input,
+                      pointLimit: pointLimit || automatic,
                       step,
                       view,
                       color,
@@ -628,6 +632,14 @@ export default function Player({
                   <strong>Simulation settings</strong>
                   <button onClick={close}>Done</button>
                 </div>
+                <PointLimitControl
+                  limit={pointLimit}
+                  automatic={automatic}
+                  onChange={(value) => {
+                    setPointLimit(value)
+                    savePointLimit(value)
+                  }}
+                />
                 <label>
                   Starting graph
                   <select value={seed} onChange={(e) => setSeed(e.target.value as Seed)}>
@@ -686,7 +698,7 @@ export default function Player({
                     <option value={1}>Generation</option>
                   </select>
                 </label>
-                <p>Changes restart the simulation. Catalog scores use the measured runs.</p>
+                <p>The point limit changes the view. Run settings restart playback. Catalog scores stay fixed.</p>
                 <button
                   className="ui-apply"
                   onClick={() => {

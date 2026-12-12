@@ -1,7 +1,13 @@
 import type { History, Mode } from './types'
 import type { LayoutInput } from './layout'
 
-export type Relation = { key: number; nodes: number[]; born: number; bend: number }
+export type Relation = {
+  key: number
+  nodes: number[]
+  born: number
+  bend: number
+  spokes?: number[]
+}
 export interface Frame {
   input: LayoutInput
   relations: Relation[]
@@ -122,14 +128,13 @@ export class Timeline {
         for (const e of consumed[i]) for (const v of allEdges[e]) this.touched.set(v, i + 1)
         for (const e of created[i]) for (const v of allEdges[e]) this.touched.set(v, i + 1)
       }
-      const stride = Math.ceil(this.active.size / cap)
-      // Backward seeks change Set insertion order. Sample occurrence IDs in
-      // numeric order so that seeking to the same event restores the same subset.
-      const sample = stride > 1 || this.counts.size > maxNodes
-      const occurrences = sample ? Int32Array.from(this.active).sort() : this.active
-      let n = 0
+      // A prefix of old edges can freeze the picture as more events arrive.
+      // Prefer the newest whole occurrences, ordered by creation ID even
+      // after a backward seek. This does not alter the full graph or totals.
+      const sample = this.active.size > cap || this.counts.size > maxNodes
+      const occurrences = sample ? Int32Array.from(this.active).sort().reverse() : this.active
       for (const key of occurrences) {
-        if (stride > 1 && n++ % stride !== 0) continue
+        if (relations.length >= cap || (sample && map.size === maxNodes && this.counts.size > maxNodes)) break
         if (map.size + allEdges[key].length > maxNodes) {
           const extra = new Set(allEdges[key].filter((x) => !map.has(x)))
           if (map.size + extra.size > maxNodes) continue
@@ -138,14 +143,24 @@ export class Timeline {
         let bend = 0
         if (nodes.length === 2) {
           const [a, b] = nodes,
-            pair = Math.min(a, b) * 65536 + Math.max(a, b)
+            pair = Math.min(a, b) * maxNodes + Math.max(a, b)
           const prior = pairs.get(pair) || 0
           bend = Math.ceil(prior / 2) * (prior % 2 === 1 ? 1 : -1) * (a > b ? -1 : 1)
           pairs.set(pair, prior + 1)
         }
         for (let j = 1; j < nodes.length; j++) if (nodes[j] !== nodes[0]) links.push(nodes[0], nodes[j])
         if (nodes.length === 3 && nodes[1] !== nodes[2]) links.push(nodes[1], nodes[2])
-        relations.push({ key, nodes, born: this.births[key], bend })
+        // Wide rules often repeat one vertex in most of the 32 slots.
+        // On a dense frame, draw a shared spoke once, retaining all slots
+        // for layout, incidence, selection and the hyperedge centroid.
+        const relation: Relation = { key, nodes, born: this.births[key], bend }
+        if (nodes.length > 3 && this.active.size >= 300) {
+          relation.spokes = []
+          for (let j = 0; j < nodes.length; j++) {
+            if (nodes.lastIndexOf(nodes[j]) === j) relation.spokes.push(j)
+          }
+        }
+        relations.push(relation)
       }
     }
     const ids = Int32Array.from(map.keys())

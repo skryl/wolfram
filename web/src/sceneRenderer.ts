@@ -85,12 +85,20 @@ export function makeRenderer(node: HTMLCanvasElement, data: MeshData) {
   if (!context) return flat(node, data)
   const gl = new T.WebGLRenderer({ canvas: node, context, alpha: true, antialias: true })
   gl.setClearColor(0, 0)
-  const scene = new T.Scene(),
-    points = primitive(data.dots, true),
+  const scene = new T.Scene()
+  let points = primitive(data.dots, true),
     lines = primitive(data.lines, false)
   scene.add(lines.element, points.element)
   let scale = 1
   return {
+    bind(next: MeshData) {
+      scene.remove(lines.element, points.element)
+      points.dispose()
+      lines.dispose()
+      points = primitive(next.dots, true)
+      lines = primitive(next.lines, false)
+      scene.add(lines.element, points.element)
+    },
     resize(w: number, h: number) {
       scale = Math.min(devicePixelRatio || 1, 1.75)
       gl.setPixelRatio(scale)
@@ -114,6 +122,9 @@ function flat(node: HTMLCanvasElement, data: MeshData) {
   const ctx = node.getContext('2d')!
   const v = new T.Vector3()
   return {
+    bind(next: MeshData) {
+      data = next
+    },
     resize(w: number, h: number) {
       node.width = w
       node.height = h

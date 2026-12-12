@@ -25,6 +25,8 @@ export type SceneProps = {
   view: Mode
   color: Color
   rotate: boolean
+  pointLimit?: number
+  onDefaultLimit?: (value: number) => void
   resetKey?: number
   onSelect?: (value: { id: number; label: string; degree: number } | null) => void
   onStats?: (stats: { vertices: number; edges: number; displayed: number }) => void

@@ -3,6 +3,7 @@ import { PerspectiveCamera, Vector3 } from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { Timeline, type Frame } from './sceneGraph'
 import { MeshData } from './sceneMesh'
+import { defaultPointLimit } from './pointLimit'
 import { makeRenderer } from './sceneRenderer'
 import type { SceneProps, SceneHandle } from './types'
 import './scene.css'
@@ -24,8 +25,13 @@ function createScene(canvas: HTMLCanvasElement, get: () => SceneProps, badge: (v
     antialias: true,
     powerPreference: 'high-performance',
   })
-  const cap = small ? 1800 : matchMedia('(pointer:coarse)').matches ? 5000 : 10000
-  const mesh = new MeshData(cap)
+  const automatic = defaultPointLimit(small, matchMedia('(pointer: coarse)').matches)
+  get().onDefaultLimit?.(automatic)
+  let cap = get().pointLimit || automatic
+  // Grow GPU buffers with the visible frame, not a potentially large user
+  // limit. A new display budget leaves the history and camera in place.
+  let capacity = Math.min(2048, cap)
+  let mesh = new MeshData(capacity)
   const renderer = makeRenderer(canvas, mesh)
   const worker = new Worker(new URL('./layout.worker.ts', import.meta.url), { type: 'module' })
   let history: SceneProps['history'] = null
@@ -127,6 +133,12 @@ function createScene(canvas: HTMLCanvasElement, get: () => SceneProps, badge: (v
     const first = !frame || !frame.input.ids.length
     if (submitted) {
       const old = frame
+      const required = Math.max(submitted.input.ids.length, Math.ceil(submitted.relations.length / 1.5))
+      if (required > capacity || capacity > cap) {
+        capacity = Math.min(cap, Math.max(required, capacity * 2))
+        mesh = new MeshData(capacity)
+        renderer.bind(mesh)
+      }
       frame = submitted
       submitted = undefined
       const fresh = goal.slice()
@@ -249,6 +261,13 @@ function createScene(canvas: HTMLCanvasElement, get: () => SceneProps, badge: (v
   return {
     refresh() {
       const props = get()
+      const requested = props.pointLimit || automatic
+      if (cap !== requested) {
+        cap = requested
+        step = -1
+        submitted = undefined
+        revision++
+      }
       if (history !== props.history || view !== props.view) {
         if (history !== props.history) timeline = props.history ? new Timeline(props.history) : undefined
         history = props.history
@@ -332,7 +351,7 @@ const Scene = forwardRef<SceneHandle, SceneProps>(function Scene(props, ref) {
   }, [])
   useEffect(() => {
     stage.current?.refresh()
-  }, [props.history, props.step, props.view, props.rotate, props.color, props.resetKey])
+  }, [props.history, props.step, props.view, props.rotate, props.color, props.resetKey, props.pointLimit])
   return (
     <div className="we-scene">
       <canvas
