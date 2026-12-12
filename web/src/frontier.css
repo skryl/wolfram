@@ -409,3 +409,27 @@
     font-size: 11px;
   }
 }
+
+.pf-repeats {
+  border-block: 1px solid var(--line);
+  padding: 16px 0;
+}
+.pf-repeats summary {
+  width: auto;
+  line-height: 1.8;
+}
+.pf-repeats summary strong {
+  margin-left: 12px;
+  display: inline-block;
+  color: var(--cyan);
+  font: 500 13px var(--mono);
+}
+.pf-repeats .dash-row p {
+  flex: 1 1 320px;
+}
+.pf-repeats .dash-table small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  padding-top: 3px;
+}
