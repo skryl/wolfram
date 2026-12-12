@@ -9,8 +9,12 @@ def _scaling(edges):
     """Approximate graph-ball dimensions over two successive doublings."""
     adj = {}
     for edge in edges:
-        for x in edge:
-            adj.setdefault(x, set()).update(edge)
+        # The clique ignores multiplicity. Repeated slots in wide products
+        # can turn one small clique into hundreds of redundant insertions.
+        # Use insertion order since it determines the six ball centers.
+        members = dict.fromkeys(edge) if len(edge) > 7 else edge
+        for x in members:
+            adj.setdefault(x, set()).update(members)
     n = len(adj)
     if n < 64:
         return None

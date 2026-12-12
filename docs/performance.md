@@ -487,3 +487,17 @@ and validation. These factors apply to this one filter.
 ../old/bin/python scripts/benchmark_scout.py --output before.json
 python scripts/benchmark_scout.py --compare before.json --output after.json
 ```
+
+### Complexity tags for wide products
+
+The graph-ball tag computes an undirected clique on each edge. Repeating a
+vertex inside one edge changes neither the neighbor set nor the order of
+first occurrence. For edges with more than seven slots the implementation
+now builds that clique over distinct vertices in insertion order. Other
+probes still see the full ordered inputs. On this machine, for 32 final
+graphs after at most 256 events, the median of three timings for the
+scaling tag alone fell from 1.748 to 0.320 CPU seconds on the wide
+two-branch proposals and from 0.649 to 0.173 on the transit proposals.
+The results matched exactly. The four-position control took about 0.003
+seconds with either implementation. This optimization only affects
+complexity annotation, which is separate from physics scoring.

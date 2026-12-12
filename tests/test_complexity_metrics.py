@@ -105,7 +105,10 @@ def test_finite_scaling_sierpinski_and_ring():
             yield from gasket(x, y + k, k)
 
     for n in (32, 64):
-        assert _scaling(gasket(0, 0, n)) == pytest.approx(log2(3), abs=0.10)
+        expected = _scaling(gasket(0, 0, n))
+        assert expected == pytest.approx(log2(3), abs=0.10)
+        for k in (4, 16):
+            assert _scaling(edge * k for edge in gasket(0, 0, n)) == expected
     assert _scaling((i, (i + 1) % 128) for i in range(128)) is None
     assert _scaling((0, i) for i in range(128)) is None
 
