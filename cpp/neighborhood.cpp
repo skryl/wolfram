@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <bit>
 #include <cstdint>
+#include <cstring>
 #include <limits>
 #include <memory>
 #include <stdexcept>
@@ -70,60 +71,85 @@ std::size_t scalar_ball(CSR<I> g, Vertex root, int radius, Count* out,
 // For a symmetric projection with many overlapping search balls it is
 // cheaper to gather the masks at each destination. Two arrays are needed
 // so that no newly discovered bit can traverse another edge this round.
-// Each word in the 256-origin budget is an independent bit plane.
-struct alignas(32) Reach { __m256i bits; };
+// One 64-bit word for each refinement or pilot wave. Four words fit
+// the validation budget without padding out to the full register size.
+template<int Words> struct Gather;
+template<> struct Gather<1> {
+    using Bits = std::uint64_t;
+    static bool empty(Bits v) { return v == 0; }
+    static bool full(Bits v) { return ~v == 0; }
+};
+template<> struct Gather<4> {
+    using Bits = __m256i;
+    WOLFRAM_AVX512 static bool empty(Bits v) {
+        return _mm256_testz_si256(v, v);
+    }
+    WOLFRAM_AVX512 static bool full(Bits v) {
+        return _mm256_testc_si256(v, _mm256_set1_epi32(-1));
+    }
+};
 
-template<class I>
+template<int Words, class I>
 WOLFRAM_AVX512 void gather_balls(CSR<I> g, const Count* starts, int radius, Count* out) {
+    using Lane = Gather<Words>;
+    using Bits = typename Lane::Bits;
+    struct alignas(8 * Words) Reach { Bits bits; };
+    constexpr int count = 64 * Words;
     auto current = std::make_unique<Reach[]>(g.n);
     std::unique_ptr<Reach[]> next(new Reach[g.n]);
-    for (int i = 0; i < 256; ++i) {
-        std::uint64_t bit[4] = {};
+    for (int i = 0; i < count; ++i) {
+        std::uint64_t bit[Words] = {};
         bit[i / 64] = std::uint64_t{1} << (i % 64);
-        auto& m = current[starts[i]].bits;
-        m = _mm256_or_si256(m, _mm256_loadu_si256(reinterpret_cast<const __m256i*>(bit)));
+        Bits lane;
+        std::memcpy(&lane, bit, sizeof(lane));
+        current[starts[i]].bits |= lane;
     }
-    Count totals[256];
-    std::fill_n(totals, 256, 1);
-    const auto full = _mm256_set1_epi32(-1);
+    Count totals[count];
+    std::fill_n(totals, count, 1);
     for (int d = 0; d < radius; ++d) {
-        __m256i planes[32] = {};
+        Bits planes[32] = {};
         std::size_t changed = 0;
         for (std::size_t u = 0; u < g.n; ++u) {
             auto before = current[u].bits, reached = before;
-            if (!_mm256_testc_si256(before, full)) {
+            if (!Lane::full(before)) {
+                // Wide masks often fall outside the last-level cache.
+                // Only prefetch existing rows with validated neighbors.
+                if constexpr (Words == 4) {
+                    if (u + 8 < g.n)
+                        for (auto e = g.offsets[u + 8]; e < g.offsets[u + 9]; ++e)
+                            __builtin_prefetch(&current[g.neighbors[e]]);
+                }
                 for (auto e = g.offsets[u]; e < g.offsets[u + 1]; ++e)
-                    reached = _mm256_or_si256(reached, current[g.neighbors[e]].bits);
+                    reached |= current[g.neighbors[e]].bits;
             }
             next[u].bits = reached;
-            auto carry = _mm256_xor_si256(reached, before);
-            if (_mm256_testz_si256(carry, carry)) continue;
+            auto carry = reached ^ before;
+            if (Lane::empty(carry)) continue;
             ++changed;
             int b = 0;
             do {
                 auto bits = planes[b];
-                planes[b++] = _mm256_xor_si256(bits, carry);
-                carry = _mm256_and_si256(carry, bits);
-            } while (!_mm256_testz_si256(carry, carry));
+                planes[b++] = bits ^ carry;
+                carry &= bits;
+            } while (!Lane::empty(carry));
         }
         if (!changed) {
-            for (std::size_t i = 0; i < 256; ++i)
+            for (std::size_t i = 0; i < count; ++i)
                 std::fill(out + i * radius + d, out + (i + 1) * radius, totals[i]);
             return;
         }
         for (unsigned b = 0; b < std::bit_width(changed); ++b) {
-            std::uint64_t digits[4];
-            _mm256_storeu_si256(reinterpret_cast<__m256i*>(digits), planes[b]);
-            for (int w = 0; w < 4; ++w) {
+            std::uint64_t digits[Words];
+            std::memcpy(digits, &planes[b], sizeof(digits));
+            for (int w = 0; w < Words; ++w) {
                 for (auto t = digits[w]; t; t &= t - 1)
                     totals[w * 64 + std::countr_zero(t)] += Count{1} << b;
             }
         }
-        for (std::size_t i = 0; i < 256; ++i) out[i * radius + d] = totals[i];
+        for (std::size_t i = 0; i < count; ++i) out[i * radius + d] = totals[i];
         std::swap(current, next);
     }
 }
-
 
 // One bit per origin, including repeated starts as independent columns.
 // Separate pending and current frontiers so discoveries cannot traverse
@@ -249,10 +275,15 @@ void compute(CSR<I> g, const Count* starts, std::size_t count, int radius, Count
             const auto reached = first_reached + one();
             // Only the spatial evaluator guarantees symmetry. Directed
             // CSR inputs keep the original push or single-source kernels.
-            if (symmetric && count == 256 && g.n >= 4096 && radius >= 12 &&
-                reached >= g.n) {
-                gather_balls(g, starts, radius, out);
-                return;
+            if (symmetric && g.n >= 4096 && radius >= 12) {
+                if (count == 256 && reached >= g.n) {
+                    gather_balls<4>(g, starts, radius, out);
+                    return;
+                }
+                if (count == 64 && reached >= g.n + g.n / 2) {
+                    gather_balls<1>(g, starts, radius, out);
+                    return;
+                }
             }
             Count peak = 0;
             int middle[2] = {};

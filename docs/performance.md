@@ -383,3 +383,26 @@ workloads and baselines, so the speedups cannot be multiplied.
 ```bash
 python scripts/benchmark_wide.py --observables --overlap --repeat 5 --baseline ../old/bin/python --output gather.json
 ```
+
+A second pass added a 64-bit mask for the 64-origin workload and
+prefetched the neighbors eight rows ahead for the 256-origin workload.
+The automatic selector uses two scalar probes first. It switches to
+gathering only for symmetric graphs of at least 4,096 vertices, radius
+at least 12 and average probe coverage of at least 75% for 64 origins or
+50% for 256. Other graphs retain the existing sparse or vector traversal.
+
+The next measurements use the same four rules and five paired trials
+against **2ca8457**, which already has 256-origin gathering. All hashes
+matched within each comparison. Each row measures the same 131,072-event
+workload under different origin budgets. The lower origin budget is used
+by long-horizon proposal ranking. Validation still uses 256 origins.
+
+| Origins | Geometry before / after | Speedup | With simulation before / after | Speedup |
+| ---: | ---: | ---: | ---: | ---: |
+| [64](../results/gather64_benchmark.json) | 13.337 / 6.566 s | 2.03× | 14.554 / 7.755 s | 1.88× |
+| [256](../results/prefetch_benchmark.json) | 9.695 / 6.887 s | 1.41× | 10.802 / 8.037 s | 1.34× |
+
+```bash
+python scripts/benchmark_wide.py --observables --overlap --origins 64 --repeat 5 --baseline ../old/bin/python --output gather64.json
+python scripts/benchmark_wide.py --observables --overlap --origins 256 --repeat 5 --baseline ../old/bin/python --output prefetch.json
+```

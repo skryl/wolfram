@@ -40,7 +40,7 @@ def cases(overlap=False):
             yield Rule(**item["rule"])
 
 
-def sample(observables, overlap):
+def sample(observables, overlap, origins):
     from wolfram_explorer import Simulator, cpu_features, geometry, simulator
     from wolfram_explorer.evaluation import clean
     from wolfram_explorer.search import encoded
@@ -66,7 +66,7 @@ def sample(observables, overlap):
                 max_events=131072, order="random", seed=4921, max_matches=200 * 131072
             )
         simulated = time.process_time()
-        metrics = geometry.evaluate(history, 256, 4921, parents=history.parent_rows)
+        metrics = geometry.evaluate(history, origins, 4921, parents=history.parent_rows)
         done = time.process_time()
         if history.event_count != 131072:
             raise ValueError(f"History incomplete for {rule.id}")
@@ -88,7 +88,7 @@ def sample(observables, overlap):
     print(json.dumps({"results": results, "cpu": cpu_features()}))
 
 
-def compare(before, after, repeat, observables, overlap):
+def compare(before, after, repeat, observables, overlap, origins):
     path = Path(__file__).resolve()
     reference = None
     times = {"baseline": [], "current": []}
@@ -96,6 +96,7 @@ def compare(before, after, repeat, observables, overlap):
     for _ in range(repeat):
         for name, exe in programs:
             command = [str(exe), str(path), "--sample"]
+            command.extend(["--origins", str(origins)])
             if observables:
                 command.append("--observables")
             if overlap:
@@ -125,7 +126,7 @@ def compare(before, after, repeat, observables, overlap):
         else "live edges, generations, geometry",
         "events": 131072,
         "seed": 4921,
-        "origins": 256,
+        "origins": origins,
         "cpu_seconds": times,
         "medians": medians,
         "speedup": {
@@ -147,6 +148,7 @@ def main():
         action="store_true",
         help="Compare two dense and two sparse distance workloads",
     )
+    p.add_argument("--origins", type=int, choices=(64, 256), default=256)
     p.add_argument("--baseline", type=Path, help="Python with the older build")
     p.add_argument("--current", type=Path, default=sys.executable)
     p.add_argument("--repeat", type=int, default=6)
@@ -155,12 +157,17 @@ def main():
     for name in ("OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "OMP_NUM_THREADS"):
         os.environ[name] = "1"
     if args.sample:
-        sample(args.observables, args.overlap)
+        sample(args.observables, args.overlap, args.origins)
         return
     if args.repeat < 1 or not args.baseline or not args.output:
         p.error("Provide --baseline, --output and a positive repetition count")
     data = compare(
-        args.baseline, args.current, args.repeat, args.observables, args.overlap
+        args.baseline,
+        args.current,
+        args.repeat,
+        args.observables,
+        args.overlap,
+        args.origins,
     )
     args.output.write_text(json.dumps(data, indent=2, allow_nan=False) + "\n")
     print(data["speedup"])
