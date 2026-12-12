@@ -19,6 +19,7 @@ LEADER = Rule(
         "braids",
         "markers",
         "crossings",
+        "cycles",
         "bridges",
         "transfers",
         "rendezvous",
@@ -226,3 +227,17 @@ def test_sibling_pilots():
         assert len(rule.rhs) == 7 and all(
             len(row) == 20 + d for row in rule.lhs + rule.rhs
         )
+
+
+def test_rotations_are_fixed_width_and_keep_distinct_inputs():
+    from random import Random
+
+    from wolfram_explorer import cycles
+
+    rng = Random(581)
+    for parents in ((), ((LEADER, ()),)):
+        for _ in range(40):
+            p, _, prior = cycles.draw(rng, parents)
+            assert p.lhs[0] != p.lhs[1] and len(p.rhs) == 3
+            assert len({len(x) for x in p.lhs + p.rhs}) == 1
+            assert prior == ([LEADER.id] if parents else [])
