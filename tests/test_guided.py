@@ -13,7 +13,16 @@ LEADER = Rule(
 
 @pytest.mark.parametrize(
     "policy",
-    ["strands", "lags", "braids", "markers", "crossings", "bridges", "transfers"],
+    [
+        "strands",
+        "lags",
+        "braids",
+        "markers",
+        "crossings",
+        "bridges",
+        "transfers",
+        "rendezvous",
+    ],
 )
 def test_balanced_rules_are_deterministic_across_worker_counts(policy):
     parent = {
@@ -70,3 +79,25 @@ def test_combined_first_then_frontier_exploration():
     assert _rank(rows, 10, [old]) == [*range(8), 10, 11]
     assert _rank(rows[::-1], 10, [old]) == [*range(8), 10, 11]
     assert _rank(rows, 0, []) == []
+
+
+def test_delayed_outputs_actually_activate_and_recombine():
+    from wolfram_explorer import Simulator, multiway, rendezvous
+    from wolfram_explorer.expansion import branch
+
+    rows = rendezvous.sample((39921, (), 18))
+    assert rows
+    (rule, stream, _, parents), _ = rows[0]
+    assert len(rule.rhs) == 9 and (stream, parents) == ("new", [])
+    early = Simulator(rule).run(max_events=1024, seed=421, order="random")
+    assert early.generations[:10] == list(range(1, 11))
+    assert early.event_count == 1024 and len(early.generations) < 32
+    metrics, diag = multiway.evaluate(rule, rule.initial(), 14, 32768, 1337)
+    code, channels, states, _, root, *proxy = branch(rule)
+    assert not code and not diag["truncated"]
+    assert (channels, states) == (diag["channels"], diag["states"])
+    assert root == pytest.approx(diag["root_norm"])
+    assert diag["reconverging_pairs"]
+    assert proxy == pytest.approx(
+        [metrics[k] for k in ("norm", "interference", "complementary", "inner_product")]
+    )
