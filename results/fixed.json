@@ -1,0 +1,90 @@
+{
+  "meta": {
+    "config": {
+      "budgets": {
+        "refinement": {
+          "depth": 9,
+          "events": 16384,
+          "histories": 12,
+          "interval": 256,
+          "origins": 64,
+          "states": 4096
+        },
+        "screening": {
+          "depth": 5,
+          "events": 1024,
+          "histories": 3,
+          "interval": 64,
+          "origins": 16,
+          "states": 256
+        },
+        "validation": {
+          "depth": 14,
+          "events": 131072,
+          "histories": 32,
+          "interval": 512,
+          "origins": 256,
+          "states": 32768
+        }
+      },
+      "count": 10000,
+      "preset": "fixed",
+      "seed": 0,
+      "version": "1.0",
+      "weights": {
+        "field": {
+          "correlation": 12,
+          "cutoff": 3,
+          "entropy": 4,
+          "spectrum": 6
+        },
+        "interference": {
+          "complementary": 5,
+          "inner_product": 4,
+          "interference": 7,
+          "norm": 7,
+          "phase_stability": 2
+        },
+        "space": {
+          "causal": 10,
+          "curvature": 4,
+          "homogeneity": 6,
+          "invariance": 8,
+          "locality": 5,
+          "spatial": 12,
+          "stability": 5
+        }
+      }
+    },
+    "config_hash": "12efc0f12da3ff69426a9bf277d28eb9fb857fca0def05d101da709b3690a731",
+    "workers": 2,
+    "campaign": "fixed",
+    "elapsed": 8.814283752000392,
+    "seed": 0,
+    "expected": 562
+  },
+  "stages": {
+    "screening": {
+      "statuses": {
+        "degenerate": 237,
+        "terminated": 325
+      },
+      "signatures": {
+        "2x2 -> 2x2": {
+          "degenerate": 237,
+          "terminated": 325
+        }
+      },
+      "totals": {
+        "events": 717009,
+        "multiway_states": 2207,
+        "histories": 1686
+      },
+      "complete_medians": {},
+      "leaders": []
+    }
+  },
+  "invalid": [],
+  "sqlite": "ok",
+  "passed": true
+}

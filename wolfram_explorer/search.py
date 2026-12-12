@@ -221,6 +221,8 @@ class Search:
             config["rule_digest"] = sha256(
                 encoded(sorted(r.id for r in rules)).encode()
             ).hexdigest()
+        elif preset == "fixed":
+            rules = enumerate_rules(2, 2)
         elif preset == "reference":
             rules = enumerate_rules()
         elif preset == "pilot":

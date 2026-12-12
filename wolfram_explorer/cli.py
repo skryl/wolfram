@@ -32,7 +32,9 @@ def _options():
     one.add_argument("--seed", type=int, default=0)
     search = cmd.add_parser("search", parents=[use_db, compute])
     search.add_argument(
-        "--preset", choices=["reference", "extended", "pilot"], default="reference"
+        "--preset",
+        choices=["reference", "extended", "fixed", "pilot"],
+        default="reference",
     )
     search.add_argument("--seed", type=int, default=0)
     search.add_argument(
@@ -58,6 +60,38 @@ def _options():
         "--stage", choices=["refinement", "validation"], default="refinement"
     )
     refine.add_argument("--top", type=int)
+    cx = cmd.add_parser(
+        "complexity",
+        parents=[compute],
+        help="Run or resume paired probes for all catalog families",
+    )
+    cx.add_argument("--database", default="candidates.sqlite")
+    cx.add_argument(
+        "--rule", help="Evaluate a single JSON rule without changing a database"
+    )
+    cx.add_argument("--preset", choices=["all"], default="all")
+    cx.add_argument(
+        "--top", type=int, help="Override the refinement or validation shortlist size"
+    )
+    stages = cx.add_mutually_exclusive_group()
+    stages.add_argument(
+        "--stage",
+        choices=["screening", "refinement", "validation"],
+        default="screening",
+    )
+    stages.add_argument(
+        "--refine", dest="stage", action="store_const", const="refinement"
+    )
+    stages.add_argument(
+        "--validate", dest="stage", action="store_const", const="validation"
+    )
+    website = cmd.add_parser(
+        "export-site",
+        help="Write the compressed catalog and detail shards for the Pages site",
+    )
+    website.add_argument("--results", default="results")
+    website.add_argument("--output", default="web/public/data")
+    website.add_argument("--featured", help="Full ID of the initial rule")
     board = cmd.add_parser("leaderboard", parents=[use_db])
     board.add_argument(
         "--stage",
@@ -66,7 +100,7 @@ def _options():
     )
     board.add_argument(
         "--family",
-        choices=["overall", "space", "field", "interference"],
+        choices=["overall", "space", "field", "interference", "complexity"],
         default="overall",
     )
     board.add_argument("--top", type=int, default=25)
@@ -166,6 +200,30 @@ def main():
                 .evaluate(Rule(**json.loads(a.rule)))
                 .as_dict()
             )
+            return
+        if action == "complexity":
+            from .complexity import campaign, evaluate
+
+            if a.rule:
+                if a.top is not None:
+                    p.error("--top applies to a campaign, not a single rule")
+                _print(evaluate(Rule(**json.loads(a.rule)), a.stage))
+            else:
+                _print(campaign(a.database, a.stage, a.workers, a.top))
+            return
+        if action == "leaderboard" and a.family == "complexity":
+            from .complexity import leaderboard
+
+            if a.provisional or a.pareto or a.campaign:
+                p.error(
+                    "Complexity uses separate versioned rankings without physics campaigns or Pareto filters"
+                )
+            _print(leaderboard(a.database, a.stage, a.top))
+            return
+        if action == "export-site":
+            from .site import export_site
+
+            _print(export_site(a.results, a.output, featured=a.featured))
             return
         from .search import Search
 

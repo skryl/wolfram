@@ -1,0 +1,235 @@
+{
+  "lattice": {
+    "still_life": {
+      "period": 1,
+      "shift": [
+        -1,
+        0
+      ],
+      "transport": 0.3333333333333333,
+      "changed_sites": 0,
+      "events": 384,
+      "raw": {
+        "activity": 0.04166666666666663,
+        "diversity": 0.9992163794040576,
+        "novelty": 0.48336391395155637,
+        "persistence": 0.9583333333333331,
+        "propagation": 0.0,
+        "interaction": 0.20833333333333334,
+        "perturbation": 0.02072425828970312
+      }
+    },
+    "blinker": {
+      "period": 2,
+      "shift": [
+        0,
+        -1
+      ],
+      "transport": 0.21153846153846154,
+      "changed_sites": 96,
+      "events": 360,
+      "raw": {
+        "activity": 0.08333333333333337,
+        "diversity": 1.0,
+        "novelty": 0.8416099936834855,
+        "persistence": 0.8541666666666667,
+        "propagation": 0.46875,
+        "interaction": 0.234375,
+        "perturbation": 0.03472222222222222
+      }
+    },
+    "glider": {
+      "period": null,
+      "shift": [
+        1,
+        1
+      ],
+      "transport": 1.0,
+      "changed_sites": 96,
+      "events": 528,
+      "raw": {
+        "activity": 1.0,
+        "diversity": 1.0,
+        "novelty": 0.9853206117533369,
+        "persistence": 0.6746012369791663,
+        "propagation": 0.6875,
+        "interaction": 0.15625,
+        "perturbation": 0.0615234375
+      }
+    },
+    "collision": {
+      "period": null,
+      "shift": [
+        -1,
+        -1
+      ],
+      "transport": 0.22535211267605634,
+      "changed_sites": 154,
+      "events": 804,
+      "raw": {
+        "activity": 1.0,
+        "diversity": 1.0,
+        "novelty": 0.5402679686382932,
+        "persistence": 0.21240234375000003,
+        "propagation": 0.6041666666666666,
+        "interaction": 0.390625,
+        "perturbation": 0.0615234375
+      }
+    },
+    "shuffled": {
+      "period": null,
+      "shift": [
+        -1,
+        1
+      ],
+      "transport": 0.009615384615384616,
+      "changed_sites": 240,
+      "events": 1173,
+      "raw": {
+        "activity": 1.0,
+        "diversity": 1.0,
+        "novelty": 0.9780553628535592,
+        "persistence": 0.3888617621527777,
+        "propagation": 0.3333333333333333,
+        "interaction": 1.0,
+        "perturbation": 0.35473588342440804
+      }
+    },
+    "rule_30": {
+      "period": null,
+      "shift": [
+        1
+      ],
+      "transport": 0.3146067415730337,
+      "changed_sites": 643,
+      "events": 1002,
+      "raw": {
+        "activity": 1.0,
+        "diversity": 1.0,
+        "novelty": 0.9352716724255661,
+        "persistence": 0.5947265625,
+        "propagation": 0.3645833333333333,
+        "interaction": 0.3125,
+        "perturbation": 0.020724826388889034
+      }
+    },
+    "rule_110": {
+      "period": null,
+      "shift": [
+        -1
+      ],
+      "transport": 0.31196581196581197,
+      "changed_sites": 233,
+      "events": 537,
+      "raw": {
+        "activity": 1.0,
+        "diversity": 0.9658700141914838,
+        "novelty": 0.8220110763622352,
+        "persistence": 0.6927083333333333,
+        "propagation": 0.46875,
+        "interaction": 0.3645833333333333,
+        "perturbation": 0.1405164930555557
+      }
+    }
+  },
+  "graph": {
+    "identity": {
+      "raw": {
+        "activity": 0.0,
+        "diversity": 0.0,
+        "novelty": 0.0,
+        "persistence": 0.0,
+        "propagation": 0.0,
+        "interaction": 0.0,
+        "perturbation": 0.0
+      },
+      "events": 255,
+      "vertices": 2,
+      "live_edges": 1
+    },
+    "subdivision": {
+      "raw": {
+        "activity": 1.0,
+        "diversity": 0.08455693975583622,
+        "novelty": 0.13639482923361987,
+        "persistence": 0.9714219835069444,
+        "propagation": 1.0,
+        "interaction": 0.0,
+        "perturbation": 0.1787109375
+      },
+      "events": 255,
+      "vertices": 257,
+      "live_edges": 256
+    },
+    "binary_tree": {
+      "raw": {
+        "activity": 1.0,
+        "diversity": 0.25,
+        "novelty": 0.11908182699054427,
+        "persistence": 0.9973958333333333,
+        "propagation": 1.0,
+        "interaction": 0.0,
+        "perturbation": 0.020724826388888888
+      },
+      "events": 255,
+      "vertices": 384,
+      "live_edges": 256
+    },
+    "duplicate": {
+      "raw": {
+        "activity": 1.0,
+        "diversity": 0.0833039065416297,
+        "novelty": 0.12000697677651834,
+        "persistence": 0.955837673611111,
+        "propagation": 0.0,
+        "interaction": 0.0,
+        "perturbation": 0.0
+      },
+      "events": 255,
+      "vertices": 2,
+      "live_edges": 256
+    },
+    "marker": {
+      "raw": {
+        "activity": 1.0,
+        "diversity": 0.0,
+        "novelty": 0.0,
+        "persistence": 0.9973958333333333,
+        "propagation": 1.0,
+        "interaction": 0.0,
+        "perturbation": 0.0
+      },
+      "events": 256,
+      "vertices": 64,
+      "live_edges": 65
+    },
+    "random_rewiring": {
+      "raw": {
+        "activity": 1.0,
+        "diversity": 1.0,
+        "novelty": 0.7105960368513544,
+        "persistence": 0.5633544921874999,
+        "propagation": 0.11458333333333333,
+        "interaction": 0.0,
+        "perturbation": 0.020724826388888888
+      },
+      "events": 1536,
+      "vertices": 54,
+      "live_edges": 64
+    }
+  },
+  "checks": {
+    "inactive_identity": true,
+    "marker_motion": true,
+    "late_activity": true,
+    "recurrence": true,
+    "moving_support": true,
+    "colliding_lineages": true,
+    "still": true,
+    "oscillation": true,
+    "transport": true,
+    "noise_rejected": true,
+    "collision": true
+  },
+  "passed": true
+}
