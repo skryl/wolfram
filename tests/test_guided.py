@@ -367,7 +367,11 @@ def test_satellites_preserve_the_expected_transfer_at_validation_depth():
         "4e79b37508",
         "013663362a",
         "7930d79b88",
+        "d1ea8e2ce1",
+        "4ded2490fe",
+        "473d783d6e",
     ]
+    assert all(branch(p)[0] == 0 and connected(p.lhs + p.rhs) for p, _ in pilots)
     sample = pilots[1][0]
     assert connected(sample.lhs + sample.rhs)
     assert (

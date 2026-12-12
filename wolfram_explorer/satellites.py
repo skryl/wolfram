@@ -69,8 +69,20 @@ def examples():
         for j in (15, 19):
             rerouted = recirculation.reroute(p, [(15, p.lhs[1][j])])
             paths.append((rerouted, f"{label}{j}"))
-    return tuple(paths) + tuple(
+    oriented = tuple(
         (recirculation._orient(rule), op + "_oriented") for rule, op in paths[1:4]
+    )
+    # With six additional vertices the validation budget stays under
+    # two million labels even if every event introduces all fifteen.
+    larger = decorate(lhs, rows, BASE + ((5, 74), (5, 75)))
+    return (
+        tuple(paths)
+        + oriented
+        + ((larger, "six"),)
+        + tuple(
+            (recirculation.reroute(larger, [(15, larger.lhs[1][j])]), f"six{j}")
+            for j in (15, 19)
+        )
     )
 
 
