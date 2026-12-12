@@ -42,6 +42,7 @@ LEADER = Rule(
         "satellites",
         "transits",
         "orbits",
+        "sparse_contacts",
     ],
 )
 def test_balanced_rules_are_deterministic_across_worker_counts(policy):
@@ -446,3 +447,23 @@ def test_orbits_include_distinct_launch_times_and_recurrent_routes():
     ]:
         with pytest.raises(ValueError):
             orbits.make(**options)
+
+
+def test_optional_contacts_on_guards():
+    from wolfram_explorer import satellites, sparse_contacts
+    from wolfram_explorer.expansion import branch
+    from wolfram_explorer.rules import connected
+
+    examples = sparse_contacts.examples()
+    assert [p.id[:10] for p, _ in examples] == [
+        "d8edc2f406",
+        "9dd63190c3",
+        "ec9ba4fbf6",
+        "5885ddf6c1",
+    ]
+    assert sparse_contacts.layout((4, 63), (3, 51)) == satellites.contacts()
+    for p, _ in examples:
+        assert connected(p.lhs + p.rhs)
+        assert branch(p)[4:] == pytest.approx([1.0] * 5)
+    with pytest.raises(ValueError):
+        sparse_contacts.layout(left=(3, 51))
