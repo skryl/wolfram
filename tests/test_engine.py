@@ -210,3 +210,31 @@ def test_two_inline_occurrences_and_stale_keys(order, cap):
     assert len(used) == len(set(used))
     if order == "oldest" and cap <= 7:
         assert_same(rule, state, cap)
+
+
+@pytest.mark.parametrize("width", [9, 24, 32])
+@pytest.mark.parametrize("order", ["oldest", "random"])
+@pytest.mark.parametrize("matches", [151, 200_000])
+def test_wide_three_input_dense_index_agrees_with_sparse(width, order, matches):
+    # Move the join columns to the tail of the pattern. A constant shift of
+    # every vertex forces the map index while preserving every equality.
+    a, b, c = [list(range(i * width + 1, (i + 1) * width + 1)) for i in range(3)]
+    a[-1] = a[-2] = b[-2] = c[-3] = 1
+    x, y, z = range(3 * width + 1, 3 * width + 4)
+    products = [
+        [x] * (width - 2) + [x, x],
+        [b[0]] * (width - 2) + [x, y],
+        [z] * (width - 3) + [x, z, y],
+        [a[0], b[0], c[0]] + [y] * (width - 3),
+    ]
+    runner = Simulator(Rule([a, b, c], products))
+    shift = 400000
+    opts = {"max_events": 100, "seed": 983, "order": order, "max_matches": matches}
+    a = runner.run([[0] * width] * 8, **opts)
+    b = runner.run([[shift] * width] * 8, **opts)
+    assert a.event_count > 0
+    for key in ("status", "consumed", "created", "parents", "generations", "probes"):
+        assert getattr(a, key) == getattr(b, key)
+    assert [list(e) for e in a.all_edges] == [
+        [v - shift for v in e] for e in b.all_edges
+    ]

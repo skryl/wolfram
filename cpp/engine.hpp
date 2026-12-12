@@ -432,10 +432,13 @@ class Simulation {
         std::unordered_map<Edge,Edge,Hash> index;
         // Compact uniform data can use one stable counting-sort index
         // per position. Retain the map for sparse labels and mixed arities.
-        constexpr int max_indexed_arity = 8;
+        // Even a wide rule can join on just a few columns. Bound storage
+        // by the number of allocated indices, independently of row width.
+        constexpr int max_indexed_arity = 32;
         std::array<Edge,max_indexed_arity> offsets, ids;
         size_t arity = lhs[0].size();
         bool dense = arity <= max_indexed_arity && next_id < 4000000
+            && std::count(index_column.begin(), index_column.end(), true) <= 8
             && size_t(next_id) <= 4*active.size()+256
             && std::all_of(lhs.begin(), lhs.end(), [arity](auto& e){ return e.size()==arity; })
             && std::all_of(active.begin(), active.end(), [this,arity](int id){ return h.all_edges[id].size()==arity; });

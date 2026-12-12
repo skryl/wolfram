@@ -406,3 +406,26 @@ by long-horizon proposal ranking. Validation still uses 256 origins.
 python scripts/benchmark_wide.py --observables --overlap --origins 64 --repeat 5 --baseline ../old/bin/python --output gather64.json
 python scripts/benchmark_wide.py --observables --overlap --origins 256 --repeat 5 --baseline ../old/bin/python --output prefetch.json
 ```
+
+### Wide three-input joins
+
+The general scheduler now chooses its counting-sort index by the number
+of *shared* columns. Up to eight columns can be indexed for uniform
+inputs up to 32 positions wide. Sparse labels, mixed arities and joins
+requiring more columns retain the hash index. Both paths preserve the
+same ordering and count the same probes, including failed matches.
+
+The two 24-position witness rules in round 47 each ran for 16,384 events
+on the loop input in oldest-first order and on the mesh in random order.
+The sum of the four median CPU times fell from **3.752 to 0.341 seconds**
+(11.00×). These timings cover the scheduler and history construction.
+They exclude physics diagnostics. Each of three trials per case matched
+the [2320947 baseline](../results/triples_before.json) on the final edge
+array, parent and occurrence IDs, generations, probes and termination.
+The [updated measurements](../results/triples_after.json) include all
+timings and digests.
+
+```bash
+../old/bin/python scripts/benchmark_triples.py --output before.json
+python scripts/benchmark_triples.py --compare before.json --output after.json
+```
