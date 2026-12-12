@@ -27,6 +27,7 @@ from . import (
     registers,
     relays,
     rendezvous,
+    siblings,
     signals,
     strands,
     transfers,
@@ -53,11 +54,17 @@ POLICIES = {
     "feedback": feedback.sample,
     "registers": registers.sample,
     "relays": relays.sample,
+    "siblings": siblings.sample,
 }
 
 
 def _examples(archive, policy):
-    source = {"ports": ports, "registers": registers, "relays": relays}.get(policy)
+    source = {
+        "ports": ports,
+        "registers": registers,
+        "relays": relays,
+        "siblings": siblings,
+    }.get(policy)
     if source is not None:
         return tuple((rule, "new", op, []) for rule, op in source.examples())
     if policy == "echoes":
@@ -77,7 +84,7 @@ def cohort(archive, n, seed, workers, policy):
         donors = signals.parents
     elif policy in ("echoes", "feedback"):
         donors = echoes.parents
-    elif policy in ("registers", "relays"):
+    elif policy in ("registers", "relays", "siblings"):
         donors = registers.parents
     pilots = _examples(archive, policy)
     for fraction, parents, stream in (
@@ -117,6 +124,7 @@ def cohort(archive, n, seed, workers, policy):
                     "feedback",
                     "registers",
                     "relays",
+                    "siblings",
                 )
                 else 384,
             ),
@@ -234,7 +242,7 @@ def select(archive, stage, n, workers, policy=None):
     if len(candidates) < n:
         raise ValueError(f"Only {len(candidates)} eligible candidates for {stage}")
     forecast = horizon._estimate if deep else prospect._lookahead
-    if deep and policy in ("echoes", "feedback", "registers", "relays"):
+    if deep and policy in ("echoes", "feedback", "registers", "relays", "siblings"):
         forecast = horizon.long_estimate
     with ProcessPoolExecutor(workers, initializer=_init_history_worker) as pool:
         predictions = pool.map(

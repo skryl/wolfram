@@ -31,6 +31,7 @@ LEADER = Rule(
         "feedback",
         "registers",
         "relays",
+        "siblings",
     ],
 )
 def test_balanced_rules_are_deterministic_across_worker_counts(policy):
@@ -205,3 +206,23 @@ def test_relay_pilots():
     examples = relays.examples()
     assert [r.id[:10] for r, _ in examples] == ["e47734c9dd", "12bb7285a1"]
     assert all(len(r.rhs) == 8 for r, _ in examples)
+
+
+def test_sibling_pilots():
+    from random import Random
+
+    from wolfram_explorer import siblings
+
+    pilots = siblings.examples()
+    assert [r.id[:10] for r, _ in pilots] == [
+        "b6543e9a14",
+        "1295ad7210",
+        "7ac62bf0f3",
+        "d0c0e0afb2",
+    ]
+    assert [len(r.lhs) for r, _ in pilots] == [2, 2, 3, 3]
+    for seed in range(10):
+        rule, d = siblings._contacts(Random(seed), pilots[seed % 2][0])
+        assert len(rule.rhs) == 7 and all(
+            len(row) == 20 + d for row in rule.lhs + rule.rhs
+        )
