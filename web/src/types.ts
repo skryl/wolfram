@@ -36,7 +36,16 @@ export type SceneHandle = {
   clearSelection: () => void
 }
 export type Stage = 'screening' | 'refinement' | 'validation'
-export type Rule = {
+export type Universality = 'universal' | 'excluded' | 'partial' | 'unknown'
+export type ProofKind = 'fixed' | 'decreasing' | 'renewal' | 'simulation'
+export type ProofResult = {
+  universality: Universality
+  proofKind: ProofKind | null
+  behavioralComplexity: number | null
+  proofBonus: number
+  proofAttempt?: string | null
+}
+export type Rule = ProofResult & {
   stages?: Partial<Record<Stage, Partial<Rule>>> | null
   id: string
   lhs: Graph
@@ -59,7 +68,7 @@ export type Rule = {
   physicsStage: Stage
   status: string
 }
-export type Complexity = {
+export type Complexity = ProofResult & {
   stage: Stage
   score: number | null
   low: number | null
@@ -97,5 +106,10 @@ export type Physics = {
   pareto: boolean
 }
 export type Detail = { physics: Physics[]; complexity: Complexity[] }
-export type PageProps = { onDetails?: (rule: Rule) => void; rules: Rule[]; onSelect: (rule: Rule) => void }
-export type DetailsProps = PageProps & { rule: Rule; onClose: () => void }
+export type Panel = 'measurements' | 'proof'
+export type PageProps = {
+  onDetails?: (rule: Rule, panel?: Panel) => void
+  rules: Rule[]
+  onSelect: (rule: Rule) => void
+}
+export type DetailsProps = PageProps & { rule: Rule; initialPanel?: Panel; onClose: () => void }

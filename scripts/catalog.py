@@ -9,12 +9,13 @@ from pathlib import Path
 for key in ("OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "OMP_NUM_THREADS"):
     os.environ[key] = "1"
 
-from wolfram_explorer import Search
+from wolfram_explorer import Search, proofs
 from wolfram_explorer.audit import audit
 from wolfram_explorer.complexity import (
     BUDGETS,
     VERSION,
     WEIGHTS,
+    adjusted,
     campaign,
     connect,
     leaderboard,
@@ -29,13 +30,15 @@ def write(path, data):
 
 def snapshot(path):
     stages = {}
+    verified = proofs.load_verified()
     db = connect(path)
     try:
         for stage, budget in BUDGETS.items():
             tags = Counter()
-            ranked = count = positive = 0
-            for result, score in db.execute(
-                "SELECT result, score FROM probes WHERE stage=? AND version=?",
+            universality = Counter()
+            ranked = count = positive = bonuses = 0
+            for key, result, score in db.execute(
+                "SELECT id, result, score FROM probes WHERE stage=? AND version=?",
                 (stage, VERSION),
             ):
                 if result is None:
@@ -47,9 +50,12 @@ def snapshot(path):
                     or (score is not None and not 0 <= score <= 100)
                 ):
                     raise ValueError(f"Invalid measurement in {stage}")
+                view = adjusted(summary, verified.get(key))
+                universality[view["universality"]] += 1
+                bonuses += view["proofBonus"] > 0
                 tags.update(summary["tags"])
                 ranked += score is not None
-                positive += score is not None and score > 0
+                positive += score is not None and view["score"] > 0
                 count += 1
             stages[stage] = {
                 "attempted": count,
@@ -57,6 +63,8 @@ def snapshot(path):
                 "positive": positive,
                 "unranked": count - ranked,
                 "tags": dict(sorted(tags.items())),
+                "universality": dict(sorted(universality.items())),
+                "bonuses": bonuses,
                 "leaders": leaderboard(path, stage, 10),
             }
     finally:

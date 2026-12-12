@@ -45,6 +45,11 @@ export function catalogCSV(rows: (Partial<Rule> & { rank: number | null })[]) {
       'signature',
       'complexity',
       'complexityStage',
+      'behavioralComplexity',
+      'proofBonus',
+      'universality',
+      'proofKind',
+      'proofAttempt',
       'physics',
       'physicsLower95',
       'physicsStage',
@@ -67,6 +72,11 @@ export function catalogCSV(rows: (Partial<Rule> & { rank: number | null })[]) {
       r.signature,
       r.complexity,
       r.complexityStage,
+      r.behavioralComplexity,
+      r.proofBonus,
+      r.universality,
+      r.proofKind,
+      r.proofAttempt,
       r.physics,
       r.lower,
       r.physicsStage,
@@ -90,7 +100,7 @@ export function frontier(rules: Rule[]): Rule[] {
     .sort((a, b) => b.complexity! - a.complexity! || b.physics! - a.physics! || a.id.localeCompare(b.id))
   const result: Rule[] = []
   let max = -Infinity
-  for (let i = 0; i < ordered.length; ) {
+  for (let i = 0; i < ordered.length;) {
     const row = ordered[i]
     let j = i
     const best = row.physics!

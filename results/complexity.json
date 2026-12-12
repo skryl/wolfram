@@ -35,6 +35,12 @@
         "Static": 22,
         "Terminated": 17819
       },
+      "universality": {
+        "excluded": 2778,
+        "partial": 17012,
+        "unknown": 25474
+      },
+      "bonuses": 0,
       "leaders": [
         {
           "id": "b09fe319fdc126dc17c4281ad3aa714f7279b637890fb41460791f8db49fee60",
@@ -98,7 +104,12 @@
           "edges": 4100,
           "representative": 90.4354804023844,
           "repeatable": 90.29627381149236,
-          "median": 87.56708297445044
+          "median": 87.56708297445044,
+          "behavioralComplexity": 88.9316783929714,
+          "proofBonus": 0.0,
+          "universality": "partial",
+          "proofKind": "renewal",
+          "proofAttempt": null
         },
         {
           "id": "b751cabb19d1eb59552dd25339f20cf0cd1c27b1a50ab982971288c7c203ca65",
@@ -168,7 +179,12 @@
           "edges": 4134,
           "representative": 91.1678154805935,
           "repeatable": 89.25275424161582,
-          "median": 86.96142386645974
+          "median": 86.96142386645974,
+          "behavioralComplexity": 88.10708905403777,
+          "proofBonus": 0.0,
+          "universality": "unknown",
+          "proofKind": null,
+          "proofAttempt": "5/6 operations and 0/4 programs matched finite tests. First-signal successor matched. These tests cannot establish universality."
         },
         {
           "id": "a18077db633222e4d28f8a44e410f551e1e31e58a3d52ef9f427a2621b39faa9",
@@ -233,7 +249,12 @@
           "edges": 2082,
           "representative": 91.60929437404184,
           "repeatable": 89.51628250285322,
-          "median": 84.0236431885869
+          "median": 84.0236431885869,
+          "behavioralComplexity": 86.76996284572006,
+          "proofBonus": 0.0,
+          "universality": "unknown",
+          "proofKind": null,
+          "proofAttempt": "5/6 operations and 0/4 programs matched finite tests. First-signal successor matched. These tests cannot establish universality."
         },
         {
           "id": "845b779191f4d472079ed990701d5811b89184196ac3544992bc3488769460a7",
@@ -299,7 +320,12 @@
           "edges": 4134,
           "representative": 89.9089767949391,
           "repeatable": 86.1428418043443,
-          "median": 86.52098348222032
+          "median": 86.52098348222032,
+          "behavioralComplexity": 86.33191264328231,
+          "proofBonus": 0.0,
+          "universality": "partial",
+          "proofKind": "renewal",
+          "proofAttempt": null
         },
         {
           "id": "adbaeed952e1477d9ea32c6957b28e030bdd2c23480ebb25414a7fd90a463f25",
@@ -369,7 +395,12 @@
           "edges": 4134,
           "representative": 89.55248838728868,
           "repeatable": 89.07506918177552,
-          "median": 82.93349898599658
+          "median": 82.93349898599658,
+          "behavioralComplexity": 86.00428408388605,
+          "proofBonus": 0.0,
+          "universality": "unknown",
+          "proofKind": null,
+          "proofAttempt": null
         },
         {
           "id": "1b3ea377ad7c30db3b9acfb9b38518f78066d2cd570c59d2df4f52730ebe2fea",
@@ -440,7 +471,12 @@
           "edges": 4130,
           "representative": 89.16467427747713,
           "repeatable": 86.85616118795657,
-          "median": 85.05039573568504
+          "median": 85.05039573568504,
+          "behavioralComplexity": 85.95327846182082,
+          "proofBonus": 0.0,
+          "universality": "unknown",
+          "proofKind": null,
+          "proofAttempt": "3/6 operations and 0/4 programs matched finite tests. First-signal successor unconfirmed. These tests cannot establish universality."
         },
         {
           "id": "1625ba3652d90fc85fa2922c5bfbd7f395339a9b4aad778b1ab2e6ff92483663",
@@ -504,7 +540,12 @@
           "edges": 4134,
           "representative": 90.85249113289511,
           "repeatable": 87.80694919887415,
-          "median": 84.00189606488046
+          "median": 84.00189606488046,
+          "behavioralComplexity": 85.90442263187731,
+          "proofBonus": 0.0,
+          "universality": "unknown",
+          "proofKind": null,
+          "proofAttempt": "1/6 operations and 0/4 programs matched finite tests. First-signal successor unconfirmed. These tests cannot establish universality."
         },
         {
           "id": "3d2046383e9b6e26dba04fe2e90f97de472766d8cea46046ddf1c52c4f21633b",
@@ -568,7 +609,12 @@
           "edges": 4100,
           "representative": 86.4233198842474,
           "repeatable": 86.33732075202968,
-          "median": 85.08017959091848
+          "median": 85.08017959091848,
+          "behavioralComplexity": 85.70875017147408,
+          "proofBonus": 0.0,
+          "universality": "unknown",
+          "proofKind": null,
+          "proofAttempt": "2/6 operations and 0/4 programs matched finite tests. First-signal successor unconfirmed. These tests cannot establish universality."
         },
         {
           "id": "bb09ff621db605aa0eaf859059e62b840722265437f00aa18e6c743fa8be0549",
@@ -638,7 +684,12 @@
           "edges": 4098,
           "representative": 92.18176114620982,
           "repeatable": 87.68549308167121,
-          "median": 83.66722121565427
+          "median": 83.66722121565427,
+          "behavioralComplexity": 85.67635714866273,
+          "proofBonus": 0.0,
+          "universality": "partial",
+          "proofKind": "renewal",
+          "proofAttempt": "5/6 operations and 0/4 programs matched finite tests. First-signal successor unconfirmed. These tests cannot establish universality."
         },
         {
           "id": "09381db47e905e45d14084347ffa1b0894195abb97294b8f22b7544f278a3c8f",
@@ -708,7 +759,12 @@
           "edges": 4100,
           "representative": 94.20053891816742,
           "repeatable": 87.89532030195288,
-          "median": 83.13476462928435
+          "median": 83.13476462928435,
+          "behavioralComplexity": 85.51504246561862,
+          "proofBonus": 0.0,
+          "universality": "partial",
+          "proofKind": "renewal",
+          "proofAttempt": null
         }
       ]
     },
@@ -729,6 +785,12 @@
         "Replication candidate": 386,
         "Terminated": 5
       },
+      "universality": {
+        "excluded": 6,
+        "partial": 697,
+        "unknown": 223
+      },
+      "bonuses": 0,
       "leaders": [
         {
           "id": "b65d8b002762482e85e95f1e9ce44f7ba467d756c1f2d66b719e432996918136",
@@ -793,7 +855,12 @@
           "edges": 32806,
           "representative": 89.55712626516171,
           "repeatable": 89.22067379398352,
-          "median": 87.87060933017018
+          "median": 87.87060933017018,
+          "behavioralComplexity": 88.54564156207685,
+          "proofBonus": 0.0,
+          "universality": "unknown",
+          "proofKind": null,
+          "proofAttempt": "1/6 operations and 0/4 programs matched finite tests. First-signal successor matched. These tests cannot establish universality."
         },
         {
           "id": "1b3ea377ad7c30db3b9acfb9b38518f78066d2cd570c59d2df4f52730ebe2fea",
@@ -864,7 +931,12 @@
           "edges": 65574,
           "representative": 89.87014455807152,
           "repeatable": 88.26009994076513,
-          "median": 85.82083812009827
+          "median": 85.82083812009827,
+          "behavioralComplexity": 87.0404690304317,
+          "proofBonus": 0.0,
+          "universality": "unknown",
+          "proofKind": null,
+          "proofAttempt": "3/6 operations and 0/4 programs matched finite tests. First-signal successor unconfirmed. These tests cannot establish universality."
         },
         {
           "id": "1da5f89c3c43cd39d5f8bc500ccb29e247746b0a8c217756bb6f08382f7587e9",
@@ -934,7 +1006,12 @@
           "edges": 65538,
           "representative": 88.97050488764826,
           "repeatable": 88.47886395618877,
-          "median": 83.93368366980681
+          "median": 83.93368366980681,
+          "behavioralComplexity": 86.2062738129978,
+          "proofBonus": 0.0,
+          "universality": "partial",
+          "proofKind": "renewal",
+          "proofAttempt": "4/6 operations and 0/4 programs matched finite tests. First-signal successor matched. These tests cannot establish universality."
         },
         {
           "id": "3d2046383e9b6e26dba04fe2e90f97de472766d8cea46046ddf1c52c4f21633b",
@@ -998,7 +1075,12 @@
           "edges": 65540,
           "representative": 87.01177550275534,
           "repeatable": 86.41839148351836,
-          "median": 85.15273365324944
+          "median": 85.15273365324944,
+          "behavioralComplexity": 85.78556256838391,
+          "proofBonus": 0.0,
+          "universality": "unknown",
+          "proofKind": null,
+          "proofAttempt": "2/6 operations and 0/4 programs matched finite tests. First-signal successor unconfirmed. These tests cannot establish universality."
         },
         {
           "id": "1625ba3652d90fc85fa2922c5bfbd7f395339a9b4aad778b1ab2e6ff92483663",
@@ -1062,7 +1144,12 @@
           "edges": 65562,
           "representative": 88.25024553265692,
           "repeatable": 85.93452882482325,
-          "median": 84.99157698097598
+          "median": 84.99157698097598,
+          "behavioralComplexity": 85.46305290289962,
+          "proofBonus": 0.0,
+          "universality": "unknown",
+          "proofKind": null,
+          "proofAttempt": "1/6 operations and 0/4 programs matched finite tests. First-signal successor unconfirmed. These tests cannot establish universality."
         },
         {
           "id": "b751cabb19d1eb59552dd25339f20cf0cd1c27b1a50ab982971288c7c203ca65",
@@ -1132,7 +1219,12 @@
           "edges": 65574,
           "representative": 88.51905820249326,
           "repeatable": 85.58615728063472,
-          "median": 85.01085974083625
+          "median": 85.01085974083625,
+          "behavioralComplexity": 85.29850851073549,
+          "proofBonus": 0.0,
+          "universality": "unknown",
+          "proofKind": null,
+          "proofAttempt": "5/6 operations and 0/4 programs matched finite tests. First-signal successor matched. These tests cannot establish universality."
         },
         {
           "id": "7ea873196f574b860a1dae21a02721e7e23b78004737f3e98cc48e99df25fd1b",
@@ -1196,7 +1288,12 @@
           "edges": 65562,
           "representative": 85.69446461861402,
           "repeatable": 85.65778531330837,
-          "median": 84.85450564425585
+          "median": 84.85450564425585,
+          "behavioralComplexity": 85.25614547878212,
+          "proofBonus": 0.0,
+          "universality": "unknown",
+          "proofKind": null,
+          "proofAttempt": "2/6 operations and 0/4 programs matched finite tests. First-signal successor matched. These tests cannot establish universality."
         },
         {
           "id": "6ee4eb9c2247b32bc52cb4be052c8069f7bbeec9b72c5ad0b76db451643b4b8a",
@@ -1266,7 +1363,12 @@
           "edges": 65574,
           "representative": 86.98435742391148,
           "repeatable": 86.21500385229632,
-          "median": 83.63829042049971
+          "median": 83.63829042049971,
+          "behavioralComplexity": 84.92664713639802,
+          "proofBonus": 0.0,
+          "universality": "unknown",
+          "proofKind": null,
+          "proofAttempt": "2/6 operations and 0/4 programs matched finite tests. First-signal successor unconfirmed. These tests cannot establish universality."
         },
         {
           "id": "bb09ff621db605aa0eaf859059e62b840722265437f00aa18e6c743fa8be0549",
@@ -1336,7 +1438,12 @@
           "edges": 65538,
           "representative": 87.9492480521897,
           "repeatable": 87.44407691492331,
-          "median": 82.04794695889632
+          "median": 82.04794695889632,
+          "behavioralComplexity": 84.74601193690981,
+          "proofBonus": 0.0,
+          "universality": "partial",
+          "proofKind": "renewal",
+          "proofAttempt": "5/6 operations and 0/4 programs matched finite tests. First-signal successor unconfirmed. These tests cannot establish universality."
         },
         {
           "id": "a18077db633222e4d28f8a44e410f551e1e31e58a3d52ef9f427a2621b39faa9",
@@ -1401,7 +1508,12 @@
           "edges": 32806,
           "representative": 89.41694578391525,
           "repeatable": 88.784315034293,
-          "median": 80.58202988253475
+          "median": 80.58202988253475,
+          "behavioralComplexity": 84.68317245841388,
+          "proofBonus": 0.0,
+          "universality": "unknown",
+          "proofKind": null,
+          "proofAttempt": "5/6 operations and 0/4 programs matched finite tests. First-signal successor matched. These tests cannot establish universality."
         }
       ]
     },
@@ -1418,6 +1530,11 @@
         "Propagating patterns": 50,
         "Replication candidate": 12
       },
+      "universality": {
+        "partial": 25,
+        "unknown": 25
+      },
+      "bonuses": 0,
       "leaders": [
         {
           "id": "b65d8b002762482e85e95f1e9ce44f7ba467d756c1f2d66b719e432996918136",
@@ -1482,7 +1599,12 @@
           "edges": 262182,
           "representative": 90.05093254451862,
           "repeatable": 88.83443692360501,
-          "median": 87.75025354548228
+          "median": 87.75025354548228,
+          "behavioralComplexity": 88.29234523454365,
+          "proofBonus": 0.0,
+          "universality": "unknown",
+          "proofKind": null,
+          "proofAttempt": "1/6 operations and 0/4 programs matched finite tests. First-signal successor matched. These tests cannot establish universality."
         },
         {
           "id": "3d2046383e9b6e26dba04fe2e90f97de472766d8cea46046ddf1c52c4f21633b",
@@ -1546,7 +1668,12 @@
           "edges": 524314,
           "representative": 90.7259748344104,
           "repeatable": 88.06962344119198,
-          "median": 85.49054148987986
+          "median": 85.49054148987986,
+          "behavioralComplexity": 86.78008246553591,
+          "proofBonus": 0.0,
+          "universality": "unknown",
+          "proofKind": null,
+          "proofAttempt": "2/6 operations and 0/4 programs matched finite tests. First-signal successor unconfirmed. These tests cannot establish universality."
         },
         {
           "id": "7ea873196f574b860a1dae21a02721e7e23b78004737f3e98cc48e99df25fd1b",
@@ -1610,7 +1737,12 @@
           "edges": 524314,
           "representative": 89.97966134418986,
           "repeatable": 86.07804753315894,
-          "median": 84.87283218697618
+          "median": 84.87283218697618,
+          "behavioralComplexity": 85.47543986006755,
+          "proofBonus": 0.0,
+          "universality": "unknown",
+          "proofKind": null,
+          "proofAttempt": "2/6 operations and 0/4 programs matched finite tests. First-signal successor matched. These tests cannot establish universality."
         },
         {
           "id": "1b3ea377ad7c30db3b9acfb9b38518f78066d2cd570c59d2df4f52730ebe2fea",
@@ -1681,7 +1813,12 @@
           "edges": 524322,
           "representative": 89.64705531830639,
           "repeatable": 86.37859289215746,
-          "median": 84.25323905609957
+          "median": 84.25323905609957,
+          "behavioralComplexity": 85.31591597412852,
+          "proofBonus": 0.0,
+          "universality": "unknown",
+          "proofKind": null,
+          "proofAttempt": "3/6 operations and 0/4 programs matched finite tests. First-signal successor unconfirmed. These tests cannot establish universality."
         },
         {
           "id": "b751cabb19d1eb59552dd25339f20cf0cd1c27b1a50ab982971288c7c203ca65",
@@ -1751,7 +1888,12 @@
           "edges": 524326,
           "representative": 89.14701394844286,
           "repeatable": 86.02770255884816,
-          "median": 84.33689756725717
+          "median": 84.33689756725717,
+          "behavioralComplexity": 85.18230006305266,
+          "proofBonus": 0.0,
+          "universality": "unknown",
+          "proofKind": null,
+          "proofAttempt": "5/6 operations and 0/4 programs matched finite tests. First-signal successor matched. These tests cannot establish universality."
         },
         {
           "id": "ca84998e33d2fcff4f7cef40233b9dd6cfc84a86211fd175406cf37ef9ece3b0",
@@ -1821,7 +1963,12 @@
           "edges": 524314,
           "representative": 85.89484586871362,
           "repeatable": 85.042329321364,
-          "median": 84.73791317484864
+          "median": 84.73791317484864,
+          "behavioralComplexity": 84.89012124810631,
+          "proofBonus": 0.0,
+          "universality": "unknown",
+          "proofKind": null,
+          "proofAttempt": null
         },
         {
           "id": "a18077db633222e4d28f8a44e410f551e1e31e58a3d52ef9f427a2621b39faa9",
@@ -1886,7 +2033,12 @@
           "edges": 262182,
           "representative": 88.58889415490434,
           "repeatable": 87.81390809363565,
-          "median": 81.88168057134405
+          "median": 81.88168057134405,
+          "behavioralComplexity": 84.84779433248985,
+          "proofBonus": 0.0,
+          "universality": "unknown",
+          "proofKind": null,
+          "proofAttempt": "5/6 operations and 0/4 programs matched finite tests. First-signal successor matched. These tests cannot establish universality."
         },
         {
           "id": "cf581d2c734828684ccc887559f9f2266fc28a7cdad9b526c6805bdca38cfdd3",
@@ -1954,7 +2106,12 @@
           "edges": 262179,
           "representative": 87.96755112843375,
           "repeatable": 86.96096889227405,
-          "median": 82.46341257005282
+          "median": 82.46341257005282,
+          "behavioralComplexity": 84.71219073116345,
+          "proofBonus": 0.0,
+          "universality": "unknown",
+          "proofKind": null,
+          "proofAttempt": "0/6 operations and 0/4 programs matched finite tests. First-signal successor unconfirmed. These tests cannot establish universality."
         },
         {
           "id": "1625ba3652d90fc85fa2922c5bfbd7f395339a9b4aad778b1ab2e6ff92483663",
@@ -2018,7 +2175,12 @@
           "edges": 524322,
           "representative": 92.85284510545391,
           "repeatable": 87.26887836453125,
-          "median": 81.90062071445318
+          "median": 81.90062071445318,
+          "behavioralComplexity": 84.58474953949221,
+          "proofBonus": 0.0,
+          "universality": "unknown",
+          "proofKind": null,
+          "proofAttempt": "1/6 operations and 0/4 programs matched finite tests. First-signal successor unconfirmed. These tests cannot establish universality."
         },
         {
           "id": "1da5f89c3c43cd39d5f8bc500ccb29e247746b0a8c217756bb6f08382f7587e9",
@@ -2088,7 +2250,12 @@
           "edges": 524290,
           "representative": 89.21812789109205,
           "repeatable": 84.98183692076591,
-          "median": 83.9320354064026
+          "median": 83.9320354064026,
+          "behavioralComplexity": 84.45693616358426,
+          "proofBonus": 0.0,
+          "universality": "partial",
+          "proofKind": "renewal",
+          "proofAttempt": "4/6 operations and 0/4 programs matched finite tests. First-signal successor matched. These tests cannot establish universality."
         }
       ]
     }

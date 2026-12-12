@@ -1,8 +1,10 @@
 # Wolfram Physics Explorer
 
-[**Open the live 3D explorer**](https://skryl.github.io/wolfram/) · [Leaderboards](https://skryl.github.io/wolfram/#/leaderboards) · [Dashboard guide](docs/dashboard.md)
+[**Open the live 3D explorer**](https://skryl.github.io/wolfram/) · [Leaderboards](https://skryl.github.io/wolfram/#/leaderboards) · [Universality](https://skryl.github.io/wolfram/#/leaderboards/universality) · [Dashboard guide](docs/dashboard.md)
 
-Search **45,264 rules**, play spatial hypergraphs and causal histories, and filter by [visual complexity](docs/complexity.md) and physics. Open **Diagnostics** to inspect a score, compare two rules, or replay a particular starting graph and schedule. The independent complexity ranking favors persistent local patterns that move or interact. It cannot establish Turing completeness.
+Search **45,264 rules**, play spatial hypergraphs and causal histories, and filter by [visual complexity](docs/complexity.md) and physics. Open **Diagnostics** to inspect a score, compare two rules, or replay a particular starting graph and schedule. The complexity ranking favors persistent local patterns that move or interact.
+
+**Can a rule compute anything a Turing machine can?** Open **Formal Proof** for a rule's [Lean theorem or open goal](formal/README.md). With oldest-first generations and unary output, the results exclude 2,778 rules under both readouts and 17,012 more under global halting alone. Another 25,474 are unclassified. No rule has a verified universal simulation, so none received the universality bonus. [Replay rule 1773b431](https://skryl.github.io/wolfram/#/explore/1773b431?demo=successor&input=3) to see a smaller result that Lean proves for all natural inputs. It computes n + 1.
 
 [![Live 3D spatial evolution of rule 1b3ea377 alongside the searchable catalog](docs/explorer.png)](https://skryl.github.io/wolfram/)
 
@@ -27,7 +29,9 @@ If you have another compiler, select it with CXX. Reinstall after editing C++ so
 
 ## Inspect the results
 
-The new [complexity ranking](results/complexity.json), [behavior checks](results/behavior.json) and [fixed-edge physics run](results/fixed.json) accompany the [dashboard guide](docs/dashboard.md).
+The [formal verification guide](formal/README.md) explains how to reproduce the Lean checks and submit a positive proof. The [counter-machine search](docs/discovery.md) covers all 37 computation candidates from validation. To query the recorded results without installing Lean, run `wolfram-explorer leaderboard --family universality --proof-status excluded --top 5`.
+
+The [complexity ranking](results/complexity.json), [behavior checks](results/behavior.json) and [fixed-edge physics run](results/fixed.json) accompany the [dashboard guide](docs/dashboard.md).
 
 The repository includes [reference](results/reference.json) and [extended](results/extended.json) summaries, [controls](results/controls.json) and [kernel timings](results/benchmark.json). To generate the full databases, CSV files and offline reports, run `python scripts/reproduce.py` from the repository root. Use `--reference-only` to skip the extended campaign.
 

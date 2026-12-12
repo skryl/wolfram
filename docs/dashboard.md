@@ -2,6 +2,12 @@
 
 [Open the 3D viewer](https://skryl.github.io/wolfram/) or [browse the leaderboards](https://skryl.github.io/wolfram/#/leaderboards). The site runs on GitHub Pages. A WebAssembly worker applies the selected rule in the browser using the same C++ matcher as the native simulator. The rankings come from recorded experiments. Changing the playback settings leaves the measurements intact.
 
+## Inspect a proof
+
+The [Universality leaderboard](https://skryl.github.io/wolfram/#/leaderboards/universality) groups rules by what has been proved. Filter by status alone or combine it with complexity and physics thresholds in the explorer. Click the status beside a rule, or open **Diagnostics → Formal Proof**, for the exact Lean declaration, assumptions and score breakdown. An open goal has no proven answer. “Global halt excluded” leaves signal-based computation open. See the [formal model](../formal/README.md) for the two readouts.
+
+[Replay unary successor](https://skryl.github.io/wolfram/#/explore/1773b431?demo=successor&input=3) and choose any input from 0 to 5. The player pauses at the first signal and counts live output edges. The [proof](../formal/Examples.lean) covers all natural inputs. Switch to the causal view to inspect which events produced the output.
+
 ## Try an evolution
 
 - [Rule 1b3ea377](https://skryl.github.io/wolfram/#/explore/1b3ea377) is the featured example. Inspect its moving neighborhoods, then open Diagnostics to compare it with another rule.
@@ -43,7 +49,7 @@ For UI work, reuse the deployed data and engine from the repository. On a fresh 
 
 ```bash
 git fetch origin gh-pages
-git archive FETCH_HEAD data engine | tar -x -C web/public
+git archive FETCH_HEAD data engine proofs | tar -x -C web/public
 npm ci --prefix web
 npm run dev --prefix web
 ```
@@ -66,7 +72,7 @@ wolfram-explorer leaderboard --database results/complexity.sqlite --family compl
 wolfram-explorer export-site --results results --output web/public/data
 ```
 
-The probes and raw trials stay in SQLite. The site only needs `index.bin` and the matching version directory of 256 gzip-compressed JSON shards. Each shard is keyed by the first byte of the canonical rule ID. The deployment script publishes just the version referenced by the index.
+The probes and raw trials stay in SQLite. The site reads `index.bin`, the matching version directory of 256 gzip-compressed JSON shards, and 256 Lean source files in `web/public/proofs`. Reuse the source files from the archive above or generate them with [the Lean toolchain](../formal/README.md#reproduce) and `wolfram-explorer prove --all`. Each shard is keyed by the first byte of the canonical rule ID. The deployment script publishes just the version referenced by the index.
 
 For native changes, rebuild the Python extension and use Emscripten 4.0.23 for the browser module. To test the generated site, run the preview server and point the smoke test at it from another shell.
 

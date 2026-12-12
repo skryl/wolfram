@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { ArrowRight, Download, Pin, PinOff, Play, X } from 'lucide-react'
-import type { Complexity, Detail, DetailsProps, Physics, Rule, Stage } from './types'
+import FormalProof from './FormalProof'
+import { ProofBadge } from './ProofBadge'
+import type { Complexity, Detail, DetailsProps, Panel, Physics, Rule, Stage } from './types'
 import { loadDetail } from './data'
 import { asCSV, cap, count, download, expression, interval, number, ruleLabel, stages } from './diagnostics'
 import './diagnostics.css'
@@ -141,7 +143,21 @@ function MetricRows({
 
 function exportTable(samples: Sample[]) {
   const rows: unknown[][] = [
-    ['id', 'family', 'stage', 'score', 'lower', 'upper', 'component', 'credit_0_to_100'],
+    [
+      'id',
+      'family',
+      'stage',
+      'score',
+      'lower',
+      'upper',
+      'component',
+      'credit_0_to_100',
+      'universality',
+      'proofKind',
+      'behavioralComplexity',
+      'proofBonus',
+      'proofAttempt',
+    ],
   ]
   for (const { rule, detail } of samples) {
     for (const c of detail.complexity)
@@ -155,6 +171,11 @@ function exportTable(samples: Sample[]) {
           c.high,
           key,
           value == null ? null : value * 100,
+          rule.universality,
+          rule.proofKind,
+          c.behavioralComplexity,
+          c.proofBonus,
+          rule.proofAttempt,
         ])
       }
     for (const p of detail.physics)
@@ -168,6 +189,11 @@ function exportTable(samples: Sample[]) {
           p.upper,
           key,
           value == null ? null : value * 100,
+          rule.universality,
+          rule.proofKind,
+          null,
+          null,
+          rule.proofAttempt,
         ])
       }
   }
@@ -194,7 +220,11 @@ function ComplexitySummary({ c }: { c?: Complexity }) {
     <div className="dash-score">
       <b>{number(c.score)}</b>
       <span> / 100</span>
-      <div>Range {interval(c.low, c.high)}</div>
+      <div>
+        Behavioral {number(c.behavioralComplexity === undefined ? c.score : c.behavioralComplexity)} · proof
+        bonus +{number(c.proofBonus ?? 0)}
+      </div>
+      <div>Trial range {interval(c.low, c.high)}</div>
       <div>
         Median {number(c.median)} · repeatable {number(c.repeatable)}
       </div>
@@ -466,6 +496,7 @@ function Breakdown({
               {JSON.stringify(rule.lhs)} <ArrowRight size={15} /> {JSON.stringify(rule.rhs)}
             </div>
             <div className="dash-flex">
+              <ProofBadge status={rule.universality} />
               {(complexities[index]?.tags ?? rule.tags).map((s) => (
                 <span key={s} className="dash-chip">
                   {s}
@@ -488,8 +519,8 @@ function Breakdown({
           </div>
           <MetricRows names={cx} values={complexities.map((row) => row?.metrics)} />
           <p>
-            Component values describe the representative run before penalties. The score averages the median
-            and repeatable values. Recurring patterns alone cannot establish universal computation.
+            Component values describe the representative run before penalties. The behavioral score averages
+            the median and repeatable values. Only proven universality adds 20% of the gap to 100.
           </p>
         </section>
         <section>
@@ -603,8 +634,15 @@ function Breakdown({
   )
 }
 
-export default function Details({ rule, rules, onSelect, onClose }: DetailsProps) {
+export default function Details({
+  rule,
+  rules,
+  onSelect,
+  onClose,
+  initialPanel = 'measurements',
+}: DetailsProps) {
   const dialog = useRef<HTMLDialogElement>(null)
+  const [panel, setPanel] = useState<Panel>(initialPanel)
   const [pin, setPin] = useState(readPin)
   const pinned = pin ? rules.find((r) => r.id === pin) : undefined
   const first = useSample(rule),
@@ -663,46 +701,58 @@ export default function Details({ rule, rules, onSelect, onClose }: DetailsProps
         {pinned?.id === rule.id && (
           <p className="dash-notice">Pinned for comparison. Close diagnostics and inspect another rule.</p>
         )}
-        {[first, second].map(
-          (x, i) =>
-            x.error && (
-              <p key={i} role="alert">
-                {x.error}{' '}
-                <button className="dash-btn" onClick={x.retry}>
-                  Retry
-                </button>
-              </p>
-            ),
+        <div className="dash-tabs" aria-label="Diagnostic view">
+          {(['measurements', 'proof'] as Panel[]).map((key) => (
+            <button key={key} aria-pressed={panel === key} onClick={() => setPanel(key)}>
+              {key === 'proof' ? 'Formal Proof' : 'Measurements'}
+            </button>
+          ))}
+        </div>
+        {panel === 'proof' && (
+          <FormalProof rule={rule} comparison={pinned?.id !== rule.id ? pinned : undefined} />
         )}
-        {!first.data && !first.error && (
-          <p className="dash-message" role="status">
-            Loading measurements…
-          </p>
-        )}
-        {first.data && (
-          <>
-            <Breakdown key={rule.id} primary={first.data} secondary={second.data} close={onClose} />
-            <div className="dash-row dash-export">
-              <span>Export all stages</span>
-              <div className="dash-flex">
-                <button
-                  className="dash-btn"
-                  onClick={() => download('rule-' + ruleLabel(rule) + '.csv', exportTable(samples))}
-                >
-                  <Download size={15} />
-                  CSV
-                </button>
-                <button
-                  className="dash-btn"
-                  onClick={() => download('rule-' + ruleLabel(rule) + '.json', samples)}
-                >
-                  <Download size={15} />
-                  JSON
-                </button>
+        <div hidden={panel !== 'measurements'}>
+          {[first, second].map(
+            (x, i) =>
+              x.error && (
+                <p key={i} role="alert">
+                  {x.error}{' '}
+                  <button className="dash-btn" onClick={x.retry}>
+                    Retry
+                  </button>
+                </p>
+              ),
+          )}
+          {!first.data && !first.error && (
+            <p className="dash-message" role="status">
+              Loading measurements…
+            </p>
+          )}
+          {first.data && (
+            <>
+              <Breakdown key={rule.id} primary={first.data} secondary={second.data} close={onClose} />
+              <div className="dash-row dash-export">
+                <span>Export all stages</span>
+                <div className="dash-flex">
+                  <button
+                    className="dash-btn"
+                    onClick={() => download('rule-' + ruleLabel(rule) + '.csv', exportTable(samples))}
+                  >
+                    <Download size={15} />
+                    CSV
+                  </button>
+                  <button
+                    className="dash-btn"
+                    onClick={() => download('rule-' + ruleLabel(rule) + '.json', samples)}
+                  >
+                    <Download size={15} />
+                    JSON
+                  </button>
+                </div>
               </div>
-            </div>
-          </>
-        )}
+            </>
+          )}
+        </div>
       </div>
     </dialog>,
     document.body,

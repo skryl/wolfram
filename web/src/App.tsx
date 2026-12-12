@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, lazy, Suspense, useMemo } from 'react'
 import { ArrowUpRight, BookOpen, Compass, LoaderCircle, Trophy, PanelLeft } from 'lucide-react'
-import type { Rule } from './types'
+import type { Panel, Rule } from './types'
 import { loadRules, featured } from './data'
 import { Tool } from './uiHelpers'
 import Catalog, { type CatalogResults } from './uiCatalog'
@@ -114,7 +114,7 @@ export default function App() {
   const [error, setError] = useState(false)
   const [nav, setNav] = useState(route)
   const [selected, setSelected] = useState<Rule>()
-  const [modal, setModal] = useState<Rule>()
+  const [modal, setModal] = useState<{ rule: Rule; panel: Panel }>()
   const [saved, setSaved] = useState(readSaved)
   const [discover, setDiscover] = useState(false)
   const [catalogOpen, setCatalogOpen] = useState(false)
@@ -193,7 +193,8 @@ export default function App() {
     }
     pick(candidates[Math.floor(Math.random() * candidates.length)])
   }, [results, pick, active])
-  const pages = { rules, onSelect: pick, onDetails: setModal }
+  const showDetails = (rule: Rule, panel: Panel = 'measurements') => setModal({ rule, panel })
+  const pages = { rules, onSelect: pick, onDetails: showDetails }
   return (
     <div className="ui-shell">
       <Header page={nav.page} open={() => setCatalogOpen(true)} />
@@ -225,7 +226,7 @@ export default function App() {
                   key={active.id + '?' + nav.params.toString()}
                   rule={active}
                   params={nav.params}
-                  onDetails={() => setModal(active)}
+                  onDetails={(panel) => showDetails(active, panel)}
                   isSaved={saved.has(active.id)}
                   onFavorite={() => favorite(active.id)}
                   discover={discover}
@@ -238,9 +239,16 @@ export default function App() {
               )}
             </div>
             <Suspense fallback={waiting}>
-              {nav.page === 'leaderboards' && <Leaderboards {...pages} />}
+              {nav.page === 'leaderboards' && <Leaderboards {...pages} section={nav.id} />}
               {nav.page === 'research' && <Research {...pages} />}
-              {modal && <Details {...pages} rule={modal} onClose={() => setModal(undefined)} />}
+              {modal && (
+                <Details
+                  {...pages}
+                  rule={modal.rule}
+                  initialPanel={modal.panel}
+                  onClose={() => setModal(undefined)}
+                />
+              )}
             </Suspense>
           </>
         )}

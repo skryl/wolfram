@@ -3,6 +3,7 @@
 import argparse
 import csv
 import json
+import sqlite3
 import sys
 from pathlib import Path
 
@@ -85,6 +86,31 @@ def _options():
     stages.add_argument(
         "--validate", dest="stage", action="store_const", const="validation"
     )
+    proof = cmd.add_parser(
+        "prove",
+        parents=[compute],
+        help="Check catalog proofs or search for counter-machine encodings",
+    )
+    mode = proof.add_mutually_exclusive_group(required=True)
+    mode.add_argument(
+        "--all",
+        action="store_true",
+        help="Generate and kernel-check all rule declarations",
+    )
+    mode.add_argument(
+        "--candidates",
+        action="store_true",
+        help="Run finite searches on the validated computation candidates",
+    )
+    proof.add_argument("--complexity", default="results/complexity.sqlite")
+    verify = cmd.add_parser(
+        "verify-proofs",
+        parents=[compute],
+        help="Recheck all Lean certificates without the checkpoint cache",
+    )
+    for command in (proof, verify):
+        command.add_argument("--database", default="results/proofs.sqlite")
+        command.add_argument("--output", default="web/public/proofs")
     website = cmd.add_parser(
         "export-site",
         help="Write the compressed catalog and detail shards for the Pages site",
@@ -100,8 +126,18 @@ def _options():
     )
     board.add_argument(
         "--family",
-        choices=["overall", "space", "field", "interference", "complexity"],
+        choices=[
+            "overall",
+            "space",
+            "field",
+            "interference",
+            "complexity",
+            "universality",
+        ],
         default="overall",
+    )
+    board.add_argument(
+        "--proof-status", choices=["universal", "excluded", "partial", "unknown"]
     )
     board.add_argument("--top", type=int, default=25)
     board.add_argument("--pareto", action="store_true")
@@ -201,6 +237,30 @@ def main():
                 .as_dict()
             )
             return
+        if action in ("prove", "verify-proofs"):
+            from . import proofs
+
+            if action == "prove" and a.candidates:
+                _print(proofs.candidates(a.database, a.complexity, a.workers))
+            else:
+                _print(
+                    proofs.campaign(
+                        a.database,
+                        a.output,
+                        a.workers,
+                        verify=action == "verify-proofs",
+                    )
+                )
+            return
+        if action == "leaderboard" and a.family == "universality":
+            from . import proofs
+
+            if a.provisional or a.pareto or a.campaign or a.stage != "screening":
+                p.error("Formal status is independent of physics and stage")
+            _print(proofs.leaderboard(a.top, a.proof_status))
+            return
+        if action == "leaderboard" and a.proof_status:
+            p.error("--proof-status requires --family universality")
         if action == "complexity":
             from .complexity import campaign, evaluate
 
@@ -260,20 +320,18 @@ def main():
             elif action == "leaderboard":
                 s.meta()
                 rows = s.leaderboard(a.top, a.stage, a.family, a.provisional, a.pareto)
-                result = [
-                    dict(
-                        id=r["id"],
-                        lhs=r["lhs"],
-                        rhs=r["rhs"],
-                        scores=r["scores"],
-                        lower=r["lower"],
-                        upper=r["upper"],
-                        status=r["status"],
-                        potential=r["potential"],
-                        pareto=r["pareto"],
-                    )
-                    for r in rows
-                ]
+                fields = (
+                    "id",
+                    "lhs",
+                    "rhs",
+                    "scores",
+                    "lower",
+                    "upper",
+                    "status",
+                    "potential",
+                    "pareto",
+                )
+                result = [{name: row[name] for name in fields} for row in rows]
             else:
                 meta = s.meta()
                 rows = s.rows()
@@ -288,7 +346,7 @@ def main():
             _print(result)
             if isinstance(result, dict) and result.get("error"):
                 return 1
-    except (ValueError, TypeError, KeyError, OSError) as exc:
+    except (ValueError, TypeError, KeyError, OSError, sqlite3.Error) as exc:
         p.error(str(exc))
 
 

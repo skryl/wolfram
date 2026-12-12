@@ -1,0 +1,132 @@
+"""Catalog statuses, rejection paths and Lean kernel integration."""
+
+import gzip
+import json
+import shutil
+
+import pytest
+
+from wolfram_explorer import Rule, proofs
+from wolfram_explorer import certificates as cert
+from wolfram_explorer.cli import _options
+
+FIXED = Rule([[1, 2], [1, 3]], [[1, 4], [4, 3]])
+DECR = Rule([[1, 1], [1, 1]], [[1, 2], [1, 3], [1, 4]])
+RENEW = Rule([[1, 2], [2, 3]], [[1, 2], [1, 2], [2, 4], [3, 2]])
+OPEN = Rule([[1, 2, 3], [3, 4, 5]], [[2, 3, 5], [2, 5, 4], [6, 3, 1]])
+
+
+def test_witnesses_and_obligations():
+    for r, expected, term in (
+        (FIXED, "fixed", "¬ Universal"),
+        (DECR, "decreasing", "¬ Universal"),
+        (RENEW, "renewal", "¬ HaltUniversal"),
+        (OPEN, None, ": Prop := Universal"),
+    ):
+        kind, decl = cert.declaration(r)
+        assert kind == expected and term in decl
+        assert r.id in decl and cert.literal(r.rhs) in decl
+    with pytest.raises(ValueError, match="Conflicting"):
+        cert.declaration(FIXED, True)
+    with pytest.raises(ValueError, match="Duplicate"):
+        cert.generate([OPEN, OPEN], set())
+    with pytest.raises(ValueError, match="Unknown rule"):
+        cert.generate([OPEN], {RENEW.id})
+
+
+def test_axiom_audit_is_complete():
+    name = OPEN.id
+    text = (
+        f"'rule_{name}' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    )
+    cert.check_axioms(text, {name})
+    for bad in ["sorryAx", "Wolfram.whatever", "Lean.trustCompiler"]:
+        with pytest.raises(ValueError, match="Unapproved"):
+            cert.check_axioms(text.replace("propext", bad), {name})
+    with pytest.raises(ValueError, match="Incomplete"):
+        cert.check_axioms(text, {RENEW.id})
+
+
+def test_mismatched_receipt_and_shard(tmp_path):
+    payload = gzip.compress(json.dumps({RENEW.id: "renewal"}).encode())
+    receipt = {
+        "version": cert.VERSION,
+        "protocol": cert.fingerprint(),
+        "indexHash": cert.digest(payload),
+        "total": 1,
+        "statuses": {"partial": 1},
+        "shards": {"ab": cert.digest(b"correct")},
+    }
+    assert proofs._checked_rows(receipt, payload)[RENEW.id]["universality"] == "partial"
+    with pytest.raises(ValueError, match="Invalid proof index"):
+        proofs._checked_rows(receipt, payload + b"0")
+    with pytest.raises(ValueError, match="Proof sources"):
+        proofs._checked_rows({**receipt, "protocol": "old"}, payload)
+    (tmp_path / "ab.lean").write_bytes(b"another rule")
+    with pytest.raises(ValueError, match="stale"):
+        proofs.check_sources(tmp_path, receipt)
+
+
+def test_proof_commands():
+    for flag in ["--all", "--candidates"]:
+        assert _options().parse_args(["prove", flag]).action == "prove"
+    assert _options().parse_args(["verify-proofs"]).workers == 4
+    assert (
+        _options()
+        .parse_args(
+            ["leaderboard", "--family", "universality", "--proof-status", "partial"]
+        )
+        .proof_status
+        == "partial"
+    )
+
+
+@pytest.mark.skipif(
+    not shutil.which("lake") or not (cert.FORMAL / ".lake/packages/mathlib").exists(),
+    reason="Lean dependencies have not been fetched",
+)
+def test_kernel_checks_exact_target_and_rejects_bad_proofs(tmp_path):
+    env, lean = cert.prepare()
+
+    def check(rule, decl):
+        cert.verify_batch(["ab"], {"ab": [(rule.id, "simulation", decl)]}, lean, env)
+
+    check(FIXED, cert.declaration(FIXED)[1])
+    # An unproved type-correct assertion, a different proposition, and an
+    # unaudited axiom can each appear plausible in a text-only check.
+    for term in ["by sorry", "by exact Wolfram.fixed ⟨[[1]],[[2]]⟩ rfl", "unverified"]:
+        claim = f"Universal ⟨{cert.literal(OPEN.lhs)},{cert.literal(OPEN.rhs)}⟩"
+        prelude = "axiom unverified : " + claim + "\n" if term == "unverified" else ""
+        decl = (
+            prelude
+            + f"theorem rule_{OPEN.id} : {claim} := {term}\n#print axioms rule_{OPEN.id}\n"
+        )
+        with pytest.raises(ValueError):
+            check(OPEN, decl)
+
+
+def test_forged_positive_entry_with_matching_checksum_is_rejected():
+    payload = gzip.compress(json.dumps({OPEN.id: "simulation"}).encode())
+    receipt = {
+        "version": cert.VERSION,
+        "protocol": cert.fingerprint(),
+        "indexHash": cert.digest(payload),
+        "total": 1,
+        "statuses": {"universal": 1},
+    }
+    with pytest.raises(ValueError, match="reviewed solutions"):
+        proofs._checked_rows(receipt, payload)
+
+
+def test_proof_inventory_and_discovery_are_separate():
+    receipt = json.loads(proofs.RECEIPT.read_text())
+    rows = proofs.load_verified()
+    assert len(rows) == receipt["total"] == 45264
+    assert len(receipt["shards"]) == 256
+    assert len(proofs.leaderboard(limit=45264, status="universal")) == len(
+        json.loads((cert.FORMAL / "solutions.json").read_text())
+    )
+    example = Rule([[1, 2], [2, 3]], [[1, 2], [3, 2], [4, 2]])
+    assert example.id.startswith("1773b431")
+    assert rows[example.id]["proofAttempt"]
+    assert sum(bool(r["proofAttempt"]) for r in rows.values()) == 37

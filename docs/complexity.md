@@ -160,7 +160,7 @@ trial rating. Choose the family with the **highest** of those minima,
 breaking ties by the best trial in that family. The browser defaults
 to that family's best trial, so it can replay the strongest example
 of a repeatable preparation. Its component readings describe that trial.
-The rule's displayed complexity score is the mean of two quantities,
+The rule's behavioral complexity score is the mean of two quantities,
 the winning family's minimum and the median over all eligible trials.
 The low and high values span observed eligible ratings. They are
 descriptive ranges without a confidence interpretation.
@@ -169,6 +169,12 @@ A rule needs at least half its trials eligible and one fully eligible
 starting family for a ranked score. A terminated run can legitimately
 score very low. A blank score means insufficient measurement coverage.
 Repeatability across two or three schedules is a finite check only.
+
+## Universality bonus
+
+The [Lean verifier](../formal/README.md) assesses a separate proposition for each canonical rule. If it proves a universal simulation, the displayed score becomes **C + 0.20 × (100 − C)**, where C is the behavioral score. A score of 60 would become 68. Missing scores stay missing. Exclusions, partial results, open questions, and successes on [finite program tests](discovery.md) receive zero bonus. No rule in this release earns the bonus.
+
+The adjustment is applied before sorting and limiting leaderboards. Raw observations, trial ranges, stage promotion, behavior tags and all physics results remain independent of proofs. Python results expose `behavioralComplexity`, `proofBonus`, `universality`, `proofKind` and `proofAttempt` alongside the adjusted `score`. The site index calls this last field `complexity`.
 
 ## Behavior tags
 

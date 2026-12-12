@@ -68,9 +68,15 @@ All 562 fixed-edge rules received complexity scores and 373 had positive scores.
 
 The [score summary](../results/complexity.json) includes each stage’s top ten. See also the [fixed-edge physics audit](../results/fixed.json), [behavior controls](../results/behavior.json) and [reproduction guide](dashboard.md).
 
+## Formal computation results
+
+Under [unary-oldest-v1](../formal/README.md), Lean checked 19,790 rule-specific exclusion theorems. The 562 fixed-size rules and 2,216 with a decreasing measure cannot support universal computation with either allowed readout. In 17,012 additional cases every event leaves a match, excluding global halting alone. The other 25,474 have open propositions. Zero verified universal simulations means zero bonuses and no change to the complexity ranking.
+
+The [bounded search](discovery.md) tested all 37 validation-stage computation candidates. No candidate passed the complete controller restart test. Of 26 first-signal successor matches, one now has an [all-input Lean theorem](../formal/Examples.lean). [Replay 1773b431](https://skryl.github.io/wolfram/#/explore/1773b431?demo=successor&input=3) to inspect the input, output and signal.
+
 ## Engineering checks
 
-The updated suite passed 71 Python tests and three scene tests. Native and WebAssembly histories agreed in 50,532 comparisons, including every rule in the catalog. The original search had 47 automated tests. They include the per-rule differential tests, known registry counts, confluence counterexamples, analytic controls, missing-data behavior, deterministic resumption, partition merging, database audits and report serialization. Both HTML snapshots were rendered with Chromium and checked at 390-pixel width. The independent audit reconstructed all stored aggregate scores and verified both campaign databases.
+The Lean and native interpreters agreed on 186,352 generation snapshots across the full catalog and six targeted examples. Native and WebAssembly histories agreed in 50,532 comparisons, including every rule in the catalog. The original search had 47 automated tests. They include the per-rule differential tests, known registry counts, confluence counterexamples, analytic controls, missing-data behavior, deterministic resumption, partition merging, database audits and report serialization. Both HTML snapshots were rendered with Chromium and checked at 390-pixel width. The independent audit reconstructed all stored aggregate scores and verified both campaign databases.
 
 The Linux machine provided four CPU cores of quota and 16 GiB of memory. For 32 independent randomized 16,384-event wm3467 histories, the native simulation kernel achieved 1.38 million events/s with one thread and 3.60 million with four, a 2.62× increase. The 256-event indexed engine took 0.165 ms versus 250 ms for the intentionally simple Python scan oracle, with matching edges and parent histories. This microbenchmark reflects different matching algorithms as well as language overhead. It excludes the cost of analysis, database writes and multiway expansion. See `results/benchmark.json`.
 

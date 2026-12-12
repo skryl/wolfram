@@ -1,0 +1,197 @@
+.proof-universal {
+  --proof: #52e2d5;
+}
+.proof-excluded {
+  --proof: #a6baf5;
+}
+.proof-partial {
+  --proof: #efb65f;
+}
+.proof-unknown {
+  --proof: #a6b5c6;
+}
+.proof-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  color: var(--proof);
+  font:
+    500 11px/1.25 Inter,
+    sans-serif;
+  letter-spacing: 0;
+  background: color-mix(in srgb, var(--proof) 7%, transparent);
+  border: 1px solid color-mix(in srgb, var(--proof) 20%, transparent);
+  padding: 5px 8px;
+  border-radius: 6px;
+  vertical-align: middle;
+}
+.proof-badge.proof-compact {
+  padding: 0;
+  background: none;
+  border: 0;
+  margin-left: 5px;
+}
+.proof-badge.proof-compact > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.ui-row-name .proof-badge .lucide {
+  margin: 0;
+  color: var(--proof);
+}
+button:hover > .proof-badge {
+  background: color-mix(in srgb, var(--proof) 15%, transparent);
+}
+.ui-open-proof {
+  margin-left: 4px;
+}
+@media (max-width: 1210px) {
+  .ui-open-proof .proof-badge {
+    padding: 6px;
+  }
+  .ui-open-proof .proof-badge > span {
+    display: none;
+  }
+}
+.dash-modal .dash-tabs {
+  margin: 0 0 16px;
+}
+.dash-modal .dash-tabs button {
+  padding-top: 4px;
+}
+.proof-panel .dash-row {
+  gap: 6px;
+}
+.proof-panel p {
+  margin: 8px 0;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.proof-panel .proof-claim {
+  color: var(--text);
+}
+.proof-cases {
+  display: grid;
+  gap: 14px;
+  margin: 15px 0;
+}
+.proof-cases.paired {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.proof-case {
+  min-width: 0;
+  background: var(--surface);
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.proof-case .dash-expression {
+  color: var(--cyan);
+  font-size: 13px;
+  gap: 6px;
+}
+.proof-case:nth-child(2) .dash-expression {
+  color: var(--amber);
+}
+.proof-case h4 {
+  font-size: 14px;
+  font-weight: 580;
+  margin-top: 17px;
+}
+.proof-source h4 {
+  margin: 0;
+}
+.proof-source a {
+  text-decoration: none;
+}
+.proof-source pre {
+  margin: 12px 0 0;
+  padding: 14px;
+  background: var(--bg);
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  font: 12px/1.75 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #d0e8f4;
+}
+.proof-verification {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px 32px;
+  margin: 18px 0;
+  border-block: 1px solid var(--line);
+  padding: 14px 0;
+}
+.proof-verification dt {
+  font-size: 11px;
+  color: var(--muted);
+}
+.proof-verification dd {
+  margin: 3px 0 0;
+  font: 500 12px/1.5 var(--mono);
+}
+.proof-verification > div:first-child {
+  margin-right: auto;
+}
+@media (max-width: 785px) {
+  .proof-cases.paired {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .proof-case {
+    padding: 14px;
+  }
+  .proof-verification {
+    gap: 12px;
+  }
+}
+.proof-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 18px 0;
+}
+.proof-stats > div {
+  border-left: 2px solid var(--proof);
+  padding: 1px 14px;
+}
+.proof-stats strong {
+  display: block;
+  color: var(--proof);
+  font: 500 27px/1.2 var(--mono);
+  letter-spacing: -0.05em;
+}
+.proof-stats span {
+  display: block;
+  font-size: 12px;
+  margin-top: 5px;
+  color: var(--muted);
+}
+.proof-kind {
+  color: var(--muted);
+  font-size: 12px;
+}
+.dash-table .proof-badge {
+  font-size: 12px;
+}
+.proof-link .proof-badge {
+  margin-left: 7px;
+}
+@media (max-width: 690px) {
+  .proof-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .proof-stats > div {
+    padding-left: 10px;
+  }
+  .proof-stats strong {
+    font-size: 22px;
+  }
+  .proof-stats span {
+    font-size: 11px;
+  }
+}

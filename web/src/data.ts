@@ -20,6 +20,14 @@ export async function loadRules(): Promise<Rule[]> {
   const rules = rows.map((values) => {
     const row: Record<string, unknown> = {}
     for (let i = 0; i < columns.length; i++) row[columns[i]] = values[i]
+    // Cached pre-proof catalogs have behavioral scores only.
+    if (!row.universality)
+      Object.assign(row, {
+        universality: 'unknown',
+        proofKind: null,
+        behavioralComplexity: row.complexity,
+        proofBonus: 0,
+      })
     return row as Rule
   })
   manifest.rows = []

@@ -195,6 +195,41 @@ def published_results(page: Page):
     print("PASS full catalog, validation rankings and fifteen-schedule replay")
 
 
+def formal_results(page: Page):
+    """Load real Lean declarations and replay a verified single operation."""
+    page.get_by_role("link", name="Leaderboards").click()
+    button(page.locator(".dash-tabs"), "Universality").click()
+    expect(page).to_have_url(re.compile(r"#/leaderboards/universality$"))
+    receipt = json.loads(Path("wolfram_explorer/verification.json").read_text())
+    filters = page.locator(".dash-filters").get_by_label("Universality status")
+    for status, count in receipt["statuses"].items():
+        filters.select_option(status)
+        expect(page.locator(".dash-footer div").first).to_have_text(
+            re.compile(rf"(^|of ){count:,} rules$")
+        )
+        if not count:
+            expect(page.locator(".dash-id")).to_have_count(0)
+            continue
+        page.locator(".dash-id").first.click()
+        prefix = "def goal_" if status == "unknown" else "theorem rule_"
+        expect(page.locator(".proof-source pre")).to_have_text(re.compile("^" + prefix))
+        page.keyboard.press("Escape")
+    page.get_by_role("link", name="Research").click()
+    page.get_by_role("link", name="Replay successor").click()
+    for n in (3, 0, 1, 2, 4, 5):
+        page.get_by_label("Successor input").select_option(str(n))
+        expect(page.locator(".ui-successor-bar b")).to_have_text(f"{n} → {n + 1}")
+        expect(page.locator(".ui-progress b").first).to_have_text(
+            "2" if n in (0, 2) else "1"
+        )
+    page.locator(".ui-open-proof").click()
+    expect(page.locator(".ui-successor-case")).to_contain_text(
+        "Wolfram.Examples.successor"
+    )
+    expect(page.locator(".proof-source pre")).to_contain_text("1773b4318e72")
+    print("PASS universality filters, Lean theorems and open goals, successor replay")
+
+
 def leaderboards(page: Page):
     page.get_by_role("link", name="Leaderboards").click()
     expect(page.get_by_role("heading", name="Leaderboards")).to_be_visible()
@@ -285,6 +320,7 @@ def main():
                 leaderboards(page)
                 if args.published:
                     published_results(page)
+                    formal_results(page)
             page.context.close()
         browser.close()
     assert not errors, errors

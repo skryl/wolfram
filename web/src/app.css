@@ -1208,3 +1208,62 @@ input:focus-visible {
     top: 7px;
   }
 }
+.ui-successor-case {
+  overflow-wrap: anywhere;
+  margin: 16px 0;
+  padding: 16px;
+  background: #102429;
+  border: 1px solid #234347;
+  border-radius: 9px;
+}
+.ui-successor-case strong,
+.ui-successor-row b,
+.ui-successor-bar strong {
+  color: var(--cyan);
+}
+.ui-successor-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 15px;
+  color: #aec3ce;
+  font-size: 12px;
+}
+.ui-successor-row select {
+  background: #101e27;
+  border: 1px solid #30505c;
+  color: var(--text);
+  border-radius: 5px;
+  padding: 4px 6px;
+  margin-left: 4px;
+}
+.ui-successor-bar {
+  padding: 9px var(--space);
+  background: #102329;
+  border-bottom: 1px solid #234347;
+}
+.ui-successor-bar a {
+  margin-left: auto;
+  order: 2;
+  color: var(--text);
+  text-underline-offset: 3px;
+}
+.ui-successor-bar button {
+  font: 12px var(--mono);
+  text-align: left;
+}
+.ui-successor-bar button:hover {
+  color: white;
+}
+@media (max-width: 1150px) {
+  .ui-successor-bar button {
+    order: 3;
+    flex-basis: 100%;
+    font-size: 11px;
+  }
+}
+@media (max-width: 350px) {
+  .ui-successor-bar span {
+    display: none;
+  }
+}

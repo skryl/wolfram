@@ -27,17 +27,20 @@ import {
   StepBack,
   StepForward,
 } from 'lucide-react'
+import { firstSignal, successorSeed, successorId, SuccessorBar } from './Successor'
 import { simulate } from './engine'
 import { initialState } from './data'
 import { download } from './diagnostics'
-import type { Color, History, Mode, Order, Rule, SceneHandle, Seed } from './types'
+import { ProofBadge } from './ProofBadge'
+import { statusNames } from './proof'
+import type { Panel, Color, History, Mode, Order, Rule, SceneHandle, Seed } from './types'
 import Scene from './Scene'
 import { num, expression, Popover, Tool } from './uiHelpers'
 
 type Props = {
   rule: Rule
   params: URLSearchParams
-  onDetails: () => void
+  onDetails: (panel?: Panel) => void
   onFavorite: () => void
   isSaved: boolean
   discover: boolean
@@ -100,6 +103,8 @@ export default function Player({
   const mode = params.get('color') as Color
   const [color, setColor] = useState<Color>(Object.keys(colors).includes(mode) ? mode : 'age')
   const [gradient, low, high] = scales[color]
+  const demo =
+    rule.id === successorId && params.get('demo') === 'successor' ? integer(params.get('input'), 3, 5) : null
   const init = params.get('initial') as Seed
   const [seed, setSeed] = useState<Seed>(Object.keys(seeds).includes(init) ? init : rule.seed)
   const orderParam = params.get('order') as Order
@@ -129,15 +134,16 @@ export default function Player({
     () => ({
       lhs: rule.lhs,
       rhs: rule.rhs,
-      order,
-      initial: initialState(rule, seed),
-      seed: rng,
-      maxEvents: budget,
+      order: demo === null ? order : ('oldest' as const),
+      initial: demo === null ? initialState(rule, seed) : successorSeed(demo),
+      seed: demo === null ? rng : 0,
+      maxEvents: demo === null ? budget : 512,
     }),
-    [rule, order, seed, rng, budget],
+    [rule, order, seed, rng, budget, demo],
   )
   const autoPlay = useRef(discover || !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   const initialEvent = useRef<number>(integer(params.get('event'), -1))
+  const [signal, setSignal] = useState<ReturnType<typeof firstSignal>>(null)
   const max = history?.consumed.length ?? 0
   const gen = history ? generation(history.generations, step) : 0
   const live = playing && !pausedByUI
@@ -167,20 +173,24 @@ export default function Player({
         if (ctrl.signal.aborted) return
         const target = result.consumed.length
         const explicit = initialEvent.current >= 0
+        const observed = demo === null ? null : firstSignal(result, input.initial)
+        setSignal(observed)
         const start = explicit
           ? Math.min(target, initialEvent.current)
-          : Math.min(225, Math.floor(target / 4))
+          : demo === null
+            ? Math.min(225, Math.floor(target / 4))
+            : (observed?.step ?? 0)
         initialEvent.current = -1
         setStep(start)
         setHistory(result)
         setReset((v) => v + 1)
-        setPlaying(target > start && !explicit && autoPlay.current)
+        setPlaying(demo === null && target > start && !explicit && autoPlay.current)
       })
       .catch(() => {
         if (!ctrl.signal.aborted) setFailed(true)
       })
     return () => ctrl.abort()
-  }, [input, retry])
+  }, [input, retry, demo])
 
   useEffect(() => {
     if (!history || !live) return
@@ -209,10 +219,10 @@ export default function Player({
     if (ended) setPlaying(false)
   }, [ended])
   useEffect(() => {
-    if (!discover || !randomAvailable || pausedByUI || !history || (!ended && !live)) return
+    if (demo !== null || !discover || !randomAvailable || pausedByUI || !history || (!ended && !live)) return
     const timer = window.setTimeout(onNext, ended ? 1800 : 20000)
     return () => window.clearTimeout(timer)
-  }, [discover, randomAvailable, pausedByUI, history, ended, live, onNext])
+  }, [demo, discover, randomAvailable, pausedByUI, history, ended, live, onNext])
   const toggle = useCallback(() => {
     if (!max) return
     if (ended) {
@@ -265,15 +275,19 @@ export default function Player({
     if (host.current?.requestFullscreen) void host.current.requestFullscreen().catch(() => {})
   }
   const share = async () => {
-    const args = new URLSearchParams({
-      view,
-      color,
-      initial: seed,
-      order,
-      seed: String(rng),
-      event: String(step),
-      limit: String(budget),
-    })
+    const args = new URLSearchParams(
+      demo !== null
+        ? { demo: 'successor', input: String(demo), view, color, event: String(step) }
+        : {
+            view,
+            color,
+            initial: seed,
+            order,
+            seed: String(rng),
+            event: String(step),
+            limit: String(budget),
+          },
+    )
     const url = location.href.split('#')[0] + '#/explore/' + rule.id + '?' + args
     try {
       await navigator.clipboard.writeText(url)
@@ -300,6 +314,16 @@ export default function Player({
               Rule <span>{rule.registry || rule.id.slice(0, 8)}</span>
             </h1>
             <span className="ui-signature">{rule.signature}</span>
+            <button
+              className="ui-open-proof"
+              aria-label={'Formal Proof · ' + statusNames[rule.universality]}
+              onClick={() => {
+                if (full) setScreen()
+                onDetails('proof')
+              }}
+            >
+              <ProofBadge status={rule.universality} />
+            </button>
             <Tool
               label={isSaved ? 'Remove bookmark' : 'Bookmark rule'}
               aria-pressed={isSaved}
@@ -332,6 +356,17 @@ export default function Player({
           </Tool>
         </div>
       </div>
+      {demo !== null && (
+        <SuccessorBar
+          n={demo}
+          result={signal}
+          loaded={!!history}
+          jump={(event) => {
+            setPlaying(false)
+            setStep(event)
+          }}
+        />
+      )}
       <div className="ui-canvas">
         {history && (
           <Scene
@@ -531,13 +566,13 @@ export default function Player({
           <span className="ui-spacer" />
           <Tool
             label="Auto-discover a new rule every 20 seconds"
-            disabled={!randomAvailable}
+            disabled={demo !== null || !randomAvailable}
             onClick={() => {
               autoPlay.current = !discover || !window.matchMedia('(prefers-reduced-motion: reduce)').matches
               if (!discover && !ended) setPlaying(true)
               onDiscover(!discover)
             }}
-            aria-pressed={discover}
+            aria-pressed={demo === null && discover}
             className="ui-discover"
           >
             <Repeat size={17} />
@@ -565,7 +600,7 @@ export default function Player({
                   onClick={() => {
                     download('wolfram-' + rule.id.slice(0, 8) + '.json', {
                       id: rule.id,
-                      seed,
+                      ...(demo === null ? { seed } : { demo: 'successor', n: demo, signal }),
                       input,
                       step,
                       view,
@@ -582,7 +617,8 @@ export default function Player({
             )}
           </Popover>
           <Popover
-            label="Simulation settings"
+            disabled={demo !== null}
+            label={demo !== null ? 'Exit the demo to change simulation settings' : 'Simulation settings'}
             className="ui-bottom-pop ui-settings"
             icon={<Settings2 size={19} />}
           >

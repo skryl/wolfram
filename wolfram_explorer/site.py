@@ -9,7 +9,16 @@ from collections import defaultdict
 from contextlib import ExitStack, closing
 from pathlib import Path
 
-from .complexity import VERSION, _eligible, _rating, states, summarize
+from . import proofs
+from .complexity import (
+    PROOF_FIELDS,
+    VERSION,
+    _eligible,
+    _rating,
+    adjusted,
+    states,
+    summarize,
+)
 from .rules import Rule
 from .search import mark_front
 
@@ -42,6 +51,7 @@ FIELDS = (
     "status",
     "lower",
     "stages",
+    *PROOF_FIELDS,
 )
 STAGES = ("screening", "refinement", "validation")
 
@@ -106,6 +116,7 @@ def _stage_scores(physics, complexity):
             seed=c["seed"],
             order=c["order"],
             rng=c["rng"],
+            **{key: c[key] for key in PROOF_FIELDS},
         )
     for p in physics:
         s = p["scores"]
@@ -154,6 +165,7 @@ def _summary(key, rule, physics, complexity):
         p["status"],
         p["lower"],
         _stage_scores(physics, complexity),
+        *(c[field] for field in PROOF_FIELDS),
     ]
 
 
@@ -169,12 +181,13 @@ def export_site(root, output, *, preview=False, featured=None):
 
 
 def _export(cx, dbs, output, preview, featured):
+    verified = proofs.load_verified()
     all_rows = {}
     initial = {}
     lookup = defaultdict(list)
     # Index inputs by prefix; process heavy JSON one bucket at a time.
     for key, stage, rule, result, raw in cx.execute(
-        "SELECT id,stage,rule,result,CASE WHEN result IS NULL THEN raw END FROM probes WHERE version=? ORDER BY id",
+        "SELECT id,stage,rule,result,CASE WHEN result IS NULL THEN raw END FROM probes WHERE version=? ORDER BY id,stage",
         (VERSION,),
     ):
         if result is None:
@@ -184,7 +197,8 @@ def _export(cx, dbs, output, preview, featured):
                 continue
             result = _dump(summarize(json.loads(zlib.decompress(raw)), stage))
         all_rows[key] = rule
-        lookup[key].append(json.loads(result))
+        # Hash the same verified metadata and scores published in each shard.
+        lookup[key].append(adjusted(json.loads(result), verified.get(key)))
     if not all_rows:
         raise ValueError("No scored candidates")
     if not preview and len(all_rows) != 45264:

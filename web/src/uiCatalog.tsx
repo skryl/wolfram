@@ -12,7 +12,9 @@ import {
   X,
 } from 'lucide-react'
 import { Popover, Tool, expression, num } from './uiHelpers'
-import type { Rule, Graph } from './types'
+import { ProofBadge, ProofFilter } from './ProofBadge'
+import { statusNames } from './proof'
+import type { Rule, Graph, Universality } from './types'
 
 type OrderKey = 'id' | 'complexity' | 'physics' | 'longevity' | 'growth' | 'space' | 'field' | 'interference'
 export type CatalogResults = { pool: Rule[]; visible: Rule[] }
@@ -97,6 +99,7 @@ export default function Catalog({
   const [bookmarks, setBookmarks] = useState(false)
   const [sig, setSig] = useState('')
   const [tag, setTag] = useState('')
+  const [proof, setProof] = useState<Universality | ''>('')
   const [minC, setMinC] = useState(0)
   const [minP, setMinP] = useState(0)
   const [sort, setSort] = useState<OrderKey>('complexity')
@@ -119,6 +122,8 @@ export default function Catalog({
           r.signature,
           expression(r.lhs) + '→' + expression(r.rhs),
           r.tags.join('|'),
+          statusNames[r.universality],
+          r.proofKind ?? '',
         ].join('|'),
       )
     })
@@ -134,13 +139,14 @@ export default function Catalog({
             (!requiredBookmarks || requiredBookmarks.has(r.id)) &&
             (!sig || sig === r.signature) &&
             (!tag || r.tags.includes(tag)) &&
+            (!proof || r.universality === proof) &&
             (!minC || (r.complexity ?? -1) >= minC) &&
             (!minP || (r.physics ?? -1) >= minP),
         ),
         sort,
         desc,
       ),
-    [rules, term, haystack, requiredBookmarks, sig, tag, minC, minP, sort, desc],
+    [rules, term, haystack, requiredBookmarks, sig, tag, proof, minC, minP, sort, desc],
   )
   useEffect(() => {
     // Choose a high-complexity pool independent of the column being sorted.
@@ -149,7 +155,7 @@ export default function Catalog({
     const pool = best.slice(0, Math.max(20, Math.ceil(filtered.length * 0.01)))
     onResults({ visible: filtered, pool: pool.length > 1 ? pool : filtered })
   }, [filtered, onResults, sort, desc])
-  useEffect(() => setPage(0), [term, bookmarks, sig, tag, minC, minP, sort, desc])
+  useEffect(() => setPage(0), [term, bookmarks, sig, tag, proof, minC, minP, sort, desc])
   useEffect(() => {
     const ro = new ResizeObserver(([e]) => {
       if (e.contentRect.height > 0) setSize(Math.max(3, Math.floor(e.contentRect.height / 50)))
@@ -183,6 +189,7 @@ export default function Catalog({
     setBookmarks(false)
     setSig('')
     setTag('')
+    setProof('')
     setMinC(0)
     setMinP(0)
     setQuery('')
@@ -193,7 +200,7 @@ export default function Catalog({
     setSort(key)
     setDesc(sort === key ? !desc : key !== 'id')
   }
-  const filters = !!(sig || tag || minC || minP)
+  const filters = !!(sig || tag || proof || minC || minP)
   const third: OrderKey = sort !== 'id' && sort !== 'complexity' ? sort : 'physics'
   return (
     <>
@@ -269,6 +276,10 @@ export default function Catalog({
                     </select>
                   </label>
                   <label>
+                    Universality
+                    <ProofFilter value={proof} onChange={setProof} />
+                  </label>
+                  <label>
                     Minimum complexity <span className="ui-value">{minC || 'Any'}</span>
                     <input
                       type="range"
@@ -337,7 +348,15 @@ export default function Catalog({
                   onClick={() => onSelect(r)}
                   aria-current={r.id === active.id}
                   aria-label={'Explore rule ' + r.id.slice(0, 8)}
-                  title={r.id + ' · ' + expression(r.lhs) + ' → ' + expression(r.rhs)}
+                  title={
+                    r.id +
+                    ' · ' +
+                    expression(r.lhs) +
+                    ' → ' +
+                    expression(r.rhs) +
+                    ' · ' +
+                    statusNames[r.universality]
+                  }
                   className="ui-cols ui-rule-row"
                 >
                   <span className="ui-row-name">
@@ -345,7 +364,10 @@ export default function Catalog({
                     <span>
                       {r.id.slice(0, 8)}
                       {saved.has(r.id) && <Bookmark size={11} fill="currentColor" />}
-                      <small>{r.registry ?? r.signature}</small>
+                      <small>
+                        {r.registry ?? r.signature}
+                        <ProofBadge status={r.universality} compact />
+                      </small>
                     </span>
                   </span>
                   <span className="ui-complexity">

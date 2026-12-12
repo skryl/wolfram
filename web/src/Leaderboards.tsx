@@ -1,6 +1,8 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { ArrowUpRight, ChartNoAxesColumn, ChevronLeft, ChevronRight, Download, Play } from 'lucide-react'
-import type { PageProps, Rule, Stage } from './types'
+import { ProofBadge, ProofFilter, ProofStats } from './ProofBadge'
+import { compareCases, kindNames, proofCounts, statusNames } from './proof'
+import type { PageProps, Rule, Stage, Universality } from './types'
 import {
   cap,
   catalogCSV,
@@ -18,6 +20,10 @@ import './diagnostics.css'
 const tabs = {
   complexity: ['Complexity', 'Structured activity, recurring patterns and local interactions.'],
   physics: ['Physics', 'The default ranking uses the lower end of the conditional 95% bootstrap interval.'],
+  universality: [
+    'Universality',
+    'Catalog totals by formal status. Cases are grouped by status, then sorted by behavioral score. Select a status badge for the theorem or open goal.',
+  ],
   compute: [
     'Computation candidates',
     'Complexity of at least 50 and signal thresholds met across every schedule for the representative seed. These tests cannot prove universal computation.',
@@ -41,17 +47,21 @@ function Meter({ value, warm = false }: { value: number | null; warm?: boolean }
   )
 }
 
-export default function Leaderboards({ rules, onSelect, onDetails }: PageProps) {
-  const [tab, setTab] = useState<Tab>('complexity')
+export default function Leaderboards({ rules, onSelect, onDetails, section }: PageProps & { section: string }) {
+  const tab: Tab = Object.hasOwn(tabs, section) ? (section as Tab) : 'complexity'
   const [order, setOrder] = useState('lower')
   const [stage, setStage] = useState<Stage | ''>('')
   const [signature, setSignature] = useState('')
+  const [proof, setProof] = useState<Universality | ''>('')
+  const counts = useMemo(() => proofCounts(rules), [rules])
   const [page, setPage] = useState(0)
+  useEffect(() => setPage(0), [tab])
   const signatures = useMemo(() => [...new Set(rules.map((r) => r.signature))].sort(), [rules])
   const pool = useMemo(() => {
     const rows: Rule[] = []
     for (const rule of rules) {
       if (signature && rule.signature !== signature) continue
+      if (proof && rule.universality !== proof) continue
       // Only promoted rules carry snapshots. Each family can advance independently.
       const snapshot = stage && rule.stages?.[stage]
       const row = snapshot ? { ...rule, ...snapshot } : rule
@@ -60,6 +70,7 @@ export default function Leaderboards({ rules, onSelect, onDetails }: PageProps) 
       if (tab === 'physics') {
         if (hasPhysics && (stage || row.physics != null)) rows.push(row)
       } else if (hasComplexity) {
+        if (tab === 'universality') rows.push(row)
         if (tab === 'complexity' && (stage || row.complexity != null)) rows.push(row)
         if (tab === 'pareto' && hasPhysics && row.physics != null && row.complexity != null) rows.push(row)
         if (tab === 'length' && row.longevity > 0) rows.push(row)
@@ -68,8 +79,9 @@ export default function Leaderboards({ rules, onSelect, onDetails }: PageProps) 
       }
     }
     return rows
-  }, [rules, signature, tab, stage])
+  }, [rules, signature, tab, stage, proof])
   const ranked = useMemo(() => {
+    if (tab === 'universality') return [...pool].sort(compareCases)
     if (tab === 'pareto') return frontier(pool)
     if (tab === 'physics') {
       const criterion = (r: Rule) => (r.physics == null ? -1 : order === 'lower' ? (r.lower ?? 0) : r.physics)
@@ -90,8 +102,20 @@ export default function Leaderboards({ rules, onSelect, onDetails }: PageProps) 
     return missing < 0 ? ranked.length : missing
   }, [ranked, tab, stage])
   const play = (r: Rule) => onSelect(rules.find((rule) => rule.id === r.id) ?? r)
-  const inspect = onDetails ?? play
+  const showProof = (r: Rule) => (onDetails ? onDetails(r, 'proof') : play(r))
+  const inspect = tab === 'universality' ? showProof : (onDetails ?? play)
   const cells: Record<string, (r: Rule) => React.ReactNode> = {
+    'Formal status': (r) => (
+      <button
+        aria-label={statusNames[r.universality] + ' · Formal Proof for ' + ruleLabel(r)}
+        onClick={() => showProof(r)}
+      >
+        <ProofBadge status={r.universality} />
+      </button>
+    ),
+    Method: (r) => <span className="proof-kind">{r.proofKind ? kindNames[r.proofKind] : 'Open goal'}</span>,
+    Behavioral: (r) => <span className="dash-mono">{number(r.behavioralComplexity)}</span>,
+    'Proof bonus': (r) => <span className="dash-mono">+{number(r.proofBonus)}</span>,
     Complexity: (r) =>
       stage && r.complexityStage !== stage ? (
         '—'
@@ -116,23 +140,42 @@ export default function Leaderboards({ rules, onSelect, onDetails }: PageProps) 
     ),
   }
   const columns =
-    tab === 'physics'
-      ? order === 'lower'
-        ? ['Lower bound', 'Physics', 'Complexity', 'Events']
-        : ['Physics', 'Lower bound', 'Complexity', 'Events']
-      : tab === 'length'
-        ? ['Events', 'Complexity', 'Physics']
-        : ['Complexity', 'Physics', 'Events']
+    tab === 'universality'
+      ? ['Formal status', 'Method', 'Behavioral', 'Proof bonus', 'Complexity']
+      : tab === 'physics'
+        ? order === 'lower'
+          ? ['Lower bound', 'Physics', 'Complexity', 'Events']
+          : ['Physics', 'Lower bound', 'Complexity', 'Events']
+        : tab === 'length'
+          ? ['Events', 'Complexity', 'Physics']
+          : ['Complexity', 'Physics', 'Events']
   const start = page * limit
   const shown = ranked.slice(start, start + limit)
-  const file = 'wolfram-' + tab + (tab === 'physics' ? '-' + order : '') + (stage ? '-' + stage : '')
+  const file =
+    'wolfram-' +
+    tab +
+    (tab === 'physics' ? '-' + order : '') +
+    (stage ? '-' + stage : '') +
+    (proof ? '-' + proof : '')
   const save = (format: string) => {
     const rows = ranked.map((r, i) => {
-      const rank = i < rankedCount ? i + 1 : null
+      const rank = tab !== 'universality' && i < rankedCount ? i + 1 : null
       const { stages, id, registry, lhs, rhs, signature, growth } = r
       const snapshot = stage && stages?.[stage]
       return snapshot
-        ? { rank, id, registry, lhs, rhs, signature, growth, ...snapshot }
+        ? {
+            rank,
+            id,
+            registry,
+            lhs,
+            rhs,
+            signature,
+            growth,
+            universality: r.universality,
+            proofKind: r.proofKind,
+            proofAttempt: r.proofAttempt,
+            ...snapshot,
+          }
         : { rank, ...r, stages: undefined }
     })
     download(file + '.' + format.toLowerCase(), format === 'CSV' ? catalogCSV(rows) : rows)
@@ -160,14 +203,14 @@ export default function Leaderboards({ rules, onSelect, onDetails }: PageProps) 
             key={k}
             aria-pressed={tab === k}
             onClick={() => {
-              setTab(k)
-              setPage(0)
+              location.hash = k === 'complexity' ? '#/leaderboards' : '#/leaderboards/' + k
             }}
           >
             {tabs[k][0]}
           </button>
         ))}
       </div>
+      {tab === 'universality' && <ProofStats counts={counts} />}
       <div className="dash-row dash-filters">
         <p>
           {tabs[tab][1]} {!stage && 'Latest scores can span different observation budgets.'}
@@ -193,6 +236,14 @@ export default function Leaderboards({ rules, onSelect, onDetails }: PageProps) 
               <option value="point">Point estimate</option>
             </select>
           )}
+          <ProofFilter
+            value={proof}
+            onChange={(value) => {
+              setProof(value)
+              setPage(0)
+            }}
+            className="dash-btn"
+          />
           <select
             className="dash-btn"
             aria-label="Score stage"
@@ -238,11 +289,11 @@ export default function Leaderboards({ rules, onSelect, onDetails }: PageProps) 
                 {columns.map((column, i) => (
                   <th key={column}>
                     {column}
-                    {i === 0 ? ' ↓' : ''}
+                    {i === 0 && tab !== 'universality' ? ' ↓' : ''}
                   </th>
                 ))}
                 <th>Signature</th>
-                <th>Activity</th>
+                {tab !== 'universality' && <th>Activity</th>}
                 <th>View</th>
               </tr>
             </thead>
@@ -255,20 +306,31 @@ export default function Leaderboards({ rules, onSelect, onDetails }: PageProps) 
                       {ruleLabel(r)}
                       <ArrowUpRight size={13} />
                     </button>
+                    {tab !== 'universality' && (
+                      <button
+                        className="proof-link"
+                        aria-label={'Formal Proof for ' + ruleLabel(r)}
+                        onClick={() => showProof(r)}
+                      >
+                        <ProofBadge status={r.universality} compact />
+                      </button>
+                    )}
                   </td>
                   {columns.map((column) => (
                     <td key={column}>{cells[column](r)}</td>
                   ))}
                   <td className="dash-mono">{r.signature}</td>
-                  <td>
-                    {stage && r.complexityStage !== stage ? (
-                      '—'
-                    ) : (
-                      <span className="dash-chip" title={r.tags.join(' · ')}>
-                        {r.tags[0] || 'Unclassified'}
-                      </span>
-                    )}
-                  </td>
+                  {tab !== 'universality' && (
+                    <td>
+                      {stage && r.complexityStage !== stage ? (
+                        '—'
+                      ) : (
+                        <span className="dash-chip" title={r.tags.join(' · ')}>
+                          {r.tags[0] || 'Unclassified'}
+                        </span>
+                      )}
+                    </td>
+                  )}
                   <td>
                     <div className="dash-flex">
                       {onDetails && (
@@ -297,7 +359,9 @@ export default function Leaderboards({ rules, onSelect, onDetails }: PageProps) 
           </table>
         </div>
         {!ranked.length && (
-          <div className="dash-message">No matching rules. Try a different signature or stage.</div>
+          <div className="dash-message">
+            No matching rules. Try a different proof status, signature or stage.
+          </div>
         )}
         <div className="dash-row dash-footer">
           <div>

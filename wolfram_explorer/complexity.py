@@ -12,7 +12,7 @@ from functools import lru_cache
 from hashlib import sha256
 from statistics import median
 
-from . import _native
+from . import _native, proofs
 from .rules import SIGNATURES, Rule, enumerate_rules, sample_rules
 from .tags import extra_tags
 
@@ -28,6 +28,30 @@ WEIGHTS = {
     "perturbation": 0.1,
 }
 SEEDS = ("loops", "perturbed", "ring", "mesh", "irregular")
+PROOF_FIELDS = (
+    "behavioralComplexity",
+    "proofBonus",
+    "universality",
+    "proofKind",
+    "proofAttempt",
+)
+
+
+def adjusted(row, certificate):
+    """Apply a verified result at read time, preserving the measured score."""
+    certificate = certificate or {}
+    status = certificate.get("universality", "unknown")
+    base = row.get("behavioralComplexity", row["score"])
+    bonus = 0.20 * (100 - base) if status == "universal" and base is not None else 0.0
+    return {
+        **row,
+        "behavioralComplexity": base,
+        "proofBonus": bonus,
+        "universality": status,
+        "proofKind": certificate.get("proofKind"),
+        "proofAttempt": certificate.get("proofAttempt"),
+        "score": base + bonus if base is not None else None,
+    }
 
 
 @lru_cache(None)
@@ -272,7 +296,7 @@ def evaluate(rule: Rule, stage: str = "screening"):
     return {
         "id": rule.id,
         **rule.as_dict(),
-        **_annotate(rule, trials, stage),
+        **adjusted(_annotate(rule, trials, stage), proofs.load_verified().get(rule.id)),
         "trials": trials,
     }
 
@@ -363,12 +387,22 @@ def campaign(path, stage="screening", workers=4, top=None):
 
 
 def leaderboard(path, stage="screening", limit=25):
+    verified = proofs.load_verified()
     db = connect(path)
     try:
+        # Rank before LIMIT. A verified rule can move into the top k even
+        # when its measured score fell outside the behavioral shortlist.
+        db.create_function(
+            "adjusted_score",
+            2,
+            lambda key, score: adjusted({"score": score}, verified.get(key))["score"],
+            deterministic=True,
+        )
         return [
-            dict(id=i, **json.loads(r), **json.loads(c))
+            dict(id=i, **json.loads(r), **adjusted(json.loads(c), verified.get(i)))
             for i, r, c in db.execute(
-                "SELECT id,rule,result FROM probes WHERE version=? AND stage=? AND score IS NOT NULL ORDER BY score DESC,id LIMIT ?",
+                "SELECT id,rule,result FROM probes WHERE version=? AND stage=? "
+                "AND score IS NOT NULL ORDER BY adjusted_score(id,score) DESC,id LIMIT ?",
                 (VERSION, stage, limit),
             )
         ]
