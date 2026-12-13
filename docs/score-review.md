@@ -902,10 +902,31 @@ The last two columns are **unranked sensitivity estimates**. Averaging
 more fronts changes the radius estimate itself and can smooth out
 variation. This does not supply additional independent histories, repair
 the early-window fallback or detect long jumps. The ring and flat-space
-controls still apply. To reproduce the four rows, run
+controls still apply.
+
+The same nested replay now covers all **11 round 63 rules on four
+seeds each**. At 64 origins the first three missing locality scores
+belonged to `abf97ed911`, and another belonged to `db2c0e7faa` on seed
+104729. At 128 origins all 44 runs supplied at least 16 measurements
+each. The predictions from the sampling calculation below agree with
+this replay. All 1,408 histories still come from the same fixed runs.
+
+| Origins | Usable histories / 1,408 | All 11 history tests | Runs with a score / 44 |
+|---:|---:|---:|---:|
+| 64 | 817 | 731 | 40 |
+| 128 | 1,165 | 1,044 | 44 |
+| 256 | 1,356 | 1,203 | 44 |
+| 512 | 1,407 | 1,248 | 44 |
+| 1,024 | 1,408 | 1,248 | 44 |
+| 2,048 | 1,408 | 1,248 | 44 |
+
+At 2,048 origins the highest unranked values for both recomputed
+terms came from `f9f73a756c` at 59.80 to 59.87. The outcome remains
+conditional on the v1 early window and field-chain fallback.
+To reproduce the full sweep, run
 
 ```bash
-python -m scripts.front_census --report results/review63/repeatability.json --rule abf97ed911 --workers 2 --cache-dir .cache/origins --output origins.json
+python -m scripts.front_census --report results/review63/repeatability.json --workers 2 --cache-dir .cache/origins --output origins.json
 ```
 
 ### Can twelve-step propagation be tested late in the history?

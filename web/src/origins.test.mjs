@@ -22,6 +22,21 @@ test('paired measurements reproduce the saved record and the three unranked repe
   assert.equal(row.scores.overall.toFixed(2), '57.88')
 })
 
+test('all eleven round 63 rules reproduce their locality census at all budgets', () => {
+  const roster = data('review63/repeatability').rows
+  assert.equal(roster.length, 11)
+  const trials = roster.flatMap(({ id, official }) => {
+    const count = report.rows.find(r => r.id === id && !r.original.seed).sweep[0].observed
+    const source = { ...official, stage: 'validation', details: { observed: { locality: count } } }
+    const runs = checkOrigins(report, id, source, families)
+    assert.equal(runs.length, 4)
+    return runs
+  })
+  assert.equal(trials.length, report.rows.length)
+  assert.deepEqual(budgets.map((_, j) => trials.reduce((n, r) => n + r.sweep[j].observed, 0)),
+    [817, 1165, 1356, 1407, 1408, 1408])
+})
+
 test('hide audits with inconsistent histories, credits, budgets or baselines', () => {
   for (const fn of [
     d => { d.protocol.budgets.validation.histories = 16 },

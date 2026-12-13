@@ -135,6 +135,23 @@ def test_published_census_matches_frozen_scores_and_nested_prefixes():
             m["causal"] = s["causal"]
             assert score(m)["overall"] == s["both"]
             prev = s["eligible"]
+    assert set(result) == set(expected) and len(result) == 44
+    for i, counts in enumerate(
+        [
+            (817, 731, 40),
+            (1165, 1044, 44),
+            (1356, 1203, 44),
+            (1407, 1248, 44),
+            (1408, 1248, 44),
+            (1408, 1248, 44),
+        ]
+    ):
+        observed = [sweep[i] for sweep in result.values()]
+        assert (
+            sum(t["observed"] for t in observed),
+            sum(t["joint"] for t in observed),
+            sum(t["both"] is not None for t in observed),
+        ) == counts
     record = report["rows"][0]["id"]
     assert record.startswith("abf97ed911")
     leading = [result[record, seed] for seed in [0, *report["seeds"]]]
