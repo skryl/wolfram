@@ -88,3 +88,26 @@ def test_repeats_are_separate_from_original():
     assert not check_row(tampered, 0)
     result["details"]["replication"]["median"] += 1
     assert not check_row(result, 0)
+
+
+def test_backend_audit_accounts_for_nested_repeats(tmp_path):
+    from wolfram_explorer.v2.campaign import _persist
+
+    rule = Rule([[1, 2], [2, 3]], [])
+    paths = [tmp_path / name for name in ("a.sqlite", "b.sqlite")]
+    for db, backend in zip(paths, ("scalar", "auto")):
+        with Search(db, backend=backend) as search:
+            search.run(rules=[rule], workers=1)
+            search.refine(1, workers=1)
+            search.refine(1, workers=1, stage="validation")
+            run = Evaluator("validation", repeat=True, backend=backend).evaluate(rule)
+            _persist(search, run)
+    outcome = compare(*paths, "reference", stage="validation")
+    assert outcome["paired"] == 1
+    assert outcome["events"] == run.details["events"]
+    repeats = outcome["independent"]
+    assert repeats["paired"] == 3 and repeats["status"] == {"terminated": 3}
+    assert repeats["events"] == sum(
+        r["details"]["events"] for r in run.details["independent"]
+    )
+    assert repeats["shared_orders"] == 0

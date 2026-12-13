@@ -57,6 +57,9 @@ def compare(first, second, campaign=NAME, stage="screening", through=None):
     new_orders = 0
     status = Counter()
     scored = sha256()
+    repeat_status = Counter()
+    repeated_orders = events = repeated_events = 0
+    repeated_scores = sha256()
     with (
         threadpool_limits(limits=1),
         closing(read_db(first)) as a,
@@ -77,13 +80,29 @@ def compare(first, second, campaign=NAME, stage="screening", through=None):
                             new_orders += len(t.pop("orders"))
             if encoded(x) != encoded(y):
                 raise ValueError(f"Observation changed for {x['id']}")
+            events += x["details"]["events"]
+            # The exact equality above includes every nested validation. Keep
+            # their totals separate from the original roster and its digest.
+            for run in x["details"].get("independent", []):
+                d = run["details"]
+                repeated_events += d["events"]
+                repeat_status[run["status"]] += 1
+                repeated_orders += sum(
+                    len(region["orders"])
+                    for pair in d["pairs"]
+                    for schedule in pair["schedules"]
+                    for region in schedule["regions"]
+                )
+                repeated_scores.update(
+                    encoded([x["id"], d["campaign_seed"], run["scores"]]).encode()
+                )
             common.update(encoded(x).encode())
             scored.update(encoded([x["id"], x["scores"], x["verified"]]).encode())
             paired += 1
             status[x["status"]] += 1
     if not paired or through is not None and len(through) != paired:
         raise ValueError("Missing replay data")
-    return {
+    report = {
         "campaign": campaign,
         "fingerprint": config()["fingerprint"],
         "stage": stage,
@@ -95,6 +114,16 @@ def compare(first, second, campaign=NAME, stage="screening", through=None):
         "scores_sha256": scored.hexdigest(),
         "observations_sha256": common.hexdigest(),
     }
+    if stage == "validation":
+        report["events"] = events
+        report["independent"] = {
+            "paired": sum(repeat_status.values()),
+            "status": dict(sorted(repeat_status.items())),
+            "shared_orders": repeated_orders,
+            "events": repeated_events,
+            "scores_sha256": repeated_scores.hexdigest(),
+        }
+    return report
 
 
 def main():
