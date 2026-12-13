@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readRepeats, fieldCounts } from './repeatability.ts'
+import { readRepeats, fieldCounts, jointCoverage } from './repeatability.ts'
 
 function trial(seed, score) {
   return {
@@ -90,5 +90,72 @@ test('field evidence is counted only for exactly the same trials', () => {
     const copy = structuredClone(data)
     edit(copy)
     assert.equal(fieldCounts(report, copy), null)
+  }
+})
+
+function evidenceFixture() {
+  const report = readRepeats(example())
+  const meta = { version: '1.0', throughGeneration: report.throughGeneration, rosterSha256: report.rosterSha256 }
+  const bins = { population: 30, size: 16, incomparablePairs: 1 }
+  const summary = {
+    histories: 32, joint: 17, jointExceptSchedule: 20, locality: 20,
+    earlyFallback: 30, cutoffRanksMeasured: 32, cutoffRanksChanged: 1,
+  }
+  const samples = { ...meta, records: [] }
+  const evidence = {
+    ...meta, records: [],
+    summary: Object.fromEntries(Object.entries(summary).map(([name, n]) => [name, n * 8])),
+  }
+  for (const row of report.rows) {
+    for (const run of [row.official, ...row.runs]) {
+      const common = { id: row.id, seed: run.seed }
+      run.events = 32 * 4096
+      samples.records.push({
+        ...common, field: 25, histories: 32, observed: 32, chains: 0, minimumSize: 32,
+        intervals: [{ ...bins, count: 32 }],
+      })
+      evidence.records.push({
+        ...common, jointCoverage: { ...summary },
+        histories: Array.from({ length: 32 }, (_, i) => ({
+          ...bins, events: 4096, earlyFallback: i < 30,
+          missing: i < 3 ? ['invariance'] : i < 20 ? [] : ['locality'],
+          modeCounts: [[8, 4, 6], [i === 31 ? 7 : 8, 4, 6]],
+        })),
+      })
+    }
+  }
+  return [report, samples, evidence]
+}
+
+test('history support is derived from the same four seeds including incomplete trials', () => {
+  const [report, samples, evidence] = evidenceFixture()
+  const result = jointCoverage(report, samples, evidence)
+  assert.deepEqual(result.total, evidence.summary)
+  assert.equal(result.runs.size, 8)
+  assert.equal(result.runs.get('b'.repeat(64) + '/200').locality, 20)
+  assert.equal(jointCoverage(report, samples, null), null)
+  assert.equal(jointCoverage(report, null, evidence), null)
+  samples.records[0].field++
+  assert.equal(jointCoverage(report, samples, evidence), null)
+})
+
+test('a stale or inconsistent history audit cannot supply coverage', () => {
+  const [report, samples, evidence] = evidenceFixture()
+  for (const edit of [
+    (d) => { d.records[0].histories[0].missing.push('cutoff') },
+    (d) => { d.records[0].histories[2].events++ },
+    (d) => { d.records[0].histories[3].population++ },
+    (d) => { d.records[0].histories[4].modeCounts[0][0]++ },
+    (d) => { d.records[0].histories.pop() },
+    (d) => { d.records[1] = d.records[0] },
+    (d) => { d.records.pop() },
+    (d) => { d.records[3].jointCoverage.joint++ },
+    (d) => { d.summary.earlyFallback-- },
+    (d) => { d.throughGeneration++ },
+    (d) => { d.rosterSha256 = '1'.repeat(64) },
+  ]) {
+    const copy = structuredClone(evidence)
+    edit(copy)
+    assert.equal(jointCoverage(report, samples, copy), null)
   }
 })

@@ -371,6 +371,27 @@ seeds separately. Preserve the reasons for ineligibility.
 
 ## Check which histories support a result
 
+The [round 53 shortlist](../results/repeatability.json) includes the ten
+highest combined scores after expansion and the round 21 incumbent.
+Each ran on three additional seeds. All three repeats completed for only
+three of the ten challengers and the incumbent. Overall, **21 of 33**
+repeats completed and 12 were partial. The highest complete median was
+53.56 for `4068c18195`. These results include all the original selections,
+including the seven challengers without a median.
+
+In the [history replay](../results/evidence.json), all 1,408 histories
+used the early 2,048-event fallback for causal geometry. All 1,408
+field samples were chains of 16 events. Neither field cutoff changed
+the retained mode counts in any comparison. Locality was measurable in
+761 histories. Only 672 had all eleven spacetime and field observations
+together. Allowing the schedule comparison to be missing raises the count
+to 748. The surviving measurements therefore describe different subsets
+of the same trials. The interference test has its own sample.
+
+At the observed field score of 28.20, **even 100 on both other families
+would give just 72.88 overall**. This bound applies only while the field
+score stays fixed. It is a reason to search for different causal orders.
+
 The optional evidence replay checks the full score, uncertainty endpoints,
 status, event count and representative diagnostics for each selected rule
 and seed. It stops on a mismatch. It writes a separate file with the same

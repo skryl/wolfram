@@ -433,3 +433,15 @@
   font-size: 11px;
   padding-top: 3px;
 }
+
+.pf-evidence {
+  margin-top: 14px;
+  border-inline-start: 2px solid var(--cyan);
+  padding: 2px 0 2px 14px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.pf-evidence h4 { margin: 0; color: var(--text); font-size: 14px; }
+.pf-evidence p { margin: 6px 0 0; }
+.pf-evidence a { color: var(--cyan); }

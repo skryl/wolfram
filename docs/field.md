@@ -44,8 +44,11 @@ python scripts/field_samples.py --report results/repeatability.json --output sam
 ```
 
 The audit fails if the four aggregate field diagnostics or field score differ
-from the corresponding validation. It does not recompute the spatial or
-multiway tests. It also compares 32 chains with 32 independent sprinklings
+from the corresponding validation. By default it recomputes only the field.
+Add `--evidence evidence.json` to check the full validation and record
+[which tests were supported together](score-review.md#check-which-histories-support-a-result).
+The round 53 audit found 16-event chains in all 1,408 samples including
+the incomplete repeats. The script also compares 32 chains with 32 independent sprinklings
 of each size in a flat 3+1 dimensional diamond, starting at seed 240124.
 
 | Control | Events | Histories with both subregion tests | Field score |

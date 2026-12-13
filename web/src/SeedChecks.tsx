@@ -1,15 +1,17 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ChartNoAxesColumn, Download } from 'lucide-react'
 import { number } from './diagnostics'
-import { fieldCounts, readRepeats, type Repeatability as Report } from './repeatability'
+import { fieldCounts, jointCoverage, readRepeats, type Repeatability as Report } from './repeatability'
 import type { PageProps } from './types'
 
 const fieldURL = import.meta.env.BASE_URL + 'data/field_samples.json'
+const coverageURL = import.meta.env.BASE_URL + 'data/evidence.json'
 const reportURL = import.meta.env.BASE_URL + 'data/repeatability.json'
 
 export default function Repeatability({ rules, onSelect, onDetails }: PageProps) {
   const [report, setReport] = useState<Report | null>()
   const [samples, setSamples] = useState<ReturnType<typeof fieldCounts>>(null)
+  const [coverage, setCoverage] = useState<ReturnType<typeof jointCoverage>>(null)
   useEffect(() => {
     const controller = new AbortController()
     fetch(reportURL, { signal: controller.signal, cache: 'no-cache' })
@@ -24,7 +26,18 @@ export default function Repeatability({ rules, onSelect, onDetails }: PageProps)
           const evidence = await fetch(fieldURL, { signal: controller.signal, cache: 'no-cache' })
           if (evidence.ok) {
             const data: unknown = await evidence.json()
-            if (!controller.signal.aborted) setSamples(fieldCounts(trials, data))
+            if (controller.signal.aborted) return
+            const counted = fieldCounts(trials, data)
+            setSamples(counted)
+            if (!counted) return
+            try {
+              const replay = await fetch(coverageURL, { signal: controller.signal, cache: 'no-cache' })
+              if (!replay.ok) return
+              const raw: unknown = await replay.json()
+              if (!controller.signal.aborted) setCoverage(jointCoverage(trials, data, raw))
+            } catch {
+              if (!controller.signal.aborted) setCoverage(null)
+            }
           }
         } catch {
           if (!controller.signal.aborted) setSamples(null)
@@ -47,6 +60,11 @@ export default function Repeatability({ rules, onSelect, onDetails }: PageProps)
   const leader = eligible[0]
   const trials = report.rows.flatMap((r) => r.runs)
   const minimum = trials.filter((r) => r.representativeFieldSize === 16).length
+  const counts = coverage?.total
+  function locality(key: string, seed: number) {
+    const stats = coverage?.runs.get(key + '/' + seed)
+    return stats ? <small>Locality {stats.locality}/{stats.histories}</small> : null
+  }
   return (
     <details className="pf-generation-table pf-repeats">
       <summary>
@@ -97,7 +115,7 @@ export default function Repeatability({ rules, onSelect, onDetails }: PageProps)
                       )}
                       {id === report.incumbent && <small>Previous leader</small>}
                     </td>
-                    <td>{number(official.scores.overall, 2)}</td>
+                    <td>{number(official.scores.overall, 2)}{locality(id, 0)}</td>
                     <td className={id === report.highestMedian ? 'pf-hypervolume' : undefined}>
                       {number(summary?.overall.median, 2)}
                     </td>
@@ -112,6 +130,7 @@ export default function Repeatability({ rules, onSelect, onDetails }: PageProps)
                         {run.status === 'complete'
                           ? number(run.scores.overall, 2)
                           : <span className="pf-best">{run.status}</span>}
+                        {locality(id, run.seed)}
                       </td>
                     ))}
                   </tr>
@@ -135,6 +154,24 @@ export default function Repeatability({ rules, onSelect, onDetails }: PageProps)
             minimum sample of 16 events.</>
         )} Repetition checks sensitivity to the simulation seed. It cannot establish a match to physical reality.
       </p>
+      {counts && (
+        <div className="pf-evidence">
+          <h4>History coverage</h4>
+          <p>
+            The locality test needs 16 of 32 histories per run. Across all four seeds,
+            {' '}{counts.joint.toLocaleString()} of {counts.histories.toLocaleString()} histories supported
+            all 11 spacetime and field tests together. Allowing the schedule comparison to be
+            absent on reference histories raises that count to {counts.jointExceptSchedule.toLocaleString()}.
+            Interference uses a separate experiment.
+          </p>
+          <p>
+            Causal geometry used the first 2,048 events in {counts.earlyFallback.toLocaleString()} histories.
+            Changing the field cutoff changed the number of retained modes in{' '}
+            {counts.cutoffRanksChanged.toLocaleString()} of {counts.cutoffRanksMeasured.toLocaleString()} measurable cases.{' '}
+            <a href={coverageURL} download="evidence.json">Download history evidence</a>
+          </p>
+        </div>
+      )}
     </details>
   )
 }

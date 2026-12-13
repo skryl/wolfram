@@ -4,6 +4,7 @@ type Span = { min: number; median: number; max: number }
 type Trial = {
   seed: number
   status: string
+  events: number
   scores: Record<Axis, number | null>
   representativeFieldSize: number | null
 }
@@ -73,7 +74,7 @@ export function readRepeats(raw: unknown): Repeatability {
   return { ...data, rows }
 }
 
-type Interval = { size: number; count: number; incomparablePairs: number }
+type Interval = { population: number; size: number; count: number; incomparablePairs: number }
 type Sample = {
   seed: number
   id: string
@@ -120,4 +121,95 @@ export function fieldCounts(report: Repeatability, raw: unknown) {
     observed += present
   }
   return runs.size ? null : { total, observed, minimumChains }
+}
+
+type History = Omit<Interval, 'count'> & {
+  events: number
+  earlyFallback: boolean
+  missing: string[]
+  modeCounts?: number[][]
+}
+type HistoryCounts = {
+  histories: number
+  joint: number
+  jointExceptSchedule: number
+  locality: number
+  earlyFallback: number
+  cutoffRanksMeasured: number
+  cutoffRanksChanged: number
+}
+
+function emptyCounts(): HistoryCounts {
+  return {
+    histories: 0, joint: 0, jointExceptSchedule: 0, locality: 0, earlyFallback: 0,
+    cutoffRanksMeasured: 0, cutoffRanksChanged: 0,
+  }
+}
+const counters = Object.keys(emptyCounts()) as (keyof HistoryCounts)[]
+function matches(counts: HistoryCounts, source: HistoryCounts) {
+  return counters.every((name) => counts[name] === source?.[name])
+}
+
+function shape(row: Omit<Interval, 'count'>) {
+  return [row.population, row.size, row.incomparablePairs].join('/')
+}
+
+function recount(histories: History[], trial: Trial, intervals: Interval[]) {
+  if (!Array.isArray(histories) || histories.length !== 32) return null
+  const samples = new Map(intervals.map((item) => [shape(item), item.count]))
+  const counts = emptyCounts()
+  let events = 0
+  for (const h of histories) {
+    if (!h || !Number.isSafeInteger(h.events) || h.events < 0 ||
+        typeof h.earlyFallback !== 'boolean' || !Array.isArray(h.missing)) return null
+    const id = shape(h)
+    const left = samples.get(id)
+    if (!left) return null
+    samples.set(id, left - 1)
+    counts.histories++
+    events += h.events
+    if (!h.missing.length) counts.joint++
+    if (h.missing.every((k) => k === 'invariance')) counts.jointExceptSchedule++
+    if (!h.missing.includes('locality')) counts.locality++
+    if (h.earlyFallback) counts.earlyFallback++
+    if (!h.missing.includes('cutoff') && h.modeCounts?.length === 2) {
+      const [a, b] = h.modeCounts
+      if (!Array.isArray(a) || !Array.isArray(b) || !a.length || a.length !== b.length ||
+          ![...a, ...b].every((x) => Number.isSafeInteger(x) && x >= 0)) return null
+      counts.cutoffRanksMeasured++
+      if (a.some((v, i) => v !== b[i])) counts.cutoffRanksChanged++
+    }
+  }
+  if (trial.events !== events || [...samples.values()].some((n) => n !== 0)) return null
+  return counts
+}
+
+// Reconcile every history with the separately checked interval histogram,
+// including seeds where the independent validation could not be completed.
+export function jointCoverage(report: Repeatability, fields: unknown, raw: unknown) {
+  const data = raw as {
+    version: string; throughGeneration: number; rosterSha256: string
+    records: { id: string; seed: number; histories: History[]; jointCoverage: HistoryCounts }[]
+    summary: HistoryCounts
+  }
+  if (data?.version !== report.protocol.version || data.rosterSha256 !== report.rosterSha256 ||
+      data.throughGeneration !== report.throughGeneration || !Array.isArray(data.records) ||
+      !fieldCounts(report, fields)) return null
+  const samples = (fields as { records: Sample[] }).records
+  const intervals = new Map(samples.map((r) => [r.id + '/' + r.seed, r.intervals]))
+  const trials = new Map(report.rows.flatMap((r) =>
+    [r.official, ...r.runs].map((run) => [r.id + '/' + run.seed, run] as const)))
+  const total = emptyCounts()
+  const runs = new Map<string, HistoryCounts>()
+  for (const group of data.records) {
+    const key = group?.id + '/' + group?.seed
+    const run = trials.get(key)
+    const bins = intervals.get(key)
+    if (!run || !bins || !trials.delete(key)) return null
+    const counted = recount(group.histories, run, bins)
+    if (!counted || !matches(counted, group.jointCoverage)) return null
+    for (const name of counters) total[name] += counted[name]
+    runs.set(key, counted)
+  }
+  return trials.size || !matches(total, data.summary) ? null : { total, runs }
 }
