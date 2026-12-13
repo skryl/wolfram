@@ -58,5 +58,6 @@
   {"policy": "exchanges", "screening": 2240, "refinement": 224, "validation": 40, "seed": 1795},
   {"policy": "spokes", "screening": 1920, "refinement": 208, "validation": 32, "seed": 1796},
   {"policy": "extra_routes", "screening": 1920, "refinement": 192, "validation": 28, "seed": 1797},
-  {"policy": "offsets", "screening": 2080, "refinement": 224, "validation": 32, "seed": 1798}
+  {"policy": "offsets", "screening": 2080, "refinement": 224, "validation": 32, "seed": 1798},
+  {"policy": "side_edges", "screening": 1920, "refinement": 200, "validation": 32, "seed": 1799}
 ]

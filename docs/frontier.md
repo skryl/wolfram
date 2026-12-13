@@ -96,6 +96,21 @@ counts as one trajectory. The first size stays in the forecast record.
 The official validation continues to use 32 histories, each with its
 original endpoint selection, and the same version 1.0 scores.
 
+### Separating the spatial graph from active products
+
+Round 71 (`side_edges`) connects pairs of vertices that have not appeared
+together on an output edge. Each additional edge carries a fresh label in
+the common slot of both input patterns. The companion slots hold different
+values, so the edge cannot supply either input even if all old labels alias.
+The first stream starts from validated parents. The other samples fresh
+two-input layouts. Both use the eight endpoint probes from round 70.
+
+The added edges change the spatial graph and can affect interference. They
+do not directly add causal parents. Choices of update order can still
+change with the rule ID, edge ordering and scheduling. These proposals test
+the response to spatial connectivity. They cannot establish that improved
+spatial growth implies an improved causal dimension.
+
 ## Measured gains in the first ten batches
 
 The 50,000 new proposals increased coverage at all three stages. At validation, the primary objective, the increase was **0.73303 percentage points** or **33.98% relative to baseline**. The best combined score rose by 3.05 points using unrounded values.

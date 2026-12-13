@@ -54,6 +54,7 @@ LEADER = Rule(
         "spokes",
         "extra_routes",
         "offsets",
+        "side_edges",
     ],
 )
 def test_balanced_rules_are_deterministic_across_worker_counts(policy):
@@ -860,3 +861,45 @@ def test_offset_forecast_averages_field_draws_on_one_trajectory(monkeypatch):
         lambda parents, maximum, seed: None if seed == 203136 else (25.0, 16),
     )
     assert horizon.resampled_estimate(p) is None
+
+
+def test_side_edges_require_novelty_and_exclude_both_patterns():
+    from itertools import combinations
+    from random import Random
+
+    from wolfram_explorer import confluences, orbits, side_edges
+    from wolfram_explorer.rules import connected
+
+    parent = orbits.mesh()
+    with pytest.raises(ValueError, match="waiting"):
+        side_edges.positions(confluences.make(13))
+    i, j, k = side_edges.positions(parent)
+
+    def pairs(p):
+        return {pair for e in p.rhs for pair in combinations(sorted(set(e)), 2)}
+
+    # Old labels can alias, including at the all-loop start.
+    for seed in range(30):
+        r = side_edges.vary(parent, Random(seed))
+        assert len(pairs(r) - pairs(parent)) >= len(r.rhs) - 12 >= 1
+    for pool in (((parent, ()),), ()):
+        args = 284827, pool, 80
+        rows = side_edges.sample(args)
+        assert len(rows) > 4 and rows == side_edges.sample(args)
+        assert len({p for (p, *_), _ in rows}) == len(rows)
+        for (p, source, op, lineage), _ in rows:
+            assert source == ("leaders" if pool else "new")
+            assert lineage == ([parent.id] if pool else [])
+            assert op.startswith("side.") and connected(p.lhs + p.rhs)
+            assert len(p.lhs) == 2 and 13 <= len(p.rhs) <= 15
+            assert len(p.rhs) == 12 + int(op.rsplit(".", 1)[1])
+            a, b = p.lhs
+            (key,) = set(a) & set(b)
+            (j,) = [j for j in range(32) if a[j] == b[j] == key]
+            (i,) = [i for i in range(32) if i != j and a[i] == key]
+            (k,) = [k for k in range(32) if k != j and b[k] == key]
+            # The accepted carriers all match at least one input.
+            inert = [e for e in p.rhs if e[i] != e[j] != e[k]]
+            assert len(inert) >= len(p.rhs) - 12
+            assert sum(e[j] not in a + b for e in inert) >= len(p.rhs) - 12
+            assert len({v for e in p.rhs for v in e} - set(a + b)) <= 15
