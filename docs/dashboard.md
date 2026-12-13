@@ -137,11 +137,22 @@ To publish a verified build, run `./scripts/deploy-pages.sh` with write access t
 
 ## Check sensitivity to the event budget
 
-For [`aaf252cf3b`](https://skryl.github.io/wolfram/#/explore/aaf252cf3b),
+For [`abf97ed911`](https://skryl.github.io/wolfram/#/explore/abf97ed911) and other audited rules,
 open **Diagnostics** and expand **Physics component scores**. The paired
 runs use the same schedules at different event limits. The highlighted
 row is the ranked validation. Missing totals indicate incomplete runs.
 The download includes the individual component credits and sample sizes.
+
+### Compare the starting events used for locality
+
+In **Diagnostics → Physics component scores** on the
+[round 63 leader](https://skryl.github.io/wolfram/#/explore/abf97ed911),
+choose 64 through 2,048 origins. Each row reuses the same schedules and
+causal windows. The two count columns show how many histories supported
+locality and how many supported all eleven history tests together.
+Clear **Recompute the causal cone term too** to isolate the effect of
+locality. The v1 column stays fixed. The trial scores are separate
+[paired diagnostics](score-review.md#how-sensitive-is-qualification-to-the-number-of-origin-events).
 
 ### Check whether a validation repeats
 

@@ -835,3 +835,41 @@ select.dash-btn {
   .dash-horizons table { font-size: 10px; }
   .dash-horizons th, .dash-horizons td { padding: 5px 2px; }
 }
+
+.origin-choices {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 3px;
+  margin-block: 12px;
+}
+.origin-choices button {
+  min-width: 0;
+  padding: 8px 0;
+  color: var(--muted);
+  font: 12px/1.25 'IBM Plex Mono', monospace;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: transparent;
+  cursor: pointer;
+}
+.origin-choices button:hover, .origin-choices button:focus-visible {
+  border-color: var(--cyan);
+}
+.origin-choices button[aria-pressed=true] {
+  color: var(--cyan);
+  border-color: var(--cyan);
+  background: #103034;
+}
+.origin-cone {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.origin-cone input { margin: 0; accent-color: var(--cyan); }
+.dash-origins td:last-child { color: var(--cyan); }
+.dash-origins td.origin-low { color: #efb563; }
+@media (max-width: 480px) {
+  .origin-choices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

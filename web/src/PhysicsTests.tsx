@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { HorizonCheck } from './HorizonCheck'
+import { OriginCheck } from './OriginCheck'
 import { IndependentChecks } from './IndependentChecks'
 import { checkedIsometry, type IsometryReport } from './isometry'
 import type { Physics } from './types'
@@ -115,6 +116,7 @@ export default function PhysicsTests({ physics, names, ids }: Props) {
       {opened && physics.some((p) => p?.stage === 'validation' && p.status === 'complete') &&
         <>
           <IndependentChecks ids={ids} names={names} physics={physics} />
+          <OriginCheck ids={ids} names={names} physics={physics} />
           <HorizonCheck ids={ids} names={names} physics={physics} />
           <WholeLayerCheck ids={ids} names={names} physics={physics} />
         </>}
