@@ -369,11 +369,11 @@ history. The [all-history replay](../results/field_samples.json)
 also documents how little causal diversity survived interval selection.
 
 The [extended event sweep](field.md#what-changes-if-the-storage-ceilings-are-raised)
-covers fourteen rules at 16 event budgets. In eleven rules, including
+covers seventeen rules at 16 event budgets. In thirteen rules, including
 `aaf252cf3b` and `abf97ed911`, every sampled interval is a chain. We reproduced
-all 176 of their field scores from the sample sizes and two synthetic chains
+all 208 of their field scores from the sample sizes and two synthetic chains
 alone. Even at 262,144 simulated events the samples contain at most 32
-events. The three other rules retain only 16 in 1,533 of 1,536 cases.
+events. The four other rules retain only 16 in 2,045 of 2,048 cases.
 
 ### How does the size change affect all sixteen tests together?
 

@@ -109,6 +109,9 @@ def test_extended_runs_reproduce_prefixes_and_explain_chain_scores_by_size_alone
         "d23c518239",
         "abf97ed911",
         "f9f73a756c",
+        "de6dcadd4a",
+        "5704190808",
+        "73811b7310",
     ]
     original_index = {r["id"]: r for r in original["results"]}
     f = {
@@ -144,4 +147,4 @@ def test_extended_runs_reproduce_prefixes_and_explain_chain_scores_by_size_alone
                 assert result["field"] == pytest.approx(expected, rel=0, abs=1e-10)
             else:
                 other_large += larger
-    assert (matched, chains, other_large) == (58, 176, 3)
+    assert (matched, chains, other_large) == (58, 208, 3)

@@ -111,10 +111,10 @@ python -m scripts.field_sweep --output measurements.json
 ### What changes if the storage ceilings are raised?
 
 The [extended sweep](../results/field_sweep_extended.json) includes the
-six examples above and eight later discoveries. We raised each storage
-ceiling to 4,194,304, then ran each of the 448 histories once to 262,144
+six examples above and eleven later discoveries. We raised each storage
+ceiling to 4,194,304, then ran each of the 544 histories once to 262,144
 events. The 16 measurements of one history reuse its prefixes. All 58
-available results of the original sweep matched exactly, as did all fourteen
+available results of the original sweep matched exactly, as did all seventeen
 official field scores and component vectors. The extended measurements
 are separate from the leaderboard.
 
@@ -123,6 +123,8 @@ are separate from the leaderboard.
 | `abf97ed911` | 28.20 | 28.20 | 6.21 | 6.21 | 6.21 | 32/32 |
 | `9088718b5b` | 28.20 | 28.20 | 6.21 | 6.21 | 6.21 | 32/32 |
 | `f9f73a756c` | 28.20 | 28.20 | 6.21 | 6.21 | 6.21 | 32/32 |
+| `de6dcadd4a` | 28.20 | 28.20 | 6.21 | 6.21 | 6.21 | 32/32 |
+| `73811b7310` | 28.20 | 28.20 | 6.21 | 6.21 | 6.21 | 32/32 |
 | `d23c518239` | 28.20 | 28.20 | 11.71 | 11.71 | 11.71 | 24/32 |
 | `aaf252cf3b` | 28.20 | 28.20 | 11.02 | 11.02 | 11.02 | 25/32 |
 | `44efe7de27` | 28.20 | 28.20 | 28.20 | 11.02 | 11.02 | 25/32 |
@@ -134,23 +136,24 @@ are separate from the leaderboard.
 | `cc501316d8` | 29.24 | 29.08 | 29.52 | 29.08 | 29.27 | 0/32 |
 | `9c693d91ee` | 29.43 | 29.18 | 29.19 | 29.19 | 29.18 | 0/32 |
 | `1eb0304900` | 29.04 | 29.25 | 29.12 | 29.15 | 29.28 | 0/32 |
+| `5704190808` | 29.45 | 29.30 | 29.12 | 29.24 | 28.97 | 0/32 |
 
-For the first eleven rules, **the number of histories on either side of
-one size threshold explains all 176 field scores**. Each thinned order is
+For the first thirteen rules, **the number of histories on either side of
+one size threshold explains all 208 field scores**. Each thinned order is
 a chain. If a fraction $f$ retain 32 events, the measured score equals
 $(1-f)28.20443446 + 6.20904970 f$ up to rounding. A test recomputes
 both constants on synthetic chains and checks every entry using the
-unrounded numbers. Holding the sample at 16 would make all eleven look
+unrounded numbers. Holding the sample at 16 would make all thirteen look
 equally stable while retaining the same chain structure.
 
-The last three rules sample some incomparable events. Their scores look
-steadier, but **only 3 of their 1,536 observations** retain 32 events.
+The last four rules sample some incomparable events. Their scores look
+steadier, but **only 3 of their 2,048 observations** retain 32 events.
 The rest stay at 16. Stability this far does not resolve the size problem.
 Evaluate matched sizes separately and label missing scales explicitly.
 These selected examples provide no estimate of frequency in rule space.
 
 ```bash
-python -m scripts.field_sweep --extended edcd8c3216 473d783d6e 4068c18195 cc501316d8 9c693d91ee 2885971a45 aaf252cf3b 44efe7de27 2e262fba30 1eb0304900 9088718b5b d23c518239 abf97ed911 f9f73a756c --output extended.json
+python -m scripts.field_sweep --extended edcd8c3216 473d783d6e 4068c18195 cc501316d8 9c693d91ee 2885971a45 aaf252cf3b 44efe7de27 2e262fba30 1eb0304900 9088718b5b d23c518239 abf97ed911 f9f73a756c de6dcadd4a 5704190808 73811b7310 --output extended.json
 ```
 
 ## Can the field benchmark distinguish dimensions?
