@@ -724,6 +724,51 @@ rules. The seeds recur across rounds and the scores share a finite field
 test. A gap of a tenth of a point is too small to resolve with three
 repeats.
 
+### Can two rule IDs describe the same update?
+
+Yes. The [position audit](../results/position_symmetry.json) checks all
+1,916 validation attempts through round 65, including 397 partial and
+87 limited attempts. It looks for a simultaneous permutation of the
+argument positions of every input and output. The all-loop start permits
+all permutations. Fixing position zero and preserving parity also leaves
+the alternating mesh unchanged and maps the perturbed start to itself up
+to a relabeling of vertices. These are sufficient conditions. Other
+equivalences may exist.
+
+| Positions allowed to move | Distinct classes | Classes with multiple IDs | Classes mixing ranked and unranked results |
+|---|---:|---:|---:|
+| Fix zero and preserve parity | 1,913 | 3 | 2 |
+| Any position, comparing the loop start alone | 1,871 | 39 | 10 |
+
+The three pairs preserving all starts are listed below. The maps are
+zero-based. Each entry gives the source position for that column of the
+second rule before ordinary variable and edge canonicalization.
+
+| First rule | Second rule | Map | Original combined scores |
+|---|---|---|---|
+| `04c8b28817` | `d6c30c874e` | 0, 3, 2, 1 | 33.58, partial |
+| `6036028ca2` | `a4f19a49c8` | 0, 1, 2, 3, 4, 7, 6, 5 | partial, 40.98 |
+| `64b19c20b8` | `68ea36634d` | 0, 5, 4, 1, 2, 3 | 31.66, 31.44 |
+
+The audit builds a colored graph with one vertex per input row, output
+row, variable, argument position and cell. It preserves multiplicity,
+repeated variables and the distinction between input and output. It
+verifies every proposed equivalence by applying the actual permutation
+and checking the resulting rule. No hash match alone qualifies a pair.
+The same test gave identical results on all 870 attempts through round
+29 from both the campaign ledgers and the downloadable archive.
+
+For future comparisons, keep every ID in the archive but group equivalent
+updates before assigning holdouts or counting independent discoveries.
+Use the same random schedule and measurement streams within a group.
+Row ordering can change priority ties, so a matched seed alone cannot
+guarantee identical event histories. Check the actual schedule as well.
+
+To reproduce with a release through at least round 65, run
+`python -m scripts.position_symmetry --archive physics.zip --through 65 --output positions.json`.
+For local campaign databases use `--results results` in place of
+`--archive physics.zip`.
+
 ## Which weights actually change the ranking?
 
 The [sensitivity check](../results/sensitivity59.json) holds the 1,305
