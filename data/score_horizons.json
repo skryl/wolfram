@@ -379,6 +379,1778 @@
           ]
         }
       ]
+    },
+    {
+      "id": "44efe7de279bfb1f8c971c32baf03962db19068ca284985097b1bfa942158a37",
+      "startSeed": 3214648263,
+      "readings": [
+        {
+          "events": 98304,
+          "actualEvents": 3145728,
+          "status": "complete",
+          "scores": {
+            "space": 61.66217786772304,
+            "field": 28.20443446157559,
+            "interference": 99.99999999999993,
+            "overall": 57.22539232848734
+          },
+          "metrics": {
+            "spatial": 0.8884680195339282,
+            "causal": 0.0732743398689274,
+            "invariance": 0.9655172413793104,
+            "homogeneity": 0.31184424237406394,
+            "locality": 0.6058616037734579,
+            "curvature": 0.4725951800760827,
+            "stability": 0.9843674352629241,
+            "correlation": 7.001399918201214e-10,
+            "spectrum": 0.0917710926304089,
+            "entropy": 0.8751205128024414,
+            "cutoff": 1.0,
+            "norm": 0.999999999999998,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.9999999999999981
+          },
+          "lower": 56.357259729849176,
+          "upper": 57.94195622414951,
+          "observed": {
+            "spatial": 32,
+            "causal": 32,
+            "invariance": 29,
+            "homogeneity": 32,
+            "locality": 19,
+            "curvature": 32,
+            "stability": 32,
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "coverage": {
+            "histories": 32,
+            "space": 16,
+            "field": 32,
+            "joint": 16,
+            "jointExceptSchedule": 19,
+            "locality": 19,
+            "earlyFallback": 32,
+            "spectralObserved": 32,
+            "fourRadiusFit": 0,
+            "hasIncomparablePairs": 0,
+            "fieldAtLeast64": 0,
+            "distinctRegions": 32,
+            "cutoffRanksMeasured": 32,
+            "cutoffRanksChanged": 0
+          },
+          "intervals": [
+            {
+              "population": 30,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 7
+            },
+            {
+              "population": 31,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 25
+            }
+          ]
+        },
+        {
+          "events": 131072,
+          "actualEvents": 4194304,
+          "status": "complete",
+          "scores": {
+            "space": 61.5471516266606,
+            "field": 28.20443446157559,
+            "interference": 99.99999999999993,
+            "overall": 57.17199254094643
+          },
+          "metrics": {
+            "spatial": 0.8818431890072237,
+            "causal": 0.0732743398689274,
+            "invariance": 0.9655172413793104,
+            "homogeneity": 0.3170413183579799,
+            "locality": 0.6059221639449907,
+            "curvature": 0.4701433415214425,
+            "stability": 0.9844288239122513,
+            "correlation": 7.001399918201214e-10,
+            "spectrum": 0.0917710926304089,
+            "entropy": 0.8751205128024414,
+            "cutoff": 1.0,
+            "norm": 0.999999999999998,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.9999999999999981
+          },
+          "lower": 56.43706266740003,
+          "upper": 57.809521377517164,
+          "observed": {
+            "spatial": 32,
+            "causal": 32,
+            "invariance": 29,
+            "homogeneity": 32,
+            "locality": 19,
+            "curvature": 32,
+            "stability": 32,
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "coverage": {
+            "histories": 32,
+            "space": 16,
+            "field": 32,
+            "joint": 16,
+            "jointExceptSchedule": 19,
+            "locality": 19,
+            "earlyFallback": 32,
+            "spectralObserved": 32,
+            "fourRadiusFit": 0,
+            "hasIncomparablePairs": 0,
+            "fieldAtLeast64": 0,
+            "distinctRegions": 32,
+            "cutoffRanksMeasured": 32,
+            "cutoffRanksChanged": 0
+          },
+          "intervals": [
+            {
+              "population": 30,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 7
+            },
+            {
+              "population": 31,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 25
+            }
+          ]
+        },
+        {
+          "events": 147456,
+          "actualEvents": 4718592,
+          "status": "complete",
+          "scores": {
+            "space": 61.486411792288216,
+            "field": 28.20443446157559,
+            "interference": 99.99999999999993,
+            "overall": 57.14377454502288
+          },
+          "metrics": {
+            "spatial": 0.8771386168557117,
+            "causal": 0.0732743398689274,
+            "invariance": 0.9655172413793104,
+            "homogeneity": 0.31214135392623393,
+            "locality": 0.6073298357044963,
+            "curvature": 0.4844403460342104,
+            "stability": 0.982680495587017,
+            "correlation": 7.001399918201214e-10,
+            "spectrum": 0.0917710926304089,
+            "entropy": 0.8751205128024414,
+            "cutoff": 1.0,
+            "norm": 0.999999999999998,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.9999999999999981
+          },
+          "lower": 56.334790714924516,
+          "upper": 57.83666257326919,
+          "observed": {
+            "spatial": 32,
+            "causal": 32,
+            "invariance": 29,
+            "homogeneity": 32,
+            "locality": 19,
+            "curvature": 32,
+            "stability": 32,
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "coverage": {
+            "histories": 32,
+            "space": 16,
+            "field": 32,
+            "joint": 16,
+            "jointExceptSchedule": 19,
+            "locality": 19,
+            "earlyFallback": 32,
+            "spectralObserved": 32,
+            "fourRadiusFit": 0,
+            "hasIncomparablePairs": 0,
+            "fieldAtLeast64": 0,
+            "distinctRegions": 32,
+            "cutoffRanksMeasured": 32,
+            "cutoffRanksChanged": 0
+          },
+          "intervals": [
+            {
+              "population": 30,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 7
+            },
+            {
+              "population": 31,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 25
+            }
+          ]
+        },
+        {
+          "events": 163840,
+          "actualEvents": 5242880,
+          "status": "complete",
+          "scores": {
+            "space": 61.83848308009966,
+            "field": 28.20443446157559,
+            "interference": 99.99999999999993,
+            "overall": 57.30714368600634
+          },
+          "metrics": {
+            "spatial": 0.8913591641591259,
+            "causal": 0.0732743398689274,
+            "invariance": 0.9655172413793104,
+            "homogeneity": 0.30754532333873447,
+            "locality": 0.6044269032553475,
+            "curvature": 0.49273007495865406,
+            "stability": 0.9855446968545598,
+            "correlation": 7.001399918201214e-10,
+            "spectrum": 0.0917710926304089,
+            "entropy": 0.8751205128024414,
+            "cutoff": 1.0,
+            "norm": 0.999999999999998,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.9999999999999981
+          },
+          "lower": 56.53602330363296,
+          "upper": 57.94005421602064,
+          "observed": {
+            "spatial": 32,
+            "causal": 32,
+            "invariance": 29,
+            "homogeneity": 32,
+            "locality": 19,
+            "curvature": 32,
+            "stability": 32,
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "coverage": {
+            "histories": 32,
+            "space": 16,
+            "field": 32,
+            "joint": 16,
+            "jointExceptSchedule": 19,
+            "locality": 19,
+            "earlyFallback": 32,
+            "spectralObserved": 32,
+            "fourRadiusFit": 0,
+            "hasIncomparablePairs": 0,
+            "fieldAtLeast64": 0,
+            "distinctRegions": 32,
+            "cutoffRanksMeasured": 32,
+            "cutoffRanksChanged": 0
+          },
+          "intervals": [
+            {
+              "population": 31,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 32
+            }
+          ]
+        },
+        {
+          "events": 196608,
+          "actualEvents": 5333304,
+          "status": "limited",
+          "scores": {
+            "space": 61.73719331393797,
+            "field": 28.20443446157559,
+            "interference": 99.99999999999993,
+            "overall": null
+          },
+          "metrics": {
+            "spatial": 0.8908158574286397,
+            "causal": 0.0732743398689274,
+            "invariance": 0.9655172413793104,
+            "homogeneity": 0.32231145836142444,
+            "locality": 0.6056790263920334,
+            "curvature": 0.4559675459070546,
+            "stability": 0.9871581944689236,
+            "correlation": 7.001399918201214e-10,
+            "spectrum": 0.0917710926304089,
+            "entropy": 0.8751205128024414,
+            "cutoff": 1.0,
+            "norm": 0.999999999999998,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.9999999999999981
+          },
+          "lower": null,
+          "upper": null,
+          "observed": {
+            "spatial": 32,
+            "causal": 32,
+            "invariance": 29,
+            "homogeneity": 32,
+            "locality": 19,
+            "curvature": 32,
+            "stability": 32,
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "coverage": {
+            "histories": 32,
+            "space": 16,
+            "field": 32,
+            "joint": 16,
+            "jointExceptSchedule": 19,
+            "locality": 19,
+            "earlyFallback": 32,
+            "spectralObserved": 32,
+            "fourRadiusFit": 0,
+            "hasIncomparablePairs": 0,
+            "fieldAtLeast64": 0,
+            "distinctRegions": 32,
+            "cutoffRanksMeasured": 32,
+            "cutoffRanksChanged": 0
+          },
+          "intervals": [
+            {
+              "population": 31,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 32
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2e262fba30867b2ac8e643d35a8689623967bc6e1c8292351c54e59d0fa6cd29",
+      "startSeed": 589891523,
+      "readings": [
+        {
+          "events": 98304,
+          "actualEvents": 3145728,
+          "status": "complete",
+          "scores": {
+            "space": 62.845126158914915,
+            "field": 28.20443446157559,
+            "interference": 92.07239454538235,
+            "overall": 56.59101842949891
+          },
+          "metrics": {
+            "spatial": 0.915051960362733,
+            "causal": 0.07692219090080162,
+            "invariance": 1.0,
+            "homogeneity": 0.3504959677072882,
+            "locality": 0.5301081429392179,
+            "curvature": 0.4832921396719388,
+            "stability": 0.9972065132938146,
+            "correlation": 7.001399918201214e-10,
+            "spectrum": 0.0917710926304089,
+            "entropy": 0.8751205128024414,
+            "cutoff": 1.0,
+            "norm": 0.999999999999998,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.009049318172802193
+          },
+          "lower": 56.00710350328345,
+          "upper": 57.186037023088694,
+          "observed": {
+            "spatial": 32,
+            "causal": 32,
+            "invariance": 29,
+            "homogeneity": 32,
+            "locality": 19,
+            "curvature": 32,
+            "stability": 32,
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "coverage": {
+            "histories": 32,
+            "space": 18,
+            "field": 32,
+            "joint": 18,
+            "jointExceptSchedule": 19,
+            "locality": 19,
+            "earlyFallback": 32,
+            "spectralObserved": 32,
+            "fourRadiusFit": 0,
+            "hasIncomparablePairs": 0,
+            "fieldAtLeast64": 0,
+            "distinctRegions": 32,
+            "cutoffRanksMeasured": 32,
+            "cutoffRanksChanged": 0
+          },
+          "intervals": [
+            {
+              "population": 31,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 32
+            }
+          ]
+        },
+        {
+          "events": 131072,
+          "actualEvents": 4194304,
+          "status": "complete",
+          "scores": {
+            "space": 62.962077814989016,
+            "field": 28.20443446157559,
+            "interference": 92.07239454538235,
+            "overall": 56.643650490692444
+          },
+          "metrics": {
+            "spatial": 0.921898161925387,
+            "causal": 0.07692219090080162,
+            "invariance": 1.0,
+            "homogeneity": 0.357919402621124,
+            "locality": 0.5291990647000171,
+            "curvature": 0.46742477975486196,
+            "stability": 0.9971656394271138,
+            "correlation": 7.001399918201214e-10,
+            "spectrum": 0.0917710926304089,
+            "entropy": 0.8751205128024414,
+            "cutoff": 1.0,
+            "norm": 0.999999999999998,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.009049318172802193
+          },
+          "lower": 56.04921853904889,
+          "upper": 57.19452026556689,
+          "observed": {
+            "spatial": 32,
+            "causal": 32,
+            "invariance": 29,
+            "homogeneity": 32,
+            "locality": 19,
+            "curvature": 32,
+            "stability": 32,
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "coverage": {
+            "histories": 32,
+            "space": 18,
+            "field": 32,
+            "joint": 18,
+            "jointExceptSchedule": 19,
+            "locality": 19,
+            "earlyFallback": 32,
+            "spectralObserved": 32,
+            "fourRadiusFit": 0,
+            "hasIncomparablePairs": 0,
+            "fieldAtLeast64": 0,
+            "distinctRegions": 32,
+            "cutoffRanksMeasured": 32,
+            "cutoffRanksChanged": 0
+          },
+          "intervals": [
+            {
+              "population": 31,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 32
+            }
+          ]
+        },
+        {
+          "events": 147456,
+          "actualEvents": 4718592,
+          "status": "complete",
+          "scores": {
+            "space": 63.518554755005056,
+            "field": 28.20443446157559,
+            "interference": 92.07239454538235,
+            "overall": 56.89341626098005
+          },
+          "metrics": {
+            "spatial": 0.9352471291785365,
+            "causal": 0.07692219090080162,
+            "invariance": 1.0,
+            "homogeneity": 0.36134907721206044,
+            "locality": 0.5249971207356046,
+            "curvature": 0.49598527175348783,
+            "stability": 0.9980137528775477,
+            "correlation": 7.001399918201214e-10,
+            "spectrum": 0.0917710926304089,
+            "entropy": 0.8751205128024414,
+            "cutoff": 1.0,
+            "norm": 0.999999999999998,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.009049318172802193
+          },
+          "lower": 56.322303520777645,
+          "upper": 57.430304987541426,
+          "observed": {
+            "spatial": 32,
+            "causal": 32,
+            "invariance": 29,
+            "homogeneity": 32,
+            "locality": 19,
+            "curvature": 32,
+            "stability": 32,
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "coverage": {
+            "histories": 32,
+            "space": 18,
+            "field": 32,
+            "joint": 18,
+            "jointExceptSchedule": 19,
+            "locality": 19,
+            "earlyFallback": 32,
+            "spectralObserved": 32,
+            "fourRadiusFit": 0,
+            "hasIncomparablePairs": 0,
+            "fieldAtLeast64": 0,
+            "distinctRegions": 32,
+            "cutoffRanksMeasured": 32,
+            "cutoffRanksChanged": 0
+          },
+          "intervals": [
+            {
+              "population": 31,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 32
+            }
+          ]
+        },
+        {
+          "events": 163840,
+          "actualEvents": 5242880,
+          "status": "complete",
+          "scores": {
+            "space": 63.66747061118644,
+            "field": 6.2090496990354485,
+            "interference": 92.07239454538235,
+            "overall": 39.01642216821452
+          },
+          "metrics": {
+            "spatial": 0.9344582354366077,
+            "causal": 0.07692219090080162,
+            "invariance": 1.0,
+            "homogeneity": 0.3637234910039011,
+            "locality": 0.5229191710933033,
+            "curvature": 0.5166830920177521,
+            "stability": 0.997469080356996,
+            "correlation": 7.151506704808869e-31,
+            "spectrum": 0.000921670875075431,
+            "entropy": 0.38668309884205476,
+            "cutoff": 1.3800634628290042e-09,
+            "norm": 0.999999999999998,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.009049318172802193
+          },
+          "lower": 38.63821462863764,
+          "upper": 39.419955138444436,
+          "observed": {
+            "spatial": 32,
+            "causal": 32,
+            "invariance": 29,
+            "homogeneity": 32,
+            "locality": 19,
+            "curvature": 32,
+            "stability": 32,
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "coverage": {
+            "histories": 32,
+            "space": 18,
+            "field": 32,
+            "joint": 18,
+            "jointExceptSchedule": 19,
+            "locality": 19,
+            "earlyFallback": 32,
+            "spectralObserved": 32,
+            "fourRadiusFit": 0,
+            "hasIncomparablePairs": 0,
+            "fieldAtLeast64": 0,
+            "distinctRegions": 32,
+            "cutoffRanksMeasured": 32,
+            "cutoffRanksChanged": 32
+          },
+          "intervals": [
+            {
+              "population": 32,
+              "size": 32,
+              "incomparablePairs": 0,
+              "count": 32
+            }
+          ]
+        },
+        {
+          "events": 196608,
+          "actualEvents": 5333304,
+          "status": "limited",
+          "scores": {
+            "space": 63.22758394602289,
+            "field": 6.2090496990354485,
+            "interference": 92.07239454538235,
+            "overall": null
+          },
+          "metrics": {
+            "spatial": 0.9356682981240351,
+            "causal": 0.07692219090080162,
+            "invariance": 1.0,
+            "homogeneity": 0.35036353577024154,
+            "locality": 0.5261017144185288,
+            "curvature": 0.472858889077378,
+            "stability": 0.9984850286982804,
+            "correlation": 7.151506704808869e-31,
+            "spectrum": 0.000921670875075431,
+            "entropy": 0.38668309884205476,
+            "cutoff": 1.3800634628290042e-09,
+            "norm": 0.999999999999998,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.009049318172802193
+          },
+          "lower": null,
+          "upper": null,
+          "observed": {
+            "spatial": 32,
+            "causal": 32,
+            "invariance": 29,
+            "homogeneity": 32,
+            "locality": 19,
+            "curvature": 32,
+            "stability": 32,
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "coverage": {
+            "histories": 32,
+            "space": 18,
+            "field": 32,
+            "joint": 18,
+            "jointExceptSchedule": 19,
+            "locality": 19,
+            "earlyFallback": 32,
+            "spectralObserved": 32,
+            "fourRadiusFit": 0,
+            "hasIncomparablePairs": 0,
+            "fieldAtLeast64": 0,
+            "distinctRegions": 32,
+            "cutoffRanksMeasured": 32,
+            "cutoffRanksChanged": 32
+          },
+          "intervals": [
+            {
+              "population": 32,
+              "size": 32,
+              "incomparablePairs": 0,
+              "count": 32
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9088718b5b6e5c86a5a8771aaa25bd2daffcc72928d9c06d406fb8c447307181",
+      "startSeed": 617508650,
+      "readings": [
+        {
+          "events": 98304,
+          "actualEvents": 3145728,
+          "status": "complete",
+          "scores": {
+            "space": 63.143272747349286,
+            "field": 28.20443446157559,
+            "interference": 97.33333333333324,
+            "overall": 57.518598051720836
+          },
+          "metrics": {
+            "spatial": 0.9219745787936771,
+            "causal": 0.08287934584788761,
+            "invariance": 1.0,
+            "homogeneity": 0.35717468400064456,
+            "locality": 0.5208987324484863,
+            "curvature": 0.48604581041615463,
+            "stability": 0.9974845923521454,
+            "correlation": 7.001399918201214e-10,
+            "spectrum": 0.0917710926304089,
+            "entropy": 0.8751205128024414,
+            "cutoff": 1.0,
+            "norm": 0.9999999999999978,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.6666666666666654
+          },
+          "lower": 56.787211509152634,
+          "upper": 58.136777829675076,
+          "observed": {
+            "spatial": 32,
+            "causal": 32,
+            "invariance": 29,
+            "homogeneity": 32,
+            "locality": 19,
+            "curvature": 32,
+            "stability": 32,
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "coverage": {
+            "histories": 32,
+            "space": 18,
+            "field": 32,
+            "joint": 18,
+            "jointExceptSchedule": 19,
+            "locality": 19,
+            "earlyFallback": 32,
+            "spectralObserved": 32,
+            "fourRadiusFit": 0,
+            "hasIncomparablePairs": 0,
+            "fieldAtLeast64": 0,
+            "distinctRegions": 32,
+            "cutoffRanksMeasured": 32,
+            "cutoffRanksChanged": 0
+          },
+          "intervals": [
+            {
+              "population": 31,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 32
+            }
+          ]
+        },
+        {
+          "events": 131072,
+          "actualEvents": 4194304,
+          "status": "complete",
+          "scores": {
+            "space": 63.46274205698734,
+            "field": 28.20443446157559,
+            "interference": 97.33333333333324,
+            "overall": 57.66392028718975
+          },
+          "metrics": {
+            "spatial": 0.9313415727515307,
+            "causal": 0.08287934584788761,
+            "invariance": 1.0,
+            "homogeneity": 0.36429350679764594,
+            "locality": 0.5221833466970834,
+            "curvature": 0.4856824689709364,
+            "stability": 0.9974142093682776,
+            "correlation": 7.001399918201214e-10,
+            "spectrum": 0.0917710926304089,
+            "entropy": 0.8751205128024414,
+            "cutoff": 1.0,
+            "norm": 0.9999999999999978,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.6666666666666654
+          },
+          "lower": 56.96999438134213,
+          "upper": 58.243368518072884,
+          "observed": {
+            "spatial": 32,
+            "causal": 32,
+            "invariance": 29,
+            "homogeneity": 32,
+            "locality": 19,
+            "curvature": 32,
+            "stability": 32,
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "coverage": {
+            "histories": 32,
+            "space": 18,
+            "field": 32,
+            "joint": 18,
+            "jointExceptSchedule": 19,
+            "locality": 19,
+            "earlyFallback": 32,
+            "spectralObserved": 32,
+            "fourRadiusFit": 0,
+            "hasIncomparablePairs": 0,
+            "fieldAtLeast64": 0,
+            "distinctRegions": 32,
+            "cutoffRanksMeasured": 32,
+            "cutoffRanksChanged": 0
+          },
+          "intervals": [
+            {
+              "population": 31,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 32
+            }
+          ]
+        },
+        {
+          "events": 147456,
+          "actualEvents": 4718592,
+          "status": "complete",
+          "scores": {
+            "space": 63.610008105080816,
+            "field": 28.20443446157559,
+            "interference": 97.33333333333324,
+            "overall": 57.73078642533798
+          },
+          "metrics": {
+            "spatial": 0.9365274709593974,
+            "causal": 0.08287934584788761,
+            "invariance": 1.0,
+            "homogeneity": 0.36115456031267285,
+            "locality": 0.5206745998232173,
+            "curvature": 0.49391727976758487,
+            "stability": 0.99838229249726,
+            "correlation": 7.001399918201214e-10,
+            "spectrum": 0.0917710926304089,
+            "entropy": 0.8751205128024414,
+            "cutoff": 1.0,
+            "norm": 0.9999999999999978,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.6666666666666654
+          },
+          "lower": 57.01834300161572,
+          "upper": 58.38071443158618,
+          "observed": {
+            "spatial": 32,
+            "causal": 32,
+            "invariance": 29,
+            "homogeneity": 32,
+            "locality": 19,
+            "curvature": 32,
+            "stability": 32,
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "coverage": {
+            "histories": 32,
+            "space": 18,
+            "field": 32,
+            "joint": 18,
+            "jointExceptSchedule": 19,
+            "locality": 19,
+            "earlyFallback": 32,
+            "spectralObserved": 32,
+            "fourRadiusFit": 0,
+            "hasIncomparablePairs": 0,
+            "fieldAtLeast64": 0,
+            "distinctRegions": 32,
+            "cutoffRanksMeasured": 32,
+            "cutoffRanksChanged": 0
+          },
+          "intervals": [
+            {
+              "population": 31,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 32
+            }
+          ]
+        },
+        {
+          "events": 163840,
+          "actualEvents": 5242880,
+          "status": "complete",
+          "scores": {
+            "space": 63.48740336729459,
+            "field": 6.2090496990354485,
+            "interference": 97.33333333333324,
+            "overall": 39.50621888345402
+          },
+          "metrics": {
+            "spatial": 0.9375394564609918,
+            "causal": 0.08287934584788761,
+            "invariance": 1.0,
+            "homogeneity": 0.3602998994256938,
+            "locality": 0.5180184616299556,
+            "curvature": 0.48028352481249725,
+            "stability": 0.9982817887365176,
+            "correlation": 7.151506704808869e-31,
+            "spectrum": 0.000921670875075431,
+            "entropy": 0.38668309884205476,
+            "cutoff": 1.3800634628290042e-09,
+            "norm": 0.9999999999999978,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.6666666666666654
+          },
+          "lower": 39.023127758202826,
+          "upper": 39.921373051766714,
+          "observed": {
+            "spatial": 32,
+            "causal": 32,
+            "invariance": 29,
+            "homogeneity": 32,
+            "locality": 19,
+            "curvature": 32,
+            "stability": 32,
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "coverage": {
+            "histories": 32,
+            "space": 18,
+            "field": 32,
+            "joint": 18,
+            "jointExceptSchedule": 19,
+            "locality": 19,
+            "earlyFallback": 32,
+            "spectralObserved": 32,
+            "fourRadiusFit": 0,
+            "hasIncomparablePairs": 0,
+            "fieldAtLeast64": 0,
+            "distinctRegions": 32,
+            "cutoffRanksMeasured": 32,
+            "cutoffRanksChanged": 32
+          },
+          "intervals": [
+            {
+              "population": 32,
+              "size": 32,
+              "incomparablePairs": 0,
+              "count": 32
+            }
+          ]
+        },
+        {
+          "events": 196608,
+          "actualEvents": 5333304,
+          "status": "limited",
+          "scores": {
+            "space": 63.73481851601024,
+            "field": 6.2090496990354485,
+            "interference": 97.33333333333324,
+            "overall": null
+          },
+          "metrics": {
+            "spatial": 0.9358650692243388,
+            "causal": 0.08287934584788761,
+            "invariance": 1.0,
+            "homogeneity": 0.36777846274629344,
+            "locality": 0.5211245861338827,
+            "curvature": 0.5013451785990195,
+            "stability": 0.998112109458186,
+            "correlation": 7.151506704808869e-31,
+            "spectrum": 0.000921670875075431,
+            "entropy": 0.38668309884205476,
+            "cutoff": 1.3800634628290042e-09,
+            "norm": 0.9999999999999978,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.6666666666666654
+          },
+          "lower": null,
+          "upper": null,
+          "observed": {
+            "spatial": 32,
+            "causal": 32,
+            "invariance": 29,
+            "homogeneity": 32,
+            "locality": 19,
+            "curvature": 32,
+            "stability": 32,
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "coverage": {
+            "histories": 32,
+            "space": 18,
+            "field": 32,
+            "joint": 18,
+            "jointExceptSchedule": 19,
+            "locality": 19,
+            "earlyFallback": 32,
+            "spectralObserved": 32,
+            "fourRadiusFit": 0,
+            "hasIncomparablePairs": 0,
+            "fieldAtLeast64": 0,
+            "distinctRegions": 32,
+            "cutoffRanksMeasured": 32,
+            "cutoffRanksChanged": 32
+          },
+          "intervals": [
+            {
+              "population": 32,
+              "size": 32,
+              "incomparablePairs": 0,
+              "count": 32
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "abf97ed911651769dc7a7b8978f20d5e8218149c19c55b12d9c534d8c63f8d1d",
+      "startSeed": 3296983682,
+      "readings": [
+        {
+          "events": 98304,
+          "actualEvents": 3145728,
+          "status": "complete",
+          "scores": {
+            "space": 63.2429555195574,
+            "field": 28.20443446157559,
+            "interference": 97.33333333333327,
+            "overall": 57.56398176373693
+          },
+          "metrics": {
+            "spatial": 0.9176399328229471,
+            "causal": 0.07025860096562533,
+            "invariance": 1.0,
+            "homogeneity": 0.35890387721114064,
+            "locality": 0.573991120472174,
+            "curvature": 0.47490765571238946,
+            "stability": 0.9968406135539623,
+            "correlation": 7.001399918201214e-10,
+            "spectrum": 0.0917710926304089,
+            "entropy": 0.8751205128024414,
+            "cutoff": 1.0,
+            "norm": 0.9999999999999982,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.6666666666666655
+          },
+          "lower": 56.757607988722214,
+          "upper": 58.28770798219068,
+          "observed": {
+            "spatial": 32,
+            "causal": 32,
+            "invariance": 29,
+            "homogeneity": 32,
+            "locality": 18,
+            "curvature": 32,
+            "stability": 32,
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "coverage": {
+            "histories": 32,
+            "space": 16,
+            "field": 32,
+            "joint": 16,
+            "jointExceptSchedule": 18,
+            "locality": 18,
+            "earlyFallback": 32,
+            "spectralObserved": 32,
+            "fourRadiusFit": 0,
+            "hasIncomparablePairs": 0,
+            "fieldAtLeast64": 0,
+            "distinctRegions": 32,
+            "cutoffRanksMeasured": 32,
+            "cutoffRanksChanged": 0
+          },
+          "intervals": [
+            {
+              "population": 31,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 32
+            }
+          ]
+        },
+        {
+          "events": 131072,
+          "actualEvents": 4194304,
+          "status": "complete",
+          "scores": {
+            "space": 63.948390378562074,
+            "field": 28.20443446157559,
+            "interference": 97.33333333333327,
+            "overall": 57.88413622302431
+          },
+          "metrics": {
+            "spatial": 0.9321938102927212,
+            "causal": 0.07025860096562533,
+            "invariance": 1.0,
+            "homogeneity": 0.36022675742095894,
+            "locality": 0.5769612646014528,
+            "curvature": 0.5117434972517149,
+            "stability": 0.9984285199144494,
+            "correlation": 7.001399918201214e-10,
+            "spectrum": 0.0917710926304089,
+            "entropy": 0.8751205128024414,
+            "cutoff": 1.0,
+            "norm": 0.9999999999999982,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.6666666666666655
+          },
+          "lower": 57.115451971377425,
+          "upper": 58.574897652907794,
+          "observed": {
+            "spatial": 32,
+            "causal": 32,
+            "invariance": 29,
+            "homogeneity": 32,
+            "locality": 18,
+            "curvature": 32,
+            "stability": 32,
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "coverage": {
+            "histories": 32,
+            "space": 16,
+            "field": 32,
+            "joint": 16,
+            "jointExceptSchedule": 18,
+            "locality": 18,
+            "earlyFallback": 32,
+            "spectralObserved": 32,
+            "fourRadiusFit": 0,
+            "hasIncomparablePairs": 0,
+            "fieldAtLeast64": 0,
+            "distinctRegions": 32,
+            "cutoffRanksMeasured": 32,
+            "cutoffRanksChanged": 0
+          },
+          "intervals": [
+            {
+              "population": 31,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 32
+            }
+          ]
+        },
+        {
+          "events": 147456,
+          "actualEvents": 4718592,
+          "status": "complete",
+          "scores": {
+            "space": 63.66567506016866,
+            "field": 28.20443446157559,
+            "interference": 97.33333333333327,
+            "overall": 57.756041840315426
+          },
+          "metrics": {
+            "spatial": 0.9374260014568604,
+            "causal": 0.07025860096562533,
+            "invariance": 1.0,
+            "homogeneity": 0.3596497972153657,
+            "locality": 0.5761591820941387,
+            "curvature": 0.4623811298599234,
+            "stability": 0.9985840579486344,
+            "correlation": 7.001399918201214e-10,
+            "spectrum": 0.0917710926304089,
+            "entropy": 0.8751205128024414,
+            "cutoff": 1.0,
+            "norm": 0.9999999999999982,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.6666666666666655
+          },
+          "lower": 56.99716258652445,
+          "upper": 58.422602069047535,
+          "observed": {
+            "spatial": 32,
+            "causal": 32,
+            "invariance": 29,
+            "homogeneity": 32,
+            "locality": 18,
+            "curvature": 32,
+            "stability": 32,
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "coverage": {
+            "histories": 32,
+            "space": 16,
+            "field": 32,
+            "joint": 16,
+            "jointExceptSchedule": 18,
+            "locality": 18,
+            "earlyFallback": 32,
+            "spectralObserved": 32,
+            "fourRadiusFit": 0,
+            "hasIncomparablePairs": 0,
+            "fieldAtLeast64": 0,
+            "distinctRegions": 32,
+            "cutoffRanksMeasured": 32,
+            "cutoffRanksChanged": 0
+          },
+          "intervals": [
+            {
+              "population": 31,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 32
+            }
+          ]
+        },
+        {
+          "events": 163840,
+          "actualEvents": 5242880,
+          "status": "complete",
+          "scores": {
+            "space": 63.788013259153516,
+            "field": 6.2090496990354485,
+            "interference": 97.33333333333327,
+            "overall": 39.59963848097852
+          },
+          "metrics": {
+            "spatial": 0.9343706528732558,
+            "causal": 0.07025860096562533,
+            "invariance": 1.0,
+            "homogeneity": 0.35316554774982917,
+            "locality": 0.5743081065540809,
+            "curvature": 0.4993624407977964,
+            "stability": 0.9981978405961738,
+            "correlation": 7.151506704808869e-31,
+            "spectrum": 0.000921670875075431,
+            "entropy": 0.38668309884205476,
+            "cutoff": 1.3800634628290042e-09,
+            "norm": 0.9999999999999982,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.6666666666666655
+          },
+          "lower": 39.06455860121213,
+          "upper": 40.0592532912414,
+          "observed": {
+            "spatial": 32,
+            "causal": 32,
+            "invariance": 29,
+            "homogeneity": 32,
+            "locality": 18,
+            "curvature": 32,
+            "stability": 32,
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "coverage": {
+            "histories": 32,
+            "space": 16,
+            "field": 32,
+            "joint": 16,
+            "jointExceptSchedule": 18,
+            "locality": 18,
+            "earlyFallback": 32,
+            "spectralObserved": 32,
+            "fourRadiusFit": 0,
+            "hasIncomparablePairs": 0,
+            "fieldAtLeast64": 0,
+            "distinctRegions": 32,
+            "cutoffRanksMeasured": 32,
+            "cutoffRanksChanged": 32
+          },
+          "intervals": [
+            {
+              "population": 32,
+              "size": 32,
+              "incomparablePairs": 0,
+              "count": 32
+            }
+          ]
+        },
+        {
+          "events": 196608,
+          "actualEvents": 5333304,
+          "status": "limited",
+          "scores": {
+            "space": 63.626731893743035,
+            "field": 6.2090496990354485,
+            "interference": 97.33333333333327,
+            "overall": null
+          },
+          "metrics": {
+            "spatial": 0.9297636758465303,
+            "causal": 0.07025860096562533,
+            "invariance": 1.0,
+            "homogeneity": 0.36839124961315867,
+            "locality": 0.573357401095962,
+            "curvature": 0.473129836455678,
+            "stability": 0.9967923956150854,
+            "correlation": 7.151506704808869e-31,
+            "spectrum": 0.000921670875075431,
+            "entropy": 0.38668309884205476,
+            "cutoff": 1.3800634628290042e-09,
+            "norm": 0.9999999999999982,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.6666666666666655
+          },
+          "lower": null,
+          "upper": null,
+          "observed": {
+            "spatial": 32,
+            "causal": 32,
+            "invariance": 29,
+            "homogeneity": 32,
+            "locality": 18,
+            "curvature": 32,
+            "stability": 32,
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "coverage": {
+            "histories": 32,
+            "space": 16,
+            "field": 32,
+            "joint": 16,
+            "jointExceptSchedule": 18,
+            "locality": 18,
+            "earlyFallback": 32,
+            "spectralObserved": 32,
+            "fourRadiusFit": 0,
+            "hasIncomparablePairs": 0,
+            "fieldAtLeast64": 0,
+            "distinctRegions": 32,
+            "cutoffRanksMeasured": 32,
+            "cutoffRanksChanged": 32
+          },
+          "intervals": [
+            {
+              "population": 32,
+              "size": 32,
+              "incomparablePairs": 0,
+              "count": 32
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d23c51823979cbc43e087390a4208f041af008a85fdba3648b9e8e1e6f195782",
+      "startSeed": 2232734363,
+      "readings": [
+        {
+          "events": 98304,
+          "actualEvents": 3145728,
+          "status": "complete",
+          "scores": {
+            "space": 61.555654935396184,
+            "field": 28.20443446157559,
+            "interference": 99.99999999999994,
+            "overall": 57.17594182454727
+          },
+          "metrics": {
+            "spatial": 0.8910106219044318,
+            "causal": 0.08934650886058934,
+            "invariance": 1.0,
+            "homogeneity": 0.34329140424477667,
+            "locality": 0.45795896721519924,
+            "curvature": 0.47938135328331133,
+            "stability": 0.9850332483122226,
+            "correlation": 7.001399918201214e-10,
+            "spectrum": 0.0917710926304089,
+            "entropy": 0.8751205128024414,
+            "cutoff": 1.0,
+            "norm": 0.9999999999999982,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.9999999999999984
+          },
+          "lower": 56.46023369758446,
+          "upper": 57.790727048974176,
+          "observed": {
+            "spatial": 32,
+            "causal": 32,
+            "invariance": 29,
+            "homogeneity": 32,
+            "locality": 21,
+            "curvature": 32,
+            "stability": 32,
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "coverage": {
+            "histories": 32,
+            "space": 19,
+            "field": 32,
+            "joint": 19,
+            "jointExceptSchedule": 21,
+            "locality": 21,
+            "earlyFallback": 32,
+            "spectralObserved": 32,
+            "fourRadiusFit": 0,
+            "hasIncomparablePairs": 0,
+            "fieldAtLeast64": 0,
+            "distinctRegions": 32,
+            "cutoffRanksMeasured": 32,
+            "cutoffRanksChanged": 0
+          },
+          "intervals": [
+            {
+              "population": 30,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 8
+            },
+            {
+              "population": 31,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 24
+            }
+          ]
+        },
+        {
+          "events": 131072,
+          "actualEvents": 4194304,
+          "status": "complete",
+          "scores": {
+            "space": 61.813510529277785,
+            "field": 28.20443446157559,
+            "interference": 99.99999999999994,
+            "overall": 57.29557119911213
+          },
+          "metrics": {
+            "spatial": 0.8968236966963878,
+            "causal": 0.08934650886058934,
+            "invariance": 1.0,
+            "homogeneity": 0.34891417425523175,
+            "locality": 0.4573691907801413,
+            "curvature": 0.4898924312789492,
+            "stability": 0.9823010182256905,
+            "correlation": 7.001399918201214e-10,
+            "spectrum": 0.0917710926304089,
+            "entropy": 0.8751205128024414,
+            "cutoff": 1.0,
+            "norm": 0.9999999999999982,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.9999999999999984
+          },
+          "lower": 56.60704975340143,
+          "upper": 57.92722180366506,
+          "observed": {
+            "spatial": 32,
+            "causal": 32,
+            "invariance": 29,
+            "homogeneity": 32,
+            "locality": 21,
+            "curvature": 32,
+            "stability": 32,
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "coverage": {
+            "histories": 32,
+            "space": 19,
+            "field": 32,
+            "joint": 19,
+            "jointExceptSchedule": 21,
+            "locality": 21,
+            "earlyFallback": 32,
+            "spectralObserved": 32,
+            "fourRadiusFit": 0,
+            "hasIncomparablePairs": 0,
+            "fieldAtLeast64": 0,
+            "distinctRegions": 32,
+            "cutoffRanksMeasured": 32,
+            "cutoffRanksChanged": 0
+          },
+          "intervals": [
+            {
+              "population": 30,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 8
+            },
+            {
+              "population": 31,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 24
+            }
+          ]
+        },
+        {
+          "events": 147456,
+          "actualEvents": 4718592,
+          "status": "complete",
+          "scores": {
+            "space": 61.95104651717966,
+            "field": 28.20443446157559,
+            "interference": 99.99999999999994,
+            "overall": 57.35927753448417
+          },
+          "metrics": {
+            "spatial": 0.9007653356040982,
+            "causal": 0.08934650886058934,
+            "invariance": 1.0,
+            "homogeneity": 0.35207587035280663,
+            "locality": 0.4583873987885622,
+            "curvature": 0.4921300399303792,
+            "stability": 0.9799923533907182,
+            "correlation": 7.001399918201214e-10,
+            "spectrum": 0.0917710926304089,
+            "entropy": 0.8751205128024414,
+            "cutoff": 1.0,
+            "norm": 0.9999999999999982,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.9999999999999984
+          },
+          "lower": 56.64624450196896,
+          "upper": 58.01619206294336,
+          "observed": {
+            "spatial": 32,
+            "causal": 32,
+            "invariance": 29,
+            "homogeneity": 32,
+            "locality": 21,
+            "curvature": 32,
+            "stability": 32,
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "coverage": {
+            "histories": 32,
+            "space": 19,
+            "field": 32,
+            "joint": 19,
+            "jointExceptSchedule": 21,
+            "locality": 21,
+            "earlyFallback": 32,
+            "spectralObserved": 32,
+            "fourRadiusFit": 0,
+            "hasIncomparablePairs": 0,
+            "fieldAtLeast64": 0,
+            "distinctRegions": 32,
+            "cutoffRanksMeasured": 32,
+            "cutoffRanksChanged": 0
+          },
+          "intervals": [
+            {
+              "population": 31,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 32
+            }
+          ]
+        },
+        {
+          "events": 163840,
+          "actualEvents": 5242880,
+          "status": "complete",
+          "scores": {
+            "space": 62.07659182301478,
+            "field": 11.707895889670485,
+            "interference": 99.99999999999994,
+            "overall": 46.08755251118377
+          },
+          "metrics": {
+            "spatial": 0.9084342374371064,
+            "causal": 0.08934650886058934,
+            "invariance": 1.0,
+            "homogeneity": 0.35264512567314377,
+            "locality": 0.4593416282155301,
+            "curvature": 0.47810090881188777,
+            "stability": 0.9837274886584307,
+            "correlation": 1.7503499795503034e-10,
+            "spectrum": 0.0236340263139088,
+            "entropy": 0.5087924523321514,
+            "cutoff": 0.2500000010350476,
+            "norm": 0.9999999999999982,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.9999999999999984
+          },
+          "lower": 42.87692411090279,
+          "upper": 48.91972657189381,
+          "observed": {
+            "spatial": 32,
+            "causal": 32,
+            "invariance": 29,
+            "homogeneity": 32,
+            "locality": 21,
+            "curvature": 32,
+            "stability": 32,
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "coverage": {
+            "histories": 32,
+            "space": 19,
+            "field": 32,
+            "joint": 19,
+            "jointExceptSchedule": 21,
+            "locality": 21,
+            "earlyFallback": 32,
+            "spectralObserved": 32,
+            "fourRadiusFit": 0,
+            "hasIncomparablePairs": 0,
+            "fieldAtLeast64": 0,
+            "distinctRegions": 32,
+            "cutoffRanksMeasured": 32,
+            "cutoffRanksChanged": 24
+          },
+          "intervals": [
+            {
+              "population": 31,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 8
+            },
+            {
+              "population": 32,
+              "size": 32,
+              "incomparablePairs": 0,
+              "count": 24
+            }
+          ]
+        },
+        {
+          "events": 196608,
+          "actualEvents": 5333304,
+          "status": "limited",
+          "scores": {
+            "space": 61.956970490594756,
+            "field": 11.707895889670485,
+            "interference": 99.99999999999994,
+            "overall": null
+          },
+          "metrics": {
+            "spatial": 0.8996198059774281,
+            "causal": 0.08934650886058934,
+            "invariance": 1.0,
+            "homogeneity": 0.34681882273432135,
+            "locality": 0.4561060772606297,
+            "curvature": 0.4989698899526681,
+            "stability": 0.9864519204885196,
+            "correlation": 1.7503499795503034e-10,
+            "spectrum": 0.0236340263139088,
+            "entropy": 0.5087924523321514,
+            "cutoff": 0.2500000010350476,
+            "norm": 0.9999999999999982,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.9999999999999984
+          },
+          "lower": null,
+          "upper": null,
+          "observed": {
+            "spatial": 32,
+            "causal": 32,
+            "invariance": 29,
+            "homogeneity": 32,
+            "locality": 21,
+            "curvature": 32,
+            "stability": 32,
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "coverage": {
+            "histories": 32,
+            "space": 19,
+            "field": 32,
+            "joint": 19,
+            "jointExceptSchedule": 21,
+            "locality": 21,
+            "earlyFallback": 32,
+            "spectralObserved": 32,
+            "fourRadiusFit": 0,
+            "hasIncomparablePairs": 0,
+            "fieldAtLeast64": 0,
+            "distinctRegions": 32,
+            "cutoffRanksMeasured": 32,
+            "cutoffRanksChanged": 24
+          },
+          "intervals": [
+            {
+              "population": 31,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 8
+            },
+            {
+              "population": 32,
+              "size": 32,
+              "incomparablePairs": 0,
+              "count": 24
+            }
+          ]
+        }
+      ]
     }
   ]
 }
