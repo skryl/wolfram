@@ -19,20 +19,43 @@ function valid(run: Run, seed: number) {
   return ['partial', 'limited'].includes(run.status) && run.overall === null
 }
 
-// Keep historical checks available after a rule leaves the current shortlist.
-// An absent or mismatched record cannot change what the leaderboard shows.
-export function independentSeeds(raw: unknown, id: string, p?: Physics) {
+function checkedItem(raw: unknown, id: string) {
   const data = raw as Seeds
-  if (p?.stage !== 'validation' || p.status !== 'complete' || data?.version !== '1.0' ||
+  if (!/^[a-f0-9]{64}$/.test(id) || data?.version !== '1.0' ||
     data.histories !== 32 || data.threshold !== 16 || !Array.isArray(data.seeds) ||
     data.seeds.length !== seeds.length || !seeds.every((v, i) => data.seeds[i] === v)) return null
   const item = data.records?.[id]
-  if (!item || !valid(item.original, 0) || !same(item.original.overall, p.scores.overall) ||
-    item.original.locality !== p.details.observed?.locality || !Array.isArray(item.runs) ||
+  if (!item || !valid(item.original, 0) || item.original.status !== 'complete' || !Array.isArray(item.runs) ||
     item.runs.length !== 3 || !item.runs.every((v, i) => valid(v, seeds[i]))) return null
   const complete = item.runs.flatMap(r => r.overall === null ? [] : [r.overall])
   if (complete.length === 3 ? item.median !== complete.sort((a, b) => a - b)[1] : item.median !== null) return null
   return item
+}
+
+// A missing or mismatched record cannot change any validation.
+export function independentSeeds(raw: unknown, id: string, p?: Physics) {
+  const item = checkedItem(raw, id)
+  if (!item || p?.stage !== 'validation' || p.status !== 'complete' ||
+    !same(item.original.overall, p.scores.overall) || item.original.locality !== p.details.observed?.locality) return null
+  return item
+}
+
+// Add only new trials. Preserve the bundled data when a network copy
+// is older, inconsistent, or unavailable. Partial runs keep their counts.
+export function seedHistory(bundled: unknown, update: unknown) {
+  const records = new Map<string, Trials>()
+  for (const raw of [bundled, update]) {
+    const source = (raw as Seeds)?.records
+    if (!source || typeof source !== 'object' || Array.isArray(source)) continue
+    for (const id of Object.keys(source)) {
+      if (records.has(id)) continue
+      const item = checkedItem(raw, id)
+      if (item) records.set(id, item)
+    }
+  }
+  return Array.from(records, ([id, item]) => ({ ...item, id })).sort((a, b) =>
+    (b.median ?? -1) - (a.median ?? -1) || (b.original.overall ?? 0) - (a.original.overall ?? 0) ||
+    a.id.localeCompare(b.id))
 }
 
 export function passiveLabel(raw: unknown, id: string, p?: Physics) {

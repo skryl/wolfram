@@ -1,29 +1,9 @@
-import { useEffect, useState } from 'react'
+import { latest, seeds, useReport } from './useReport'
 import { measurement } from './frontier'
 import { independentSeeds, passiveLabel } from './independent'
 import type { Physics } from './types'
 
-const root = import.meta.env.BASE_URL + 'data/'
-const seeds = root + 'seed_checks.json'
-const labels = root + 'phase_control.json'
-const latest = 'https://raw.githubusercontent.com/skryl/wolfram/refs/heads/main/results/seed_checks.json?v=' +
-  Math.floor(Date.now() / 60000)
-const cache = new Map<string, Promise<unknown>>()
-function useReport(url: string | null) {
-  const [data, setData] = useState<unknown>()
-  useEffect(() => {
-    if (!url) return
-    let active = true
-    let request = cache.get(url)
-    if (!request) {
-      request = fetch(url, { credentials: 'omit' }).then(r => r.ok ? r.json() : null).catch(() => null)
-      cache.set(url, request)
-    }
-    request.then(raw => { if (active) setData(raw) })
-    return () => { active = false }
-  }, [url])
-  return data
-}
+const labels = import.meta.env.BASE_URL + 'data/phase_control.json'
 
 type Props = { ids: string[], names: string[], physics: (Physics | undefined)[] }
 

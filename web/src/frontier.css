@@ -445,3 +445,20 @@
 .pf-evidence h4 { margin: 0; color: var(--text); font-size: 14px; }
 .pf-evidence p { margin: 6px 0 0; }
 .pf-evidence a { color: var(--cyan); }
+
+.pf-archive .dash-scroll { max-height: min(60vh, 520px); }
+.pf-archive .dash-table th { position: sticky; top: 0; z-index: 1; }
+.pf-archive .dash-row { margin-bottom: 12px; }
+.pf-archive .dash-flex { flex-wrap: wrap; }
+.pf-archive + .pf-repeats { border-top: 0; }
+.pf-archive .pf-archive-tip { display: none; }
+@media (max-width: 800px) {
+  .pf-archive .pf-archive-tip { display: block; margin: 0 0 8px; font-size: 12px; }
+  .pf-archive .dash-table :is(td, th):first-child {
+    position: sticky;
+    left: 0;
+    box-shadow: 1px 0 var(--line);
+  }
+  .pf-archive .dash-table td:first-child { background: var(--surface); }
+  .pf-archive .dash-table th:first-child { z-index: 2; }
+}

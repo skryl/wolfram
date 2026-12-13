@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { independentSeeds, passiveLabel } from './independent.ts'
+import { independentSeeds, passiveLabel, seedHistory } from './independent.ts'
 
 const read = name => JSON.parse(readFileSync(new URL('../../results/' + name + '.json', import.meta.url)))
 const trials = read('seed_checks')
@@ -39,4 +39,24 @@ test('only the paired control belonging to the displayed validation is shown', (
   const copy = structuredClone(phases)
   copy.pairs.find(r => r.base.id === id).isomorphic.repeats = false
   assert.equal(passiveLabel(copy, id, original(id)), null)
+})
+
+test('rolling archive adds only valid new IDs without replacing the bundled history', () => {
+  const failed = key('abf97ed911')
+  const ok = key('f9f73a756c')
+  const local = { ...trials, records: { [failed]: trials.records[failed] } }
+  const newer = structuredClone(trials)
+  newer.records[failed].original.overall = 100
+  newer.records[ok].id = failed
+  const rows = seedHistory(local, newer)
+  assert.equal(rows.length, Object.keys(trials.records).length)
+  assert.equal(rows[0].median, Math.max(...Object.values(trials.records).map(t => t.median ?? 0)))
+  assert.equal(rows.find(x => x.id === failed).original.overall, trials.records[failed].original.overall)
+  assert.equal(rows.find(x => x.id === ok).median, trials.records[ok].median)
+  assert.equal(rows.at(-1).median, null)
+  assert.deepEqual(seedHistory(trials, local), rows)
+  for (const data of [null, {}, { ...newer, threshold: 0 }, { ...newer, seeds: [] },
+    { ...trials, records: { [ok]: { ...trials.records[ok], median: null }, bad: trials.records[failed] } }]) {
+    assert.deepEqual(seedHistory(local, data), seedHistory(local, null))
+  }
 })

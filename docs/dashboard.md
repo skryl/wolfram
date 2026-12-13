@@ -156,6 +156,17 @@ locality. The v1 column stays fixed. The trial scores are separate
 
 ### Check whether a validation repeats
 
+On the [physics frontier](https://skryl.github.io/wolfram/#/leaderboards/frontier),
+select **Validation → All seed checks** for the rolling comparison.
+Sort by the ranked score or by repeat median. Filter to **Missing a score**
+to see how often the original score lacks a complete repeat. Click a
+linked rule to inspect its diagnostics. A plain identifier records a
+trial without matching details in the loaded catalog. The separate
+**Independent seed checks** section uses a fixed round and includes the
+benchmark medians, field samples and history coverage for that shortlist.
+Both sets were selected using earlier results. The highest repeat median
+is exploratory and still needs a blind test on new seeds.
+
 In **Diagnostics → Physics component scores**, the seed table shows the
 official validation and three independent repeats when all three attempts
 have been recorded. Rules keep this table after leaving the current shortlist. When a rule

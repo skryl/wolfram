@@ -68,8 +68,8 @@ export default function Repeatability({ rules, onSelect, onDetails }: PageProps)
   return (
     <details className="pf-generation-table pf-repeats">
       <summary>
-        Independent seed checks · {eligible.length}/{report.rows.length} rules completed all trials
-        {leader && <strong>Best median {number(leader.summary?.overall.median, 2)}</strong>}
+        Independent seed checks · Round {report.throughGeneration} · {eligible.length}/{report.rows.length} rules completed all trials
+        {leader && <strong>Shortlist median {number(leader.summary?.overall.median, 2)}</strong>}
       </summary>
       <div className="dash-row">
         <p>
