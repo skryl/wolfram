@@ -5881,7 +5881,356 @@
           }
         }
       },
-      "replication": null
+      "replication": {
+        "median": 27.423962219875456,
+        "median_geometric": null,
+        "range": [
+          26.39112046603283,
+          28.296097482247156
+        ],
+        "runs": [
+          {
+            "eligibility_rate": 0.0,
+            "joint": 0.0,
+            "laws": {
+              "degree": {
+                "preparations": 4,
+                "preserved": 14,
+                "readings": [
+                  {
+                    "depth": 14,
+                    "pairs": 4,
+                    "response": 0.6666666666666661
+                  },
+                  {
+                    "depth": 16,
+                    "pairs": 0,
+                    "response": null
+                  },
+                  {
+                    "depth": 18,
+                    "pairs": 0,
+                    "response": null
+                  }
+                ],
+                "responding_horizons": 1,
+                "score": 36.11111111111109,
+                "status": "non_isometric",
+                "witness": {
+                  "channels": [
+                    4,
+                    4
+                  ],
+                  "columns": [
+                    0,
+                    2
+                  ],
+                  "kind": "overlap",
+                  "numerator": [
+                    0,
+                    -1
+                  ],
+                  "step": 15
+                }
+              },
+              "repeats": {
+                "preparations": 4,
+                "preserved": 14,
+                "readings": [
+                  {
+                    "depth": 14,
+                    "pairs": 4,
+                    "response": 0.6666666666666661
+                  },
+                  {
+                    "depth": 16,
+                    "pairs": 0,
+                    "response": null
+                  },
+                  {
+                    "depth": 18,
+                    "pairs": 0,
+                    "response": null
+                  }
+                ],
+                "responding_horizons": 1,
+                "score": 36.11111111111109,
+                "status": "non_isometric",
+                "witness": {
+                  "channels": [
+                    4,
+                    4
+                  ],
+                  "columns": [
+                    0,
+                    2
+                  ],
+                  "kind": "overlap",
+                  "numerator": [
+                    0,
+                    1
+                  ],
+                  "step": 15
+                }
+              }
+            },
+            "lower": 26.14492498346029,
+            "provisional": false,
+            "reasons": [
+              "coverage",
+              "locality",
+              "spectral_dimension",
+              "mm",
+              "midpoint",
+              "correlation_64",
+              "spectrum_64",
+              "correlation_128",
+              "spectrum_128",
+              "repeats:non_isometric",
+              "degree:non_isometric",
+              "bootstrap"
+            ],
+            "run_seed": 6351569730146573579,
+            "scores": {
+              "field": 1.1021370647221753,
+              "interference": 36.11111111111109,
+              "overall": 26.39112046603283,
+              "space": 34.17561684414903
+            },
+            "seed": 4091700195,
+            "status": "partial",
+            "upper": 26.621845138478143,
+            "worst_scale": "64"
+          },
+          {
+            "eligibility_rate": 0.0,
+            "joint": 0.0,
+            "laws": {
+              "degree": {
+                "preparations": 3,
+                "preserved": 14,
+                "readings": [
+                  {
+                    "depth": 14,
+                    "pairs": 3,
+                    "response": 0.6666666666666662
+                  },
+                  {
+                    "depth": 16,
+                    "pairs": 0,
+                    "response": null
+                  },
+                  {
+                    "depth": 18,
+                    "pairs": 0,
+                    "response": null
+                  }
+                ],
+                "responding_horizons": 1,
+                "score": 36.1111111111111,
+                "status": "non_isometric",
+                "witness": {
+                  "channels": [
+                    4,
+                    4
+                  ],
+                  "columns": [
+                    0,
+                    2
+                  ],
+                  "kind": "overlap",
+                  "numerator": [
+                    0,
+                    -1
+                  ],
+                  "step": 15
+                }
+              },
+              "repeats": {
+                "preparations": 3,
+                "preserved": 14,
+                "readings": [
+                  {
+                    "depth": 14,
+                    "pairs": 3,
+                    "response": 0.6666666666666662
+                  },
+                  {
+                    "depth": 16,
+                    "pairs": 0,
+                    "response": null
+                  },
+                  {
+                    "depth": 18,
+                    "pairs": 0,
+                    "response": null
+                  }
+                ],
+                "responding_horizons": 1,
+                "score": 36.1111111111111,
+                "status": "non_isometric",
+                "witness": {
+                  "channels": [
+                    4,
+                    4
+                  ],
+                  "columns": [
+                    0,
+                    2
+                  ],
+                  "kind": "overlap",
+                  "numerator": [
+                    0,
+                    1
+                  ],
+                  "step": 15
+                }
+              }
+            },
+            "lower": 27.1442459531504,
+            "provisional": false,
+            "reasons": [
+              "coverage",
+              "locality",
+              "spectral_dimension",
+              "mm",
+              "midpoint",
+              "correlation_64",
+              "spectrum_64",
+              "correlation_128",
+              "spectrum_128",
+              "repeats:non_isometric",
+              "degree:non_isometric",
+              "bootstrap"
+            ],
+            "run_seed": 8315591625971506322,
+            "scores": {
+              "field": 1.1021370647221753,
+              "interference": 36.1111111111111,
+              "overall": 27.423962219875456,
+              "space": 36.241300351834276
+            },
+            "seed": 2340646641,
+            "status": "partial",
+            "upper": 27.72249254937453,
+            "worst_scale": "64"
+          },
+          {
+            "eligibility_rate": 0.0,
+            "joint": 0.0,
+            "laws": {
+              "degree": {
+                "preparations": 2,
+                "preserved": 14,
+                "readings": [
+                  {
+                    "depth": 14,
+                    "pairs": 2,
+                    "response": 0.8333333333333321
+                  },
+                  {
+                    "depth": 16,
+                    "pairs": 0,
+                    "response": null
+                  },
+                  {
+                    "depth": 18,
+                    "pairs": 0,
+                    "response": null
+                  }
+                ],
+                "responding_horizons": 1,
+                "score": 40.27777777777774,
+                "status": "non_isometric",
+                "witness": {
+                  "channels": [
+                    4,
+                    4
+                  ],
+                  "columns": [
+                    0,
+                    2
+                  ],
+                  "kind": "overlap",
+                  "numerator": [
+                    0,
+                    -1
+                  ],
+                  "step": 15
+                }
+              },
+              "repeats": {
+                "preparations": 2,
+                "preserved": 14,
+                "readings": [
+                  {
+                    "depth": 14,
+                    "pairs": 2,
+                    "response": 0.8333333333333321
+                  },
+                  {
+                    "depth": 16,
+                    "pairs": 0,
+                    "response": null
+                  },
+                  {
+                    "depth": 18,
+                    "pairs": 0,
+                    "response": null
+                  }
+                ],
+                "responding_horizons": 1,
+                "score": 40.27777777777774,
+                "status": "non_isometric",
+                "witness": {
+                  "channels": [
+                    4,
+                    4
+                  ],
+                  "columns": [
+                    0,
+                    2
+                  ],
+                  "kind": "overlap",
+                  "numerator": [
+                    0,
+                    1
+                  ],
+                  "step": 15
+                }
+              }
+            },
+            "lower": 28.003258883012986,
+            "provisional": false,
+            "reasons": [
+              "coverage",
+              "locality",
+              "spectral_dimension",
+              "mm",
+              "midpoint",
+              "correlation_64",
+              "spectrum_64",
+              "correlation_128",
+              "spectrum_128",
+              "repeats:non_isometric",
+              "degree:non_isometric",
+              "bootstrap"
+            ],
+            "run_seed": 3280330841975005220,
+            "scores": {
+              "field": 1.1021370647221753,
+              "interference": 40.27777777777774,
+              "overall": 28.296097482247156,
+              "space": 35.902237543244354
+            },
+            "seed": 2034418688,
+            "status": "partial",
+            "upper": 28.572962524614262,
+            "worst_scale": "64"
+          }
+        ],
+        "verified": false
+      }
     },
     {
       "id": "1ff9ee2d730aedfc831a9616e7a6450b6c9e18c63d5741bb35c9b82065ca33c1",
