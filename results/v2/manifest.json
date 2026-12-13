@@ -1,0 +1,20 @@
+{
+  "fingerprint": "69bfb6350c9744fd33e3890c3563848fb74ff954c4a59cd7771c1487e6129424",
+  "through": 72,
+  "roster": "32cd5f348f70aa018355bbe5f82002adbfeb6f0fa642486ba2ce95afc077cfe5",
+  "count": 2140,
+  "groups": [
+    "v1_leaders",
+    "v1_pareto",
+    "incomplete",
+    "diverse",
+    "v2_leaders"
+  ],
+  "per_group": 20,
+  "seed": 0,
+  "repeat_seeds": [
+    4091700195,
+    2340646641,
+    2034418688
+  ]
+}
