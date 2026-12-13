@@ -62,3 +62,45 @@ flat control can lack timelike subregions often
 enough to miss the observation threshold, which here requires at least 16
 histories. The minimum-size measurement is weak evidence for a field in
 four-dimensional spacetime.
+
+## Sensitivity to the observation horizon
+
+We replayed six selected rules on the same 32 starts and seeds at twelve
+event counts between 65,536 and 196,608. Each shorter history was a prefix
+of one realization. The field score and all four component credits at
+131,072 events matched the saved validation for every rule. The
+[measurements](../results/field_sweep.json) retain all 32 histories or
+mark that horizon unavailable if a storage limit stops any of them.
+
+For [`4068c18195`](https://skryl.github.io/wolfram/#/explore/4068c18195),
+every measured order at the following three stops is a chain.
+
+| Events simulated per history | Events inside selected interval | Events kept | Field score |
+|---:|---:|---:|---:|
+| 131,072 | 31 | 16 | 28.20 |
+| 147,456 | 31 | 16 | 28.20 |
+| 163,840 | 32 | 32 | 6.21 |
+
+One more interior event doubled the matrix size because the calibration
+rounds down to a power of two. Holding the other two families fixed and
+substituting only that field score would move the combined score from
+53.55 to 36.68. This illustrates the leverage of the cutoff. We did
+not remeasure the spacetime score at that later horizon.
+
+The controls also show that the effect depends on the rule. For
+`2885971a45` the field score falls from 28.20 to 11.71 at 196,608
+events, where 24 of 32 histories moved to the larger sample.
+`cc501316d8` and `9c693d91ee` stay between 28 and 30 over the
+observed range. Their intervals remain small but include incomparable
+events. `edcd8c3216` and `473d783d6e` hit the vertex ceiling before
+163,840 events. A censored trajectory gives no evidence of robustness
+beyond its last observed value.
+
+A useful revision would evaluate multiple fixed interior sizes on the
+same order, with independent thinning draws. Publish the raw distances
+and require stability across sizes large enough to distinguish causal
+orders. Report the probability of finding an eligible interval separately.
+
+```bash
+python -m scripts.field_sweep --output measurements.json
+```

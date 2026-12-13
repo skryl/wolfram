@@ -1,0 +1,3030 @@
+{
+  "version": "1.0",
+  "validationEvents": 131072,
+  "results": [
+    {
+      "id": "edcd8c3216db4fc4ee8fc5a854f4dd7dc0697996cf112ee0f1d104ad2496b043",
+      "startSeed": 261501322,
+      "readings": [
+        {
+          "events": 65536,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 32,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 30,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 32
+            }
+          ],
+          "metrics": {
+            "correlation": 7.001399918201214e-10,
+            "spectrum": 0.0917710926304089,
+            "entropy": 0.8751205128024414,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 28.20443446157559
+        },
+        {
+          "events": 98304,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 32,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 31,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 32
+            }
+          ],
+          "metrics": {
+            "correlation": 7.001399918201214e-10,
+            "spectrum": 0.0917710926304089,
+            "entropy": 0.8751205128024414,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 28.20443446157559
+        },
+        {
+          "events": 114688,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 32,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 31,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 32
+            }
+          ],
+          "metrics": {
+            "correlation": 7.001399918201214e-10,
+            "spectrum": 0.0917710926304089,
+            "entropy": 0.8751205128024414,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 28.20443446157559
+        },
+        {
+          "events": 122880,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 32,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 31,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 32
+            }
+          ],
+          "metrics": {
+            "correlation": 7.001399918201214e-10,
+            "spectrum": 0.0917710926304089,
+            "entropy": 0.8751205128024414,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 28.20443446157559
+        },
+        {
+          "events": 129024,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 32,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 31,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 32
+            }
+          ],
+          "metrics": {
+            "correlation": 7.001399918201214e-10,
+            "spectrum": 0.0917710926304089,
+            "entropy": 0.8751205128024414,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 28.20443446157559
+        },
+        {
+          "events": 131072,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 32,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 31,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 32
+            }
+          ],
+          "metrics": {
+            "correlation": 7.001399918201214e-10,
+            "spectrum": 0.0917710926304089,
+            "entropy": 0.8751205128024414,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 28.20443446157559
+        },
+        {
+          "events": 133120,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 32,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 31,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 32
+            }
+          ],
+          "metrics": {
+            "correlation": 7.001399918201214e-10,
+            "spectrum": 0.0917710926304089,
+            "entropy": 0.8751205128024414,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 28.20443446157559
+        },
+        {
+          "events": 139264,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 32,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 31,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 32
+            }
+          ],
+          "metrics": {
+            "correlation": 7.001399918201214e-10,
+            "spectrum": 0.0917710926304089,
+            "entropy": 0.8751205128024414,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 28.20443446157559
+        },
+        {
+          "events": 147456,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 32,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 31,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 32
+            }
+          ],
+          "metrics": {
+            "correlation": 7.001399918201214e-10,
+            "spectrum": 0.0917710926304089,
+            "entropy": 0.8751205128024414,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 28.20443446157559
+        },
+        {
+          "events": 163840,
+          "reached": 0,
+          "stops": {
+            "vertex_limit": 32
+          },
+          "field": null
+        },
+        {
+          "events": 180224,
+          "reached": 0,
+          "stops": {
+            "vertex_limit": 32
+          },
+          "field": null
+        },
+        {
+          "events": 196608,
+          "reached": 0,
+          "stops": {
+            "vertex_limit": 32
+          },
+          "field": null
+        }
+      ]
+    },
+    {
+      "id": "473d783d6e687b4afe21d5d68a2d92f152fec5ca94047b0da7f6d47a09ee56d9",
+      "startSeed": 3281427483,
+      "readings": [
+        {
+          "events": 65536,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 32,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 30,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 32
+            }
+          ],
+          "metrics": {
+            "correlation": 7.001399918201214e-10,
+            "spectrum": 0.0917710926304089,
+            "entropy": 0.8751205128024414,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 28.20443446157559
+        },
+        {
+          "events": 98304,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 32,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 31,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 32
+            }
+          ],
+          "metrics": {
+            "correlation": 7.001399918201214e-10,
+            "spectrum": 0.0917710926304089,
+            "entropy": 0.8751205128024414,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 28.20443446157559
+        },
+        {
+          "events": 114688,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 32,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 31,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 32
+            }
+          ],
+          "metrics": {
+            "correlation": 7.001399918201214e-10,
+            "spectrum": 0.0917710926304089,
+            "entropy": 0.8751205128024414,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 28.20443446157559
+        },
+        {
+          "events": 122880,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 32,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 31,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 32
+            }
+          ],
+          "metrics": {
+            "correlation": 7.001399918201214e-10,
+            "spectrum": 0.0917710926304089,
+            "entropy": 0.8751205128024414,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 28.20443446157559
+        },
+        {
+          "events": 129024,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 32,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 31,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 32
+            }
+          ],
+          "metrics": {
+            "correlation": 7.001399918201214e-10,
+            "spectrum": 0.0917710926304089,
+            "entropy": 0.8751205128024414,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 28.20443446157559
+        },
+        {
+          "events": 131072,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 32,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 31,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 32
+            }
+          ],
+          "metrics": {
+            "correlation": 7.001399918201214e-10,
+            "spectrum": 0.0917710926304089,
+            "entropy": 0.8751205128024414,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 28.20443446157559
+        },
+        {
+          "events": 133120,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 32,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 31,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 32
+            }
+          ],
+          "metrics": {
+            "correlation": 7.001399918201214e-10,
+            "spectrum": 0.0917710926304089,
+            "entropy": 0.8751205128024414,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 28.20443446157559
+        },
+        {
+          "events": 139264,
+          "reached": 0,
+          "stops": {
+            "vertex_limit": 32
+          },
+          "field": null
+        },
+        {
+          "events": 147456,
+          "reached": 0,
+          "stops": {
+            "vertex_limit": 32
+          },
+          "field": null
+        },
+        {
+          "events": 163840,
+          "reached": 0,
+          "stops": {
+            "vertex_limit": 32
+          },
+          "field": null
+        },
+        {
+          "events": 180224,
+          "reached": 0,
+          "stops": {
+            "vertex_limit": 32
+          },
+          "field": null
+        },
+        {
+          "events": 196608,
+          "reached": 0,
+          "stops": {
+            "vertex_limit": 32
+          },
+          "field": null
+        }
+      ]
+    },
+    {
+      "id": "4068c1819579ef615dc8dac2c19155befda2380ca8f4d324f7944ce5fd0921a2",
+      "startSeed": 4194128627,
+      "readings": [
+        {
+          "events": 65536,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 32,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 30,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 32
+            }
+          ],
+          "metrics": {
+            "correlation": 7.001399918201214e-10,
+            "spectrum": 0.0917710926304089,
+            "entropy": 0.8751205128024414,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 28.20443446157559
+        },
+        {
+          "events": 98304,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 32,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 31,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 32
+            }
+          ],
+          "metrics": {
+            "correlation": 7.001399918201214e-10,
+            "spectrum": 0.0917710926304089,
+            "entropy": 0.8751205128024414,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 28.20443446157559
+        },
+        {
+          "events": 114688,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 32,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 31,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 32
+            }
+          ],
+          "metrics": {
+            "correlation": 7.001399918201214e-10,
+            "spectrum": 0.0917710926304089,
+            "entropy": 0.8751205128024414,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 28.20443446157559
+        },
+        {
+          "events": 122880,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 32,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 31,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 32
+            }
+          ],
+          "metrics": {
+            "correlation": 7.001399918201214e-10,
+            "spectrum": 0.0917710926304089,
+            "entropy": 0.8751205128024414,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 28.20443446157559
+        },
+        {
+          "events": 129024,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 32,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 31,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 32
+            }
+          ],
+          "metrics": {
+            "correlation": 7.001399918201214e-10,
+            "spectrum": 0.0917710926304089,
+            "entropy": 0.8751205128024414,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 28.20443446157559
+        },
+        {
+          "events": 131072,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 32,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 31,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 32
+            }
+          ],
+          "metrics": {
+            "correlation": 7.001399918201214e-10,
+            "spectrum": 0.0917710926304089,
+            "entropy": 0.8751205128024414,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 28.20443446157559
+        },
+        {
+          "events": 133120,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 32,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 31,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 32
+            }
+          ],
+          "metrics": {
+            "correlation": 7.001399918201214e-10,
+            "spectrum": 0.0917710926304089,
+            "entropy": 0.8751205128024414,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 28.20443446157559
+        },
+        {
+          "events": 139264,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 32,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 31,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 32
+            }
+          ],
+          "metrics": {
+            "correlation": 7.001399918201214e-10,
+            "spectrum": 0.0917710926304089,
+            "entropy": 0.8751205128024414,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 28.20443446157559
+        },
+        {
+          "events": 147456,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 32,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 31,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 32
+            }
+          ],
+          "metrics": {
+            "correlation": 7.001399918201214e-10,
+            "spectrum": 0.0917710926304089,
+            "entropy": 0.8751205128024414,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 28.20443446157559
+        },
+        {
+          "events": 163840,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 32,
+          "minimumSize": 0,
+          "intervals": [
+            {
+              "population": 32,
+              "size": 32,
+              "incomparablePairs": 0,
+              "count": 32
+            }
+          ],
+          "metrics": {
+            "correlation": 7.151506704808869e-31,
+            "spectrum": 0.000921670875075431,
+            "entropy": 0.38668309884205476,
+            "cutoff": 1.3800634628290042e-09
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 6.2090496990354485
+        },
+        {
+          "events": 180224,
+          "reached": 0,
+          "stops": {
+            "edge_limit": 32
+          },
+          "field": null
+        },
+        {
+          "events": 196608,
+          "reached": 0,
+          "stops": {
+            "edge_limit": 32
+          },
+          "field": null
+        }
+      ]
+    },
+    {
+      "id": "cc501316d894684df93fa302501bfe27a483e741764c5746d9a258c87694464a",
+      "startSeed": 3813925792,
+      "readings": [
+        {
+          "events": 65536,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 11,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 26,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 1
+            },
+            {
+              "population": 27,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 4
+            },
+            {
+              "population": 27,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 7
+            },
+            {
+              "population": 27,
+              "size": 16,
+              "incomparablePairs": 2,
+              "count": 1
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 5
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 6
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 2,
+              "count": 3
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 3,
+              "count": 1
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 1
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 2
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 2,
+              "count": 1
+            }
+          ],
+          "metrics": {
+            "correlation": 5.954074775532848e-09,
+            "spectrum": 0.11459566198584761,
+            "entropy": 0.8998684440448235,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 29.14819127817311
+        },
+        {
+          "events": 98304,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 11,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 27,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 3
+            },
+            {
+              "population": 27,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 3
+            },
+            {
+              "population": 27,
+              "size": 16,
+              "incomparablePairs": 2,
+              "count": 1
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 4
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 7
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 2,
+              "count": 3
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 3
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 4
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 2,
+              "count": 1
+            },
+            {
+              "population": 30,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 1
+            },
+            {
+              "population": 30,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 1
+            },
+            {
+              "population": 30,
+              "size": 16,
+              "incomparablePairs": 2,
+              "count": 1
+            }
+          ],
+          "metrics": {
+            "correlation": 3.788495678477793e-09,
+            "spectrum": 0.11458251705060624,
+            "entropy": 0.8982100827936302,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 29.121341915760425
+        },
+        {
+          "events": 114688,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 8,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 27,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 1
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 7
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 12
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 2,
+              "count": 2
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 3,
+              "count": 1
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 1
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 2
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 2,
+              "count": 1
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 4,
+              "count": 1
+            },
+            {
+              "population": 30,
+              "size": 16,
+              "incomparablePairs": 2,
+              "count": 4
+            }
+          ],
+          "metrics": {
+            "correlation": 1.951786331021211e-09,
+            "spectrum": 0.12204895450928155,
+            "entropy": 0.8976735039117543,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 29.29195106449657
+        },
+        {
+          "events": 122880,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 10,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 27,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 1
+            },
+            {
+              "population": 27,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 2
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 5
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 5
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 2,
+              "count": 1
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 4
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 8
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 2,
+              "count": 3
+            },
+            {
+              "population": 30,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 1
+            },
+            {
+              "population": 30,
+              "size": 16,
+              "incomparablePairs": 2,
+              "count": 1
+            },
+            {
+              "population": 30,
+              "size": 16,
+              "incomparablePairs": 3,
+              "count": 1
+            }
+          ],
+          "metrics": {
+            "correlation": 4.060028446820182e-09,
+            "spectrum": 0.11667000388656468,
+            "entropy": 0.9009238008281377,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 29.21486110140912
+        },
+        {
+          "events": 129024,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 13,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 5
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 3
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 2,
+              "count": 4
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 6
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 6
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 2,
+              "count": 1
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 3,
+              "count": 1
+            },
+            {
+              "population": 30,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 2
+            },
+            {
+              "population": 30,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 3
+            },
+            {
+              "population": 30,
+              "size": 16,
+              "incomparablePairs": 3,
+              "count": 1
+            }
+          ],
+          "metrics": {
+            "correlation": 3.30279161806917e-09,
+            "spectrum": 0.11444133290882626,
+            "entropy": 0.8958241339442523,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 29.079778291453867
+        },
+        {
+          "events": 131072,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 10,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 27,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 1
+            },
+            {
+              "population": 27,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 1
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 4
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 5
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 2,
+              "count": 1
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 3
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 7
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 2,
+              "count": 4
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 3,
+              "count": 1
+            },
+            {
+              "population": 30,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 2
+            },
+            {
+              "population": 30,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 3
+            }
+          ],
+          "metrics": {
+            "correlation": 2.858636833376043e-09,
+            "spectrum": 0.11742068417807441,
+            "entropy": 0.9011323318494825,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 29.236213867080075
+        },
+        {
+          "events": 133120,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 9,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 4
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 4
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 2,
+              "count": 1
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 4
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 8
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 3,
+              "count": 1
+            },
+            {
+              "population": 30,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 1
+            },
+            {
+              "population": 30,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 5
+            },
+            {
+              "population": 30,
+              "size": 16,
+              "incomparablePairs": 2,
+              "count": 1
+            },
+            {
+              "population": 30,
+              "size": 16,
+              "incomparablePairs": 3,
+              "count": 2
+            },
+            {
+              "population": 31,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 1
+            }
+          ],
+          "metrics": {
+            "correlation": 1.5943828838445416e-09,
+            "spectrum": 0.1197260093535978,
+            "entropy": 0.9094175074728643,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 29.42410442058256
+        },
+        {
+          "events": 139264,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 8,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 27,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 1
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 2
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 4
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 2,
+              "count": 4
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 2
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 9
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 2,
+              "count": 2
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 3,
+              "count": 1
+            },
+            {
+              "population": 30,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 3
+            },
+            {
+              "population": 30,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 2
+            },
+            {
+              "population": 30,
+              "size": 16,
+              "incomparablePairs": 2,
+              "count": 2
+            }
+          ],
+          "metrics": {
+            "correlation": 2.682361610057215e-09,
+            "spectrum": 0.1210832234176029,
+            "entropy": 0.8985627405585355,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 29.283001339712396
+        },
+        {
+          "events": 147456,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 14,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 27,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 2
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 3
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 5
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 7
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 8
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 2,
+              "count": 1
+            },
+            {
+              "population": 30,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 2
+            },
+            {
+              "population": 30,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 2
+            },
+            {
+              "population": 30,
+              "size": 16,
+              "incomparablePairs": 2,
+              "count": 2
+            }
+          ],
+          "metrics": {
+            "correlation": 4.151860832856833e-09,
+            "spectrum": 0.11214369915203926,
+            "entropy": 0.8993088560434492,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 29.08039067563345
+        },
+        {
+          "events": 163840,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 4,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 27,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 1
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 2
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 2
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 2,
+              "count": 2
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 2
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 14
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 2,
+              "count": 3
+            },
+            {
+              "population": 30,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 5
+            },
+            {
+              "population": 30,
+              "size": 16,
+              "incomparablePairs": 4,
+              "count": 1
+            }
+          ],
+          "metrics": {
+            "correlation": 1.0314504272942308e-09,
+            "spectrum": 0.12534013899707122,
+            "entropy": 0.9068349123719098,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 29.517521983389887
+        },
+        {
+          "events": 180224,
+          "reached": 0,
+          "stops": {
+            "edge_limit": 32
+          },
+          "field": null
+        },
+        {
+          "events": 196608,
+          "reached": 0,
+          "stops": {
+            "edge_limit": 32
+          },
+          "field": null
+        }
+      ]
+    },
+    {
+      "id": "9c693d91eec65c25f8a574345253ca0c81d1d95cd1ab0b8b21f9069a840b7ded",
+      "startSeed": 585248705,
+      "readings": [
+        {
+          "events": 65536,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 10,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 25,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 1
+            },
+            {
+              "population": 26,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 4
+            },
+            {
+              "population": 26,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 2
+            },
+            {
+              "population": 26,
+              "size": 16,
+              "incomparablePairs": 2,
+              "count": 1
+            },
+            {
+              "population": 27,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 5
+            },
+            {
+              "population": 27,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 11
+            },
+            {
+              "population": 27,
+              "size": 16,
+              "incomparablePairs": 2,
+              "count": 2
+            },
+            {
+              "population": 27,
+              "size": 16,
+              "incomparablePairs": 3,
+              "count": 1
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 2
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 2,
+              "count": 3
+            }
+          ],
+          "metrics": {
+            "correlation": 5.736288543566505e-09,
+            "spectrum": 0.11685483128010483,
+            "entropy": 0.8985090195923501,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 29.180660539541968
+        },
+        {
+          "events": 98304,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 10,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 25,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 1
+            },
+            {
+              "population": 26,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 2
+            },
+            {
+              "population": 26,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 1
+            },
+            {
+              "population": 26,
+              "size": 16,
+              "incomparablePairs": 2,
+              "count": 1
+            },
+            {
+              "population": 27,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 6
+            },
+            {
+              "population": 27,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 7
+            },
+            {
+              "population": 27,
+              "size": 16,
+              "incomparablePairs": 2,
+              "count": 1
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 1
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 4
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 2,
+              "count": 3
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 3,
+              "count": 1
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 1
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 2,
+              "count": 1
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 3,
+              "count": 2
+            }
+          ],
+          "metrics": {
+            "correlation": 6.594185643434064e-09,
+            "spectrum": 0.11621681331588739,
+            "entropy": 0.8993678275648724,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 29.179089077140166
+        },
+        {
+          "events": 114688,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 9,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 25,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 1
+            },
+            {
+              "population": 26,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 2
+            },
+            {
+              "population": 26,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 1
+            },
+            {
+              "population": 27,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 5
+            },
+            {
+              "population": 27,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 5
+            },
+            {
+              "population": 27,
+              "size": 16,
+              "incomparablePairs": 2,
+              "count": 4
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 1
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 8
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 2,
+              "count": 2
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 1
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 3,
+              "count": 1
+            },
+            {
+              "population": 30,
+              "size": 16,
+              "incomparablePairs": 2,
+              "count": 1
+            }
+          ],
+          "metrics": {
+            "correlation": 6.662844929819479e-09,
+            "spectrum": 0.11786549333430044,
+            "entropy": 0.8986721618284913,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 29.207526749095628
+        },
+        {
+          "events": 122880,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 13,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 26,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 1
+            },
+            {
+              "population": 27,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 6
+            },
+            {
+              "population": 27,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 5
+            },
+            {
+              "population": 27,
+              "size": 16,
+              "incomparablePairs": 2,
+              "count": 2
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 5
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 4
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 2,
+              "count": 4
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 1
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 1
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 2,
+              "count": 3
+            }
+          ],
+          "metrics": {
+            "correlation": 5.384462746414811e-09,
+            "spectrum": 0.11420728605854288,
+            "entropy": 0.8883700828332505,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 28.954896449191253
+        },
+        {
+          "events": 129024,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 16,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 26,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 1
+            },
+            {
+              "population": 27,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 10
+            },
+            {
+              "population": 27,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 3
+            },
+            {
+              "population": 27,
+              "size": 16,
+              "incomparablePairs": 2,
+              "count": 1
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 3
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 7
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 2,
+              "count": 3
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 3,
+              "count": 1
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 2
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 3,
+              "count": 1
+            }
+          ],
+          "metrics": {
+            "correlation": 4.68101975063221e-09,
+            "spectrum": 0.10803750536193253,
+            "entropy": 0.8935035556295212,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 28.888957243447667
+        },
+        {
+          "events": 131072,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 7,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 26,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 1
+            },
+            {
+              "population": 27,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 4
+            },
+            {
+              "population": 27,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 4
+            },
+            {
+              "population": 27,
+              "size": 16,
+              "incomparablePairs": 3,
+              "count": 1
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 2
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 12
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 2,
+              "count": 3
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 5
+            }
+          ],
+          "metrics": {
+            "correlation": 2.9207638041144213e-09,
+            "spectrum": 0.1191347496877979,
+            "entropy": 0.9104045338464524,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 29.42570667424705
+        },
+        {
+          "events": 133120,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 10,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 26,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 2
+            },
+            {
+              "population": 26,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 1
+            },
+            {
+              "population": 27,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 2
+            },
+            {
+              "population": 27,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 5
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 6
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 8
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 2,
+              "count": 4
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 3
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 3,
+              "count": 1
+            }
+          ],
+          "metrics": {
+            "correlation": 4.34101967528624e-09,
+            "spectrum": 0.11750811911633922,
+            "entropy": 0.9030104079957746,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 29.26836159509348
+        },
+        {
+          "events": 139264,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 15,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 26,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 1
+            },
+            {
+              "population": 27,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 5
+            },
+            {
+              "population": 27,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 2
+            },
+            {
+              "population": 27,
+              "size": 16,
+              "incomparablePairs": 2,
+              "count": 1
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 7
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 4
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 2,
+              "count": 3
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 2
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 4
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 2,
+              "count": 3
+            }
+          ],
+          "metrics": {
+            "correlation": 9.633146855440776e-09,
+            "spectrum": 0.11236295882962251,
+            "entropy": 0.8893860326186885,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 28.926887996201007
+        },
+        {
+          "events": 147456,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 10,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 27,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 5
+            },
+            {
+              "population": 27,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 5
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 3
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 7
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 2,
+              "count": 4
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 2
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 3
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 2,
+              "count": 3
+            }
+          ],
+          "metrics": {
+            "correlation": 2.3988121398490767e-09,
+            "spectrum": 0.11759969161328554,
+            "entropy": 0.8975299545033649,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 29.182871985915675
+        },
+        {
+          "events": 163840,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 11,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 27,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 5
+            },
+            {
+              "population": 27,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 3
+            },
+            {
+              "population": 27,
+              "size": 16,
+              "incomparablePairs": 2,
+              "count": 1
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 5
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 8
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 2,
+              "count": 3
+            },
+            {
+              "population": 28,
+              "size": 16,
+              "incomparablePairs": 3,
+              "count": 1
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 1
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 3
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 2,
+              "count": 1
+            },
+            {
+              "population": 30,
+              "size": 16,
+              "incomparablePairs": 1,
+              "count": 1
+            }
+          ],
+          "metrics": {
+            "correlation": 2.259331318769533e-09,
+            "spectrum": 0.11642294088300995,
+            "entropy": 0.8996919928568564,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 29.189222575349845
+        },
+        {
+          "events": 180224,
+          "reached": 0,
+          "stops": {
+            "edge_limit": 32
+          },
+          "field": null
+        },
+        {
+          "events": 196608,
+          "reached": 0,
+          "stops": {
+            "edge_limit": 32
+          },
+          "field": null
+        }
+      ]
+    },
+    {
+      "id": "2885971a45dcfb7ed05618b068dc797881856b236122bd399a24631a4fd89676",
+      "startSeed": 2807975763,
+      "readings": [
+        {
+          "events": 65536,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 32,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 22,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 8
+            },
+            {
+              "population": 29,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 24
+            }
+          ],
+          "metrics": {
+            "correlation": 7.001399918201214e-10,
+            "spectrum": 0.0917710926304089,
+            "entropy": 0.8751205128024414,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 28.20443446157559
+        },
+        {
+          "events": 98304,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 32,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 23,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 8
+            },
+            {
+              "population": 30,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 24
+            }
+          ],
+          "metrics": {
+            "correlation": 7.001399918201214e-10,
+            "spectrum": 0.0917710926304089,
+            "entropy": 0.8751205128024414,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 28.20443446157559
+        },
+        {
+          "events": 114688,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 32,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 23,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 8
+            },
+            {
+              "population": 30,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 24
+            }
+          ],
+          "metrics": {
+            "correlation": 7.001399918201214e-10,
+            "spectrum": 0.0917710926304089,
+            "entropy": 0.8751205128024414,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 28.20443446157559
+        },
+        {
+          "events": 122880,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 32,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 24,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 8
+            },
+            {
+              "population": 30,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 24
+            }
+          ],
+          "metrics": {
+            "correlation": 7.001399918201214e-10,
+            "spectrum": 0.0917710926304089,
+            "entropy": 0.8751205128024414,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 28.20443446157559
+        },
+        {
+          "events": 129024,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 32,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 24,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 8
+            },
+            {
+              "population": 30,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 24
+            }
+          ],
+          "metrics": {
+            "correlation": 7.001399918201214e-10,
+            "spectrum": 0.0917710926304089,
+            "entropy": 0.8751205128024414,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 28.20443446157559
+        },
+        {
+          "events": 131072,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 32,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 24,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 8
+            },
+            {
+              "population": 31,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 24
+            }
+          ],
+          "metrics": {
+            "correlation": 7.001399918201214e-10,
+            "spectrum": 0.0917710926304089,
+            "entropy": 0.8751205128024414,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 28.20443446157559
+        },
+        {
+          "events": 133120,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 32,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 24,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 8
+            },
+            {
+              "population": 31,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 24
+            }
+          ],
+          "metrics": {
+            "correlation": 7.001399918201214e-10,
+            "spectrum": 0.0917710926304089,
+            "entropy": 0.8751205128024414,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 28.20443446157559
+        },
+        {
+          "events": 139264,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 32,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 24,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 8
+            },
+            {
+              "population": 31,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 24
+            }
+          ],
+          "metrics": {
+            "correlation": 7.001399918201214e-10,
+            "spectrum": 0.0917710926304089,
+            "entropy": 0.8751205128024414,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 28.20443446157559
+        },
+        {
+          "events": 147456,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 32,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 24,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 8
+            },
+            {
+              "population": 31,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 24
+            }
+          ],
+          "metrics": {
+            "correlation": 7.001399918201214e-10,
+            "spectrum": 0.0917710926304089,
+            "entropy": 0.8751205128024414,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 28.20443446157559
+        },
+        {
+          "events": 163840,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 32,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 25,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 8
+            },
+            {
+              "population": 31,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 24
+            }
+          ],
+          "metrics": {
+            "correlation": 7.001399918201214e-10,
+            "spectrum": 0.0917710926304089,
+            "entropy": 0.8751205128024414,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 28.20443446157559
+        },
+        {
+          "events": 180224,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 32,
+          "minimumSize": 32,
+          "intervals": [
+            {
+              "population": 25,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 8
+            },
+            {
+              "population": 31,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 24
+            }
+          ],
+          "metrics": {
+            "correlation": 7.001399918201214e-10,
+            "spectrum": 0.0917710926304089,
+            "entropy": 0.8751205128024414,
+            "cutoff": 1.0
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 28.20443446157559
+        },
+        {
+          "events": 196608,
+          "reached": 32,
+          "histories": 32,
+          "observed": 32,
+          "chains": 32,
+          "minimumSize": 8,
+          "intervals": [
+            {
+              "population": 25,
+              "size": 16,
+              "incomparablePairs": 0,
+              "count": 8
+            },
+            {
+              "population": 32,
+              "size": 32,
+              "incomparablePairs": 0,
+              "count": 24
+            }
+          ],
+          "metrics": {
+            "correlation": 1.7503499795503034e-10,
+            "spectrum": 0.0236340263139088,
+            "entropy": 0.5087924523321514,
+            "cutoff": 0.2500000010350476
+          },
+          "available": {
+            "correlation": 32,
+            "spectrum": 32,
+            "entropy": 32,
+            "cutoff": 32
+          },
+          "field": 11.707895889670485
+        }
+      ]
+    }
+  ]
+}

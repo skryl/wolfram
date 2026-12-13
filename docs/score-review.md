@@ -108,8 +108,13 @@ coverage threshold there.
 | 64 | 8.74 | 49.15 | 64/64 |
 | 128 | 10.96 | 47.33 | 64/64 |
 
-The chain score falls by 22 points when the interval doubles from 16 to
-32. All ten leading rules have 16-event field samples in their first
+The [same effect occurs on actual validation trajectories](field.md#sensitivity-to-the-observation-horizon).
+In all 32 histories of `4068c18195`, the selected interval went from 31
+to 32 interior events between two observation horizons. Both orders
+were chains. The number of retained events went from 16 to 32, dropping
+the field score from 28.20 to 6.21.
+
+All ten leading rules have 16-event field samples in their first
 history. The earlier [all-history replay](../results/field_samples.json)
 also documents how little causal diversity survived interval selection.
 A reasonable first experiment is to require at least 64 events and
