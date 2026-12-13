@@ -35,6 +35,10 @@ def test_detects_complex_overlap_across_block_boundary():
         _check_step(op, dict(witness, numerator=[0, 1]))
     with pytest.raises(ValueError, match="Earlier defect"):
         _check_step(op, None)
+    # A correct cross term alone cannot establish the input norm examples.
+    m[-1, -1] = 1
+    with pytest.raises(ValueError, match="unit columns"):
+        _check_step((csr_matrix(m), op[1], op[2]), witness)
 
 
 def test_stopped_columns_and_parallel_channels():

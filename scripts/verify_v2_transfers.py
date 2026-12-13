@@ -89,6 +89,8 @@ def _check_step(operator, witness):
             raise ValueError("Earlier defect than the published witness")
         if end == stop and witness is not None:
             j, k = witness["columns"]
+            if not 0 <= j <= k or j != k and real[-1, k]:
+                raise ValueError("Overlap requires two unit columns in order")
             # Sparse product gives Gram[k,j]. Conjugate it to obtain Gram[j,k].
             residual = [int(real[-1, j]), -int(imag[-1, j])]
             if (
