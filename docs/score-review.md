@@ -77,6 +77,12 @@ to the 16th previous event have identical order and midpoint estimates.
 The cone dimension changes from 1.00 to 1.62. Direct dependencies and
 causal reachability answer different questions.
 
+**The locality proxy can give full credit to long jumps.**
+In [three controls on the same ring](geometry.md#a-local-and-a-nonlocal-system-can-both-score-100),
+off-site signals moved one site, 30 sites, or a mean of 17.16 sites
+per tick. Every version scored 100 on locality. The signal counts are
+identical at each tick. The test does not know which sites received them.
+
 ## Free massless scalar field
 
 The [field implementation](../wolfram_explorer/field.py) assumes a

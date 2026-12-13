@@ -101,6 +101,42 @@ zero-radius front earns zero. Comparing event counts with vertex counts is
 a modeling assumption. This test cannot establish a universal speed limit
 or Lorentz symmetry.
 
+### A local and a nonlocal system can both score 100
+
+Consider a [synthetic control](../results/locality_control.json) on a ring
+of 61 fixed spatial sites over 31 ticks, for 1,952 events including the
+initial slice. Each event receives its own site's previous value and
+the values of the two neighbors on a second, dependency cycle.
+In one case these are the nearest spatial neighbors. In another case
+they are 30 spatial steps away. We also used a randomly shuffled cycle
+on exactly the same fixed sites. The site labels specify where a change
+occurs, independently of the dependency cycle.
+
+| Dependency cycle | Mean distance per off-site transmission | Fraction beyond one site | Locality points |
+|---|---:|---:|---:|
+| Nearest neighbors | 1.00 | 0% | 100 |
+| Steps of 30 | 30.00 | 100% | 100 |
+| Shuffled sites | 17.16 | 96.7% | 100 |
+
+In all three systems, **the reachable shell at tick k has 2k+1 events**
+for k up to 12. The fixed spatial ring has 2k+1 sites in a ball of
+radius k. Consequently all twelve inferred speeds equal 1. Both
+implementations agree exactly. This shows the statistic loses the
+association between cause and physical position. The examples are
+prescribed dependencies and positions, outside the ranked rule search.
+
+A replacement test should fix spatial locations and a time convention
+before measuring propagation. Perturb a localized input and compare to
+a history using the same random priorities. Measure the full distribution
+of affected distances on the matching spatial slice, including the
+fraction outside a predeclared cone. Check stability under changes of
+slice, resolution and initial condition. Test this procedure on known
+local updates, long jumps and mixtures before using it to rank rules.
+
+```bash
+python -m scripts.locality_control --output locality_control.json
+```
+
 ## Controls and interpretation
 
 The deterministic control suite fits periodic hypercubic lattices in one to
