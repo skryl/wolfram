@@ -61,3 +61,43 @@ def test_round_53_report_matches_the_seed_zero_schedule_metric():
         )
     assert count == 316
     assert examples == {"differentEventCounts": 83, "nonisomorphic": 2}
+
+
+def test_public_discoveries_include_every_later_divergence_count():
+    root = Path(__file__).resolve().parents[1] / "results"
+    report = json.loads((root / "schedule_checkpoints.json").read_bytes())
+    source = sweep.checkpoints(root / "promising", 58)
+    assert report["rosterSha256"] == source["rosterSha256"]
+    assert report["throughGeneration"] == 58
+    assert len(report["results"]) == 128
+    totals = Counter()
+    differences = {}
+    for row, record in zip(report["results"], source["rows"], strict=True):
+        assert row["id"] == record["id"]
+        assert row["agreement"] == record["official"]["metrics"]["invariance"]
+        counts = Counter()
+        for group in row["counts"].values():
+            counts.update(group)
+            assert group["different"] <= group["extended"] == group["earlyPerfect"]
+        assert counts["earlyPerfect"] == row["earlyPerfect"]
+        assert counts["different"] == row["laterDifferences"]
+        assert {e["group"] for e in row["examples"]} == {
+            g for g, c in row["counts"].items() if c["different"]
+        }
+        assert all(
+            e["official"] == 1
+            and e["checked"] > e["officialCuts"]
+            and max(e["firstDifference"]["events"]) <= report["events"]
+            for e in row["examples"]
+        )
+        differences[row["id"][:10]] = counts["different"]
+        totals.update(counts)
+    assert totals == {
+        "pairs": 3712,
+        "earlyPerfect": 3392,
+        "extended": 3392,
+        "different": 766,
+    }
+    assert sum(x > 0 for x in differences.values()) == 29
+    assert differences["aaf252cf3b"] == 0
+    assert differences["cc501316d8"] == differences["9c693d91ee"] == 29

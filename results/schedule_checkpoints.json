@@ -1,0 +1,4821 @@
+{
+  "version": "1.0",
+  "throughGeneration": 58,
+  "rosterSha256": "5f0b173d3bddf050ff5e9876ea3cb54b3af6bae1a3c7cde7b35ce0378f10305d",
+  "events": 4096,
+  "results": [
+    {
+      "id": "007d24c7382b717af57b2405a9260fef7e832d5af1ce96a6dfbd96222fc58ef1",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 29,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 15
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 7
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 7
+        }
+      },
+      "examples": [
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 1,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 20,
+          "firstDifference": {
+            "generation": 21,
+            "events": [
+              168,
+              168
+            ],
+            "reason": "nonisomorphic"
+          }
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 6,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 21,
+          "firstDifference": {
+            "generation": 21,
+            "events": [
+              336,
+              336
+            ],
+            "reason": "nonisomorphic"
+          }
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 7,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 21,
+          "firstDifference": {
+            "generation": 21,
+            "events": [
+              1680,
+              1680
+            ],
+            "reason": "nonisomorphic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "010d6734e9b3c6a7dd263bb47d8064070bf79aa1c44d6aba676a1ca43c4584ce",
+      "agreement": 0.8146551724137931,
+      "earlyPerfect": 23,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 1,
+          "extended": 1,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "0118e31ca012295ea2adc4eecc389e922f8396f6564588a36612436c0b80d0f2",
+      "agreement": 0.9655172413793104,
+      "earlyPerfect": 28,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 6,
+          "extended": 6,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "01fb276317e80b57b3296dacb837f8555d4f0a15ad3bbfe5d0232a0bc951a934",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 29,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 15
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 7
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 7
+        }
+      },
+      "examples": [
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 1,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 20,
+          "firstDifference": {
+            "generation": 21,
+            "events": [
+              150,
+              148
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 6,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 21,
+          "firstDifference": {
+            "generation": 21,
+            "events": [
+              298,
+              296
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 7,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 21,
+          "firstDifference": {
+            "generation": 21,
+            "events": [
+              1490,
+              1492
+            ],
+            "reason": "differentEventCounts"
+          }
+        }
+      ]
+    },
+    {
+      "id": "027ea1f9a89a0d9becfd33605204038b94bff31bb1d601267ec12170e65d3983",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "03d4e07e917321e301b8699e30b2f1934dddcce52432a1594777da793f092218",
+      "agreement": 0.9310344827586207,
+      "earlyPerfect": 27,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 5,
+          "extended": 5,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "04d66f1f6a853a977ad42049832eeb1f7dec2b9433770e7c5e67b30ffcb78bec",
+      "agreement": 0.7931034482758621,
+      "earlyPerfect": 23,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 1,
+          "extended": 1,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "056d5e429ce39eda8663aeba9d64d0bb14f41ca3f879af7f0ec8b748d68e2aec",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "05a7d73194ecd8b86712ba83d3889a10f45a62e5ee310ae44425547e5e392a00",
+      "agreement": 0.9655172413793104,
+      "earlyPerfect": 28,
+      "laterDifferences": 28,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 15
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 7
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 6,
+          "extended": 6,
+          "different": 6
+        }
+      },
+      "examples": [
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 1,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 22,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              248,
+              250
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 6,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 24,
+            "events": [
+              402,
+              396
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 11,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              498,
+              500
+            ],
+            "reason": "differentEventCounts"
+          }
+        }
+      ]
+    },
+    {
+      "id": "06a4b98a0c7b5738cbe4534080649654f1e8a115962ce20302a27c8f96decf55",
+      "agreement": 0.9655172413793104,
+      "earlyPerfect": 28,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 6,
+          "extended": 6,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "06e0922768adfff674d3810fac7f7f4d29ca91f8a92e54643667f6849e41b486",
+      "agreement": 0.9655172413793104,
+      "earlyPerfect": 28,
+      "laterDifferences": 28,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 15
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 6,
+          "extended": 6,
+          "different": 6
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 7
+        }
+      },
+      "examples": [
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 1,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 22,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              214,
+              212
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 6,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              424,
+              426
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 7,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              424,
+              426
+            ],
+            "reason": "differentEventCounts"
+          }
+        }
+      ]
+    },
+    {
+      "id": "08f801387d58b47b9af64e571a9f4ace35140b572265951c622b09cb34d432b0",
+      "agreement": 0.7551724137931034,
+      "earlyPerfect": 21,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 6,
+          "extended": 6,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 0,
+          "extended": 0,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "090962a8d1bff5e220fbdc099360d903b04003d7b51be7ff3860d0e226e2fe56",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "0ca2226c79fdff9a52031a0707b4539c9de4e9c21a0d5bd939a9483fc04318c4",
+      "agreement": 0.9655172413793104,
+      "earlyPerfect": 28,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 6,
+          "extended": 6,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "1082c107e9629536b5b47f519048e4e469b47a39113aaf5732b0ffab477b18c3",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "12c76d54630601c9e6e51872732902c55971e26ea85cc5f435171a3f377b5331",
+      "agreement": 0.7931034482758621,
+      "earlyPerfect": 23,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 3,
+          "extended": 3,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 5,
+          "extended": 5,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "13c998fec2062f8cfca2fd69f8e32fd6d7de238fac9e78095fcb49a789a63abf",
+      "agreement": 0.9655172413793104,
+      "earlyPerfect": 28,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 6,
+          "extended": 6,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "14782cdb59997020f439c5fd038257dcb4a7be0559d1e1e0fa0d39a8a8e0b4a6",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 29,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 15
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 7
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 7
+        }
+      },
+      "examples": [
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 1,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 22,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              294,
+              292
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 6,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              581,
+              579
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 7,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 22,
+          "firstDifference": {
+            "generation": 22,
+            "events": [
+              1759,
+              1753
+            ],
+            "reason": "differentEventCounts"
+          }
+        }
+      ]
+    },
+    {
+      "id": "14824d4fbe13ac7dc6b6ca7fcf43b1902a2decdb61a819e3381382c1e3dcaae4",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 29,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 15
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 7
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 7
+        }
+      },
+      "examples": [
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 1,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 16,
+          "firstDifference": {
+            "generation": 17,
+            "events": [
+              66,
+              66
+            ],
+            "reason": "nonisomorphic"
+          }
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 6,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 17,
+          "firstDifference": {
+            "generation": 18,
+            "events": [
+              243,
+              243
+            ],
+            "reason": "nonisomorphic"
+          }
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 7,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 17,
+          "firstDifference": {
+            "generation": 18,
+            "events": [
+              243,
+              243
+            ],
+            "reason": "nonisomorphic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "17de0e142f4fc09a7c92f044e50b48ba82116874bb8d266e6b05fe197ab9395e",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "186d578a66ef03ca42ef836d20814f47642e9f2afdb1b4d9db78f87206e498f7",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "1e00d168d3da3836b575cf4c0d9d46fa82fe2290602cdc5c65df2254fbf73e1e",
+      "agreement": 0.9655172413793104,
+      "earlyPerfect": 28,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 6,
+          "extended": 6,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "1e083bb468a9c7e3a436d8d7f6a7c921766093ec5d1de983f717faaea92d4313",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "1ebfbb06ce1faa1bb152c62a208e9d31b69f45b323572062784f3274fdb0f145",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "2049318c98a2d9a077ca0b0c7efd109f8631c2f34cdb31e84833587f799a448d",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "2166e3c8f24b08e348f7af57790f6284be4a3e0476cdd4fe095fefb3f0661dcf",
+      "agreement": 0.8060344827586207,
+      "earlyPerfect": 23,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 1,
+          "extended": 1,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "23c062ffb0e17cd3bf098addbf13069296cfc9f992f5ebfd98426f7f65519878",
+      "agreement": 0.8620689655172413,
+      "earlyPerfect": 25,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 6,
+          "extended": 6,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 4,
+          "extended": 4,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "2605fca23df85c0d282dc687afd26e3ea88ed0d9ff1258fcad73ef1f7c7b6a2f",
+      "agreement": 0.8275862068965517,
+      "earlyPerfect": 24,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 5,
+          "extended": 5,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 4,
+          "extended": 4,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "26bd76f65302f98ecc8c9802d8a93ef9f2fff98504ab7053583d73e4320b34c6",
+      "agreement": 0.9655172413793104,
+      "earlyPerfect": 28,
+      "laterDifferences": 28,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 15
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 6,
+          "extended": 6,
+          "different": 6
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 7
+        }
+      },
+      "examples": [
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 1,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 22,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              287,
+              288
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 6,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              579,
+              580
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 7,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              2899,
+              2898
+            ],
+            "reason": "differentEventCounts"
+          }
+        }
+      ]
+    },
+    {
+      "id": "2745c808d6f180884592be68b016ef490187efd94fb08051afc1d616f7a83002",
+      "agreement": 0.9655172413793104,
+      "earlyPerfect": 28,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 6,
+          "extended": 6,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "2885971a45dcfb7ed05618b068dc797881856b236122bd399a24631a4fd89676",
+      "agreement": 0.9655172413793104,
+      "earlyPerfect": 28,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 6,
+          "extended": 6,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "29d55a120ead87172631bd87b2464a38bd3239a204ad0771d6eb66f2ce9fa17a",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "2a2a875b041cc5c22aece2c1ac7b880e1a70ed04ab5f08518896d0f4a2f77e6a",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "2d06e1ea9c0f8bcdf907fb219b2cc0e4e96e69440ebfa992f8d98746746fb294",
+      "agreement": 0.9655172413793104,
+      "earlyPerfect": 28,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 6,
+          "extended": 6,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "2d4665107d23a37cee7d14486dfda3e1530b2894b4d6caa25666732900e65e24",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 29,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 15
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 7
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 7
+        }
+      },
+      "examples": [
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 1,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 18,
+          "firstDifference": {
+            "generation": 19,
+            "events": [
+              68,
+              68
+            ],
+            "reason": "nonisomorphic"
+          }
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 6,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 20,
+          "firstDifference": {
+            "generation": 21,
+            "events": [
+              432,
+              432
+            ],
+            "reason": "nonisomorphic"
+          }
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 7,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 20,
+          "firstDifference": {
+            "generation": 21,
+            "events": [
+              432,
+              432
+            ],
+            "reason": "nonisomorphic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "2e262fba30867b2ac8e643d35a8689623967bc6e1c8292351c54e59d0fa6cd29",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "2e3cafd47089ca5f218be9ef262fa14278f6877e280a2e155213c4670db7ca19",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "2e4dbcbfbcf9eac1c731bfd56e523b08835c6d0834880c7c241cfb4fc4384f95",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 29,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 15
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 7
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 7
+        }
+      },
+      "examples": [
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 1,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 24,
+            "events": [
+              402,
+              400
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 6,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 24,
+            "events": [
+              402,
+              400
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 7,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              498,
+              496
+            ],
+            "reason": "differentEventCounts"
+          }
+        }
+      ]
+    },
+    {
+      "id": "366ce5a7f1c522359dbdec30e43b0507619cfb63eb7cefe431c833d944a8e9f1",
+      "agreement": 0.8029556650246306,
+      "earlyPerfect": 22,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 0,
+          "extended": 0,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "383627b1cac22f2ffd489dfab1f841e683f0ee82d8a6647720e92a00d5772a17",
+      "agreement": 0.896551724137931,
+      "earlyPerfect": 26,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 4,
+          "extended": 4,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "3b21c91db5c795a45c6026e668cf3de51044e9f56a1544f91b0cff94d68dba2c",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "3b67a19a19361d5b6ec37b04f11af67eb01a8deac7d3e01c599b418c9b3f1b28",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "3c1ca7fe8e3229603c32246d399d94298c3d93fe49d293cdcb172c216a2dc7ac",
+      "agreement": 0.8275862068965517,
+      "earlyPerfect": 24,
+      "laterDifferences": 24,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 15
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 7
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 2,
+          "extended": 2,
+          "different": 2
+        }
+      },
+      "examples": [
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 1,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 22,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              214,
+              212
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 6,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 24,
+            "events": [
+              359,
+              361
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 23,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 24,
+            "events": [
+              352,
+              348
+            ],
+            "reason": "differentEventCounts"
+          }
+        }
+      ]
+    },
+    {
+      "id": "3e00d957090c5b29c72fa00f92b01070f63f3b0ad60a6c78bed567f54d951e2c",
+      "agreement": 0.7586206896551724,
+      "earlyPerfect": 22,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 0,
+          "extended": 0,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "3f8abb0f8677cac88170ad88816144465913156507f1d5949b75b34b6ccbf541",
+      "agreement": 0.9310344827586207,
+      "earlyPerfect": 27,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 5,
+          "extended": 5,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "4068c1819579ef615dc8dac2c19155befda2380ca8f4d324f7944ce5fd0921a2",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "4142128a6c6ac4ac595bc8c9e804440a61986e304195c5f752911d00fcbc18ab",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "416d0a55748219fc5618e92a9bf0322ecbfb0989a8a834d7a7ee0021a2a67639",
+      "agreement": 0.47586206896551725,
+      "earlyPerfect": 0,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 0,
+          "extended": 0,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 0,
+          "extended": 0,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 0,
+          "extended": 0,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "42ed88e9835390bfbb1e8e60d028530e28e75ca0cf20ad9cd4589e16e4ce0412",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "43a31dd005030ef0732e056d412da9c07aa20c995f09657d6c4d8c5bd9b4ec0c",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 29,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 15
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 7
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 7
+        }
+      },
+      "examples": [
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 1,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 22,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              248,
+              250
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 6,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 24,
+            "events": [
+              400,
+              398
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 7,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 24,
+          "firstDifference": {
+            "generation": 24,
+            "events": [
+              795,
+              793
+            ],
+            "reason": "differentEventCounts"
+          }
+        }
+      ]
+    },
+    {
+      "id": "44efe7de279bfb1f8c971c32baf03962db19068ca284985097b1bfa942158a37",
+      "agreement": 0.9655172413793104,
+      "earlyPerfect": 28,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 6,
+          "extended": 6,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "470baa23ae8433e4a0e00924d00481585600099a156cdd06dbcfe3becca85c12",
+      "agreement": 0.9655172413793104,
+      "earlyPerfect": 28,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 6,
+          "extended": 6,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "473d783d6e687b4afe21d5d68a2d92f152fec5ca94047b0da7f6d47a09ee56d9",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "4800bbe848e80c4d864715e1de8a80f35331aef116d4fb3e1cac9694a341bb5f",
+      "agreement": 0.6283524904214559,
+      "earlyPerfect": 18,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 0,
+          "extended": 0,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 3,
+          "extended": 3,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "4905dcb2bac4c66b912a7bb1c4201804f2c17a50483f9c4f901166e2077df744",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "49869a9b4dfc7894efd3e8c300ccf07f5e2c2ffae5c1f3e2b8f9a214db35a2c5",
+      "agreement": 0.7931034482758621,
+      "earlyPerfect": 17,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 9,
+          "extended": 9,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 3,
+          "extended": 3,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 5,
+          "extended": 5,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "49cb621660dc1067d98e8eea6dc95ffc2b226ef3639b6f268d06c6d7da86afbd",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "4a6867995ecaf317a96470efe500765fe46e81ad0b7ffb34d81402297f2ac781",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "4c1a83263c5e84bf7edd802ecdca7831cdbef157e3317bed248ca9280c632241",
+      "agreement": 0.9310344827586207,
+      "earlyPerfect": 27,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 5,
+          "extended": 5,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "4ee89f7ae5cb4e06a585c18f0e547265ee56f8190eb9783332c9a303930159fb",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 29,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 15
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 7
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 7
+        }
+      },
+      "examples": [
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 1,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 22,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              250,
+              248
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 6,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 22,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              250,
+              248
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 7,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              496,
+              498
+            ],
+            "reason": "differentEventCounts"
+          }
+        }
+      ]
+    },
+    {
+      "id": "5146c2d4fbb485e879b7a4c4467fe0c1f26b36d659f1fa66d17e6114c0fab8e2",
+      "agreement": 0.7894088669950738,
+      "earlyPerfect": 22,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 0,
+          "extended": 0,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "5196fa07822cfa50b420e53a09b8ad5f3085f1ed973c8805e4553b65e98bd142",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "53a5fea0999b97222348baa0dab7e8e8b231034c4fd0d2c00c01315e5e59f3ad",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "54f211b5e843c569ad84871808b0e819d0318c0d18da9c9da51b944c8ab0d732",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 29,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 15
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 7
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 7
+        }
+      },
+      "examples": [
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 1,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 22,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              182,
+              184
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 6,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 24,
+            "events": [
+              314,
+              314
+            ],
+            "reason": "nonisomorphic"
+          }
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 7,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              1826,
+              1828
+            ],
+            "reason": "differentEventCounts"
+          }
+        }
+      ]
+    },
+    {
+      "id": "555c462e59d37ba9c917a7709ce0264df9e938459f0af83a0ba54d35c095110f",
+      "agreement": 0.9655172413793104,
+      "earlyPerfect": 28,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 6,
+          "extended": 6,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "5902095b2e83c6c407cc8ddc120a0acbaab17e9d93a0aa5598a5cc63967bec1d",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "5949698142e6ec46ac45723ad7f4ef6885d251d77a4cfadef688d4f7b3c0ad08",
+      "agreement": 0.9310344827586207,
+      "earlyPerfect": 27,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 5,
+          "extended": 5,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "5b1590f2ab635d9a43aac5efc9bc3b324ec2f8ac06458a033651230605355341",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "5bac356c8adf4199e6fcd2da709fc03c67c330eb52b0f10c07f263dcea242d65",
+      "agreement": 0.8045977011494252,
+      "earlyPerfect": 23,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 1,
+          "extended": 1,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "5c482e6685c3f187b2d6d37c99134c4c2c2c5396dd3a898d3b1ca171211430ef",
+      "agreement": 0.8620689655172413,
+      "earlyPerfect": 25,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 6,
+          "extended": 6,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 4,
+          "extended": 4,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "5d231ab50cd985e2740e08d1804d6ffc48af3c23ff0b093a8e32442d3e902072",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 29,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 15
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 7
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 7
+        }
+      },
+      "examples": [
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 1,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 17,
+          "firstDifference": {
+            "generation": 18,
+            "events": [
+              67,
+              67
+            ],
+            "reason": "nonisomorphic"
+          }
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 6,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 18,
+          "firstDifference": {
+            "generation": 19,
+            "events": [
+              262,
+              262
+            ],
+            "reason": "nonisomorphic"
+          }
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 7,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 19,
+          "firstDifference": {
+            "generation": 20,
+            "events": [
+              411,
+              411
+            ],
+            "reason": "nonisomorphic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "5d27349198faf893b3aa207bb9d79db08ff86ade82ae7c77160c8a5cca4fd8b3",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "5da3fdf71e47fa49328ea1c4db6ad48593ea5061bc74d715321de6c1866e2f44",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "659332a28c83af68a2116c5420963a38b8b612915f9297c4cffa12645a7fa338",
+      "agreement": 0.9655172413793104,
+      "earlyPerfect": 28,
+      "laterDifferences": 28,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 15
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 7
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 6,
+          "extended": 6,
+          "different": 6
+        }
+      },
+      "examples": [
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 1,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 22,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              214,
+              212
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 6,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 22,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              212,
+              214
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 7,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              426,
+              424
+            ],
+            "reason": "differentEventCounts"
+          }
+        }
+      ]
+    },
+    {
+      "id": "660ca637e3bc34e8fccb216a1175dc41314b19c7d3438064cbdb5a0247357fca",
+      "agreement": 0.9655172413793104,
+      "earlyPerfect": 28,
+      "laterDifferences": 28,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 15
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 7
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 6,
+          "extended": 6,
+          "different": 6
+        }
+      },
+      "examples": [
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 1,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 24,
+            "events": [
+              402,
+              398
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 6,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 22,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              248,
+              250
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 7,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 24,
+          "firstDifference": {
+            "generation": 24,
+            "events": [
+              791,
+              787
+            ],
+            "reason": "differentEventCounts"
+          }
+        }
+      ]
+    },
+    {
+      "id": "663962543cd1c1d81f7fea6f09284d725c091a4da1ddf488a6f77d425f7b25b2",
+      "agreement": 0.7635467980295566,
+      "earlyPerfect": 22,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 0,
+          "extended": 0,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "6650a24df57a31c154806d5e640d0b746564ae05f1a10da34c66f97e8c310f18",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "69465b0cd02ea357f195dfedf87a5af7c09c6fd0349434e7646b4022238b55c4",
+      "agreement": 0.9655172413793104,
+      "earlyPerfect": 28,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 6,
+          "extended": 6,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "6bb9144a4f9dc49b22dcdf7f66dd635231152960be0052ee693a211a0e3d7982",
+      "agreement": 0.7672413793103449,
+      "earlyPerfect": 22,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 0,
+          "extended": 0,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "6e3ab23c5566e5c4c184a45b163a870fe74b28c745955d4eff7b05e4a5496bfd",
+      "agreement": 0.9655172413793104,
+      "earlyPerfect": 28,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 6,
+          "extended": 6,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "6ff6df56a15b579b80fd17236047ad7b3e1d85daa6d9848560e72397deed7065",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "774aaf811fecf2049c600b269092a483266a8671b95f590daed882704f292f03",
+      "agreement": 0.9310344827586207,
+      "earlyPerfect": 27,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 5,
+          "extended": 5,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "7782cc41b5a75cc13c97f47d9a79c8e069d727f33eb8ddd44d3ee3030a5b5f40",
+      "agreement": 0.9655172413793104,
+      "earlyPerfect": 28,
+      "laterDifferences": 28,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 15
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 6,
+          "extended": 6,
+          "different": 6
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 7
+        }
+      },
+      "examples": [
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 1,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 20,
+          "firstDifference": {
+            "generation": 21,
+            "events": [
+              168,
+              168
+            ],
+            "reason": "nonisomorphic"
+          }
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 6,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 21,
+          "firstDifference": {
+            "generation": 21,
+            "events": [
+              336,
+              336
+            ],
+            "reason": "nonisomorphic"
+          }
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 7,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 21,
+          "firstDifference": {
+            "generation": 21,
+            "events": [
+              1680,
+              1680
+            ],
+            "reason": "nonisomorphic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "78e289be731e58abecc1c1b2a55ac51c194d24dc14505662dc9e1dc326fe2a4e",
+      "agreement": 0.896551724137931,
+      "earlyPerfect": 26,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 4,
+          "extended": 4,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "7ab924a2c32f9df66d3f36f848d3971061ff3c76b386a9df07a52b4958899ede",
+      "agreement": 0.7807881773399015,
+      "earlyPerfect": 22,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 0,
+          "extended": 0,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "7c35a3fbeb845582b86fd93e3a3f08c8fa845d08a4bfb62b74fcd18fa29eaa42",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "7d9b6a7ce0ea76e9c52e348fa882b0865453a4e9d75066f8736e30ff2aff8006",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "7f19e4df80b5ea44fcab07022e453b7b7f9d8368187692e8b76373969f19ed69",
+      "agreement": 0.5708812260536399,
+      "earlyPerfect": 16,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 0,
+          "extended": 0,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 1,
+          "extended": 1,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "809849250cd23db075b9e3737d2fb08cc9be4e50e4972e316e6772274979e246",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "850ae227b5a6fb415dcd733934ad95a35fb6ac7b9ff0eaf07eac04649f74c7b5",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "857a03320d7cd10c37474c37055a1e9d4c31c183694a3134b851132676d070e0",
+      "agreement": 0.9655172413793104,
+      "earlyPerfect": 28,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 6,
+          "extended": 6,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "858f8bd07614cf7b7148e84ca3d90838fc40f85a0a0286e5cf2348f47b5a40cc",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "8d888e99cc0d4755331e1052c8c3159091c63d2f51afcb722aeeceef33734421",
+      "agreement": 0.9310344827586207,
+      "earlyPerfect": 27,
+      "laterDifferences": 27,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 15
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 5,
+          "extended": 5,
+          "different": 5
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 7
+        }
+      },
+      "examples": [
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 1,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 21,
+          "firstDifference": {
+            "generation": 22,
+            "events": [
+              176,
+              175
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 7,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 22,
+          "firstDifference": {
+            "generation": 22,
+            "events": [
+              1757,
+              1754
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 10,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 22,
+          "firstDifference": {
+            "generation": 22,
+            "events": [
+              351,
+              350
+            ],
+            "reason": "differentEventCounts"
+          }
+        }
+      ]
+    },
+    {
+      "id": "8fb26fe22b67e8efb63b0a75a5f809fa2a935775f12f028ab66aecd65567fb57",
+      "agreement": 0.31740558292282434,
+      "earlyPerfect": 0,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 0,
+          "extended": 0,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 0,
+          "extended": 0,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 0,
+          "extended": 0,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "8ffe750158c036affa6626fbcd3bdde3198ab7a84d29ac60a54f7654d87efe8d",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "9009e9574cfe5cea3157bfcd506328ae6155ba512dea3fbf44c258befe65b0b6",
+      "agreement": 0.9310344827586207,
+      "earlyPerfect": 27,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 5,
+          "extended": 5,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "92bf4f9d4eaa0795dfa48299e8a30b82eb55bb91314c815d6720021c5f1236f9",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 29,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 15
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 7
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 7
+        }
+      },
+      "examples": [
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 1,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 16,
+          "firstDifference": {
+            "generation": 17,
+            "events": [
+              66,
+              66
+            ],
+            "reason": "nonisomorphic"
+          }
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 6,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 17,
+          "firstDifference": {
+            "generation": 18,
+            "events": [
+              243,
+              243
+            ],
+            "reason": "nonisomorphic"
+          }
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 7,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 18,
+          "firstDifference": {
+            "generation": 19,
+            "events": [
+              391,
+              391
+            ],
+            "reason": "nonisomorphic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "9337bc1ceb7eeea30843b11b1bf9029b3278026b7500ff3d8990719e89ec6754",
+      "agreement": 0.9655172413793104,
+      "earlyPerfect": 28,
+      "laterDifferences": 28,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 15
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 7
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 6,
+          "extended": 6,
+          "different": 6
+        }
+      },
+      "examples": [
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 1,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 21,
+          "firstDifference": {
+            "generation": 22,
+            "events": [
+              323,
+              323
+            ],
+            "reason": "nonisomorphic"
+          }
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 6,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 20,
+          "firstDifference": {
+            "generation": 21,
+            "events": [
+              213,
+              213
+            ],
+            "reason": "nonisomorphic"
+          }
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 7,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 21,
+          "firstDifference": {
+            "generation": 21,
+            "events": [
+              426,
+              426
+            ],
+            "reason": "nonisomorphic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "997a540b0c546771f6e0f46d01b7ba9bf91401d974c99fe4e005e3bb1d2497c4",
+      "agreement": 0.7827586206896552,
+      "earlyPerfect": 22,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 0,
+          "extended": 0,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "9c693d91eec65c25f8a574345253ca0c81d1d95cd1ab0b8b21f9069a840b7ded",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 29,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 15
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 7
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 7
+        }
+      },
+      "examples": [
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 1,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 16,
+          "firstDifference": {
+            "generation": 17,
+            "events": [
+              66,
+              66
+            ],
+            "reason": "nonisomorphic"
+          }
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 6,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 17,
+          "firstDifference": {
+            "generation": 18,
+            "events": [
+              243,
+              243
+            ],
+            "reason": "nonisomorphic"
+          }
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 7,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 17,
+          "firstDifference": {
+            "generation": 18,
+            "events": [
+              243,
+              243
+            ],
+            "reason": "nonisomorphic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "9ff57dfca293535ad282e3aae0b647a5565fe2a55b87852a4f796ed4f335d53e",
+      "agreement": 0.9655172413793104,
+      "earlyPerfect": 28,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 6,
+          "extended": 6,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "a2e5d60e562d673d8dec7d072d3fb396d9e8f3e6460e00b5b3b7218d70f03516",
+      "agreement": 0.9310344827586207,
+      "earlyPerfect": 27,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 5,
+          "extended": 5,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "a47cec0aa00c2d1588e878b66724d0c6cf3db7f42d8bf9b41c5139bf16b4052a",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "a57385e66361001e616f5f33a197b4f79595dd8ab23ce0265153c0da36eca4bb",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "a7a3700cc8be9ee0b5edd658b4dbb0763bedb23b4e523de0a813700dce8d5c14",
+      "agreement": 0.896551724137931,
+      "earlyPerfect": 26,
+      "laterDifferences": 26,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 15
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 5,
+          "extended": 5,
+          "different": 5
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 6,
+          "extended": 6,
+          "different": 6
+        }
+      },
+      "examples": [
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 1,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 21,
+          "firstDifference": {
+            "generation": 22,
+            "events": [
+              176,
+              175
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 6,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              580,
+              578
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 7,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              581,
+              583
+            ],
+            "reason": "differentEventCounts"
+          }
+        }
+      ]
+    },
+    {
+      "id": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+      "agreement": 0.9655172413793104,
+      "earlyPerfect": 28,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 6,
+          "extended": 6,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "b154da987b93adc9d4a6dc22fd03efff6b549b7fe5768eb7a99be23da4dd0ae5",
+      "agreement": 0.378448275862069,
+      "earlyPerfect": 3,
+      "laterDifferences": 3,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 0,
+          "extended": 0,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 3,
+          "extended": 3,
+          "different": 3
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 0,
+          "extended": 0,
+          "different": 0
+        }
+      },
+      "examples": [
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 14,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 13,
+          "firstDifference": {
+            "generation": 14,
+            "events": [
+              254,
+              253
+            ],
+            "reason": "differentEventCounts"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b42f2b5279786c1b99cb216fd65c7c4f3d26444f1a011b432d9bd3abb8906b29",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "b8660251777ff3bd58e55c06ca9849a28777e7c0e9747ebcb65ce2f04c7ac3d7",
+      "agreement": 0.9655172413793104,
+      "earlyPerfect": 28,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 6,
+          "extended": 6,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "b8b3723f28c4b4748b4aa5703e138b3cf359a16768936ff654ec9754ebd4805b",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "c18ea0ced33ae5d4f50dcaac05c42a774bbd21929060f2d2bf3c00761793ee3e",
+      "agreement": 0.9655172413793104,
+      "earlyPerfect": 28,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 6,
+          "extended": 6,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "c2204b26774d01fc796b5b87ba351141f81bf89cdd3bf72d0ad8e0a12a70eec0",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "c756cd150d0a7464aa3410735c04c84e9012f33e08c0736815c50c7576532845",
+      "agreement": 0.9655172413793104,
+      "earlyPerfect": 28,
+      "laterDifferences": 28,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 15
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 7
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 6,
+          "extended": 6,
+          "different": 6
+        }
+      },
+      "examples": [
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 1,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 20,
+          "firstDifference": {
+            "generation": 21,
+            "events": [
+              205,
+              204
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 6,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 19,
+          "firstDifference": {
+            "generation": 20,
+            "events": [
+              125,
+              126
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 7,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 21,
+          "firstDifference": {
+            "generation": 21,
+            "events": [
+              400,
+              400
+            ],
+            "reason": "nonisomorphic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c807d14824dd2868bbdd168d7d1f2b07655b1824dffdbeea0e125ba6c9028316",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "c9ba12593a7a50cd81c3b07f5feb1ed05979ffe3c6a88ea7a802ca0f09045bf4",
+      "agreement": 0.9655172413793104,
+      "earlyPerfect": 28,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 6,
+          "extended": 6,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "cc501316d894684df93fa302501bfe27a483e741764c5746d9a258c87694464a",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 29,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 15
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 7
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 7
+        }
+      },
+      "examples": [
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 1,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 17,
+          "firstDifference": {
+            "generation": 18,
+            "events": [
+              67,
+              67
+            ],
+            "reason": "nonisomorphic"
+          }
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 6,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 19,
+          "firstDifference": {
+            "generation": 20,
+            "events": [
+              411,
+              411
+            ],
+            "reason": "nonisomorphic"
+          }
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 7,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 19,
+          "firstDifference": {
+            "generation": 20,
+            "events": [
+              411,
+              411
+            ],
+            "reason": "nonisomorphic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "d53fb454caa897c2caf1e5ebd7408eb04ea8bacdd9d130be0eda01e41e60f98f",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "d77d9a5f862a6987ff7419c4d97430df42e00b7c1b7bee0d4934d0c1050315cf",
+      "agreement": 0.35344827586206895,
+      "earlyPerfect": 2,
+      "laterDifferences": 2,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 2,
+          "extended": 2,
+          "different": 2
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 0,
+          "extended": 0,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 0,
+          "extended": 0,
+          "different": 0
+        }
+      },
+      "examples": [
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 4,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 11,
+          "firstDifference": {
+            "generation": 12,
+            "events": [
+              126,
+              125
+            ],
+            "reason": "differentEventCounts"
+          }
+        }
+      ]
+    },
+    {
+      "id": "db823b51b272900f921b130a3e274c7d9ea0bbfe86fd50647b414749ced733a4",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 29,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 15
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 7
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 7
+        }
+      },
+      "examples": [
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 1,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 22,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              248,
+              250
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 6,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 22,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              248,
+              250
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 7,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              500,
+              496
+            ],
+            "reason": "differentEventCounts"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dc9ee18373c1fd0c9273cbb1ba4d5818c6c984431a848cc0e7c0b9c68b58fdc2",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "e561353bcd966fa8ace625f1e9d75375e520ae3ed9970cc4d4a5582ce029709a",
+      "agreement": 0.7672413793103449,
+      "earlyPerfect": 22,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 0,
+          "extended": 0,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "ed6d4d498ffb76a1de83cb5aefa4ab348e33f3720e00d90cf112a621cd4667c5",
+      "agreement": 0.9310344827586207,
+      "earlyPerfect": 27,
+      "laterDifferences": 27,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 15
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 5,
+          "extended": 5,
+          "different": 5
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 7
+        }
+      },
+      "examples": [
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 1,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 19,
+          "firstDifference": {
+            "generation": 20,
+            "events": [
+              131,
+              131
+            ],
+            "reason": "nonisomorphic"
+          }
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 6,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 20,
+          "firstDifference": {
+            "generation": 20,
+            "events": [
+              262,
+              262
+            ],
+            "reason": "nonisomorphic"
+          }
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 7,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 20,
+          "firstDifference": {
+            "generation": 20,
+            "events": [
+              1310,
+              1310
+            ],
+            "reason": "nonisomorphic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "edcd8c3216db4fc4ee8fc5a854f4dd7dc0697996cf112ee0f1d104ad2496b043",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "f0c6c2c807a5a621b668d3477433c141bb6c306149070e7655a4aee53f0e1898",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "f2e3e7047f5217e83dd77791705d549b424480909bf92f6f1f27b09d20b0031e",
+      "agreement": 0.8620689655172413,
+      "earlyPerfect": 25,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 3,
+          "extended": 3,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "f35ff80770b9646b86908e103f9ce4462c401c4904bfc593625fe3225fffee1c",
+      "agreement": 0.9655172413793104,
+      "earlyPerfect": 28,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 6,
+          "extended": 6,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    },
+    {
+      "id": "f81db0d14651c26754cea5183a7ad4c24524ab059c727ea5c8552ec5dbd9f5bf",
+      "agreement": 0.9310344827586207,
+      "earlyPerfect": 27,
+      "laterDifferences": 27,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 15
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 7
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 5,
+          "extended": 5,
+          "different": 5
+        }
+      },
+      "examples": [
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 1,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 20,
+          "firstDifference": {
+            "generation": 21,
+            "events": [
+              213,
+              213
+            ],
+            "reason": "nonisomorphic"
+          }
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 6,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 21,
+          "firstDifference": {
+            "generation": 22,
+            "events": [
+              322,
+              322
+            ],
+            "reason": "nonisomorphic"
+          }
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 7,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 21,
+          "firstDifference": {
+            "generation": 21,
+            "events": [
+              426,
+              426
+            ],
+            "reason": "nonisomorphic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f9af2d3364657757fca0cdfb0d03992ab27fd2a60b66013b4bf71f83663a6777",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 0,
+      "counts": {
+        "loops": {
+          "pairs": 15,
+          "earlyPerfect": 15,
+          "extended": 15,
+          "different": 0
+        },
+        "perturbed": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        },
+        "mesh": {
+          "pairs": 7,
+          "earlyPerfect": 7,
+          "extended": 7,
+          "different": 0
+        }
+      },
+      "examples": []
+    }
+  ]
+}

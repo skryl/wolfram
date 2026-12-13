@@ -96,6 +96,17 @@ schedule credit, yet all 29 pairs diverged. The result is concentrated
 in three rules. The remaining eight had no newly detected disagreement
 among initially agreeing pairs in this window.
 
+The [wider check](../results/schedule_checkpoints.json) covers all 128
+discovery checkpoints saved in rounds 11–58, including candidates later
+displaced. It reproduced all 128 agreement scores. Of 3,712 pairs,
+3,392 agreed at every original cut. Every one of these had an additional
+cut and **766 of 3,392 (22.6%) subsequently disagreed**, across 29 rules.
+Of 61 rules with perfect schedule credit, 14 showed later disagreement.
+Both `cc501316d8` and `9c693d91ee` lost agreement on all 29 pairs.
+For the round 58 combined leader `aaf252cf3b`, 28 pairs agreed at
+every original cut and all 28 remained consistent over the extended
+comparison. This sample overlaps the original shortlist.
+
 These are comparisons of generation prefixes. They do not establish
 whether completed evolutions would be equivalent under other time
 slicings. The histories share reference runs, so the 316 pairs do
@@ -103,6 +114,7 @@ not represent independent samples of rule space.
 
 ```bash
 python -m scripts.schedule_sweep --report results/repeatability.json --output schedules.json
+python -m scripts.schedule_sweep --checkpoints results/promising --through 58 --output wider.json
 ```
 
 ### Propagation and spatial position
