@@ -34,7 +34,9 @@ nav{gap:5px}
 article{padding:18px 20px;background:white;border:1px solid var(--line);border-radius:12px;min-width:0;margin-bottom:15px}
 .line{justify-content:space-between}
 .bar{margin-bottom:12px}
-.bar input{flex:1;min-width:130px}
+.bar input[type=search]{flex:1;min-width:130px}
+.bar label:has(input){display:flex;align-items:center;gap:5px;cursor:pointer}
+input[type=checkbox]{accent-color:var(--accent);height:16px;width:16px}
 .table{overflow:auto;max-height:530px}
 table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:13px}
 td,th{text-align:right;border-bottom:1px solid #e5ebea;padding:10px 6px}
@@ -73,7 +75,7 @@ footer{font-size:13px;overflow-wrap:anywhere;color:var(--muted)}
 <label>Stage <select id="stage"></select></label>
 <input id="query" type="search" aria-label="Search rule ID" placeholder="Search rule ID">
 <label><input type="checkbox" id="pareto"> Pareto only</label>
-<label>Rank by <select id="sort"><option value="overall">Discovery</option><option value="space">Spacetime</option><option value="field">Field</option><option value="interference">Interference</option><option value="coverage">Coverage</option></select></label>
+<label>Rank by <select id="sort"><option value="overall">Discovery</option><option value="space">Spacetime</option><option value="field">Field</option><option value="interference">Interference</option><option value="coverage">Coverage</option><option id="repeats" value="median">Repeat median</option></select></label>
 </section>
 <div class="summary" id="summary"></div>
 <div class="layout">
@@ -86,13 +88,14 @@ footer{font-size:13px;overflow-wrap:anywhere;color:var(--muted)}
 <small>Teal points are nondominated across all three families. The orange ring marks the selection.</small>
 </article>
 <article>
-<div class="table"><table><thead><tr><th>Rule ID</th><th id="score">Discovery</th><th>Space</th><th>Field</th><th>Interf.</th><th>Joint</th></tr></thead><tbody id="list"></tbody></table></div>
+<div class="table"><table><thead><tr><th>Rule ID</th><th id="score">Discovery</th><th id="median" hidden>Repeat median</th><th>Space</th><th>Field</th><th>Interf.</th><th>Joint</th></tr></thead><tbody id="list"></tbody></table></div>
 <div id="empty" hidden></div><button id="more" hidden>Show more</button>
 </article>
 </div>
 <article id="detail"></article>
 </div>
 <footer><p>Discovery = 50% spacetime + 25% field + 25% interference. Missing measurements earn zero. Verification requires all essential checks and three independent validation repeats.</p>
+<p>Field sampling limit. In a separate test on 32 flat spacetimes, the validation sampler recovered 64-event evidence in all 16 pairs and 128-event evidence in none. Low scores can reflect missed intervals.</p>
 <details><summary>Protocol and calibration</summary><pre id="config"></pre></details></footer>
 </main>
 <script id="data" type="application/json">{{DATA}}</script>
@@ -136,7 +139,7 @@ function detail(){
  text("span",r.verified==null?"Unverified":"Verified · "+fmt(r.verified),line,"gate"+(r.verified!=null?" pass":""));
  text("p",words(r.status)+" · "+r.stage+" · "+pct(r.coverage)+" joint coverage",d);
  text("strong","Discovery "+fmt(r.scores.overall),d);
- if(r.lower!=null)text("small","  95% interval "+fmt(r.lower)+"–"+fmt(r.upper),d);
+ if(r.lower!=null)text("small","  95% schedule-pair interval "+fmt(r.lower)+"–"+fmt(r.upper),d);
  for(const [key,name]of Object.entries(axis)){
  const box=text("div","",d,"row");text("span",name,box);
  const bar=text("div","",box,"track");text("div","",bar).style.width=r.scores[key]+"%";text("span",fmt(r.scores[key]),box)}
@@ -157,7 +160,7 @@ function detail(){
  text("h3","Verification",d);
  text("p","Worst group coverage "+pct(r.worst_group)+" · eligible resamples "+pct(r.eligibility_rate),d);
  text("p",r.verified!=null?"Passed all required checks.":r.reasons.map(words).join(", ")||"Independent verification required or failed.",d);
- for(const [name,v]of [["Rule", {lhs:r.lhs,rhs:r.rhs}],["Component credits",r.metrics],["Phase evidence",r.laws]]){
+ for(const [name,v]of [["Rule", {id:r.id,lhs:r.lhs,rhs:r.rhs}],["Component credits",r.metrics],["Phase evidence",r.laws]]){
  const panel=text("details","",d);text("summary",name,panel);text("pre",JSON.stringify(v,null,2),panel)}
 }
 function table(){
@@ -169,18 +172,24 @@ function table(){
  const tr=text("tr","",list);tr.dataset.key=r.id;tr.tabIndex=0;tr.setAttribute("aria-selected",r===chosen);
  tr.onclick=()=>select(r);tr.onkeydown=e=>{if(e.key==="Enter")select(r)};
  text("td",r.id.slice(0,10),tr,"mono");
- for(const v of [verified?r.verified:r.scores.overall,...Object.keys(axis).map(k=>r.scores[k])])text("td",fmt(v),tr);
+ text("td",fmt(verified?r.verified:r.scores.overall),tr);
+ if(!$("median").hidden)text("td",fmt(r.replication?.median),tr);
+ for(const k of Object.keys(axis))text("td",fmt(r.scores[k]),tr);
  text("td",pct(r.coverage),tr)}
 }
 function select(r){chosen=r;chart();detail();for(const tr of $("list").children)tr.setAttribute("aria-selected",tr.dataset.key===r.id)}
 function filter(){
- const stage=$("stage").value,query=$("query").value.trim().toLowerCase(),order=$("sort").value;
+ const stage=$("stage").value,query=$("query").value.trim().toLowerCase();
+ const hasRepeats=stage==="validation"&&records.some(r=>r.replication?.median!=null);
+ $("repeats").disabled=$("median").hidden=!hasRepeats;
+ if(!hasRepeats&&$("sort").value==="median")$("sort").value="overall";
+ const order=$("sort").value;
  const rows=records.filter(r=>r.stage===(verified?"validation":stage)&&r.id.includes(query));
- const value=r=>verified?r.verified:order==="coverage"?r.coverage:r.scores[order];
- shown=rows.filter(r=>(!verified||r.verified!=null)&&(!$("pareto").checked||r.pareto)).sort((a,b)=>value(b)-value(a)||a.id.localeCompare(b.id));
+ const value=r=>verified?r.verified:order==="median"?r.replication?.median??-1:order==="coverage"?r.coverage:r.scores[order];
+ shown=rows.filter(r=>(!verified||r.verified!=null)&&(!$("pareto").checked||r.pareto)).sort((a,b)=>value(b)-value(a)||b.scores.overall-a.scores.overall||a.id.localeCompare(b.id));
  chosen=shown[0]||null;count=75;
  clear($("summary"));
- for(const [name,v]of [["Matching rules",shown.length],["Best discovery",shown.length?fmt(shown.reduce((x,r)=>Math.max(x,r.scores.overall),0)):"—"],["Pareto",shown.filter(r=>r.pareto).length],["Verified",rows.filter(r=>r.verified!=null).length]]){
+ for(const [name,v]of [["Matching rules",shown.length],["Best discovery",shown.length?fmt(shown.reduce((x,r)=>Math.max(x,r.scores.overall),0)):"—"],["Pareto",shown.filter(r=>r.pareto).length],["Verified",shown.filter(r=>r.verified!=null).length]]){
  const box=text("div","",$("summary"));text("small",name,box);text("div",v,box,"number")}
  chart();table();detail();
 }

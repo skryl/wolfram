@@ -20,6 +20,7 @@ import {
   type Law,
 } from './v2'
 import { V2Tag } from './V2Chart'
+import { ObserverNote } from './V2Controls'
 import './v2.css'
 
 const percent = (n?: number | null) => (n == null ? '—' : number(n * 100, 1) + '%')
@@ -220,6 +221,7 @@ function SizeEvidence({ row }: { row: Observation }) {
         Verification requires at least 50/100 for each field test at both 64 and 128 events in every starting
         group. The scalar field prescription assumes a four-dimensional retarded link operator.
       </p>
+      <ObserverNote />
     </section>
   )
 }

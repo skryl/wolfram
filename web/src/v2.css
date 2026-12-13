@@ -449,7 +449,18 @@
   gap: 18px;
   margin-top: 14px;
 }
-.v2-links a {
+.v2 .v2-observer {
+  margin: 14px 0;
+  padding: 10px 14px;
+  border-left: 2px solid #e9b366;
+  background: #e9b3660b;
+  color: #cdd7e1;
+}
+.v2-observer strong {
+  color: #efc683;
+}
+.v2-links a,
+.v2-observer a {
   color: var(--accent-v);
   font-size: 13px;
   text-decoration: underline;

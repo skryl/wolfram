@@ -239,7 +239,12 @@ def frontier_results(page: Page):
     leader.click()
     expect(diagnostics(page).get_by_label("Physics stage")).to_have_value("validation")
     page.keyboard.press("Escape")
-    raw = download(page, board.get_by_role("link", name="All attempts · ZIP"))
+    archive_label = (
+        "All attempts · ZIP"
+        if observed["validation"] is expected["stages"]["validation"]
+        else "Release ZIP"
+    )
+    raw = download(page, board.get_by_role("link", name=archive_label))
     with zipfile.ZipFile(io.BytesIO(raw)) as files:
         assert json.loads(files.read("frontier.json")) == expected
         attempts = sum(
@@ -299,6 +304,14 @@ def formal_results(page: Page):
     expect(page).to_have_url(re.compile(r"#/leaderboards/universality$"))
     receipt = json.loads(Path("wolfram_explorer/verification.json").read_text())
     filters = page.locator(".dash-filters").get_by_label("Universality status")
+    feed = Path("results/live.json")
+    if feed.exists():
+        live = json.loads(feed.read_bytes())
+        if live["release"] == receipt["total"]:
+            # Unreleased candidates carry no positive Lean credit.
+            updates = live["items"] | live["combined"] | live["mixing"]
+            assert all(r["rule"]["universality"] == "unknown" for r in updates.values())
+            receipt["statuses"]["unknown"] += len(updates)
     for status, count in receipt["statuses"].items():
         filters.select_option(status)
         expect(page.locator(".dash-footer div").first).to_have_text(
@@ -387,6 +400,9 @@ def comparison(page: Page, published: bool):
     search = page.get_by_label("Search v2 rules")
     if published:
         report = json.loads(Path("results/v2/comparison.json").read_bytes())
+        expect(page.locator(".v2-controls .v2-observer")).to_contain_text(
+            "128-event evidence in none"
+        )
         offline = download(page, page.get_by_role("link", name="Offline report"))
         assert report["validation"]["best"].encode() in offline
         offline_page = page.context.new_page()
@@ -394,6 +410,13 @@ def comparison(page: Page, published: bool):
         expect(offline_page.locator("#detail")).to_contain_text(
             report["validation"]["best"][:10]
         )
+        offline_page.locator("#sort").select_option("median")
+        expect(offline_page.locator("#detail")).to_contain_text(
+            report["independent"]["by_median"][0][:10]
+        )
+        offline_page.locator("#stage").select_option("screening")
+        expect(offline_page.locator("#sort")).to_have_value("overall")
+        expect(offline_page.locator("#median")).to_be_hidden()
         offline_page.locator("#verified").click()
         if not report["validation"]["verified"]:
             expect(offline_page.locator("#empty")).to_be_visible()
@@ -470,7 +493,7 @@ def main():
             args=["--enable-unsafe-swiftshader"],
         )
         for phone in (False, True):
-            page = browser.new_page(
+            context = browser.new_context(
                 viewport={"width": 390, "height": 844}
                 if phone
                 else {"width": 1280, "height": 820},
@@ -478,6 +501,7 @@ def main():
                 is_mobile=phone,
                 reduced_motion="reduce" if phone else "no-preference",
             )
+            page = context.new_page()
             page.set_default_timeout(60000)
             page.on("pageerror", lambda e: errors.append(str(e)))
             page.on(
