@@ -413,6 +413,34 @@ coverage criteria to each draw. Report the fraction still eligible,
 the score distribution given eligibility, and the outcomes on unseen
 seeds separately. Preserve the reasons for ineligibility.
 
+## Is every frontier tradeoff meaningful?
+
+The [precision audit](../results/frontier_precision.json) compares the
+three objectives for all 1,305 complete validations through round 59.
+The official frontier contains 14 rules. Rounding each axis on the
+0–100 scale to 12 decimal places leaves 12. Both frontiers cover
+18.795085% of the three-dimensional score cube to six decimal places.
+
+| Rule that leaves | Rule that dominates after rounding | Only original advantage |
+|---|---|---:|
+| `2e3cafd470` | `8ffe750158` | 3.55 × 10⁻¹⁵ interference points |
+| `31bac5519e` | `aaf252cf3b` | 1.42 × 10⁻¹⁴ interference points |
+
+Each difference is one step between adjacent binary64 values. The
+same 12 rules remain at six and at two decimal places. This checks
+numerical sensitivity only. Even an accurately computed gap may be
+small relative to differences among histories or starting states.
+
+Keep the original results for reproducibility. In a future protocol,
+specify numerical precision before searching and separately measure
+how often a rule remains on the frontier across paired, independent
+repeats. Explicitly account for partial results. An extra frontier
+member alone is weak evidence of physical improvement.
+
+Reproduce from a release containing at least 59 rounds with
+`python -m scripts.frontier_precision --archive physics.zip --through 59 --output precision.json`.
+For local campaign ledgers use `--results results` in place of `--archive physics.zip`.
+
 ## Recommended order of changes
 
 1. **Add an evidence report alongside v1.** Report joint history coverage,

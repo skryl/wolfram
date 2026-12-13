@@ -94,7 +94,7 @@ def inspect(rule, depth=BUDGET.depth, *, reference=False):
     return {"step": checked, "kind": "preserved"}
 
 
-def from_archive(path, through):
+def archive_scores(path, through):
     """Load only full validations through the fixed cutoff from the site bundle."""
     with ZipFile(path) as z, z.open("frontier.csv") as f:
         report = json.loads(z.read("frontier.json"))
@@ -115,12 +115,17 @@ def from_archive(path, through):
                 rule = Rule(**json.loads(row["rule"]))
                 if rule.id != row["id"]:
                     raise ValueError("Rule identity mismatch")
-                yield rule, float(row["interference"]), float(row["overall"])
+                yield rule, row
         if attempted != counts[0]["attempted"] or complete != counts[0]["complete"]:
             raise ValueError("Incomplete validation roster")
 
 
-def from_ledgers(root, through):
+def from_archive(path, through):
+    for rule, row in archive_scores(path, through):
+        yield rule, float(row["interference"]), float(row["overall"])
+
+
+def ledger_scores(root, through):
     from scripts.verify_cpu import load_jobs
     from wolfram_explorer.continuation import require_validations
     from wolfram_explorer.frontier import read_db
@@ -132,7 +137,12 @@ def from_ledgers(root, through):
             if task[2] != 0:
                 raise ValueError("Expected the seed-zero protocol")
             if row["status"] == "complete":
-                yield task[0], row["scores"]["interference"], row["scores"]["overall"]
+                yield task[0], row["scores"]
+
+
+def from_ledgers(root, through):
+    for rule, scores in ledger_scores(root, through):
+        yield rule, scores["interference"], scores["overall"]
 
 
 def summarize(rows):
