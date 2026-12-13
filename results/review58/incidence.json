@@ -1,0 +1,21 @@
+{
+  "throughGeneration": 58,
+  "version": "1.0",
+  "igraph": [
+    "1.0.0",
+    "1.0.0"
+  ],
+  "validations": 1720,
+  "statuses": {
+    "complete": 1284,
+    "limited": 87,
+    "partial": 349
+  },
+  "calls": {
+    "cacheHits": 4279153,
+    "igraph": 327214,
+    "unfixed": 17065383,
+    "withFixedLabels": 3188769
+  },
+  "multiwaySha256": "3a4ef6728a876331a03adc41fae15be053ab2bfb5ebd89a113e2846baa65fe15"
+}

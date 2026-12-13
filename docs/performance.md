@@ -624,6 +624,7 @@ spatial and causal geometry.
 ```bash
 python -m scripts.benchmark_incidence --output timings.json
 python -m scripts.verify_incidence --checkpoints db823b51b2 aaf252cf3b --output comparisons.json
+python -m scripts.verify_incidence --results results --through 58 --output round58.json
 python -m scripts.verify_cpu --checkpoints 44efe7de27 aaf252cf3b --workers 1 --output replay.json
 ```
 
@@ -631,6 +632,13 @@ A [separate replay](../results/incidence_replay.json) reproduced five
 round 58 validation records in full, excluding elapsed seconds. All five
 had been saved before the incidence optimization. The best of them,
 `aaf252cf3b`, scored 57.417355373247226 again.
+
+The [round 58 audit](../results/review58/incidence.json) checked all 1,720
+v1 validations through that round, including 349 partial and 87 limited
+attempts. All stored interference inputs, measurements and scores
+matched. The replay recorded 17,065,383 incidence calls without fixed
+labels and 3,188,769 with fixed labels. It requires the original campaign
+databases or their local reproductions.
 
 Both verification commands optionally take `--cache-dir /path/to/local-cache`.
 The cache is for recovery during a long run on a trusted machine.
