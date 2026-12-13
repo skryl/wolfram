@@ -474,6 +474,32 @@ coverage criteria to each draw. Report the fraction still eligible,
 the score distribution given eligibility, and the outcomes on unseen
 seeds separately. Preserve the reasons for ineligibility.
 
+### Do new runs stay inside the interval?
+
+The [round 58 repeat set](../results/review58/repeatability.json) fixes the
+ten highest combined scores and the round 21 incumbent. Each was tested
+again with seeds 104729, 130363 and 155921. **25 of 33 runs completed**.
+The other eight lacked sufficient locality observations. Five challengers
+and the incumbent completed all three repeats.
+
+| Rule | Original | Original conditional interval | Three additional seeds | Median |
+|---|---:|---:|---|---:|
+| `aaf252cf3b` | 57.42 | 56.56–58.21 | 56.34, 56.89, 57.38 | 56.89 |
+| `44efe7de27` | 57.17 | 56.44–57.81 | 55.77, 55.94, 56.72 | 55.94 |
+| `2e262fba30` | 56.64 | 56.05–57.19 | 56.74, 56.43, 56.22 | 56.43 |
+| `29d55a120e` | 56.10 | 55.66–56.54 | partial, partial, partial | — |
+
+Among the 25 completed repeats, eight fell below the original lower
+endpoint and none exceeded the upper endpoint. Twenty scored below
+the original point estimate. The median change was −0.40 points. The
+conditional interval estimates uncertainty within one run. A prediction
+interval for new runs must also include variation in the new observations.
+The rules were selected for high initial scores and several are closely
+related. These counts cannot identify how much of the drop comes from
+selection. Use the repeat results, including the failures, to compare
+reproducibility. Reserve further fresh seeds and new families for a blind
+evaluation after any changes.
+
 ## Is every frontier tradeoff meaningful?
 
 The [precision audit](../results/frontier_precision.json) compares the

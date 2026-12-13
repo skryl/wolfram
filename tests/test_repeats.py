@@ -75,3 +75,35 @@ def test_all_seeds_required():
     assert repeats._summary(runs[:2]) is None
     runs[1] = {"status": "limited"}
     assert repeats._summary(runs) is None
+
+
+def test_round58_repeats_include_the_partial_runs():
+    from scripts.schedule_sweep import shortlist
+    from wolfram_explorer import Rule
+    from wolfram_explorer.evaluation import score
+
+    report = shortlist(RESULTS.parent / "review58" / "repeatability.json")
+    assert report["throughGeneration"] == 58
+    rows = report["rows"]
+    assert len(rows) == 11
+    assert rows[0]["id"] == report["highestMedian"]
+    assert rows[0]["summary"]["overall"]["median"] == pytest.approx(56.890604)
+    assert sum(r["summary"] is not None for r in rows) == 6
+    partial = below = above = 0
+    for row in rows:
+        assert Rule(row["lhs"], row["rhs"]).id == row["id"]
+        assert tuple(t["seed"] for t in row["runs"]) == repeats.SEEDS
+        assert repeats._summary(row["runs"]) == row["summary"]
+        official = row["official"]
+        for trial in (official, *row["runs"]):
+            assert trial["scores"] == score(trial["metrics"])
+            if trial["status"] == "partial":
+                assert {k for k, v in trial["metrics"].items() if v is None} == {
+                    "locality"
+                }
+                partial += 1
+            else:
+                assert trial["status"] == "complete"
+                below += trial["scores"]["overall"] < official["lower"]
+                above += trial["scores"]["overall"] > official["upper"]
+    assert (partial, below, above) == (8, 8, 0)
