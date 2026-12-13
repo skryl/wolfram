@@ -108,7 +108,29 @@ def mixing_candidates(rows, release, used, output):
     return added
 
 
-def build(root, output, *, through=None):
+def require_prefix(db, generation):
+    """A streamed partial round is safe only up to a contiguous completed prefix."""
+    require_validations(db, generation - 1)
+    done = False
+    waiting = False
+    for status, filled in db.execute(
+        """SELECT j.status,j.result IS NOT NULL
+        FROM batches b LEFT JOIN jobs j ON j.id=b.id AND j.name=? AND j.stage=b.stage
+        WHERE b.stage='validation' AND b.generation=? ORDER BY b.id""",
+        (NAME, generation),
+    ):
+        if status is None or status == "pending":
+            waiting = True
+        elif waiting or not filled or status == "error":
+            raise ValueError("Expected an uninterrupted validation prefix")
+        else:
+            done = True
+    if not done:
+        raise ValueError("No completed validations yet")
+    return waiting
+
+
+def build(root, output, *, through=None, in_progress=None):
     discovery = json.loads((output / "discoveries.json").read_text())
     released = json.loads((output / "frontier.json").read_text())
     last = released["stages"]["validation"]["history"][-1]["generation"]
@@ -120,6 +142,11 @@ def build(root, output, *, through=None):
         **saved.get("combined", {}),
         **saved.get("items", {}),
     }
+    if through is not None and in_progress is not None:
+        raise ValueError("Choose one endpoint")
+    if in_progress is not None:
+        through = in_progress
+    partial = False
     closed = through is not None
     if not indexed and not closed:
         path.write_text('{"version":1,"items":{}}\n')
@@ -171,7 +198,12 @@ def build(root, output, *, through=None):
         if closed:
             if through < latest:
                 raise ValueError("Requested round precedes a committed discovery")
-            require_validations(db, through)
+            if in_progress is None:
+                require_validations(db, through)
+            else:
+                partial = require_prefix(db, through)
+                if not partial:
+                    require_validations(db, through)
         else:
             through = latest
         # Read just the validation portion of the (name,stage,id) index once.
@@ -239,6 +271,7 @@ def build(root, output, *, through=None):
         report = {
             "version": 1,
             "release": released["total"],
+            "inProgress": partial,
             "initial": initial,
             "validation": {
                 "history": history,
@@ -270,10 +303,16 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results", type=Path, default=Path("results"))
     parser.add_argument("--output", type=Path, default=Path("results"))
-    parser.add_argument(
+    generation = parser.add_mutually_exclusive_group()
+    generation.add_argument(
+        "--in-progress",
+        type=int,
+        help="Include a checked prefix of this validation round",
+    )
+    generation.add_argument(
         "--through",
         type=int,
         help="Include fully completed rounds after the last discovery",
     )
     args = parser.parse_args()
-    build(args.results, args.output, through=args.through)
+    build(args.results, args.output, through=args.through, in_progress=args.in_progress)
