@@ -1,0 +1,90 @@
+{
+  "experiment": "Exploratory v2 field coverage",
+  "protocol": "69bfb6350c9744fd33e3890c3563848fb74ff954c4a59cd7771c1487e6129424",
+  "observation": "08069fcf22a38f0bd570dac81774e63a01c5051cb2319e3621a28af130700078",
+  "lhs": [
+    [
+      1,
+      2,
+      3
+    ],
+    [
+      4,
+      2,
+      5
+    ]
+  ],
+  "rhs": [
+    [
+      3,
+      1,
+      3
+    ],
+    [
+      3,
+      4,
+      6
+    ],
+    [
+      5,
+      7,
+      6
+    ]
+  ],
+  "id": "9a9e9f5397127f520314ce597e4dcc3b5a6dd775da60cf69954c583572fb8d22",
+  "seed": 0,
+  "status": "partial",
+  "events": 4194304,
+  "scores": {
+    "field": 14.998681845947875,
+    "interference": 4.166666666666666,
+    "overall": 13.41218373973542,
+    "space": 17.24169322316357
+  },
+  "verified": null,
+  "both": 9,
+  "groups": {
+    "loops": {
+      "pairs": 4,
+      "32": 0,
+      "64": 0,
+      "128": 0,
+      "both": 0
+    },
+    "perturbed": {
+      "pairs": 4,
+      "32": 1,
+      "64": 1,
+      "128": 1,
+      "both": 1
+    },
+    "mesh": {
+      "pairs": 4,
+      "32": 4,
+      "64": 4,
+      "128": 4,
+      "both": 4
+    },
+    "large_mesh": {
+      "pairs": 4,
+      "32": 4,
+      "64": 4,
+      "128": 4,
+      "both": 4
+    }
+  },
+  "joint": 0.5625,
+  "provisional": false,
+  "laws": {
+    "degree": {
+      "status": "non_isometric",
+      "score": 4.166666666666666,
+      "failure": 4
+    },
+    "repeats": {
+      "status": "non_isometric",
+      "score": 4.166666666666666,
+      "failure": 4
+    }
+  }
+}
