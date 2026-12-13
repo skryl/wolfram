@@ -887,6 +887,14 @@ how often a rule remains on the frontier across paired, independent
 repeats. Explicitly account for partial results. An extra frontier
 member alone is weak evidence of physical improvement.
 
+A later example is `751c15f2e1`, which entered the round 67 frontier
+at 57.56042 overall. It earned 99.99999999999994 for interference against
+99.99999999999993 for `f9f73a756c`. Their field scores are identical,
+and the earlier rule has the higher spacetime score, 62.51029 against
+62.38630. Their interference difference is one binary64 step. Rounding
+it away makes the earlier rule dominate. Both also [fail the separate
+probability check](multiway.md) by the fifth step.
+
 Reproduce from a release containing at least 59 rounds with
 `python -m scripts.frontier_precision --archive physics.zip --through 59 --output precision.json`.
 For local campaign ledgers use `--results results` in place of `--archive physics.zip`.
