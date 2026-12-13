@@ -20,7 +20,7 @@ Search **179,164 released rules** plus live discoveries, play spatial hypergraph
 
 **Can a rule compute anything a Turing machine can?** Open **Formal Proof** for a rule's [Lean theorem or open goal](formal/README.md). With oldest-first generations and unary output, the results exclude 2,778 rules under both readouts and 127,700 more under global halting alone. Another 48,686 are unclassified. No rule has a verified universal simulation, so none received the universality bonus. [Replay rule 1773b431](https://skryl.github.io/wolfram/#/explore/1773b431?demo=successor&input=3) to see a smaller result that Lean proves for all natural inputs. It computes n + 1.
 
-[![Live 3D spatial evolution of rule 1b3ea377 alongside the searchable catalog](docs/explorer.png)](https://skryl.github.io/wolfram/)
+[![V2 Discovery leader a4ea982c14 at event 91 in the 3D explorer](docs/explorer.png)](https://skryl.github.io/wolfram/#/explore/a4ea982c147aeab948d7411e6c9b52e749efb340e058c3e43cb35491fd1f422b?physics=validation&view=spatial&event=91)
 
 The CPU framework supports ordered hypergraph rewriting, exhaustive and sampled rule search, and comparisons with finite spacetime and quantum reference models. It runs locally without Mathematica, a cloud account or a GPU.
 

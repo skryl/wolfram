@@ -98,6 +98,12 @@ preparations or selection of the best out of many candidates.
 The independent medians are close and ranges overlap. Three repeats
 do not establish that any one of these rules outperforms the others.
 
+[![Causal history of d42d4f1073 at event 361](v2-causal.png)](https://skryl.github.io/wolfram/#/explore/d42d4f1073c9b89f666bc4ec5212947da3f914d5e575efe62fbe8e06577e91b7?physics=validation&view=causal&event=361)
+
+Open this image to replay the leader by repeat median. The player shows
+its original validation score. The displayed history is illustrative.
+The benchmark uses all four starting-state groups and both schedules.
+
 ## Why verification stayed empty
 
 **Probability and interference.** Of 100 original validations, the
