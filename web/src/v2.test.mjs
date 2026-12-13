@@ -37,7 +37,8 @@ function study() {
     },
     report: {
       acceptance: { passed: true, default: 'v2' },
-      manifest: { count: 3, fingerprint: 'a' },
+      manifest: { count: 3, fingerprint: 'a', repeat_seeds: [10, 11, 12] },
+      independent: { count: 0, targets: [] },
       screening: { ...stats, count: 3, best: ids[0], discovery: 3 },
       validation: { ...stats, count: 2, best: ids[2], discovery: 2 },
     },
@@ -109,12 +110,21 @@ test('comparison detail cannot be borrowed from another rule or stage', () => {
     ...screening,
     id,
     stage: 'screening',
-    details: { fingerprint: 'a', campaign_seed: 0, pairs: [{}], multiway: { laws: screening.laws } },
+    details: {
+      fingerprint: 'a',
+      campaign_seed: 0,
+      pairs: [{}],
+      multiway: { laws: screening.laws },
+      verification: { joint: 0, worst_group: 0 },
+    },
   }
   assert.equal(validEvidence(d, id, { screening: row }), true)
   assert.equal(validEvidence(d, id, { screening: { ...row, id: ids[2] } }), false)
   assert.equal(validEvidence(d, id, { screening: row, validation: row }), false)
   assert.equal(validEvidence(d, id, { screening: row, independent: [row] }), false)
+  const stale = structuredClone(row)
+  stale.details.multiway.laws.repeats.status = 'non_isometric'
+  assert.equal(validEvidence(d, id, { screening: stale }), false)
 })
 
 const root = new URL('../public/data/v2/', import.meta.url)
@@ -141,3 +151,97 @@ test(
     assert.equal(board(d, 'validation', true).length, d.report.validation.verified)
   },
 )
+
+test('verification requires the three declared repeats, including their original seeds', () => {
+  const d = study()
+  const id = ids[2]
+  const entry = d.rows[id]
+  const scores = (n) => ({ space: n, field: n, interference: n, overall: n })
+  const law = { status: 'pass', score: 75, step: null }
+  const t = (entry.validation = {
+    ...entry.validation,
+    scores: scores(75),
+    status: 'complete',
+    both: true,
+    verified: 75,
+    median: 75,
+    range: [74, 76],
+    joint: 1,
+    worst_group: 1,
+    eligible: 1,
+    laws: { repeats: law, degree: law },
+  })
+  d.report.independent = { targets: [id], count: 3 }
+  d.report.validation.verified = 1
+  d.report.validation.discovery = 75
+  assert.equal(validStudy(d), true)
+  assert.deepEqual(
+    board(d, 'validation', true).map((x) => x.rule.id),
+    [id],
+  )
+  const sample = (summary, stage) => ({
+    ...summary,
+    stage,
+    id,
+    details: {
+      fingerprint: 'a',
+      campaign_seed: 0,
+      seed: '12345678999999999',
+      pairs: [{}],
+      multiway: { laws: summary.laws },
+      verification: {
+        provisional: true,
+        joint: summary.joint,
+        worst_group: summary.worst_group,
+        eligibility_rate: summary.eligible,
+      },
+    },
+  })
+  const screening = sample(entry.screening, 'screening')
+  const validation = sample(t, 'validation')
+  const independent = d.report.manifest.repeat_seeds.map((seed, i) => {
+    const r = sample(t, 'validation')
+    r.verified = null
+    r.scores = scores(74 + i)
+    r.details.campaign_seed = seed
+    r.details.seed = String(12345678900000000n + BigInt(seed))
+    return r
+  })
+  validation.details.replication = {
+    verified: true,
+    median: 75,
+    range: [74, 76],
+    runs: independent.map((r) => ({
+      seed: r.details.campaign_seed,
+      run_seed: r.details.seed,
+      scores: { ...r.scores },
+      provisional: true,
+      joint: 1,
+      status: r.status,
+    })),
+  }
+  const evidence = { screening, validation, independent }
+  assert.equal(validEvidence(d, id, evidence), true)
+  for (const change of [
+    (x) => x.independent.pop(),
+    (x) => {
+      x.independent[1].details.verification.provisional = false
+    },
+    (x) => {
+      x.independent[0].details.seed = x.independent[2].details.seed
+    },
+    (x) => {
+      x.independent[1].scores.field += 1
+    },
+    (x) => {
+      x.validation.details.replication.median += 1
+    },
+    (x) => {
+      x.validation.details.replication.runs[0].seed = 0
+    },
+  ]) {
+    const altered = structuredClone(evidence)
+    change(altered)
+    assert.equal(validEvidence(d, id, altered), false)
+  }
+})

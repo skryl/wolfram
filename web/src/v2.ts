@@ -84,7 +84,13 @@ export type Study = {
   rows: Record<string, Entry>
   controls: Controls
   report: {
-    manifest: { count: number; through: number; fingerprint: string; per_group: number }
+    manifest: {
+      count: number
+      through: number
+      fingerprint: string
+      per_group: number
+      repeat_seeds: number[]
+    }
     acceptance: { default: 'v1' | 'v2'; passed: boolean }
     screening: Population
     validation: Population
@@ -299,7 +305,17 @@ export function validStudy(data: Study): boolean {
       )
         return false
     }
-    return true
+    const repeated = Object.keys(rows).filter((id) => rows[id].validation?.median != null)
+    const { targets, count } = report.independent
+    const seeds = report.manifest.repeat_seeds
+    return (
+      count === 3 * repeated.length &&
+      new Set(targets).size === repeated.length &&
+      targets.length === repeated.length &&
+      targets.every((id) => repeated.includes(id)) &&
+      (!count ||
+        (seeds.length === 3 && new Set(seeds).size === 3 && seeds.every((x) => Number.isInteger(x) && x > 0)))
+    )
   } catch {
     return false
   }
@@ -321,24 +337,59 @@ export function validEvidence(study: Study, id: string, evidence: Evidence) {
       !index ||
       !check(r, stage) ||
       r.details.campaign_seed !== 0 ||
+      r.status !== index.status ||
+      r.lower !== index.lower ||
+      r.upper !== index.upper ||
+      r.details.verification.joint !== index.joint ||
+      r.details.verification.worst_group !== index.worst_group ||
+      r.details.verification.eligibility_rate !== index.eligible ||
       r.verified !== index.verified ||
       r.scores.overall !== index.scores.overall ||
       axes.some((k) => r.scores[k] !== index.scores[k]) ||
-      laws.some((k) => r.details.multiway.laws[k].score !== index.laws[k].score)
+      laws.some((k) => {
+        const observed = r.details.multiway.laws[k],
+          shown = index.laws[k]
+        return (
+          observed.score !== shown.score ||
+          observed.status !== shown.status ||
+          (observed.witness?.step ?? null) !== (shown.step ?? null)
+        )
+      })
     )
       return false
   }
   const replicas = evidence.independent ?? []
-  const runs = evidence.validation?.details.replication?.runs ?? []
+  const primary = evidence.validation?.details
+  const replicaSummary = primary?.replication
+  const runs = replicaSummary?.runs ?? []
+  const summary = expected.validation
+  if (!replicaSummary) return !replicas.length && summary?.median == null && summary?.verified == null
+  const values = runs.map((x) => x.scores.overall).sort((a, b) => a - b)
+  const eligible = primary!.verification.provisional && runs.every((x) => x.provisional)
   return (
+    !!summary &&
+    runs.length === 3 &&
+    values[1] === replicaSummary.median &&
+    values[1] === summary.median &&
+    values[0] === summary.range?.[0] &&
+    values[2] === summary.range[1] &&
+    values[0] === replicaSummary.range[0] &&
+    values[2] === replicaSummary.range[1] &&
+    replicaSummary.verified === eligible &&
+    eligible === (summary.verified != null) &&
     replicas.length === runs.length &&
     replicas.every(
       (r, i) =>
         check(r, 'validation') &&
+        runs[i].seed === study.report.manifest.repeat_seeds[i] &&
         r.details.campaign_seed === runs[i].seed &&
-        r.scores.overall === runs[i].scores.overall,
-    ) &&
-    (expected.validation?.verified == null || (runs.length === 3 && runs.every((x) => x.provisional)))
+        r.details.seed === runs[i].run_seed &&
+        r.details.verification.provisional === runs[i].provisional &&
+        r.details.verification.joint === runs[i].joint &&
+        r.status === runs[i].status &&
+        r.scores.overall === runs[i].scores.overall &&
+        axes.every((k) => r.scores[k] === runs[i].scores[k]),
+    )
   )
 }
 
