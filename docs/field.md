@@ -108,6 +108,47 @@ orders. Report the probability of finding an eligible interval separately.
 python -m scripts.field_sweep --output measurements.json
 ```
 
+### What changes if the storage ceilings are raised?
+
+The [extended sweep](../results/field_sweep_extended.json) includes the
+six examples above and four later discoveries. We raised each storage
+ceiling to 4,194,304, then ran each of the 320 histories once to 262,144
+events. The 16 measurements of one history reuse its prefixes. All 58
+available results of the original sweep matched exactly, as did all ten
+official field scores and component vectors. The extended measurements
+are separate from the leaderboard.
+
+| Rule | 131,072 | 147,456 | 163,840 | 180,224 | 262,144 | Histories retaining 32 field events at the last stop |
+|---|---:|---:|---:|---:|---:|---:|
+| `aaf252cf3b` | 28.20 | 28.20 | 11.02 | 11.02 | 11.02 | 25/32 |
+| `44efe7de27` | 28.20 | 28.20 | 28.20 | 11.02 | 11.02 | 25/32 |
+| `2e262fba30` | 28.20 | 28.20 | 6.21 | 6.21 | 6.21 | 32/32 |
+| `edcd8c3216` | 28.20 | 28.20 | 6.21 | 6.21 | 6.21 | 32/32 |
+| `473d783d6e` | 28.20 | 28.20 | 6.21 | 6.21 | 6.21 | 32/32 |
+| `4068c18195` | 28.20 | 28.20 | 6.21 | 6.21 | 6.21 | 32/32 |
+| `2885971a45` | 28.20 | 28.20 | 28.20 | 28.20 | 11.71 | 24/32 |
+| `cc501316d8` | 29.24 | 29.08 | 29.52 | 29.08 | 29.27 | 0/32 |
+| `9c693d91ee` | 29.43 | 29.18 | 29.19 | 29.19 | 29.18 | 0/32 |
+| `1eb0304900` | 29.04 | 29.25 | 29.12 | 29.15 | 29.28 | 0/32 |
+
+For the first seven rules, **the number of histories on either side of
+one size threshold explains all 112 field scores**. Each thinned order is
+a chain. If a fraction $f$ retain 32 events, the measured score equals
+$(1-f)28.20443446 + 6.20904970 f$ up to rounding. A test recomputes
+both constants on synthetic chains and checks every entry using the
+unrounded numbers. Holding the sample at 16 would make all seven look
+equally stable while retaining the same chain structure.
+
+The last three rules sample some incomparable events. Their scores look
+steadier, but **only 3 of their 1,536 observations** retain 32 events.
+The rest stay at 16. Stability this far does not resolve the size problem.
+Evaluate matched sizes separately and label missing scales explicitly.
+These selected examples provide no estimate of frequency in rule space.
+
+```bash
+python -m scripts.field_sweep --extended edcd8c3216 473d783d6e 4068c18195 cc501316d8 9c693d91ee 2885971a45 aaf252cf3b 44efe7de27 2e262fba30 1eb0304900 --output extended.json
+```
+
 ## Can the field benchmark distinguish dimensions?
 
 We held the field law and its 24 calibration diamonds per size fixed.

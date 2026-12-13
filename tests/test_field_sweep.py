@@ -91,3 +91,53 @@ def test_archive_exactly_matches_saved_scores_and_size_changes():
         sweep.sweep(row, [131072, 1])
     with pytest.raises(ValueError, match="complete validation"):
         sweep.sweep({**row, "status": "partial"})
+
+
+def test_extended_runs_reproduce_prefixes_and_explain_chain_scores_by_size_alone():
+    original = json.loads((ROOT / "results/field_sweep.json").read_bytes())
+    data = json.loads((ROOT / "results/field_sweep_extended.json").read_bytes())
+    assert data["version"] == sweep.PROTOCOL
+    assert data["validationEvents"] == sweep.BUDGET.events
+    assert data["edgeAndVertexCeilings"] == sweep.EXTENDED_CAP
+    assert [r["id"][:10] for r in data["results"]] == [
+        *sweep.EXAMPLES,
+        "aaf252cf3b",
+        "44efe7de27",
+        "2e262fba30",
+        "1eb0304900",
+    ]
+    original_index = {r["id"]: r for r in original["results"]}
+    f = {
+        n: sweep.aggregate([sweep.observe(CHAIN, 3751, n + 2)], n + 2)["field"]
+        for n in (16, 32)
+    }
+    matched = chains = other_large = 0
+    for row in data["results"]:
+        saved = json.loads(
+            (ROOT / "results/promising" / (row["id"] + ".json")).read_bytes()
+        )
+        readings = {r["events"]: r for r in row["readings"]}
+        assert tuple(readings) == sweep.EXTENDED
+        assert row["startSeed"] == saved["details"]["seed"]
+        assert readings[sweep.BUDGET.events]["field"] == saved["scores"]["field"]
+        assert all(
+            saved["metrics"][k] == v
+            for k, v in readings[sweep.BUDGET.events]["metrics"].items()
+        )
+        if row["id"] in original_index:
+            for prior in original_index[row["id"]]["readings"]:
+                if prior["field"] is not None:
+                    assert prior == readings[prior["events"]]
+                    matched += 1
+        for result in readings.values():
+            assert result["histories"] == result["observed"] == result["reached"] == 32
+            assert sum(t["count"] for t in result["intervals"]) == 32
+            assert all(t["size"] in f for t in result["intervals"])
+            larger = 32 - result["minimumSize"]
+            if result["chains"] == 32:
+                chains += 1
+                expected = ((32 - larger) * f[16] + larger * f[32]) / 32
+                assert result["field"] == pytest.approx(expected, rel=0, abs=1e-10)
+            else:
+                other_large += larger
+    assert (matched, chains, other_large) == (58, 112, 3)

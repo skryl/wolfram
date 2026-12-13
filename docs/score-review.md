@@ -223,6 +223,13 @@ All ten leading rules have 16-event field samples in their first
 history. The [all-history replay](../results/field_samples.json)
 also documents how little causal diversity survived interval selection.
 
+The [extended event sweep](field.md#what-changes-if-the-storage-ceilings-are-raised)
+covers ten rules at 16 event budgets. In seven rules, including
+`aaf252cf3b`, every sampled interval is a chain. We reproduced all
+112 of their field scores from the sample sizes and two synthetic chains
+alone. Even at 262,144 simulated events the samples contain at most 32
+events. The three other rules retain only 16 in 1,533 of 1,536 cases.
+
 ### Does the benchmark favor four dimensions?
 
 We tested [3,200 independent causal diamonds of known dimension](field.md#can-the-field-benchmark-distinguish-dimensions).
