@@ -147,6 +147,15 @@ to 85.06 at depth 15, then 66.80 at 16. Both reach the enlarged
 experiment's 6,000-state limit before depth 17. The unmeasured
 depths carry no inferred score.
 
+The four round 63 arrivals `9088718b5b`, `abf97ed911`, `d23c518239`
+and `f9f73a756c` all use one arm pair. At step 5, the default transfer
+has minimum and maximum output squared norms 0 and 2 for unit inputs,
+even though the selected initial state retains unit norm. Their
+interference scores range from 97.33 to 100 at step 14. All four score
+66.80 by step 16. For the first two, a [controlled label
+change](score-review.md#can-a-passive-label-change-the-interference-result)
+also changes the alternate phase credit with the same default transfer.
+
 For the round 49 combined-score leader `db823b51b2`, extending the test
 from depth 14 to 18 lowered interference from 89.80 to 64.00. The raw
 root norm reached 20.30 at depth 18 and the norm credit was below
