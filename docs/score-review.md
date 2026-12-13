@@ -77,6 +77,45 @@ to the 16th previous event have identical order and midpoint estimates.
 The cone dimension changes from 1.00 to 1.62. Direct dependencies and
 causal reachability answer different questions.
 
+### Can the spatial fit predict a larger neighborhood?
+
+The [matched spatial control](../results/spatial_control.json) compares a
+130 × 130 × 128 periodic cubic lattice with a ring whose allowed moves
+are 1, 65 and 4,225 places in either direction. Both have 2,163,200
+vertices and six neighbors per vertex. The same 256-origin validation
+code scores the grid **97.85** and the ring **97.78** out of 100 for
+spatial dimension. Both get 100 for homogeneity and curvature.
+
+The two graphs have identical ball sizes through radius 32. Up to that
+distance, the ring's three jumps act as independent coordinates. This
+is a genuine local three-dimensional scaling regime. At greater distances
+65 steps of one type can be replaced by one of the next type. At fixed
+jump lengths and increasing circumference, the ring eventually has
+linear growth. We evaluated the fitted exponent at larger radii, anchoring
+its predicted volume to the measured value at radius 32.
+
+| Measurement | Periodic grid | Ring with three jump lengths |
+|---|---:|---:|
+| Fitted dimension, radii 2–32 | 2.988 | 2.988 |
+| Held-out dimension, radii 33–92 | 2.971 | 2.128 |
+| Sites within radius 64 | 357,888 | 270,465 |
+| Predicted sites within radius 64 | 355,378 | 355,378 |
+
+The comparison stops at the same radius for both graphs, before either
+exceeds the protocol's 45% saturation threshold. The ring can be followed
+to radius 128 within that threshold. There the prediction exceeds the
+actual volume by a factor of 3.44. A shortest-path calculation verified
+the exact site counts independently of the growth fit.
+
+This control establishes a scale ambiguity. A particle moving on the
+graph could experience three effective dimensions locally. A claim that
+this persists at larger scales needs successful predictions there.
+Test a fixed second radius range and show where saturation prevents it.
+
+```bash
+python -m scripts.spatial_control --output spatial.json
+```
+
 ### Sampling can reverse the curvature ranking
 
 The [transport audit](../results/curvature_control.json) kept the v1

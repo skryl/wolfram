@@ -1,0 +1,207 @@
+{
+  "version": "1.0",
+  "seed": 81173,
+  "origins": 256,
+  "results": [
+    {
+      "kind": "grid",
+      "vertices": 2163200,
+      "shape": [
+        130,
+        130,
+        128
+      ],
+      "jumps": null,
+      "dimension": 2.9884430898830625,
+      "spectral": 3.231826637247452,
+      "fitRadii": [
+        2,
+        32
+      ],
+      "basis": "unweighted shortest paths",
+      "spatial": 0.9785204216667579,
+      "homogeneity": 1.0,
+      "curvature": 1.0,
+      "lastUsableRadius": 92,
+      "heldOutSlope": 2.9712157425478014,
+      "matchedHeldOutSlope": 2.9712157425478014,
+      "lateSlope": null,
+      "profile": [
+        {
+          "radius": 1,
+          "observed": 7,
+          "projected": 4.668354172723367,
+          "usable": true
+        },
+        {
+          "radius": 2,
+          "observed": 25,
+          "projected": 21.485534387474424,
+          "usable": true
+        },
+        {
+          "radius": 4,
+          "observed": 129,
+          "projected": 124.45533376010374,
+          "usable": true
+        },
+        {
+          "radius": 8,
+          "observed": 833,
+          "projected": 832.6081486468469,
+          "usable": true
+        },
+        {
+          "radius": 16,
+          "observed": 6017,
+          "projected": 6043.7511064852715,
+          "usable": true
+        },
+        {
+          "radius": 32,
+          "observed": 45825,
+          "projected": 45825.0,
+          "usable": true
+        },
+        {
+          "radius": 48,
+          "observed": 152193,
+          "projected": 151589.2278720893,
+          "usable": true
+        },
+        {
+          "radius": 64,
+          "observed": 357888,
+          "projected": 355378.63567606563,
+          "usable": true
+        },
+        {
+          "radius": 80,
+          "observed": 679682,
+          "projected": 689108.5211784223,
+          "usable": true
+        },
+        {
+          "radius": 96,
+          "observed": 1069058,
+          "projected": 1184600.8148814775,
+          "usable": false
+        },
+        {
+          "radius": 112,
+          "observed": 1460482,
+          "projected": 1873603.4300917522,
+          "usable": false
+        },
+        {
+          "radius": 128,
+          "observed": 1788418,
+          "projected": 2787802.9281812664,
+          "usable": false
+        }
+      ]
+    },
+    {
+      "kind": "ring",
+      "vertices": 2163200,
+      "shape": [
+        65,
+        65,
+        512
+      ],
+      "jumps": [
+        1,
+        65,
+        4225
+      ],
+      "dimension": 2.9884430898830625,
+      "spectral": 3.253158639852236,
+      "fitRadii": [
+        2,
+        32
+      ],
+      "basis": "unweighted shortest paths",
+      "spatial": 0.9778290807988383,
+      "homogeneity": 1.0,
+      "curvature": 1.0,
+      "lastUsableRadius": 128,
+      "heldOutSlope": 1.7709500343042999,
+      "matchedHeldOutSlope": 2.1283104297589945,
+      "lateSlope": 1.5246304427287893,
+      "profile": [
+        {
+          "radius": 1,
+          "observed": 7,
+          "projected": 4.668354172723367,
+          "usable": true
+        },
+        {
+          "radius": 2,
+          "observed": 25,
+          "projected": 21.485534387474424,
+          "usable": true
+        },
+        {
+          "radius": 4,
+          "observed": 129,
+          "projected": 124.45533376010374,
+          "usable": true
+        },
+        {
+          "radius": 8,
+          "observed": 833,
+          "projected": 832.6081486468469,
+          "usable": true
+        },
+        {
+          "radius": 16,
+          "observed": 6017,
+          "projected": 6043.7511064852715,
+          "usable": true
+        },
+        {
+          "radius": 32,
+          "observed": 45825,
+          "projected": 45825.0,
+          "usable": true
+        },
+        {
+          "radius": 48,
+          "observed": 141249,
+          "projected": 151589.2278720893,
+          "usable": true
+        },
+        {
+          "radius": 64,
+          "observed": 270465,
+          "projected": 355378.63567606563,
+          "usable": true
+        },
+        {
+          "radius": 80,
+          "observed": 405665,
+          "projected": 689108.5211784223,
+          "usable": true
+        },
+        {
+          "radius": 96,
+          "observed": 540865,
+          "projected": 1184600.8148814775,
+          "usable": true
+        },
+        {
+          "radius": 112,
+          "observed": 676065,
+          "projected": 1873603.4300917522,
+          "usable": true
+        },
+        {
+          "radius": 128,
+          "observed": 811265,
+          "projected": 2787802.9281812664,
+          "usable": true
+        }
+      ]
+    }
+  ]
+}
