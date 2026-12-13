@@ -579,6 +579,11 @@ python -m scripts.verify_incidence --checkpoints db823b51b2 aaf252cf3b --output 
 python -m scripts.verify_cpu --checkpoints 44efe7de27 aaf252cf3b --workers 1 --output replay.json
 ```
 
+A [separate replay](../results/incidence_replay.json) reproduced five
+round 58 validation records in full, excluding elapsed seconds. All five
+had been saved before the incidence optimization. The best of them,
+`aaf252cf3b`, scored 57.417355373247226 again.
+
 Both verification commands optionally take `--cache-dir /path/to/local-cache`.
 The cache is for recovery during a long run on a trusted machine.
 Successful comparisons write one compressed record per rule and seed
