@@ -168,7 +168,10 @@ function Rankings({ rules, onSelect, onDetails, section }: PageProps & { section
               : r.physics
       return [...pool].sort(
         (a, b) =>
-          criterion(b) - criterion(a) || (b.physics ?? -1) - (a.physics ?? -1) || a.id.localeCompare(b.id),
+          criterion(b) - criterion(a) ||
+          (b.physics ?? -1) - (a.physics ?? -1) ||
+          (b.lower ?? -1) - (a.lower ?? -1) ||
+          a.id.localeCompare(b.id),
       )
     }
     const value = (r: Rule) => (tab === 'length' ? r.longevity : (r.complexity ?? -1))

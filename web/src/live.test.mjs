@@ -62,3 +62,20 @@ test('shared links use the branch contents and fall back on API limits', async (
   assert.equal(await repositoryUpdates(3, false), null)
   assert.deepEqual(calls, ['api.github.com', 'api.github.com', 'raw.githubusercontent.com', 'raw.githubusercontent.com'])
 })
+
+test('show combined leaders without counting them as frontier arrivals', () => {
+  const key = 'b'.repeat(64)
+  const leader = { ...entry, rule: { ...rule, id: key } }
+  delete leader.rule.discovery
+  const both = { ...feed, combined: { [key]: leader } }
+  assert.equal(validUpdates(both, 2), true)
+  const rows = mergeRules([], both)
+  assert.equal(rows.length, 2)
+  assert.equal(rows.filter((r) => r.discovery).length, 1)
+  assert.equal(mergeRules(rows, both), rows)
+  assert.equal(validUpdates({ ...feed, combined: null }, 2), false)
+  assert.equal(validUpdates({ ...feed, combined: [] }, 2), false)
+  assert.equal(validUpdates({ ...feed, combined: { [id]: entry } }, 2), false)
+  assert.equal(validUpdates({ ...feed, combined: { [key]: { ...leader, rule: { ...leader.rule, discovery: 11 } } } }, 2), false)
+  assert.equal(validUpdates({ ...feed, combined: { [id]: { ...leader, rule: { ...leader.rule, id } } } }, 2), false)
+})

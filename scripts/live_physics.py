@@ -64,13 +64,34 @@ def _view(key, sources, archive):
     return {"rule": summary, "detail": detail}
 
 
+def combined_leaders(rows, release, indexed):
+    """Save every post-release top-ten arrival in campaign order.
+
+    The ranked stream is monotone within a release. A later displacement
+    must not break a shared link or a running playback. Pareto discoveries
+    have their own entries and are never counted twice.
+    """
+    leaders, extra = [], {}
+    for row in sorted(rows.values(), key=lambda r: (r["generation"], r["id"])):
+        key = row["id"]
+        position = (-row["scores"]["overall"], -row["lower"], key)
+        leaders = sorted([*leaders, position])[:10]
+        if position in leaders and row["generation"] > release and key not in indexed:
+            extra[key] = {
+                "overall": row["scores"]["overall"],
+                "generation": row["generation"],
+            }
+    return extra
+
+
 def build(root, output, *, through=None):
     discovery = json.loads((output / "discoveries.json").read_text())
     released = json.loads((output / "frontier.json").read_text())
     last = released["stages"]["validation"]["history"][-1]["generation"]
     indexed = {r["id"]: r for r in discovery["discoveries"] if r["generation"] > last}
     path = output / "live.json"
-    previous = json.loads(path.read_bytes())["items"] if path.exists() else {}
+    saved = json.loads(path.read_bytes()) if path.exists() else {}
+    previous = {**saved.get("combined", {}), **saved.get("items", {})}
     closed = through is not None
     if not indexed and not closed:
         path.write_text('{"version":1,"items":{}}\n')
@@ -154,9 +175,11 @@ def build(root, output, *, through=None):
             or history[-1]["hypervolume"] != discovery["coverage"]
         ):
             raise ValueError("Mismatched validation checkpoint")
+        extra = combined_leaders(rows, last, indexed)
         items = {}
+        combined = {}
         initial = {}
-        for key, d in indexed.items():
+        for key, d in {**indexed, **extra}.items():
             view = previous.get(key) or _view(key, sources, archive)
             # Older cached feeds predate per-test observation counts. Refresh
             # the physics details without repeating unrelated complexity trials.
@@ -172,8 +195,12 @@ def build(root, output, *, through=None):
             ):
                 raise ValueError("Checkpoint identity or score mismatch")
             view["detail"]["physics"][-1]["pareto"] = key in current
-            r["discovery"] = d["generation"]
-            items[key] = view
+            if key in indexed:
+                r["discovery"] = d["generation"]
+                items[key] = view
+            else:
+                r.pop("discovery", None)
+                combined[key] = view
             m, a = len(r["lhs"]), len(r["lhs"][0])
             initial[f"{m}-{a}"] = complexity.states(m, a)
         report = {
@@ -185,6 +212,7 @@ def build(root, output, *, through=None):
                 "members": list(_members(archive, "validation", old, current)),
             },
             "items": items,
+            "combined": combined,
         }
         tmp = path.with_suffix(".tmp")
         tmp.write_text(
@@ -194,6 +222,8 @@ def build(root, output, *, through=None):
         print(
             len(items),
             "discoveries",
+            len(combined),
+            "additional combined leaders",
             through,
             history[-1]["best"],
             history[-1]["hypervolume"],

@@ -1,12 +1,15 @@
 import type { Detail, Graph, Rule, Seed } from './types'
 import type { StageData } from './frontier'
 
+type Batch = Record<string, { rule: Rule; detail: Detail }>
+
 export type Updates = {
   version: number
   release: number
   validation: StageData
   initial: Record<string, Record<Seed, Graph>>
-  items: Record<string, { rule: Rule; detail: Detail }>
+  items: Batch
+  combined?: Batch
 }
 
 export function validUpdates(data: Updates | null, release: number): data is Updates {
@@ -19,6 +22,8 @@ export function validUpdates(data: Updates | null, release: number): data is Upd
     !data.items ||
     typeof data.items !== 'object' ||
     Array.isArray(data.items) ||
+    (data.combined !== undefined &&
+      (!data.combined || typeof data.combined !== 'object' || Array.isArray(data.combined))) ||
     !data.initial ||
     !latest ||
     !Number.isInteger(latest.attempted) ||
@@ -28,14 +33,16 @@ export function validUpdates(data: Updates | null, release: number): data is Upd
     !Array.isArray(data.validation.members)
   )
     return false
-  return Object.entries(data.items).every(([id, entry]) => {
+  const valid = (batch: Batch, discovery: boolean) => Object.entries(batch).every(([id, entry]) => {
     const r = entry?.rule
     return (
       r?.id === id &&
       /^[0-9a-f]{64}$/.test(id) &&
       r.status === 'complete' &&
       r.physicsStage === 'validation' &&
-      Number.isInteger(r.discovery) &&
+      (discovery
+        ? Number.isInteger(r.discovery) && (r.discovery ?? 0) > 0
+        : r.discovery === undefined && !Object.hasOwn(data.items, id)) &&
       Array.isArray(r.lhs) &&
       Array.isArray(r.rhs) &&
       r.lhs.length > 0 &&
@@ -51,11 +58,12 @@ export function validUpdates(data: Updates | null, release: number): data is Upd
       entry.detail.physics.at(-1)?.scores?.overall === r.physics
     )
   })
+  return valid(data.items, true) && valid(data.combined ?? {}, false)
 }
 
 export function mergeRules(rules: Rule[], updates: Updates): Rule[] {
   // Keep existing references to avoid restarting playback during a refresh.
-  const pending = new Map(Object.entries(updates.items))
+  const pending = new Map([...Object.entries(updates.items), ...Object.entries(updates.combined ?? {})])
   for (const rule of rules) pending.delete(rule.id)
   return pending.size ? [...rules, ...Array.from(pending.values(), (item) => item.rule)] : rules
 }

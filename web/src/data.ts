@@ -92,7 +92,8 @@ export function featured(rules: Rule[]): Rule {
 }
 const cache = new Map<string, Record<string, Detail>>()
 export async function loadDetail(rule: Rule): Promise<Detail> {
-  if (updates?.items[rule.id]) return updates.items[rule.id].detail
+  const live = updates?.items[rule.id] ?? updates?.combined?.[rule.id]
+  if (live) return live.detail
   const key = manifest.version + '/' + rule.id.slice(0, 2)
   const shard = cache.get(key) ?? (await read<Record<string, Detail>>(key))
   if (cache.size >= 5) cache.delete(cache.keys().next().value!)
