@@ -100,6 +100,7 @@ supported a locality measurement.
 | `43c2901ca1` | 100.00 | 100.00 | 100.00 | 90.72 | 77.37 | 66.48* | 64.03* |
 | `5704190808` | 100.00 | 100.00 | 100.00 | 90.72 | 77.37 | 66.48* | 64.03* |
 | `751c15f2e1` | 72.00 | 100.00 | 100.00 | 85.06* | 66.80* | — | — |
+| `de6dcadd4a` | 72.00 | 100.00 | 100.00 | 85.06* | 66.80* | — | — |
 | `db823b51b2` | 100.00 | 100.00 | 89.80 | 75.59 | 65.85* | 64.02* | 64.00* |
 
 All entries use the loop input and a fixed validation detector seed per
@@ -159,6 +160,14 @@ interference scores range from 97.33 to 100 at step 14. All four score
 change](score-review.md#can-a-passive-label-change-the-interference-result)
 also changes the alternate phase credit with the same default transfer.
 
+The round 68 combined-score leader `de6dcadd4a` reaches 100 on
+interference at step 14 with one tested pair. The smallest squared
+singular value of its step 5 transfer is zero and the largest is 2
+to numerical precision, for all three phase choices. It can therefore
+lose an input even while the tested pair receives full credit.
+With higher match limits the scores are 85.06 and 66.80 at steps 15
+and 16. The next two budgets exhaust the state limit.
+
 The round 67 candidate `751c15f2e1` also first loses an independent input
 at step 5. With higher channel limits its score falls from 100 at step
 14 to 85.06 and then 66.80. This is another [precision-sensitive
@@ -182,5 +191,5 @@ physical experiment.
 
 ```bash
 python scripts/depth_sweep.py --output depth.json
-python scripts/depth_sweep.py 990185f048 2e4dbcbfbc a7a3700cc8 3c1ca7fe8e 659332a28c 43a31dd005 5b1590f2ab 4068c18195 17de0e142f f0c6c2c807 92bf4f9d4e 9c693d91ee a47cec0aa0 cc501316d8 4142128a6c 473d783d6e edcd8c3216 7d9b6a7ce0 0118e31ca0 29d55a120e 2e262fba30 44efe7de27 aaf252cf3b 9088718b5b abf97ed911 d23c518239 f9f73a756c 43c2901ca1 5704190808 751c15f2e1 db823b51b2 --max-channels 3000000 --max-states 6000 --output extended_depth.json
+python scripts/depth_sweep.py 990185f048 2e4dbcbfbc a7a3700cc8 3c1ca7fe8e 659332a28c 43a31dd005 5b1590f2ab 4068c18195 17de0e142f f0c6c2c807 92bf4f9d4e 9c693d91ee a47cec0aa0 cc501316d8 4142128a6c 473d783d6e edcd8c3216 7d9b6a7ce0 0118e31ca0 29d55a120e 2e262fba30 44efe7de27 aaf252cf3b 9088718b5b abf97ed911 d23c518239 f9f73a756c 43c2901ca1 5704190808 751c15f2e1 de6dcadd4a db823b51b2 --max-channels 3000000 --max-states 6000 --output extended_depth.json
 ```
