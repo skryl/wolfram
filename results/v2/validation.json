@@ -4033,7 +4033,266 @@
           "witness": null
         }
       },
-      "replication": null
+      "replication": {
+        "median": 26.40701154016085,
+        "median_geometric": null,
+        "range": [
+          26.02095184261859,
+          26.743771781178506
+        ],
+        "runs": [
+          {
+            "eligibility_rate": 0.0,
+            "joint": 0.0,
+            "laws": {
+              "degree": {
+                "preparations": 0,
+                "preserved": 18,
+                "readings": [
+                  {
+                    "depth": 14,
+                    "pairs": 0,
+                    "response": null
+                  },
+                  {
+                    "depth": 16,
+                    "pairs": 0,
+                    "response": null
+                  },
+                  {
+                    "depth": 18,
+                    "pairs": 0,
+                    "response": null
+                  }
+                ],
+                "responding_horizons": 0,
+                "score": 25.0,
+                "status": "insufficient_preparations",
+                "witness": null
+              },
+              "repeats": {
+                "preparations": 0,
+                "preserved": 18,
+                "readings": [
+                  {
+                    "depth": 14,
+                    "pairs": 0,
+                    "response": null
+                  },
+                  {
+                    "depth": 16,
+                    "pairs": 0,
+                    "response": null
+                  },
+                  {
+                    "depth": 18,
+                    "pairs": 0,
+                    "response": null
+                  }
+                ],
+                "responding_horizons": 0,
+                "score": 25.0,
+                "status": "insufficient_preparations",
+                "witness": null
+              }
+            },
+            "lower": 25.77132351550699,
+            "provisional": false,
+            "reasons": [
+              "coverage",
+              "spectral_dimension",
+              "mm",
+              "midpoint",
+              "correlation_64",
+              "spectrum_64",
+              "correlation_128",
+              "spectrum_128",
+              "schedule_mismatch",
+              "repeats:insufficient_preparations",
+              "degree:insufficient_preparations",
+              "bootstrap"
+            ],
+            "run_seed": 9940007788620280453,
+            "scores": {
+              "field": 5.6016498294721035,
+              "interference": 25.0,
+              "overall": 26.02095184261859,
+              "space": 36.741078770501126
+            },
+            "seed": 4091700195,
+            "status": "partial",
+            "upper": 26.281597293371835,
+            "worst_scale": "128"
+          },
+          {
+            "eligibility_rate": 0.0,
+            "joint": 0.0,
+            "laws": {
+              "degree": {
+                "preparations": 0,
+                "preserved": 18,
+                "readings": [
+                  {
+                    "depth": 14,
+                    "pairs": 0,
+                    "response": null
+                  },
+                  {
+                    "depth": 16,
+                    "pairs": 0,
+                    "response": null
+                  },
+                  {
+                    "depth": 18,
+                    "pairs": 0,
+                    "response": null
+                  }
+                ],
+                "responding_horizons": 0,
+                "score": 25.0,
+                "status": "insufficient_preparations",
+                "witness": null
+              },
+              "repeats": {
+                "preparations": 0,
+                "preserved": 18,
+                "readings": [
+                  {
+                    "depth": 14,
+                    "pairs": 0,
+                    "response": null
+                  },
+                  {
+                    "depth": 16,
+                    "pairs": 0,
+                    "response": null
+                  },
+                  {
+                    "depth": 18,
+                    "pairs": 0,
+                    "response": null
+                  }
+                ],
+                "responding_horizons": 0,
+                "score": 25.0,
+                "status": "insufficient_preparations",
+                "witness": null
+              }
+            },
+            "lower": 26.33333640364039,
+            "provisional": false,
+            "reasons": [
+              "coverage",
+              "spectral_dimension",
+              "mm",
+              "midpoint",
+              "correlation_64",
+              "spectrum_64",
+              "correlation_128",
+              "spectrum_128",
+              "schedule_mismatch",
+              "repeats:insufficient_preparations",
+              "degree:insufficient_preparations",
+              "bootstrap"
+            ],
+            "run_seed": 18423176345412578285,
+            "scores": {
+              "field": 5.6016498294721035,
+              "interference": 25.0,
+              "overall": 26.743771781178506,
+              "space": 38.18671864762096
+            },
+            "seed": 2340646641,
+            "status": "partial",
+            "upper": 27.18713958211675,
+            "worst_scale": "128"
+          },
+          {
+            "eligibility_rate": 0.0,
+            "joint": 0.0,
+            "laws": {
+              "degree": {
+                "preparations": 0,
+                "preserved": 18,
+                "readings": [
+                  {
+                    "depth": 14,
+                    "pairs": 0,
+                    "response": null
+                  },
+                  {
+                    "depth": 16,
+                    "pairs": 0,
+                    "response": null
+                  },
+                  {
+                    "depth": 18,
+                    "pairs": 0,
+                    "response": null
+                  }
+                ],
+                "responding_horizons": 0,
+                "score": 25.0,
+                "status": "insufficient_preparations",
+                "witness": null
+              },
+              "repeats": {
+                "preparations": 0,
+                "preserved": 18,
+                "readings": [
+                  {
+                    "depth": 14,
+                    "pairs": 0,
+                    "response": null
+                  },
+                  {
+                    "depth": 16,
+                    "pairs": 0,
+                    "response": null
+                  },
+                  {
+                    "depth": 18,
+                    "pairs": 0,
+                    "response": null
+                  }
+                ],
+                "responding_horizons": 0,
+                "score": 25.0,
+                "status": "insufficient_preparations",
+                "witness": null
+              }
+            },
+            "lower": 25.915601965024212,
+            "provisional": false,
+            "reasons": [
+              "coverage",
+              "spectral_dimension",
+              "mm",
+              "midpoint",
+              "correlation_64",
+              "spectrum_64",
+              "correlation_128",
+              "spectrum_128",
+              "schedule_mismatch",
+              "repeats:insufficient_preparations",
+              "degree:insufficient_preparations",
+              "bootstrap"
+            ],
+            "run_seed": 8000006204158443932,
+            "scores": {
+              "field": 5.6016498294721035,
+              "interference": 25.0,
+              "overall": 26.40701154016085,
+              "space": 37.51319816558564
+            },
+            "seed": 2034418688,
+            "status": "partial",
+            "upper": 26.859443051617593,
+            "worst_scale": "128"
+          }
+        ],
+        "verified": false
+      }
     },
     {
       "id": "95885fcb18dfdc6ae5eedcb2b3c26dfb3d9c6127a100713fb75ed633a6e8025c",
