@@ -78,3 +78,47 @@ def test_slot_control_roundtrip_and_seed_check():
         metrics = official["metrics"]
         changed = {**official, "metrics": {**metrics, key: metrics[key] + delta}}
         assert control.same_validation(official, changed) == accepted
+
+
+def test_reciprocal_seeds_reproduce_eligibility_without_assuming_identical_graph_samples():
+    from hashlib import sha256
+    from itertools import product
+
+    from wolfram_explorer.evaluation import score
+
+    data = json.loads(Path("results/position_pairs.json").read_bytes())
+    raw = json.loads(Path("results/position_symmetry.json").read_bytes())
+    assert data["version"] == raw["version"] == PROTOCOL
+    assert data["throughGeneration"] == raw["throughGeneration"]
+    counts = []
+    gaps = []
+    for group, results in zip(
+        raw["preservesStarts"]["groups"], data["groups"], strict=True
+    ):
+        members = {r["id"]: r for r in group}
+        pairs = {(r["id"], r["seedFrom"]): r for r in results}
+        assert len(results) == len(pairs) == 4 and set(pairs) == set(
+            product(members, repeat=2)
+        )
+        for src, item in members.items():
+            seed = int(
+                sha256(f"{PROTOCOL}/0/{src}/validation".encode()).hexdigest()[:8], 16
+            )
+            native = pairs[src, src]
+            assert native["scores"]["overall"] == item["overall"]
+            counts.append(native["observed"]["locality"])
+            for key in members:
+                r = pairs[key, src]
+                assert r["seed"] == seed
+                assert r["status"] == item["status"]
+                assert r["observed"]["locality"] == native["observed"]["locality"]
+                assert r["scores"] == score(r["metrics"])
+                if item["status"] == "partial":
+                    assert r["observed"]["locality"] == 15
+                    assert [k for k, v in r["metrics"].items() if v is None] == [
+                        "locality"
+                    ]
+                else:
+                    gaps.append(abs(r["scores"]["overall"] - item["overall"]))
+    assert counts == [17, 15, 15, 18, 27, 25]
+    assert 0.050 < max(gaps) < 0.051

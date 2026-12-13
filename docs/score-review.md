@@ -750,6 +750,23 @@ second rule before ordinary variable and edge canonicalization.
 | `6036028ca2` | `a4f19a49c8` | 0, 1, 2, 3, 4, 7, 6, 5 | partial, 40.98 |
 | `64b19c20b8` | `68ea36634d` | 0, 5, 4, 1, 2, 3 | 31.66, 31.44 |
 
+We [replayed both IDs with both seeds](../results/position_pairs.json)
+for each pair, twelve validations in all. The two mixed pairs switched
+eligibility when we exchanged their seeds. For each seed, both IDs had
+the same number of histories supporting locality.
+
+| Pair | With first ID’s seed | With second ID’s seed |
+|---|---:|---:|
+| `04c8b28817` and `d6c30c874e` | 17/32 | 15/32 |
+| `6036028ca2` and `a4f19a49c8` | 15/32 | 18/32 |
+| `64b19c20b8` and `68ea36634d` | 27/32 | 25/32 |
+
+The sole missing component in all four partial validations was locality.
+With the same seed, the largest difference in a complete combined score
+was 0.05001 points after rounding. Some individual spatial measurements
+still differed. These six IDs are a control for one type of equivalence.
+They cannot establish the seed sensitivity of the whole catalog.
+
 The audit builds a colored graph with one vertex per input row, output
 row, variable, argument position and cell. It preserves multiplicity,
 repeated variables and the distinction between input and output. It
@@ -767,7 +784,8 @@ guarantee identical event histories. Check the actual schedule as well.
 To reproduce with a release through at least round 65, run
 `python -m scripts.position_symmetry --archive physics.zip --through 65 --output positions.json`.
 For local campaign databases use `--results results` in place of
-`--archive physics.zip`.
+`--archive physics.zip`. Replay these six IDs with
+`python -m scripts.position_symmetry --replay results/position_symmetry.json --output pairs.json`.
 
 ## Which weights actually change the ranking?
 
