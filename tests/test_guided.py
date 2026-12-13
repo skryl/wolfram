@@ -49,6 +49,7 @@ LEADER = Rule(
         "mesh_paths",
         "returns",
         "crosslinks",
+        "witnesses",
     ],
 )
 def test_balanced_rules_are_deterministic_across_worker_counts(policy):
@@ -629,3 +630,45 @@ def test_returns_reuse_feedback_without_adding_shared_vertices():
         assert len(set(sum(rule.rhs, ())) - set(sum(rule.lhs, ()))) <= 9
     new = returns.sample((3217, (), 48))
     assert new and all(row[1] == "new" and not row[3] for row, _ in new)
+
+
+def test_witnesses_keep_the_third_input_and_four_distinct_signals():
+    from random import Random
+
+    from wolfram_explorer import confluences, witnesses
+    from wolfram_explorer.rules import connected
+
+    p = confluences.make(13)
+    assert p.id.startswith("cc501316d8")
+    assert witnesses._ports(LEADER) is None
+    assert witnesses._ports(p)[0] == (6, 9, 10, 11)
+    archive = SimpleNamespace(
+        rows={
+            "validation": {
+                p.id: {
+                    "rule": p,
+                    "id": p.id,
+                    "scores": {"overall": 54.5, "field": 29.24},
+                }
+            }
+        }
+    )
+    pool = witnesses.parents(archive)
+    assert pool == ((p, ()),)
+    for key in range(18):
+        q = witnesses.vary(p, Random(key))
+        assert q.lhs == p.lhs
+        signals = [r for r in q.rhs if r[0] == r[1] == r[5] and r[0] != r[3]]
+        assert len({x[0] for x in signals}) >= 4
+        assert len(set(sum(q.rhs, ())) - set(sum(q.lhs, ()))) <= 15
+
+    for parents, source in [(pool, "leaders"), ((), "new")]:
+        args = (17683, parents, 90)
+        rows = witnesses.sample(args)
+        assert rows and witnesses.sample(args) == rows
+        assert len({r[0][0].id for r in rows}) == len(rows)
+        for (rule, method, _, lineage), _ in rows:
+            assert method == source
+            assert lineage == ([p.id] if parents else [])
+            assert len(rule.lhs) == 3 and len(rule.rhs) == 12
+            assert connected(rule.lhs + rule.rhs)

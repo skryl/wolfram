@@ -50,6 +50,7 @@ from . import (
     transits,
     waves,
     weaves,
+    witnesses,
 )
 from .evaluation import _init_history_worker
 
@@ -89,6 +90,7 @@ POLICIES = {
     "mesh_paths": mesh_paths.sample,
     "returns": returns.sample,
     "crosslinks": crosslinks.sample,
+    "witnesses": witnesses.sample,
 }
 
 
@@ -158,6 +160,8 @@ def cohort(archive, n, seed, workers, policy):
         donors = recirculation.parents
     elif policy in ("mesh_paths", "crosslinks", "returns"):
         donors = mesh_paths.parents
+    elif policy == "witnesses":
+        donors = witnesses.parents
     pilots = _examples(archive, policy)
     for fraction, parents, stream in (
         ((n + 1) // 2, donors(archive), 0),
@@ -213,6 +217,7 @@ def cohort(archive, n, seed, workers, policy):
                     "mesh_paths",
                     "returns",
                     "crosslinks",
+                    "witnesses",
                 )
                 else 384,
             ),
@@ -352,6 +357,7 @@ def select(archive, stage, n, workers, policy=None):
         "mesh_paths",
         "returns",
         "crosslinks",
+        "witnesses",
     ):
         forecast = horizon.long_estimate
     with ProcessPoolExecutor(workers, initializer=_init_history_worker) as pool:
