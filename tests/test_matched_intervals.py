@@ -54,3 +54,48 @@ def test_disjoint_draws_and_paired_effect_sizes():
     assert sum(r["classification"].values()) == 32
     with pytest.raises(ValueError):
         m.experiment(16, 0)
+
+
+def test_registered_pairs_and_component_contributions():
+    import json
+    from pathlib import Path
+
+    doc = json.loads(Path("results/matched_intervals.json").read_bytes())
+    assert doc["pairsPerSize"] == m.PAIRS == 1024
+    assert doc["seed"] == m.SEED
+    assert doc["resamples"] == m.RESAMPLES
+    assert doc["proposalsPerEligibleLink"] == m.PROPOSALS
+    assert doc["tieTolerance"] == m.TIE
+    assert [d["events"] for d in doc["results"]] == list(m.SIZES)
+    counts = []
+    for row in doc["results"]:
+        assert len(bytes.fromhex(row["pairedOrdersSha256"])) == 32
+        assert sum(row["classification"].values()) == m.PAIRS
+        n = row["classification"]["distinct"]
+        stats = row["flatWinsDistinct"]
+        family = stats["family"]
+        counts.append((n, family["pairs"], family["wins"]))
+        assert all(sum(h.values()) == n for h in row["statusDistinct"].values())
+        assert all(h["ok"] == family["pairs"] for h in row["statusDistinct"].values())
+        for key, r in stats.items():
+            assert r["pairs"] == (
+                n if key in ("correlation", "spectrum") else family["pairs"]
+            )
+            assert r["onlyFlat"] == r["onlyRewired"] == 0
+            assert r["pairs"] == r["wins"] + r["ties"] + r["losses"]
+            assert r["mean"] == (r["wins"] + 0.5 * r["ties"]) / r["pairs"]
+            assert r["flatMinusRewired"]["pairs"] == r["pairs"]
+            for v in [r, r["flatMinusRewired"]]:
+                assert v["interval"][0] <= v["mean"] <= v["interval"][1]
+        if family["pairs"] == n:
+            weights = m.WEIGHTS["field"]
+            delta = sum(
+                w * stats[key]["flatMinusRewired"]["mean"] for key, w in weights.items()
+            ) / sum(weights.values())
+            assert family["flatMinusRewired"]["mean"] == pytest.approx(delta)
+    assert counts == [
+        (335, 149, 68),
+        (968, 894, 463),
+        (1023, 1023, 507),
+        (1024, 1024, 549),
+    ]

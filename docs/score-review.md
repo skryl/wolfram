@@ -453,6 +453,16 @@ Every random group qualified. Screen for measurement support before
 choosing a score cutoff. Check the added value of each field test over
 the much cheaper interval counts on new controls.
 
+A [second set of 4,096 pairs](matched-intervals.md#results-on-4096-pairs)
+preserved **every interval count** and the past and future sizes of each
+event. Rewiring some links in each diamond changed field scores, but the
+original won only 49.6% of usable pairs at 64 events and 53.6% at 128.
+At 128 events, correlation contributed +0.76 points to the average
+margin. Cutoff stability contributed −0.61. The total margin was only
++0.17 points, with a paired 95% interval from −0.12 to +0.46. A
+rewired diamond might itself admit a flat embedding. Separating accuracy
+from regulator sensitivity deserves a fresh test before changing weights.
+
 ## Multiway interference
 
 The [multiway engine](../wolfram_explorer/multiway.py) enumerates whole

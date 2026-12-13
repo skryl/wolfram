@@ -70,3 +70,7 @@ together. Keep interval counts as a simple baseline. Test whether adding
 a field observable improves predictions over that baseline on held-out
 orders with similar interval counts. The 16-event coverage effect makes
 small-sample claims particularly fragile.
+
+The [follow-up with all interval counts fixed](matched-intervals.md)
+checks a different and more local alternative. At 128 events the field
+favored the unmodified order in 53.6% of comparisons.
