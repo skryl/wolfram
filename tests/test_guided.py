@@ -47,6 +47,7 @@ LEADER = Rule(
         "paired_clocks",
         "launches",
         "mesh_paths",
+        "crosslinks",
     ],
 )
 def test_balanced_rules_are_deterministic_across_worker_counts(policy):
@@ -573,3 +574,25 @@ def test_mesh_parents_recognize_the_two_overlapping_input_positions():
         assert stream == "leaders" and op == "mesh.contacts" and lineage == [p.id]
         assert connected(r.lhs + r.rhs)
         assert len({x for e in r.rhs for x in e} - {x for e in r.lhs for x in e}) <= 15
+
+
+def test_crosslinks_keep_parentage_and_avoid_new_vertices_in_the_parent_cohort():
+    from wolfram_explorer import crosslinks, orbits
+    from wolfram_explorer.rules import connected
+
+    parent = orbits.mesh()
+    archive = SimpleNamespace(rows={"validation": {parent.id: {}}})
+    pilots = crosslinks.examples(archive)
+    assert [r.id[:10] for r, *_ in pilots] == ["d3c514cf50", "8e19e210c2"]
+    assert not crosslinks.examples(SimpleNamespace(rows={"validation": {}}))
+    assert crosslinks._sites(parent)[2] == (29, 31)
+    args = (2367, ((parent, ()),), 64)
+    rows = crosslinks.sample(args)
+    assert rows and rows == crosslinks.sample(args)
+    for rule, source, op, ids in [*pilots, *(entry for entry, _ in rows)]:
+        assert connected(rule.lhs + rule.rhs)
+        assert source == "leaders" and ids == [parent.id]
+        assert len(set(sum(rule.rhs, ())) - set(sum(rule.lhs, ()))) <= 9
+    new = crosslinks.sample((1399, (), 64))
+    assert {len(entry[0].lhs) for entry, _ in new} == {2, 3}
+    assert all(entry[1] == "new" and not entry[3] for entry, _ in new)

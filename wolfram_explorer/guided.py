@@ -19,6 +19,7 @@ from . import (
     confluences,
     counterflow,
     crossings,
+    crosslinks,
     cycles,
     echoes,
     feedback,
@@ -85,6 +86,7 @@ POLICIES = {
     "paired_clocks": paired_clocks.sample,
     "launches": launches.sample,
     "mesh_paths": mesh_paths.sample,
+    "crosslinks": crosslinks.sample,
 }
 
 
@@ -109,6 +111,8 @@ def _examples(archive, policy):
     }.get(policy)
     if source is not None:
         return tuple((rule, "new", op, []) for rule, op in source.examples())
+    if policy == "crosslinks":
+        return crosslinks.examples(archive)
     if policy == "counterflow":
         return counterflow.examples(archive)
     if policy == "echoes":
@@ -146,7 +150,7 @@ def cohort(archive, n, seed, workers, policy):
         "launches",
     ):
         donors = recirculation.parents
-    elif policy == "mesh_paths":
+    elif policy in ("mesh_paths", "crosslinks"):
         donors = mesh_paths.parents
     pilots = _examples(archive, policy)
     for fraction, parents, stream in (
@@ -201,6 +205,7 @@ def cohort(archive, n, seed, workers, policy):
                     "paired_clocks",
                     "launches",
                     "mesh_paths",
+                    "crosslinks",
                 )
                 else 384,
             ),
@@ -338,6 +343,7 @@ def select(archive, stage, n, workers, policy=None):
         "paired_clocks",
         "launches",
         "mesh_paths",
+        "crosslinks",
     ):
         forecast = horizon.long_estimate
     with ProcessPoolExecutor(workers, initializer=_init_history_worker) as pool:
