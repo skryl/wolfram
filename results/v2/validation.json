@@ -1,7 +1,7 @@
 {
   "stage": "validation",
   "fingerprint": "69bfb6350c9744fd33e3890c3563848fb74ff954c4a59cd7771c1487e6129424",
-  "evaluated": 18,
+  "evaluated": 19,
   "candidates": [
     {
       "id": "26b651484b668cef0314f8e984cedb483207348e2db3632c12e128d6d9c50fd5",
@@ -1943,6 +1943,205 @@
       "replication": null
     },
     {
+      "id": "3fe4920386c0ca5dc6be4ab62c08ed8fc17a2f58b6fafbe0556778457ef78bc2",
+      "status": "limited",
+      "scores": {
+        "space": 30.036058828593976,
+        "field": 1.1021370647221753,
+        "interference": 8.333333333333332,
+        "overall": 17.376897013810865
+      },
+      "rank": 7,
+      "pareto": false,
+      "lhs": [
+        [
+          1,
+          2,
+          3,
+          1
+        ],
+        [
+          4,
+          1,
+          5,
+          1
+        ],
+        [
+          6,
+          7,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        [
+          2,
+          8,
+          9,
+          9
+        ],
+        [
+          4,
+          10,
+          11,
+          11
+        ],
+        [
+          6,
+          8,
+          8,
+          6
+        ],
+        [
+          6,
+          11,
+          8,
+          11
+        ],
+        [
+          9,
+          5,
+          12,
+          9
+        ],
+        [
+          11,
+          9,
+          4,
+          9
+        ]
+      ],
+      "metrics": {
+        "causal": 0.025880153075525963,
+        "correlation": 0.0,
+        "interference": 0.08333333333333331,
+        "invariance": 0.6666666666666666,
+        "locality": 0.6800069375131189,
+        "spatial": 0.07753940509108292,
+        "spectrum": 0.022042741294443505
+      },
+      "verified": null,
+      "joint": 0.0,
+      "scales": {
+        "128": {
+          "correlation": 0.0,
+          "coverage": 0.0,
+          "score": 0.0,
+          "spectrum": 0.0
+        },
+        "32": {
+          "correlation": 0.0,
+          "coverage": 0.0,
+          "score": 3.306411194166526,
+          "spectrum": 0.06612822388333052
+        },
+        "64": {
+          "correlation": 0.0,
+          "coverage": 0.0,
+          "score": 0.0,
+          "spectrum": 0.0
+        }
+      },
+      "reasons": [
+        "coverage",
+        "dimension",
+        "spectral_dimension",
+        "mm",
+        "midpoint",
+        "correlation_64",
+        "spectrum_64",
+        "correlation_128",
+        "spectrum_128",
+        "schedule_mismatch",
+        "repeats:non_isometric",
+        "degree:non_isometric",
+        "bootstrap"
+      ],
+      "laws": {
+        "degree": {
+          "preparations": 0,
+          "preserved": 6,
+          "readings": [
+            {
+              "depth": 14,
+              "pairs": 0,
+              "response": null
+            },
+            {
+              "depth": 16,
+              "pairs": 0,
+              "response": null
+            },
+            {
+              "depth": 18,
+              "pairs": 0,
+              "response": null
+            }
+          ],
+          "responding_horizons": 0,
+          "score": 8.333333333333332,
+          "status": "non_isometric",
+          "witness": {
+            "channels": [
+              3,
+              2
+            ],
+            "columns": [
+              0,
+              1
+            ],
+            "kind": "overlap",
+            "numerator": [
+              0,
+              -1
+            ],
+            "step": 7
+          }
+        },
+        "repeats": {
+          "preparations": 0,
+          "preserved": 6,
+          "readings": [
+            {
+              "depth": 14,
+              "pairs": 0,
+              "response": null
+            },
+            {
+              "depth": 16,
+              "pairs": 0,
+              "response": null
+            },
+            {
+              "depth": 18,
+              "pairs": 0,
+              "response": null
+            }
+          ],
+          "responding_horizons": 0,
+          "score": 8.333333333333332,
+          "status": "non_isometric",
+          "witness": {
+            "channels": [
+              3,
+              2
+            ],
+            "columns": [
+              0,
+              1
+            ],
+            "kind": "overlap",
+            "numerator": [
+              -1,
+              0
+            ],
+            "step": 7
+          }
+        }
+      },
+      "replication": null
+    },
+    {
       "id": "2e3cafd47089ca5f218be9ef262fa14278f6877e280a2e155213c4670db7ca19",
       "status": "limited",
       "scores": {
@@ -1951,7 +2150,7 @@
         "interference": 4.166666666666666,
         "overall": 15.114462614748778
       },
-      "rank": 7,
+      "rank": 8,
       "pareto": false,
       "lhs": [
         [
@@ -2170,7 +2369,7 @@
         "interference": 8.333333333333332,
         "overall": 14.791023722679437
       },
-      "rank": 8,
+      "rank": 9,
       "pareto": true,
       "lhs": [
         [
@@ -2344,7 +2543,7 @@
         "interference": 5.555555555555555,
         "overall": 13.727729730560338
       },
-      "rank": 9,
+      "rank": 10,
       "pareto": false,
       "lhs": [
         [
@@ -2679,626 +2878,6 @@
       "replication": null
     },
     {
-      "id": "0e5c3d73cdf3bcb77a4618040cede65313adc0930895fdb0326761ff370b10c6",
-      "status": "limited",
-      "scores": {
-        "space": 23.88526443581609,
-        "field": 0.0,
-        "interference": 5.555555555555555,
-        "overall": 13.331521106796934
-      },
-      "rank": 10,
-      "pareto": false,
-      "lhs": [
-        [
-          1,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9,
-          10,
-          11,
-          12,
-          13,
-          14,
-          15,
-          16,
-          17,
-          18,
-          19,
-          20,
-          21,
-          22,
-          23,
-          24,
-          25,
-          26,
-          27,
-          28,
-          29,
-          30,
-          31
-        ],
-        [
-          32,
-          1,
-          1,
-          33,
-          34,
-          35,
-          36,
-          37,
-          38,
-          39,
-          40,
-          41,
-          42,
-          43,
-          44,
-          45,
-          46,
-          47,
-          48,
-          49,
-          50,
-          51,
-          52,
-          53,
-          54,
-          55,
-          56,
-          57,
-          58,
-          59,
-          60,
-          61
-        ]
-      ],
-      "rhs": [
-        [
-          62,
-          44,
-          44,
-          63,
-          63,
-          63,
-          63,
-          63,
-          63,
-          63,
-          63,
-          63,
-          63,
-          63,
-          63,
-          64,
-          63,
-          63,
-          63,
-          63,
-          63,
-          63,
-          63,
-          63,
-          63,
-          63,
-          63,
-          63,
-          63,
-          63,
-          63,
-          63
-        ],
-        [
-          62,
-          44,
-          44,
-          63,
-          63,
-          63,
-          63,
-          63,
-          63,
-          63,
-          63,
-          63,
-          63,
-          63,
-          63,
-          65,
-          63,
-          63,
-          63,
-          63,
-          63,
-          63,
-          63,
-          63,
-          63,
-          63,
-          63,
-          63,
-          63,
-          63,
-          63,
-          63
-        ],
-        [
-          63,
-          63,
-          63,
-          66,
-          33,
-          34,
-          35,
-          36,
-          37,
-          38,
-          39,
-          40,
-          41,
-          42,
-          43,
-          64,
-          45,
-          46,
-          47,
-          48,
-          49,
-          64,
-          63,
-          63,
-          63,
-          63,
-          63,
-          26,
-          27,
-          58,
-          56,
-          60
-        ],
-        [
-          63,
-          63,
-          63,
-          66,
-          33,
-          34,
-          35,
-          36,
-          37,
-          38,
-          39,
-          40,
-          41,
-          42,
-          43,
-          64,
-          45,
-          46,
-          47,
-          48,
-          49,
-          64,
-          63,
-          63,
-          63,
-          63,
-          67,
-          56,
-          1,
-          67,
-          28,
-          30
-        ],
-        [
-          65,
-          65,
-          63,
-          65,
-          65,
-          65,
-          65,
-          65,
-          65,
-          65,
-          65,
-          68,
-          65,
-          65,
-          65,
-          65,
-          65,
-          69,
-          65,
-          65,
-          65,
-          65,
-          64,
-          65,
-          65,
-          65,
-          65,
-          65,
-          65,
-          65,
-          65,
-          65
-        ],
-        [
-          65,
-          65,
-          66,
-          63,
-          65,
-          1,
-          65,
-          65,
-          65,
-          65,
-          65,
-          65,
-          65,
-          65,
-          65,
-          65,
-          65,
-          65,
-          65,
-          65,
-          65,
-          65,
-          65,
-          65,
-          65,
-          65,
-          65,
-          65,
-          65,
-          65,
-          65,
-          65
-        ],
-        [
-          66,
-          66,
-          63,
-          66,
-          66,
-          66,
-          66,
-          66,
-          66,
-          66,
-          66,
-          66,
-          66,
-          66,
-          66,
-          66,
-          65,
-          66,
-          69,
-          66,
-          66,
-          66,
-          66,
-          66,
-          66,
-          66,
-          66,
-          66,
-          66,
-          66,
-          66,
-          66
-        ],
-        [
-          66,
-          66,
-          65,
-          66,
-          66,
-          66,
-          66,
-          66,
-          66,
-          66,
-          66,
-          66,
-          1,
-          66,
-          66,
-          66,
-          66,
-          66,
-          68,
-          66,
-          66,
-          66,
-          66,
-          66,
-          66,
-          66,
-          66,
-          66,
-          66,
-          66,
-          66,
-          66
-        ],
-        [
-          68,
-          68,
-          66,
-          68,
-          68,
-          68,
-          68,
-          68,
-          68,
-          68,
-          68,
-          68,
-          68,
-          68,
-          68,
-          68,
-          68,
-          68,
-          68,
-          68,
-          68,
-          68,
-          67,
-          68,
-          65,
-          68,
-          68,
-          68,
-          68,
-          68,
-          68,
-          68
-        ],
-        [
-          68,
-          68,
-          66,
-          68,
-          68,
-          68,
-          68,
-          68,
-          68,
-          68,
-          68,
-          68,
-          68,
-          68,
-          68,
-          68,
-          68,
-          68,
-          68,
-          68,
-          68,
-          68,
-          68,
-          68,
-          68,
-          68,
-          68,
-          68,
-          68,
-          68,
-          68,
-          68
-        ],
-        [
-          69,
-          51,
-          51,
-          69,
-          69,
-          69,
-          69,
-          69,
-          69,
-          69,
-          69,
-          69,
-          69,
-          69,
-          69,
-          69,
-          69,
-          69,
-          68,
-          69,
-          66,
-          65,
-          55,
-          63,
-          63,
-          63,
-          69,
-          69,
-          69,
-          69,
-          69,
-          69
-        ],
-        [
-          70,
-          50,
-          50,
-          70,
-          70,
-          70,
-          70,
-          70,
-          70,
-          70,
-          70,
-          70,
-          70,
-          70,
-          70,
-          70,
-          70,
-          70,
-          68,
-          70,
-          66,
-          65,
-          63,
-          52,
-          53,
-          54,
-          70,
-          70,
-          70,
-          70,
-          70,
-          70
-        ]
-      ],
-      "metrics": {
-        "causal": 0.03795333997413455,
-        "correlation": 0.0,
-        "interference": 0.05555555555555555,
-        "invariance": 0.6666666666666666,
-        "locality": 0.0,
-        "spatial": 0.31377769677529077,
-        "spectrum": 0.0
-      },
-      "verified": null,
-      "joint": 0.0,
-      "scales": {
-        "128": {
-          "correlation": 0.0,
-          "coverage": 0.0,
-          "score": 0.0,
-          "spectrum": 0.0
-        },
-        "32": {
-          "correlation": 0.0,
-          "coverage": 0.0,
-          "score": 0.0,
-          "spectrum": 0.0
-        },
-        "64": {
-          "correlation": 0.0,
-          "coverage": 0.0,
-          "score": 0.0,
-          "spectrum": 0.0
-        }
-      },
-      "reasons": [
-        "coverage",
-        "locality",
-        "spectral_dimension",
-        "mm",
-        "midpoint",
-        "correlation_64",
-        "spectrum_64",
-        "correlation_128",
-        "spectrum_128",
-        "repeats:non_isometric",
-        "degree:non_isometric",
-        "bootstrap"
-      ],
-      "laws": {
-        "degree": {
-          "preparations": 0,
-          "preserved": 4,
-          "readings": [
-            {
-              "depth": 14,
-              "pairs": 0,
-              "response": null
-            },
-            {
-              "depth": 16,
-              "pairs": 0,
-              "response": null
-            },
-            {
-              "depth": 18,
-              "pairs": 0,
-              "response": null
-            }
-          ],
-          "responding_horizons": 0,
-          "score": 5.555555555555555,
-          "status": "non_isometric",
-          "witness": {
-            "channels": [
-              2,
-              2
-            ],
-            "columns": [
-              3,
-              4
-            ],
-            "kind": "overlap",
-            "numerator": [
-              2,
-              0
-            ],
-            "step": 5
-          }
-        },
-        "repeats": {
-          "preparations": 0,
-          "preserved": 4,
-          "readings": [
-            {
-              "depth": 14,
-              "pairs": 0,
-              "response": null
-            },
-            {
-              "depth": 16,
-              "pairs": 0,
-              "response": null
-            },
-            {
-              "depth": 18,
-              "pairs": 0,
-              "response": null
-            }
-          ],
-          "responding_horizons": 0,
-          "score": 5.555555555555555,
-          "status": "non_isometric",
-          "witness": {
-            "channels": [
-              2,
-              2
-            ],
-            "columns": [
-              3,
-              4
-            ],
-            "kind": "overlap",
-            "numerator": [
-              2,
-              0
-            ],
-            "step": 5
-          }
-        }
-      },
-      "replication": null
-    },
-    {
       "id": "2fa40b204409c2b376d7f181987d6950db7334cd395d42f9f89f695d959d55fe",
       "status": "limited",
       "scores": {
@@ -3307,7 +2886,7 @@
         "interference": 5.555555555555555,
         "overall": 7.414092709647937
       },
-      "rank": 17,
+      "rank": 18,
       "pareto": true,
       "lhs": [
         [
