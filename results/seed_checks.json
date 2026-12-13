@@ -1893,6 +1893,35 @@
       ],
       "median": 51.662071109752944
     },
+    "de6dcadd4a738147127330e419cba7f440c15531b5f17dc63eb99f3e54601920": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 57.91835830147187,
+        "locality": 19
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "complete",
+          "overall": 57.10906078878523,
+          "locality": 17
+        },
+        {
+          "seed": 130363,
+          "status": "complete",
+          "overall": 58.20556599247089,
+          "locality": 20
+        },
+        {
+          "seed": 155921,
+          "status": "complete",
+          "overall": 57.384584661865816,
+          "locality": 16
+        }
+      ],
+      "median": 57.384584661865816
+    },
     "e39835f30c75c3033f709addfb7fedf67f946cdf9162f6c81e10094b9a786273": {
       "original": {
         "seed": 0,
