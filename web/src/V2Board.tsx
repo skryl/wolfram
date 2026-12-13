@@ -25,6 +25,7 @@ import {
 } from './v2'
 import V2Chart from './V2Chart'
 import V2Controls from './V2Controls'
+import V2Repeats from './V2Repeats'
 import './v2.css'
 
 const size = 20
@@ -53,6 +54,8 @@ function csv(rows: Candidate[], stage: TestStage) {
       'lower',
       'upper',
       'median',
+      'repeat_min',
+      'repeat_max',
       'joint_coverage',
       'worst_group_coverage',
       'repeat_phase',
@@ -74,6 +77,8 @@ function csv(rows: Candidate[], stage: TestStage) {
       t.lower,
       t.upper,
       t.median,
+      t.range?.[0] ?? null,
+      t.range?.[1] ?? null,
       t.joint,
       t.worst_group,
       t.laws.repeats.score,
@@ -379,6 +384,7 @@ function Ranking({
       {best ? (
         <>
           <V2Chart rows={matches} selection={best} choose={pick} details={show} play={run} />
+          {stage === 'validation' && <V2Repeats rows={matches} details={show} />}
           <div className="dash-row v2-caption">
             <div>
               <h3>

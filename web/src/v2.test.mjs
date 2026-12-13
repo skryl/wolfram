@@ -182,6 +182,25 @@ test(
   },
 )
 
+test('the independent order and range must match the validation rows', () => {
+  const d = study()
+  const targets = [ids[0], ids[2]]
+  for (const [i, id] of targets.entries()) {
+    const v = d.rows[id].validation
+    v.median = 80 - i
+    v.range = [76, 81]
+  }
+  d.report.independent = { targets, count: 6, by_median: [...targets] }
+  assert.ok(validStudy(d))
+  d.report.independent.by_median.reverse()
+  assert.equal(validStudy(d), false)
+  d.report.independent.by_median.reverse()
+  for (const range of [[79, 79], [81, 82], [null, 82], [-1, 90], null]) {
+    d.rows[targets[0]].validation.range = range
+    assert.equal(validStudy(d), false)
+  }
+})
+
 test('verification requires the three declared repeats, including their original seeds', () => {
   const d = study()
   const id = ids[2]
@@ -201,7 +220,7 @@ test('verification requires the three declared repeats, including their original
     eligible: 1,
     laws: { repeats: law, degree: law },
   })
-  d.report.independent = { targets: [id], count: 3 }
+  d.report.independent = { targets: [id], count: 3, by_median: [id] }
   d.report.validation.verified = 1
   d.report.validation.discovery = 75
   assert.equal(validStudy(d), true)

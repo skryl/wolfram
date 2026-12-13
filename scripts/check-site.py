@@ -400,6 +400,22 @@ def comparison(page: Page, published: bool):
     search = page.get_by_label("Search v2 rules")
     if published:
         report = json.loads(Path("results/v2/comparison.json").read_bytes())
+        repeat_chart = page.locator(".v2-repeats")
+        repeat_chart.locator("summary").click()
+        ordered = report["independent"]["by_median"]
+        cards = repeat_chart.get_by_role("button")
+        expect(cards).to_have_count(len(ordered))
+        expect(cards.first.locator("code")).to_have_text(ordered[0][:10])
+        repeat_chart.get_by_label("Sort repeat chart").select_option("original")
+        expect(cards.first.locator("code")).to_have_text(
+            report["validation"]["best"][:10]
+        )
+        repeat_chart.get_by_label("Full scale").check()
+        expect(repeat_chart.locator(".v2-rep-axis")).to_contain_text("100")
+        cards.first.click()
+        expect(page.locator("dialog .v2-detail")).to_contain_text("Median")
+        page.keyboard.press("Escape")
+        repeat_chart.locator("summary").click()
         expect(page.locator(".v2-controls .v2-observer")).to_contain_text(
             "128-event evidence in none"
         )
@@ -457,6 +473,12 @@ def comparison(page: Page, published: bool):
             assert len(rows) == report[stage]["count"]
             assert rows[0]["id"] == top and all(r["stage"] == stage for r in rows)
             assert sum(bool(r["verified"]) for r in rows) == report[stage]["verified"]
+            repeated = [r for r in rows if r["median"]]
+            assert len(repeated) == (len(ordered) if stage == "validation" else 0)
+            assert all(
+                float(r["repeat_min"]) <= float(r["median"]) <= float(r["repeat_max"])
+                for r in repeated
+            )
         selector.select_option("validation")
     search.fill("26b651484b")
     expect(page.locator(".v2-ranking tbody tr")).to_have_count(1)

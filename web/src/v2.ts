@@ -271,6 +271,15 @@ const checkRule = (item: Summary, stage: TestStage) => {
     item.joint <= 1 &&
     item.worst_group >= 0 &&
     item.worst_group <= item.joint &&
+    (item.median === null
+      ? item.range == null
+      : stage === 'validation' &&
+        validScore(item.median) &&
+        Array.isArray(item.range) &&
+        item.range.length === 2 &&
+        item.range.every(validScore) &&
+        item.range[0] <= item.median &&
+        item.median <= item.range[1]) &&
     (item.verified === null ||
       (stage === 'validation' &&
         item.both &&
@@ -370,13 +379,18 @@ export function validStudy(data: Study): boolean {
         return false
     }
     const repeated = Object.keys(rows).filter((id) => rows[id].validation?.median != null)
-    const { targets, count } = report.independent
+    const { targets, count, by_median: sorted = [] } = report.independent
     const seeds = report.manifest.repeat_seeds
     return (
       count === 3 * repeated.length &&
       new Set(targets).size === repeated.length &&
       targets.length === repeated.length &&
       targets.every((id) => repeated.includes(id)) &&
+      sorted.length === repeated.length &&
+      rank(
+        board(data, 'validation').filter((r) => r.test.median !== null),
+        'median',
+      ).every((r, i) => sorted[i] === r.rule.id) &&
       (!count ||
         (seeds.length === 3 && new Set(seeds).size === 3 && seeds.every((x) => Number.isInteger(x) && x > 0)))
     )

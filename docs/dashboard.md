@@ -29,9 +29,14 @@ can have missing field observations. Open **Compare field samplers**
 to see what happens when you allow earlier events or raise the search
 budget. This [separate study](v2-observer.md) uses 64 fresh histories per
 model and stage. Its observations do not change the rankings.
-Use **Repeat median** to compare
-the ten independently retested leaders. The [finalist comparison](v2-comparison.md)
-gives their original ranks and all repeat ranges.
+Open **Compare independent repeats** below the validation graph.
+The orange ring shows the original validation, and the green dot and
+line give the median and range of the three new validations. Switch
+between the two sort orders to see how the leaders changed. The
+chart follows the current filters. Selecting a row opens the individual
+runs. **Full scale** shows the entire 0–100 interval. The
+[finalist comparison](v2-comparison.md) gives original ranks and
+all repeat ranges.
 
 Use **All evidence** for the unfiltered [ZIP](https://skryl.github.io/wolfram/data/v2/evidence.zip)
 including every repeat and the calibration. The [offline report](https://skryl.github.io/wolfram/data/v2/report.html)
