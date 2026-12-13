@@ -27,6 +27,7 @@ from . import (
     lags,
     launches,
     markers,
+    mesh_paths,
     orbits,
     paired_clocks,
     pareto,
@@ -83,6 +84,7 @@ POLICIES = {
     "split_paths": split_paths.sample,
     "paired_clocks": paired_clocks.sample,
     "launches": launches.sample,
+    "mesh_paths": mesh_paths.sample,
 }
 
 
@@ -103,6 +105,7 @@ def _examples(archive, policy):
         "split_paths": split_paths,
         "paired_clocks": paired_clocks,
         "launches": launches,
+        "mesh_paths": mesh_paths,
     }.get(policy)
     if source is not None:
         return tuple((rule, "new", op, []) for rule, op in source.examples())
@@ -143,6 +146,8 @@ def cohort(archive, n, seed, workers, policy):
         "launches",
     ):
         donors = recirculation.parents
+    elif policy == "mesh_paths":
+        donors = mesh_paths.parents
     pilots = _examples(archive, policy)
     for fraction, parents, stream in (
         ((n + 1) // 2, donors(archive), 0),
@@ -195,6 +200,7 @@ def cohort(archive, n, seed, workers, policy):
                     "split_paths",
                     "paired_clocks",
                     "launches",
+                    "mesh_paths",
                 )
                 else 384,
             ),
@@ -331,6 +337,7 @@ def select(archive, stage, n, workers, policy=None):
         "split_paths",
         "paired_clocks",
         "launches",
+        "mesh_paths",
     ):
         forecast = horizon.long_estimate
     with ProcessPoolExecutor(workers, initializer=_init_history_worker) as pool:

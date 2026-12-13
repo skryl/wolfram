@@ -46,6 +46,7 @@ LEADER = Rule(
         "split_paths",
         "paired_clocks",
         "launches",
+        "mesh_paths",
     ],
 )
 def test_balanced_rules_are_deterministic_across_worker_counts(policy):
@@ -550,3 +551,25 @@ def test_delayed_releases_fail_isometry_after_the_validation_cut_only():
         launches.make(12, 20)
     with pytest.raises(ValueError):
         launches.make(13, 15)
+
+
+def test_mesh_parents_recognize_the_two_overlapping_input_positions():
+    from wolfram_explorer import mesh_paths as paths
+    from wolfram_explorer import orbits
+    from wolfram_explorer.expansion import branch
+    from wolfram_explorer.rules import connected
+
+    p = orbits.mesh()
+    assert len(paths._waiting(p)) == 6
+    assert not paths._waiting(LEADER)
+    examples = paths.examples()
+    assert [r.id[:12] for r, _ in examples] == ["ac972badd35a", "85c282614987"]
+    for rule, _ in examples:
+        assert connected(rule.lhs + rule.rhs)
+        assert branch(rule)[4:] == pytest.approx([1] * 5)
+    rows = paths.sample((3487, ((p, ()),), 12))
+    assert rows
+    for (r, stream, op, lineage), _ in rows:
+        assert stream == "leaders" and op == "mesh.contacts" and lineage == [p.id]
+        assert connected(r.lhs + r.rhs)
+        assert len({x for e in r.rhs for x in e} - {x for e in r.lhs for x in e}) <= 15
