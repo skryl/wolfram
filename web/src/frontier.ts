@@ -38,6 +38,7 @@ export type StageData = { history: Snapshot[]; members: Point[]; withNewRulesOnl
 export type FrontierReport = {
   discoveries?: number
   liveCheckpoint?: boolean
+  inProgress?: boolean
   total: number
   baseline: number
   digest: string

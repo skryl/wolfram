@@ -80,6 +80,7 @@ export async function loadFrontier(signal: AbortSignal): Promise<unknown> {
     report.stages.validation = updates.validation
     report.discoveries = releasedCount + Object.keys(updates.items).length
     report.liveCheckpoint = true
+    report.inProgress = updates.inProgress === true
   }
   return report
 }

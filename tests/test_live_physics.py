@@ -61,3 +61,38 @@ def test_mixing_entries_are_separate_and_checked_against_the_campaign(tmp_path):
     path.write_text(json.dumps(sample))
     with pytest.raises(ValueError, match="Inconsistent"):
         mixing_candidates(rows, 61, set(), tmp_path)
+
+
+def test_streamed_validation_requires_contiguous_finished_prefix(monkeypatch):
+    import sqlite3
+
+    import pytest
+
+    from scripts import live_physics as live
+
+    checked = []
+    monkeypatch.setattr(live, "require_validations", lambda _, n: checked.append(n))
+    with sqlite3.connect(":memory:") as db:
+        db.executescript("""
+            CREATE TABLE jobs(id, name, stage, status, result);
+            CREATE TABLE batches(id, stage, generation);
+            INSERT INTO batches VALUES
+                (3,'validation',63), (1,'validation',63), (2,'validation',63),
+                (4,'screen',63), (5,'validation',64);
+        """)
+        with pytest.raises(ValueError, match="No completed"):
+            live.require_prefix(db, 63)
+        assert checked == [62]
+        db.executemany(
+            "INSERT INTO jobs VALUES (?,?,'validation',?,?)",
+            [(1, live.NAME, "partial", b"x"), (2, live.NAME, "pending", None),
+             (3, "different", "complete", b"x")],
+        )
+        assert live.require_prefix(db, 63)
+        db.execute("INSERT INTO jobs VALUES(3,?,'validation','complete',?)", (live.NAME, b"x"))
+        for state, result in [("pending", None), ("complete", None), ("error", b"x")]:
+            db.execute("UPDATE jobs SET status=?,result=? WHERE id=2", (state, result))
+            with pytest.raises(ValueError, match="uninterrupted"):
+                live.require_prefix(db, 63)
+        db.execute("UPDATE jobs SET status='complete',result=? WHERE id=2", (b"x",))
+        assert not live.require_prefix(db, 63)

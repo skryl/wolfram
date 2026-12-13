@@ -36,7 +36,9 @@ function WholeLayerCheck({ ids, physics, names }: Props) {
           {!r ? 'No matching audit.' : r.kind === 'preserved' ? (
             <>All steps through depth {r.step} passed. {r.pairs === 0
               ? 'There was no distinct pair to test.'
-              : r.visibility === 0 ? 'The tested arms had zero visibility.' : 'The tested arms showed interference.'}</>
+              : r.visibility === 0 ? 'The tested arms had zero visibility.' : 'The tested arms showed interference.'}
+              {r.failure && <> The extended run first failed at step {r.failure}.</>}
+            </>
           ) : (
             <>The first failure is at step {r.step}. {r.kind === 'norm'
               ? <>A unit input has squared output norm {Number(r.ratio.toPrecision(6))}.</>

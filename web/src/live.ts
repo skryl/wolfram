@@ -5,6 +5,7 @@ type Batch = Record<string, { rule: Rule; detail: Detail }>
 
 export type Updates = {
   version: number
+  inProgress?: boolean
   release: number
   validation: StageData
   initial: Record<string, Record<Seed, Graph>>

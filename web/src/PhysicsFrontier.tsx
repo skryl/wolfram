@@ -399,7 +399,7 @@ function Dashboard({ report, rules, onDetails, onSelect }: PageProps & { report:
         <div key={stage}>
           {report.liveCheckpoint && stage === 'validation' && (
             <p className="pf-caption">
-              Live validation through round {latest?.generation}. Screening, refinement and the ZIP cover the
+              Live validation through round {latest?.generation}{report.inProgress && ' (in progress)'}. Screening, refinement and the ZIP cover the
               last full catalog release.
             </p>
           )}
