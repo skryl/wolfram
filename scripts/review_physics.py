@@ -8,6 +8,7 @@ import argparse
 import json
 from collections import Counter
 from hashlib import sha256
+from math import comb
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -171,6 +172,24 @@ def _distribution(values):
     }
 
 
+def missing_coverage(observed, total):
+    """Chance an ordinary bootstrap sample would fail a single 50% gate.
+
+    This describes resampling a fixed observed/missing vector in v1.
+    Histories in a new simulation need not be independent or exchangeable.
+    """
+    if total < 1 or not 0 <= observed <= total:
+        raise ValueError("Invalid history counts")
+    # Work in integers until the final division to avoid cancellation.
+    return (
+        sum(
+            comb(total, j) * observed**j * (total - observed) ** (total - j)
+            for j in range((total + 1) // 2)
+        )
+        / total**total
+    )
+
+
 def summarize(rows):
     first = [r["details"]["geometry"] for r in rows]
     mways = [r["details"]["multiway"] for r in rows]
@@ -180,6 +199,14 @@ def summarize(rows):
         "metrics": {k: _distribution([r["metrics"][k] for r in rows]) for k in KEYS},
         "localitySupport": dict(
             sorted(Counter(r["details"]["observed"]["locality"] for r in rows).items())
+        ),
+        "localityResampleFailure": _distribution(
+            [
+                missing_coverage(
+                    r["details"]["observed"]["locality"], len(r["details"]["histories"])
+                )
+                for r in rows
+            ]
         ),
         "fieldSizesOnFirstHistory": dict(
             sorted(Counter(r["details"]["field"].get("size", 0) for r in rows).items())

@@ -171,7 +171,9 @@ All four reproduce the same step 5 failure. All preserve the original
 root norm to within 0.000000000001 through validation. The last rule
 even retains 100 at depth 15, before falling to 66.48 at depth 18.
 These related rules increase the number of observed examples without
-adding four independent tests of the hypothesis.
+adding four independent tests of the hypothesis. Two later round 56
+records, `4142128a6c` and `473d783d6e`, also fail at step 5, each
+dropping from 100 at depth 14 to 64.02 at depth 18.
 
 **Recommendation.** Publish the worst layer error and first failure
 alongside the two-arm result. For protocols that posit this orthogonal
@@ -188,6 +190,40 @@ available and compares the root prediction from explicit matrices with
 the ordinary propagator. It stops on incomplete expansion or layers larger
 than 1,024 rows or columns. These are related, adaptively chosen examples.
 They do not estimate the frequency of this failure in rule space.
+
+## How much uncertainty does the interval omit?
+
+Protocol 1.0 checks whether each metric is present in at least half the
+histories before assigning a combined score. Its 512 bootstrap samples
+use the available observations even if fewer than half have the metric.
+A draw with zero observations gets the original mean for that metric.
+This can yield a narrow range around a score with marginal coverage.
+
+For a metric observed in $k$ of 32 histories, the number of observations
+in a sample of 32 drawn with replacement has a binomial distribution
+with parameters 32 and $k/32$. The probability of fewer than 16 is
+exact under this resampling scheme. The table uses the locality counts
+of actual complete validation records.
+
+| Rule | Locality support | Chance a resample misses the gate | Official conditional interval |
+|---|---:|---:|---:|
+| [`473d783d6e`](../results/promising/473d783d6e687b4afe21d5d68a2d92f152fec5ca94047b0da7f6d47a09ee56d9.json) | 16/32 | 43.00% | 55.69–56.54 |
+| [`4068c18195`](../results/promising/4068c1819579ef615dc8dac2c19155befda2380ca8f4d324f7944ce5fd0921a2.json) | 17/32 | 29.70% | 52.99–54.10 |
+| [`cc501316d8`](../results/promising/cc501316d894684df93fa302501bfe27a483e741764c5746d9a258c87694464a.json) | 20/32 | 5.20% | 53.47–55.41 |
+
+Among the 1,171 complete validations through round 53, the median of
+these locality resampling probabilities is 10.47%. The first and third
+examples above are subsequent discoveries. For a complete validation
+the dashboard shows the most weakly supported test if its probability
+reaches 1%. This is one marginal probability. Several metrics can be
+missing together. A new simulation can differ from this simple resampling
+model because the starting graphs and schedule references are shared.
+
+For a future protocol, resample within starting-state groups and
+recompute schedule comparisons and stability centers. Apply the
+coverage criteria to each draw. Report the fraction still eligible,
+the score distribution given eligibility, and the outcomes on unseen
+seeds separately. Preserve the reasons for ineligibility.
 
 ## Recommended order of changes
 

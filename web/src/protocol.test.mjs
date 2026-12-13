@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { families, gain, support } from './protocol.ts'
+import { families, gain, resampleCoverage, support } from './protocol.ts'
 
 function read(file) {
   return JSON.parse(readFileSync(new URL('../../results/' + file, import.meta.url)))
@@ -40,4 +40,26 @@ test('coverage distinguishes histories and pairs, with no gain on incomplete res
   assert.equal(gain({ ...row, status: 'limited' }, field, 'spectrum'), null)
   assert.equal(gain({ ...row, metrics: {} }, space, 'causal'), null)
   assert.equal(gain(undefined, space, 'causal'), null)
+})
+
+test('the bootstrap warning measures marginal coverage for the weakest validation test', () => {
+  const source = read('score_review.json').validation
+  const audit = resampleCoverage(row)
+  assert.equal(audit.label, 'Locality')
+  assert.equal(audit.observed, 17)
+  assert.equal(audit.total, 32)
+  assert.equal((100 * audit.below).toFixed(1), '29.7')
+  const boundary = structuredClone(row)
+  boundary.details.observed.locality = 16
+  const risk = resampleCoverage(boundary)
+  assert.equal((100 * risk.below).toFixed(1), '43.0')
+  assert.ok(Math.abs(risk.below - source.allComplete.localityResampleFailure.max) < 1e-12)
+  boundary.details.observed.locality = 32
+  boundary.details.observed.entropy = 20
+  assert.equal(resampleCoverage(boundary).label, 'Entropy')
+  assert.equal((100 * resampleCoverage(boundary).below).toFixed(1), '5.2')
+  for (const invalid of [
+    undefined, { ...row, status: 'partial' }, { ...row, stage: 'refinement' },
+    { ...row, details: {} }, { ...row, details: { ...row.details, observed: { locality: 16 } } },
+  ]) assert.equal(resampleCoverage(invalid), null)
 })

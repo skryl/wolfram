@@ -64,3 +64,20 @@ def test_gain_is_in_combined_points_and_requires_observations():
     assert probe["spatial"] == 0
     with pytest.raises(ValueError):
         review.sensitivity({**probe, "spatial": None})
+
+
+def test_resampling_coverage_includes_the_exact_gate_boundary():
+    import itertools
+
+    for n in range(1, 6):
+        for k in range(n + 1):
+            histories = [1] * k + [0] * (n - k)
+            failures = sum(
+                2 * sum(draw) < n for draw in itertools.product(histories, repeat=n)
+            )
+            assert review.missing_coverage(k, n) == failures / n**n
+    assert review.missing_coverage(16, 32) == pytest.approx(0.430025033)
+    assert review.missing_coverage(20, 32) == pytest.approx(0.0520218, abs=1e-6)
+    for k, total in [(-1, 3), (0, 0), (33, 32)]:
+        with pytest.raises(ValueError):
+            review.missing_coverage(k, total)

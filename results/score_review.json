@@ -424,6 +424,14 @@
         "31": 28,
         "32": 83
       },
+      "localityResampleFailure": {
+        "observed": 1171,
+        "min": 0.0,
+        "median": 0.1046801798268024,
+        "max": 0.4300250329542905,
+        "nearZero": 184,
+        "nearOne": 0
+      },
       "fieldSizesOnFirstHistory": {
         "16": 797,
         "32": 263,
@@ -610,6 +618,14 @@
         "21": 1,
         "22": 1,
         "23": 1
+      },
+      "localityResampleFailure": {
+        "observed": 10,
+        "min": 0.0024968872436274534,
+        "median": 0.11911610877004672,
+        "max": 0.4300250329542905,
+        "nearZero": 0,
+        "nearOne": 0
       },
       "fieldSizesOnFirstHistory": {
         "16": 10

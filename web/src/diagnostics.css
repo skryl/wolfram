@@ -753,6 +753,12 @@ select.dash-btn {
   overflow-wrap: anywhere;
 }
 
+.dash-tests .dash-coverage {
+  border-inline-start: 2px solid var(--amber);
+  padding-inline-start: 10px;
+  overflow-wrap: anywhere;
+}
+.dash-tests .dash-coverage b { color: var(--amber); }
 .dash-tests h4 {
   font-size: 14px;
   color: var(--cyan);

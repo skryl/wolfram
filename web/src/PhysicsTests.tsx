@@ -1,6 +1,6 @@
 import type { Physics } from './types'
 import { measurement } from './frontier'
-import { families, gain, support } from './protocol'
+import { families, gain, resampleCoverage, support } from './protocol'
 
 type Props = { physics: (Physics | undefined)[], names: string[] }
 
@@ -12,6 +12,7 @@ export default function PhysicsTests({ physics, names }: Props) {
         Each test earns up to 100. Its weight sets its share within the family.
         The combined score is a weighted geometric mean of the three families.
         The bootstrap interval resamples histories with the interference run fixed.
+        It keeps scores even if fewer than half the resampled histories support a test.
       </p>
       <p>
         <b>Gain</b> shows the extra overall points if this test alone earned 100.
@@ -19,6 +20,18 @@ export default function PhysicsTests({ physics, names }: Props) {
         are shown. Counts show the histories with a measurement or the pairs tested in
         one multiway run.
       </p>
+      {physics.map((row, i) => {
+        const coverage = resampleCoverage(row)
+        if (!coverage || coverage.below < 0.01) return null
+        return (
+          <p key={names[i]} className="dash-coverage">
+            <b>{names[i]} · {coverage.label}</b> was measured in {coverage.observed} of{' '}
+            {coverage.total} histories. Resampling these histories would miss the minimum of{' '}
+            {coverage.total / 2} in {(coverage.below * 100).toFixed(1)}% of draws.
+            A new run can behave differently.
+          </p>
+        )
+      })}
       {families.map((family) => (
         <section key={family.key}>
           <h4>{family.name} · {family.weight}%</h4>
