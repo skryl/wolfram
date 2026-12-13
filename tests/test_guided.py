@@ -45,6 +45,7 @@ LEADER = Rule(
         "sparse_contacts",
         "split_paths",
         "paired_clocks",
+        "launches",
     ],
 )
 def test_balanced_rules_are_deterministic_across_worker_counts(policy):
@@ -523,3 +524,29 @@ def test_same_key_carriers_can_share_an_update_without_a_second_port_guard():
     assert batch and batch == paired_clocks.sample(args)
     with pytest.raises(ValueError):
         paired_clocks.make(lanes=(2, 0, 3))
+
+
+def test_delayed_releases_fail_isometry_after_the_validation_cut_only():
+    from scripts.check_isometry import witness
+    from wolfram_explorer import launches, multiway
+    from wolfram_explorer.expansion import branch
+    from wolfram_explorer.rules import connected
+
+    cases = launches.examples()
+    assert [r.id[:12] for r, _ in cases] == [
+        "c18d8c61876d",
+        "4a59f6877815",
+        "cad27e7a6232",
+    ]
+    for (rule, _), failure in zip(cases, (15, 16, 16), strict=True):
+        assert connected(rule.lhs + rule.rhs)
+        assert branch(rule)[4:] == pytest.approx([1.0] * 5)
+        graph = multiway.expand(rule, rule.initial(), 16, 128, max_channels=40000)
+        assert not graph.truncated and len(graph.layers) == 17
+        for law in ("repeats", "degree"):
+            assert all(witness(graph, i, law=law) is None for i in range(failure - 1))
+            assert witness(graph, failure - 1, law=law)["kind"] == "overlap"
+    with pytest.raises(ValueError):
+        launches.make(12, 20)
+    with pytest.raises(ValueError):
+        launches.make(13, 15)
