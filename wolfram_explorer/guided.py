@@ -113,7 +113,10 @@ def _examples(archive, policy):
         "returns": returns,
     }.get(policy)
     if source is not None:
-        return tuple((rule, "new", op, []) for rule, op in source.examples())
+        pilots = tuple((rule, "new", op, []) for rule, op in source.examples())
+        return (
+            pilots + returns.leader_examples(archive) if policy == "returns" else pilots
+        )
     if policy == "crosslinks":
         return crosslinks.examples(archive)
     if policy == "counterflow":

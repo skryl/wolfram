@@ -110,6 +110,21 @@ def examples():
     return ((make(), "return.left"), (make(taps=((0, 7), (1, 9))), "return.both"))
 
 
+def leader_examples(archive):
+    """Two observed single-signal changes to the same validated parent."""
+    parent = orbits.mesh()
+    if parent.id not in archive.rows["validation"]:
+        return ()
+    if not parent.id.startswith("aaf252cf3b77"):
+        raise ValueError("Unexpected standby routing pattern")
+    out = []
+    for i, j, name in ((1, 5, 68), (0, 9, 66)):
+        rhs = list(map(list, parent.rhs))
+        rhs[i][j] = name
+        out.append((Rule(parent.lhs, rhs), "leaders", f"return.{i}.{j}", [parent.id]))
+    return tuple(out)
+
+
 def _draw(rng):
     delay = rng.choice((12, 12, 12, 13, 13, 14))
     taps = tuple(

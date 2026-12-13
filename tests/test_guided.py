@@ -606,6 +606,13 @@ def test_returns_reuse_feedback_without_adding_shared_vertices():
 
     base = orbits.mesh()
     assert returns.make(taps=()) == base
+    archive = SimpleNamespace(rows={"validation": {base.id: {}}})
+    leaders = returns.leader_examples(archive)
+    assert [r.id[:10] for r, *_ in leaders] == ["66c5ee5927", "cfe1251372"]
+    assert all(
+        stream == "leaders" and ids == [base.id] for _, stream, _, ids in leaders
+    )
+    assert returns.leader_examples(SimpleNamespace(rows={"validation": {}})) == ()
     examples = returns.examples()
     assert [r.id[:12] for r, _ in examples] == ["8044efab3a9a", "8bb2ec6f8d8f"]
     for rule, _ in examples:
