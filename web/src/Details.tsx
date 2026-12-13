@@ -798,8 +798,8 @@ export default function Details({
               onClose()
               onSelect(
                 rules.find((r) => r.id === rule.id) ?? rule,
-                panel === 'v2'
-                  ? view === 'screening' || !study?.rows[rule.id]?.validation
+                panel === 'v2' && study?.rows[rule.id]
+                  ? view === 'screening' || !study.rows[rule.id].validation
                     ? 'screening'
                     : 'validation'
                   : 'v1',

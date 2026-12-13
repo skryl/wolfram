@@ -354,7 +354,11 @@ export default function App() {
                   <Details
                     {...pages}
                     rules={rules}
-                    rule={byId.get(modal.rule.id) ?? modal.rule}
+                    rule={
+                      modal.panel === 'v2' || modal.rule.measurementOnly
+                        ? (byId.get(modal.rule.id) ?? modal.rule)
+                        : modal.rule
+                    }
                     initialPanel={modal.panel}
                     onClose={() => setModal(undefined)}
                   />

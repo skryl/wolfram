@@ -428,10 +428,8 @@ function Inspect({
   pinned?: Rule
   measurements: Evidence
 }) {
-  const { study, view } = useStudy()
-  const [stage, setStage] = useState<TestStage>(
-    view !== 'screening' && record.validation ? 'validation' : 'screening',
-  )
+  const { study, view, changeView } = useStudy()
+  const stage = view !== 'screening' && record.validation ? 'validation' : 'screening'
   const [attempt, seed] = useState(-1)
   const main = measurements[stage]!
   const active = attempt < 0 ? main : measurements.independent![attempt]
@@ -456,7 +454,7 @@ function Inspect({
             aria-label="V2 diagnostics stage"
             value={stage}
             onChange={(e) => {
-              setStage(e.target.value as TestStage)
+              changeView(e.target.value as TestStage)
               seed(-1)
             }}
           >

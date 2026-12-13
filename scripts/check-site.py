@@ -457,8 +457,13 @@ def comparison(page: Page, published: bool):
     expect(detail.locator(".v2-kicker")).to_contain_text(
         re.compile("screening", re.IGNORECASE)
     )
-    page.keyboard.press("Escape")
+    button(page.get_by_role("dialog", name="Rule diagnostics"), "Run").click()
+    expect(page).to_have_url(
+        re.compile(r"#/explore/26b651484b[a-f0-9]+\?physics=screening$")
+    )
     expect(detail).to_have_count(0)
+    page.get_by_role("link", name="Leaderboards").click()
+    expect(page.locator(".v2-chart")).to_be_visible()
     search.fill("")
     selector.select_option("screening")
     page.get_by_label("Rank v2").select_option("field")
