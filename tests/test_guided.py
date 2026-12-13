@@ -51,6 +51,7 @@ LEADER = Rule(
         "crosslinks",
         "witnesses",
         "exchanges",
+        "spokes",
     ],
 )
 def test_balanced_rules_are_deterministic_across_worker_counts(policy):
@@ -719,3 +720,37 @@ def test_exchanges_forecast_includes_the_fifth_credit(monkeypatch):
     # A missing long pilot cannot enter the validation queue.
     monkeypatch.setattr(horizon, "long_estimate", lambda p: None)
     assert horizon.phase_estimate(p) is None
+
+
+def test_spokes_bind_new_labels_to_waiting_edges():
+    from random import Random
+
+    from wolfram_explorer import mesh_paths, orbits, spokes
+    from wolfram_explorer.rules import connected
+
+    parent = orbits.mesh()
+    old = set(sum(parent.lhs + parent.rhs, ()))
+    waiting = {i for i, _ in mesh_paths._waiting(parent)}
+    u = [r for j, r in enumerate(parent.rhs) if j not in waiting]
+    for key in range(24):
+        q = spokes.vary(parent, Random(key))
+        assert q.lhs == parent.lhs and q != parent
+        assert set(sum(q.rhs, ())) - old
+        # Fresh names are canonicalized across all twelve outputs.
+        unaffected = [e for e in q.rhs if e[0] != e[1] or e[1] == e[3]]
+        assert Rule(q.lhs, unaffected) == Rule(parent.lhs, u)
+    with pytest.raises(ValueError):
+        spokes.vary(Rule([[0, 1]], [[1, 0]]), Random(123))
+    for pool in [((parent, ()),), ()]:
+        args = (41671, pool, 64)
+        proposals = spokes.sample(args)
+        assert len(proposals) > 1 and proposals == spokes.sample(args)
+        seen = set()
+        for (q, kind, op, parents), _ in proposals:
+            assert q not in seen and len(q.rhs) == 12
+            seen.add(q)
+            assert kind == ("leaders" if pool else "new")
+            assert parents == ([parent.id] if pool else [])
+            assert op.startswith("spokes.")
+            assert connected(q.lhs + q.rhs)
+            assert len(set(sum(q.rhs, ())) - set(sum(q.lhs, ()))) <= 15

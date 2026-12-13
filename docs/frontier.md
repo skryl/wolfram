@@ -46,7 +46,12 @@ Half the proposals alter contacts on waiting edges of two-input leaders.
 The other half puts different memories on two paths fed by a three-input
 match. The screening and validation protocol is unchanged.
 
-For this cohort the independent long forecast uses all five interference
+The round 68 `spokes` proposals distribute new shared labels over
+subsets of the six waiting edges. Their independent stream tests three
+to six child ports, varied binding positions and staggered return delays.
+These are search strategies and do not change the physics measurements.
+
+For both cohorts the independent long forecast uses all five interference
 credits, including the [alternate phase check](score-review.md#can-a-passive-label-change-the-interference-result).
 Earlier forecasts use four. The new forecast gives full weight to the
 predicted spacetime score at 32 usable propagation origins per 2,048-event
