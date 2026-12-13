@@ -8313,7 +8313,269 @@
           "witness": null
         }
       },
-      "replication": null
+      "replication": {
+        "median": 24.648228062321085,
+        "median_geometric": null,
+        "range": [
+          24.46937379355794,
+          25.25018909909361
+        ],
+        "runs": [
+          {
+            "eligibility_rate": 0.0,
+            "joint": 0.0,
+            "laws": {
+              "degree": {
+                "preparations": 0,
+                "preserved": 18,
+                "readings": [
+                  {
+                    "depth": 14,
+                    "pairs": 0,
+                    "response": null
+                  },
+                  {
+                    "depth": 16,
+                    "pairs": 0,
+                    "response": null
+                  },
+                  {
+                    "depth": 18,
+                    "pairs": 0,
+                    "response": null
+                  }
+                ],
+                "responding_horizons": 0,
+                "score": 25.0,
+                "status": "insufficient_preparations",
+                "witness": null
+              },
+              "repeats": {
+                "preparations": 0,
+                "preserved": 18,
+                "readings": [
+                  {
+                    "depth": 14,
+                    "pairs": 0,
+                    "response": null
+                  },
+                  {
+                    "depth": 16,
+                    "pairs": 0,
+                    "response": null
+                  },
+                  {
+                    "depth": 18,
+                    "pairs": 0,
+                    "response": null
+                  }
+                ],
+                "responding_horizons": 0,
+                "score": 25.0,
+                "status": "insufficient_preparations",
+                "witness": null
+              }
+            },
+            "lower": 24.472793361640232,
+            "provisional": false,
+            "reasons": [
+              "coverage",
+              "dimension",
+              "spectral_dimension",
+              "mm",
+              "midpoint",
+              "correlation_64",
+              "spectrum_64",
+              "correlation_128",
+              "spectrum_128",
+              "schedule_mismatch",
+              "repeats:insufficient_preparations",
+              "degree:insufficient_preparations",
+              "bootstrap"
+            ],
+            "run_seed": 7176138172797431710,
+            "scores": {
+              "field": 5.6016498294721035,
+              "interference": 25.0,
+              "overall": 25.25018909909361,
+              "space": 35.199553283451166
+            },
+            "seed": 4091700195,
+            "status": "partial",
+            "upper": 26.59633803727934,
+            "worst_scale": "128"
+          },
+          {
+            "eligibility_rate": 0.0,
+            "joint": 0.0,
+            "laws": {
+              "degree": {
+                "preparations": 0,
+                "preserved": 18,
+                "readings": [
+                  {
+                    "depth": 14,
+                    "pairs": 0,
+                    "response": null
+                  },
+                  {
+                    "depth": 16,
+                    "pairs": 0,
+                    "response": null
+                  },
+                  {
+                    "depth": 18,
+                    "pairs": 0,
+                    "response": null
+                  }
+                ],
+                "responding_horizons": 0,
+                "score": 25.0,
+                "status": "insufficient_preparations",
+                "witness": null
+              },
+              "repeats": {
+                "preparations": 0,
+                "preserved": 18,
+                "readings": [
+                  {
+                    "depth": 14,
+                    "pairs": 0,
+                    "response": null
+                  },
+                  {
+                    "depth": 16,
+                    "pairs": 0,
+                    "response": null
+                  },
+                  {
+                    "depth": 18,
+                    "pairs": 0,
+                    "response": null
+                  }
+                ],
+                "responding_horizons": 0,
+                "score": 25.0,
+                "status": "insufficient_preparations",
+                "witness": null
+              }
+            },
+            "lower": 24.466811699546447,
+            "provisional": false,
+            "reasons": [
+              "coverage",
+              "dimension",
+              "spectral_dimension",
+              "mm",
+              "midpoint",
+              "correlation_64",
+              "spectrum_64",
+              "correlation_128",
+              "spectrum_128",
+              "schedule_mismatch",
+              "repeats:insufficient_preparations",
+              "degree:insufficient_preparations",
+              "bootstrap"
+            ],
+            "run_seed": 6862949864290037383,
+            "scores": {
+              "field": 5.6016498294721035,
+              "interference": 25.0,
+              "overall": 24.648228062321085,
+              "space": 33.995631209906115
+            },
+            "seed": 2340646641,
+            "status": "partial",
+            "upper": 24.862636205119642,
+            "worst_scale": "128"
+          },
+          {
+            "eligibility_rate": 0.0,
+            "joint": 0.0,
+            "laws": {
+              "degree": {
+                "preparations": 0,
+                "preserved": 18,
+                "readings": [
+                  {
+                    "depth": 14,
+                    "pairs": 0,
+                    "response": null
+                  },
+                  {
+                    "depth": 16,
+                    "pairs": 0,
+                    "response": null
+                  },
+                  {
+                    "depth": 18,
+                    "pairs": 0,
+                    "response": null
+                  }
+                ],
+                "responding_horizons": 0,
+                "score": 25.0,
+                "status": "insufficient_preparations",
+                "witness": null
+              },
+              "repeats": {
+                "preparations": 0,
+                "preserved": 18,
+                "readings": [
+                  {
+                    "depth": 14,
+                    "pairs": 0,
+                    "response": null
+                  },
+                  {
+                    "depth": 16,
+                    "pairs": 0,
+                    "response": null
+                  },
+                  {
+                    "depth": 18,
+                    "pairs": 0,
+                    "response": null
+                  }
+                ],
+                "responding_horizons": 0,
+                "score": 25.0,
+                "status": "insufficient_preparations",
+                "witness": null
+              }
+            },
+            "lower": 24.286980638293198,
+            "provisional": false,
+            "reasons": [
+              "coverage",
+              "dimension",
+              "spectral_dimension",
+              "mm",
+              "midpoint",
+              "correlation_64",
+              "spectrum_64",
+              "correlation_128",
+              "spectrum_128",
+              "schedule_mismatch",
+              "repeats:insufficient_preparations",
+              "degree:insufficient_preparations",
+              "bootstrap"
+            ],
+            "run_seed": 9615571564283244923,
+            "scores": {
+              "field": 5.6016498294721035,
+              "interference": 25.0,
+              "overall": 24.46937379355794,
+              "space": 33.63792267237982
+            },
+            "seed": 2034418688,
+            "status": "partial",
+            "upper": 24.662160098352047,
+            "worst_scale": "128"
+          }
+        ],
+        "verified": false
+      }
     },
     {
       "id": "2b6b4959c9f08d17da1e9166045a16861a4313215669b6c3092008cc96dcc23d",
