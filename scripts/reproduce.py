@@ -9,11 +9,11 @@ from pathlib import Path
 for key in ("OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "OMP_NUM_THREADS"):
     os.environ[key] = "1"
 
-from wolfram_explorer import Search
 from wolfram_explorer.audit import audit
 from wolfram_explorer.checks import benchmark, validate
 from wolfram_explorer.cli import export
 from wolfram_explorer.report import write_report
+from wolfram_explorer.search import Search
 
 
 def write(path, data):

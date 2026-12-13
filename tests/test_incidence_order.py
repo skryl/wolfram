@@ -91,8 +91,8 @@ def test_uniform_states_through_the_width_limit():
 @requires_order
 def test_incidence_replay_reuses_only_successful_comparisons(monkeypatch, tmp_path):
     from scripts.verify_incidence import replay
-    from wolfram_explorer import Evaluator, Rule
-    from wolfram_explorer.evaluation import clean, score
+    from wolfram_explorer import Rule
+    from wolfram_explorer.evaluation import Evaluator, clean, score
 
     p = Rule([[1, 2], [2, 3]], [[1, 3]])
     ev = Evaluator("validation")

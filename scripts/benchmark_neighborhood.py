@@ -58,7 +58,7 @@ def full_run(rules, repeats):
         from .verify_cpu import load_checkpoints, verify
     else:
         from verify_cpu import load_checkpoints, verify
-    from wolfram_explorer import Evaluator
+    from wolfram_explorer.evaluation import Evaluator
 
     results = []
     for (rule, *_), expected in load_checkpoints(ROOT / "results", rules):

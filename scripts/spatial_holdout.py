@@ -14,8 +14,8 @@ from threadpoolctl import threadpool_limits
 
 from scripts.schedule_sweep import shortlist
 from scripts.spatial_control import slope
-from wolfram_explorer import Evaluator, Rule, geometry
-from wolfram_explorer.evaluation import PROTOCOL, STAGES
+from wolfram_explorer import Rule, geometry
+from wolfram_explorer.evaluation import PROTOCOL, STAGES, Evaluator
 from wolfram_explorer.metric_sample import _metric_history
 
 TRAIN = 32

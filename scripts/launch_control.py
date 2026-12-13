@@ -11,8 +11,8 @@ from pathlib import Path
 from threadpoolctl import threadpool_limits
 
 from scripts.check_isometry import witness
-from wolfram_explorer import Evaluator, launches, multiway
-from wolfram_explorer.evaluation import CONFIG, STAGES
+from wolfram_explorer import launches, multiway
+from wolfram_explorer.evaluation import CONFIG, STAGES, Evaluator
 from wolfram_explorer.evidence import _trial
 
 

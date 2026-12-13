@@ -2,18 +2,11 @@ import json
 
 import pytest
 
-from wolfram_explorer import (
-    Evaluator,
-    Rule,
-    Search,
-    enumerate_rules,
-    mutations,
-    sample_rules,
-)
+from wolfram_explorer import Rule, enumerate_rules, mutations, sample_rules
 from wolfram_explorer.cli import export
-from wolfram_explorer.evaluation import KEYS, score
+from wolfram_explorer.evaluation import KEYS, Evaluator, score
 from wolfram_explorer.rules import SIGNATURES, connected
-from wolfram_explorer.search import mark_front
+from wolfram_explorer.search import Search, mark_front
 
 WM = Rule([[1, 2], [1, 3]], [[1, 4], [2, 4], [3, 4]])
 END = Rule([[1, 1]], [[1, 2]])

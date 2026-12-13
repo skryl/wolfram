@@ -8,10 +8,11 @@ from contextlib import closing
 
 import pytest
 
-from wolfram_explorer import FrontierCampaign, Search, sample_rules, search
+from wolfram_explorer import FrontierCampaign, sample_rules, search
 from wolfram_explorer.cli import _options
 from wolfram_explorer.evaluation import KEYS, STAGES, score
 from wolfram_explorer.frontier_report import report
+from wolfram_explorer.search import Search
 
 
 def synthetic(tasks, workers):

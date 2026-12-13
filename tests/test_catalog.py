@@ -4,9 +4,10 @@ import zlib
 
 import pytest
 
-from wolfram_explorer import Rule, Search
+from wolfram_explorer import Rule
 from wolfram_explorer import complexity as cx
 from wolfram_explorer.cli import _options
+from wolfram_explorer.search import Search
 from wolfram_explorer.site import export_site
 
 WM = Rule([[1, 2], [1, 3]], [[1, 4], [2, 4], [3, 4]])

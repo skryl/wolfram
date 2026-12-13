@@ -8,7 +8,8 @@ from unittest.mock import patch
 
 from scripts.benchmark_routes import examples
 from scripts.verify_cpu import verify
-from wolfram_explorer import Evaluator, evaluation, field
+from wolfram_explorer import evaluation, field
+from wolfram_explorer.evaluation import Evaluator
 from wolfram_explorer.metric_sample import _metric_history
 from wolfram_explorer.search import encoded
 

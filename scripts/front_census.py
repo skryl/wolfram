@@ -19,8 +19,8 @@ from threadpoolctl import threadpool_limits
 
 from scripts.schedule_sweep import BUDGET, shortlist
 from scripts.verify_cpu import ReplayCache
-from wolfram_explorer import Evaluator, Rule, _native, geometry
-from wolfram_explorer.evaluation import CONFIG, WEIGHTS, _summary, score
+from wolfram_explorer import Rule, _native, geometry
+from wolfram_explorer.evaluation import CONFIG, WEIGHTS, Evaluator, _summary, score
 
 SIZES = (64, 128, 256, 512, 1024, 2048)
 HISTORY_KEYS = (*WEIGHTS["space"], *WEIGHTS["field"])

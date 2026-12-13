@@ -5,10 +5,11 @@ import sys
 
 import pytest
 
-from wolfram_explorer import Evaluator, Rule, Search, cpu_features
+from wolfram_explorer import Rule, cpu_features
 from wolfram_explorer.audit import _check, audit
 from wolfram_explorer.cli import main
-from wolfram_explorer.evaluation import STAGES, Budget
+from wolfram_explorer.evaluation import STAGES, Budget, Evaluator
+from wolfram_explorer.search import Search
 
 RULE = Rule([[1, 2], [1, 3]], [[1, 4], [2, 4], [3, 4]])
 
@@ -78,6 +79,8 @@ def test_cpu_cli_matches_reference(monkeypatch, capsys):
         [
             "wolfram-explorer",
             "evaluate",
+            "--protocol",
+            "v1",
             "--rule",
             json.dumps(RULE.as_dict()),
             "--backend",

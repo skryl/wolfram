@@ -18,8 +18,8 @@ import igraph
 from threadpoolctl import threadpool_limits
 
 from scripts.verify_cpu import ReplayCache, load_checkpoints, load_jobs
-from wolfram_explorer import Evaluator, _native, multiway
-from wolfram_explorer.evaluation import CONFIG, WEIGHTS, clean, score
+from wolfram_explorer import _native, multiway
+from wolfram_explorer.evaluation import CONFIG, WEIGHTS, Evaluator, clean, score
 from wolfram_explorer.search import encoded
 
 

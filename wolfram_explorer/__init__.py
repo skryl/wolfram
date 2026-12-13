@@ -3,12 +3,14 @@
 from .rules import Rule, enumerate_rules, mutations, sample_rules
 
 __all__ = [
+    "DEFAULT_PROTOCOL",
     "Evaluator",
     "FrontierCampaign",
     "Round",
     "Rule",
     "Search",
     "Simulator",
+    "compare_protocols",
     "cpu_features",
     "enumerate_rules",
     "extend",
@@ -24,8 +26,10 @@ def __getattr__(name):
     modules = {
         "cpu_features": "_native",
         "Simulator": "simulator",
-        "Evaluator": "evaluation",
-        "Search": "search",
+        "Evaluator": "api",
+        "Search": "api",
+        "DEFAULT_PROTOCOL": "api",
+        "compare_protocols": "v2.campaign",
         "FrontierCampaign": "frontier",
         "Round": "continuation",
         "extend": "continuation",

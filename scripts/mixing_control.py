@@ -10,8 +10,8 @@ from pathlib import Path
 
 from scripts.check_isometry import witness
 from scripts.transfer_check import profile
-from wolfram_explorer import Evaluator, Rule, multiway
-from wolfram_explorer.evaluation import PROTOCOL, STAGES, clean, score
+from wolfram_explorer import Rule, multiway
+from wolfram_explorer.evaluation import PROTOCOL, STAGES, Evaluator, clean, score
 
 
 def ports():

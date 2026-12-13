@@ -5,8 +5,9 @@ from contextlib import closing
 import pytest
 
 from scripts.catalog import snapshot
-from wolfram_explorer import Rule, Search, proofs
+from wolfram_explorer import Rule, proofs
 from wolfram_explorer import complexity as cx
+from wolfram_explorer.search import Search
 from wolfram_explorer.site import export_site
 
 WM = Rule([[1, 2], [1, 3]], [[1, 4], [2, 4], [3, 4]])

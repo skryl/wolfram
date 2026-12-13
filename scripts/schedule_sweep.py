@@ -10,11 +10,12 @@ import json
 from hashlib import sha256
 from pathlib import Path
 
-from wolfram_explorer import Evaluator, Rule
+from wolfram_explorer import Rule
 from wolfram_explorer.evaluation import (
     CONFIG,
     PROTOCOL,
     STAGES,
+    Evaluator,
     _causal_graph,
     _state,
     causal_comparison,

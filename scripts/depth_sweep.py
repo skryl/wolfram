@@ -13,8 +13,8 @@ import math
 import re
 from pathlib import Path
 
-from wolfram_explorer import Evaluator, Rule, multiway, ports
-from wolfram_explorer.evaluation import PROTOCOL, STAGES, score
+from wolfram_explorer import Rule, multiway, ports
+from wolfram_explorer.evaluation import PROTOCOL, STAGES, Evaluator, score
 
 ROOT = Path(__file__).resolve().parents[1]
 REFERENCE = (

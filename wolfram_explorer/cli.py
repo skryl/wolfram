@@ -14,7 +14,19 @@ def _options():
     parser = argparse.ArgumentParser(prog="wolfram-explorer", description=__doc__)
     cmd = parser.add_subparsers(dest="action", required=True)
     use_db = argparse.ArgumentParser(add_help=False)
-    use_db.add_argument("--database", default="candidates.sqlite")
+    use_db.add_argument(
+        "--database",
+        help="Defaults to candidates-v2.sqlite, or candidates.sqlite for v1",
+    )
+
+    def version(command):
+        command.add_argument(
+            "--protocol",
+            choices=("v1", "v2"),
+            help="Default v2 for new runs. Existing databases retain their protocol.",
+        )
+
+    version(use_db)
     use_db.add_argument(
         "--campaign",
         help="Default is the search preset, or reference for other commands.",
@@ -22,9 +34,36 @@ def _options():
     compute = argparse.ArgumentParser(add_help=False)
     compute.add_argument("--workers", type=int, default=4)
     cmd.add_parser("cpu-info", help="Show runtime CPU support and build options")
-    cmd.add_parser("validate", help="Run calibration and rule-count checks")
+    validate = cmd.add_parser("validate", help="Run calibration and rule-count checks")
+    version(validate)
+    compare = cmd.add_parser(
+        "compare-protocols",
+        parents=[compute],
+        help="Run or resume the registered v1 finalist comparison",
+    )
+    compare.add_argument(
+        "--source",
+        type=Path,
+        required=True,
+        help="Directory of v1 ledgers or public physics.zip",
+    )
+    compare.add_argument("--work", type=Path, required=True)
+    compare.add_argument("--through", type=int, default=72)
+    compare.add_argument(
+        "--reuse",
+        type=Path,
+        help="Recheck and reuse matching screens from an earlier comparison.sqlite",
+    )
+    compare.add_argument("--limit", type=int)
+    compare.add_argument("--retry-errors", action="store_true")
     cmd.add_parser("benchmark", parents=[compute])
     one = cmd.add_parser("evaluate", help="Evaluate a single JSON rule")
+    version(one)
+    one.add_argument(
+        "--repeat",
+        action="store_true",
+        help="Run three independent v2 validations even if the first is ineligible",
+    )
     one.add_argument("--rule", required=True)
     one.add_argument(
         "--stage",
@@ -119,6 +158,7 @@ def _options():
     )
     resume = cmd.add_parser("resume", parents=[use_db, compute])
     resume.add_argument("--limit", type=int)
+    resume.add_argument("--partition", default="0/1", metavar="I/N")
     resume.add_argument("--retry-errors", action="store_true")
     merge = cmd.add_parser("merge", parents=[use_db])
     merge.add_argument("shards", nargs="+")
@@ -130,7 +170,7 @@ def _options():
         "--stage", choices=["refinement", "validation"], default="refinement"
     )
     refine.add_argument("--top", type=int)
-    for command in (one, search, frontier, continuation, refine, resume, evo):
+    for command in (one, search, frontier, continuation, refine, resume, evo, compare):
         command.add_argument(
             "--backend",
             choices=["auto", "scalar", "avx512", "reference"],
@@ -141,7 +181,7 @@ def _options():
         command.add_argument(
             "--fast",
             action="store_true",
-            help="Precheck multiway caps before deeper histories. Persists for the campaign, omits traces.",
+            help="Persist trace-free mode. On v1, precheck multiway caps. V2 always measures every family.",
         )
     cx = cmd.add_parser(
         "complexity",
@@ -215,6 +255,7 @@ def _options():
             "interference",
             "complexity",
             "universality",
+            "verified",
         ],
         default="overall",
     )
@@ -223,6 +264,11 @@ def _options():
     )
     board.add_argument("--top", type=int, default=25)
     board.add_argument("--pareto", action="store_true")
+    board.add_argument(
+        "--verified",
+        action="store_true",
+        help="Only independently verified v2 validations",
+    )
     board.add_argument("--provisional", action="store_true")
     report = cmd.add_parser("report", parents=[use_db])
     report.add_argument("--output", default="results.html")
@@ -239,8 +285,12 @@ def _print(data):
     print(json.dumps(data, indent=2, allow_nan=False))
 
 
-def export(rows, path):
+def export(rows, path, *, protocol=None):
     path = Path(path)
+    if protocol == "v2" or (rows and rows[0].get("protocol") == "2.0"):
+        from .v2.report import export as export_v2
+
+        return export_v2(rows, path)
     if path.suffix.lower() == ".json":
         path.write_text(json.dumps(rows, allow_nan=False))
         return
@@ -348,8 +398,28 @@ def main():
             )
             _print({k: v["history"][-1] for k, v in result["stages"].items()})
             return
+        if action == "compare-protocols":
+            from .v2.campaign import compare_protocols
+
+            _print(
+                compare_protocols(
+                    a.source,
+                    a.work,
+                    through=a.through,
+                    reuse=a.reuse,
+                    workers=a.workers,
+                    limit=a.limit,
+                    progress=True,
+                    backend=a.backend,
+                    retry_errors=a.retry_errors,
+                )
+            )
+            return
         if action == "validate":
-            from .checks import validate
+            if a.protocol == "v1":
+                from .checks import validate
+            else:
+                from .v2.checks import validate
 
             result = validate()
             _print(result)
@@ -360,7 +430,7 @@ def main():
             _print(benchmark(a.workers))
             return
         if action == "evaluate":
-            from .evaluation import Evaluator
+            from .api import DEFAULT_PROTOCOL, Evaluator
 
             _print(
                 Evaluator(
@@ -368,6 +438,8 @@ def main():
                     a.seed,
                     fast=a.fast,
                     history_workers=a.workers,
+                    protocol=a.protocol or DEFAULT_PROTOCOL,
+                    repeat=a.repeat,
                     backend=a.backend,
                 )
                 .evaluate(Rule(**json.loads(a.rule)))
@@ -389,6 +461,12 @@ def main():
                     )
                 )
             return
+        if action == "leaderboard" and (a.verified or a.family == "verified"):
+            if a.family in ("universality", "complexity"):
+                p.error(
+                    "Physics verification is independent of universality and complexity"
+                )
+            a.stage = "validation"
         if action == "leaderboard" and a.family == "universality":
             from . import proofs
 
@@ -415,18 +493,21 @@ def main():
                 p.error(
                     "Complexity uses separate versioned rankings without physics campaigns or Pareto filters"
                 )
-            _print(leaderboard(a.database, a.stage, a.top))
+            _print(leaderboard(a.database or "candidates.sqlite", a.stage, a.top))
             return
         if action == "export-site":
             from .site import export_site
 
             _print(export_site(a.results, a.output, featured=a.featured))
             return
-        from .search import Search
+        from .api import Search, stored_protocol
 
+        if action == "merge" and a.protocol is None:
+            a.protocol = stored_protocol(a.shards[0])
         with Search(
             a.database,
             a.campaign or getattr(a, "preset", "reference"),
+            protocol=a.protocol,
             backend=getattr(a, "backend", "auto"),
         ) as s:
             if action == "search":
@@ -442,7 +523,13 @@ def main():
                     fast=a.fast,
                 )
             elif action == "resume":
-                result = s.resume(a.workers, a.limit, True, a.retry_errors)
+                result = s.resume(
+                    a.workers,
+                    a.limit,
+                    True,
+                    a.retry_errors,
+                    partition=tuple(map(int, a.partition.split("/"))),
+                )
             elif action == "refine":
                 result = s.refine(a.top, a.workers, a.stage, True)
             elif action == "evolve":
@@ -452,7 +539,10 @@ def main():
                     s.merge(source)
                 result = s.meta()
             elif action == "audit":
-                from .audit import audit
+                if s.protocol == "v2":
+                    from .v2.ledger import audit
+                else:
+                    from .audit import audit
 
                 result = audit(s)
                 _print(result)
@@ -467,7 +557,14 @@ def main():
                 )
             elif action == "leaderboard":
                 s.meta()
-                rows = s.leaderboard(a.top, a.stage, a.family, a.provisional, a.pareto)
+                rows = s.leaderboard(
+                    a.top,
+                    a.stage,
+                    a.family,
+                    a.provisional,
+                    a.pareto,
+                    verified=a.verified,
+                )
                 fields = (
                     "id",
                     "lhs",
@@ -480,15 +577,25 @@ def main():
                     "pareto",
                 )
                 result = [{name: row[name] for name in fields} for row in rows]
+                if s.protocol == "v2":
+                    from .v2.report import overview
+
+                    result = [
+                        dict(**base, **overview(row))
+                        for base, row in zip(result, rows, strict=True)
+                    ]
             else:
                 meta = s.meta()
                 rows = s.rows()
                 if action == "report":
-                    from .report import write_report
+                    if s.protocol == "v2":
+                        from .v2.report import write_report
+                    else:
+                        from .report import write_report
 
                     write_report(rows, meta, a.output)
                 else:
-                    export(rows, a.output)
+                    export(rows, a.output, protocol=s.protocol)
                 print(f"Saved {len(rows)} evaluations to {Path(a.output).absolute()}")
                 return
             _print(result)

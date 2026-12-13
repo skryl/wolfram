@@ -509,8 +509,8 @@ def test_split_paths_vary_witness_and_contacts_without_changing_defaults():
 
 
 def test_same_key_carriers_can_share_an_update_without_a_second_port_guard():
-    from wolfram_explorer import Evaluator, paired_clocks
-    from wolfram_explorer.evaluation import score
+    from wolfram_explorer import paired_clocks
+    from wolfram_explorer.evaluation import Evaluator, score
     from wolfram_explorer.rules import connected
 
     pilots = paired_clocks.examples()

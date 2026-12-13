@@ -9,7 +9,7 @@ from pathlib import Path
 for key in ("OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "OMP_NUM_THREADS"):
     os.environ[key] = "1"
 
-from wolfram_explorer import Search, proofs
+from wolfram_explorer import proofs
 from wolfram_explorer.audit import audit
 from wolfram_explorer.complexity import (
     BUDGETS,
@@ -21,6 +21,7 @@ from wolfram_explorer.complexity import (
     leaderboard,
 )
 from wolfram_explorer.controls import controls
+from wolfram_explorer.search import Search
 from wolfram_explorer.site import export_site
 
 

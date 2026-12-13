@@ -13,8 +13,8 @@ from pathlib import Path
 from threadpoolctl import threadpool_limits
 
 from scripts import phase_control as phase
-from wolfram_explorer import Evaluator, Rule
-from wolfram_explorer.evaluation import PROTOCOL, STAGES, WEIGHTS, _state
+from wolfram_explorer import Rule
+from wolfram_explorer.evaluation import PROTOCOL, STAGES, WEIGHTS, Evaluator, _state
 
 KEYS = (
     "abf97ed911",

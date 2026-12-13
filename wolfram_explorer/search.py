@@ -382,6 +382,7 @@ class Search:
         partition=(0, 1),
         wave=None,
         traces=None,
+        on_result=None,
     ):
         if workers < 1 or (limit is not None and limit < 0):
             raise ValueError("Invalid worker count or task limit")
@@ -445,6 +446,8 @@ class Search:
                     "UPDATE campaigns SET elapsed=elapsed+? WHERE name=?",
                     (now - last, self.campaign),
                 )
+            if on_result is not None:
+                on_result(rule.id, stage, status)
             last = now
             i = sum(counts.values())
             if progress and (

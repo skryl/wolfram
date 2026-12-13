@@ -11,8 +11,8 @@ from pathlib import Path
 
 from threadpoolctl import threadpool_limits
 
-from wolfram_explorer import Evaluator, Rule
-from wolfram_explorer.evaluation import PROTOCOL, STAGES, WEIGHTS
+from wolfram_explorer import Rule
+from wolfram_explorer.evaluation import PROTOCOL, STAGES, WEIGHTS, Evaluator
 from wolfram_explorer.evidence import _trial
 
 BUDGET = STAGES["validation"]

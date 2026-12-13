@@ -20,7 +20,8 @@ from pathlib import Path
 for variable in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ[variable] = "1"
 
-from wolfram_explorer import Evaluator, Rule, Simulator, _native, geometry
+from wolfram_explorer import Rule, Simulator, _native, geometry
+from wolfram_explorer.evaluation import Evaluator
 
 VALIDATION = ("3f05a234", "10cdff58", "447d3427", "fed0c6dc", "b7aa9b3d")
 PROBES = ("3f05a234", "3eeba048", "242c6330", "b7aa9b3d")

@@ -15,8 +15,8 @@ from contextlib import closing
 from pathlib import Path
 from zipfile import ZipFile
 
-from wolfram_explorer import Evaluator, Rule, multiway
-from wolfram_explorer.evaluation import CONFIG, PROTOCOL, STAGES, score
+from wolfram_explorer import Rule, multiway
+from wolfram_explorer.evaluation import CONFIG, PROTOCOL, STAGES, Evaluator, score
 from wolfram_explorer.isometry import witness
 
 BUDGET = STAGES["validation"]

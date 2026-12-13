@@ -17,8 +17,8 @@ from threadpoolctl import threadpool_limits
 from scripts.propagation_sampling import BUDGET, WIDTH
 from scripts.schedule_sweep import shortlist
 from scripts.verify_cpu import ReplayCache
-from wolfram_explorer import Evaluator, Rule, _native, geometry
-from wolfram_explorer.evaluation import PROTOCOL, _state
+from wolfram_explorer import Rule, _native, geometry
+from wolfram_explorer.evaluation import PROTOCOL, Evaluator, _state
 from wolfram_explorer.metric_sample import _metric_history
 
 DEPTH = 12

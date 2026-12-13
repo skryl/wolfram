@@ -148,3 +148,57 @@ def audit(ledger):
         "passed": bool(counts) and not failed and not counts["pending"],
         "failures": failed,
     }
+
+
+def reuse_screens(ledger, previous):
+    """Import only rechecked screens requested by the current frozen roster.
+
+    A prior round may be a strict subset. Never import its selection, deep
+    rankings or repeats. The seed and full calibration fingerprint must match.
+    """
+    from contextlib import closing
+
+    from ..frontier import read_db
+
+    meta = ledger.meta()
+    ledger._check(meta)
+    requested = {
+        key
+        for (key,) in ledger.db.execute(
+            "SELECT id FROM jobs WHERE name=? AND stage='screening' AND status='pending'",
+            (ledger.campaign,),
+        )
+    }
+    count = 0
+    with closing(read_db(previous)) as source, ledger.db:
+        raw = source.execute(
+            "SELECT config FROM campaigns WHERE name=?", (ledger.campaign,)
+        ).fetchone()
+        if not raw:
+            raise ValueError("Expected an earlier v2 comparison")
+        cfg = json.loads(raw[0])
+        ledger._check({"config": cfg})
+        if cfg["seed"] != meta["seed"]:
+            raise ValueError("Screening seed mismatch")
+        for key, status, payload in source.execute(
+            """SELECT id,status,result FROM jobs WHERE name=? AND stage='screening'
+               AND status NOT IN ('error','pending') ORDER BY id""",
+            (ledger.campaign,),
+        ):
+            if key not in requested:
+                continue
+            row = json.loads(zlib.decompress(payload))
+            if (
+                row["id"] != key
+                or row["stage"] != "screening"
+                or row["status"] != status
+                or not check_row(row, meta["seed"])
+            ):
+                raise ValueError(f"Incompatible prior screen {key}")
+            ledger.db.execute(
+                "UPDATE jobs SET result=?,status=? WHERE name=? AND stage='screening' AND id=?",
+                (payload, status, ledger.campaign, key),
+            )
+            ledger._rate("screening", key, payload)
+            count += 1
+    return count

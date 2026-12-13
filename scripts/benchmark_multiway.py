@@ -9,8 +9,8 @@ from time import process_time
 
 from depth_sweep import load_rule
 
-from wolfram_explorer import Evaluator, multiway
-from wolfram_explorer.evaluation import STAGES, clean
+from wolfram_explorer import multiway
+from wolfram_explorer.evaluation import STAGES, Evaluator, clean
 
 CASES = ("2885971a45", "2e3cafd470", "2e4dbcbfbc", "f81db0d146", "990185f048")
 

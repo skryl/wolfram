@@ -16,8 +16,8 @@ import numpy as np
 from scipy.optimize import linear_sum_assignment, linprog
 from scipy.sparse import csr_matrix
 
-from wolfram_explorer import Evaluator, Rule, geometry
-from wolfram_explorer.evaluation import PROTOCOL
+from wolfram_explorer import Rule, geometry
+from wolfram_explorer.evaluation import PROTOCOL, Evaluator
 
 CHECKPOINTS = (
     "aaf252cf3b",

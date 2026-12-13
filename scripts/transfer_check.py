@@ -16,8 +16,8 @@ import numpy as np
 from threadpoolctl import threadpool_limits
 
 from scripts.depth_sweep import REFERENCE, load_rule
-from wolfram_explorer import Evaluator, multiway
-from wolfram_explorer.evaluation import PROTOCOL, STAGES, score
+from wolfram_explorer import multiway
+from wolfram_explorer.evaluation import PROTOCOL, STAGES, Evaluator, score
 
 OFFSETS = (-1, 0, 1)
 DIVISOR = 32

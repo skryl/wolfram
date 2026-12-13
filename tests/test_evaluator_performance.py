@@ -8,8 +8,8 @@ from dataclasses import replace
 import pytest
 from threadpoolctl import threadpool_limits
 
-from wolfram_explorer import Evaluator, Rule, Simulator
-from wolfram_explorer.evaluation import KEYS, Budget, _init_history_worker
+from wolfram_explorer import Rule, Simulator
+from wolfram_explorer.evaluation import KEYS, Budget, Evaluator, _init_history_worker
 
 WM = Rule([[1, 2], [1, 3]], [[1, 4], [2, 4], [3, 4]])
 BUDGET = Budget(events=1024, histories=8, depth=5, states=256, interval=64, origins=8)

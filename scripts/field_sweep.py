@@ -13,8 +13,8 @@ from pathlib import Path
 import numpy as np
 from threadpoolctl import threadpool_limits
 
-from wolfram_explorer import Evaluator, Rule, Simulator, field
-from wolfram_explorer.evaluation import PROTOCOL, STAGES, _state, clean
+from wolfram_explorer import Rule, Simulator, field
+from wolfram_explorer.evaluation import PROTOCOL, STAGES, Evaluator, _state, clean
 from wolfram_explorer.field_samples import _mean, profile, shape
 from wolfram_explorer.metric_sample import _metric_history
 
