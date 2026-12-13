@@ -1,0 +1,1751 @@
+{
+  "version": "1.0",
+  "throughGeneration": 63,
+  "rosterSha256": "cf79e466694e677cad35ea634d3d87402c3113c4122ac64a077c93fd101bba64",
+  "controls": {
+    "seed": 240124,
+    "chain": {
+      "metrics": {
+        "correlation": 7.001399918201214e-10,
+        "spectrum": 0.0917710926304089,
+        "entropy": 0.8751205128024414,
+        "cutoff": 1.0
+      },
+      "available": {
+        "correlation": 32,
+        "spectrum": 32,
+        "entropy": 32,
+        "cutoff": 32
+      },
+      "field": 28.20443446157559,
+      "histories": 32,
+      "observed": 32,
+      "chains": 32,
+      "minimumSize": 32,
+      "intervals": [
+        {
+          "population": 16,
+          "size": 16,
+          "incomparablePairs": 0,
+          "count": 32
+        }
+      ]
+    },
+    "sprinkling": {
+      "metrics": {
+        "correlation": 0.7919438805840224,
+        "spectrum": 0.5739251516025934,
+        "entropy": null,
+        "cutoff": null
+      },
+      "available": {
+        "correlation": 32,
+        "spectrum": 32,
+        "entropy": 15,
+        "cutoff": 15
+      },
+      "field": null,
+      "histories": 32,
+      "observed": 32,
+      "chains": 0,
+      "minimumSize": 32,
+      "intervals": [
+        {
+          "population": 16,
+          "size": 16,
+          "incomparablePairs": 97,
+          "count": 1
+        },
+        {
+          "population": 16,
+          "size": 16,
+          "incomparablePairs": 99,
+          "count": 1
+        },
+        {
+          "population": 16,
+          "size": 16,
+          "incomparablePairs": 102,
+          "count": 3
+        },
+        {
+          "population": 16,
+          "size": 16,
+          "incomparablePairs": 103,
+          "count": 1
+        },
+        {
+          "population": 16,
+          "size": 16,
+          "incomparablePairs": 104,
+          "count": 1
+        },
+        {
+          "population": 16,
+          "size": 16,
+          "incomparablePairs": 106,
+          "count": 4
+        },
+        {
+          "population": 16,
+          "size": 16,
+          "incomparablePairs": 107,
+          "count": 2
+        },
+        {
+          "population": 16,
+          "size": 16,
+          "incomparablePairs": 108,
+          "count": 1
+        },
+        {
+          "population": 16,
+          "size": 16,
+          "incomparablePairs": 109,
+          "count": 2
+        },
+        {
+          "population": 16,
+          "size": 16,
+          "incomparablePairs": 110,
+          "count": 2
+        },
+        {
+          "population": 16,
+          "size": 16,
+          "incomparablePairs": 111,
+          "count": 2
+        },
+        {
+          "population": 16,
+          "size": 16,
+          "incomparablePairs": 112,
+          "count": 3
+        },
+        {
+          "population": 16,
+          "size": 16,
+          "incomparablePairs": 113,
+          "count": 1
+        },
+        {
+          "population": 16,
+          "size": 16,
+          "incomparablePairs": 114,
+          "count": 2
+        },
+        {
+          "population": 16,
+          "size": 16,
+          "incomparablePairs": 116,
+          "count": 1
+        },
+        {
+          "population": 16,
+          "size": 16,
+          "incomparablePairs": 117,
+          "count": 2
+        },
+        {
+          "population": 16,
+          "size": 16,
+          "incomparablePairs": 118,
+          "count": 2
+        },
+        {
+          "population": 16,
+          "size": 16,
+          "incomparablePairs": 120,
+          "count": 1
+        }
+      ]
+    },
+    "sprinkling64": {
+      "metrics": {
+        "correlation": 0.5259503341149566,
+        "spectrum": 0.5360546653888604,
+        "entropy": 0.5696016736227825,
+        "cutoff": 0.4400894523669966
+      },
+      "available": {
+        "correlation": 32,
+        "spectrum": 32,
+        "entropy": 32,
+        "cutoff": 32
+      },
+      "field": 52.505628213219055,
+      "histories": 32,
+      "observed": 32,
+      "chains": 0,
+      "minimumSize": 0,
+      "intervals": [
+        {
+          "population": 64,
+          "size": 64,
+          "incomparablePairs": 1700,
+          "count": 1
+        },
+        {
+          "population": 64,
+          "size": 64,
+          "incomparablePairs": 1720,
+          "count": 1
+        },
+        {
+          "population": 64,
+          "size": 64,
+          "incomparablePairs": 1740,
+          "count": 1
+        },
+        {
+          "population": 64,
+          "size": 64,
+          "incomparablePairs": 1750,
+          "count": 1
+        },
+        {
+          "population": 64,
+          "size": 64,
+          "incomparablePairs": 1769,
+          "count": 1
+        },
+        {
+          "population": 64,
+          "size": 64,
+          "incomparablePairs": 1772,
+          "count": 1
+        },
+        {
+          "population": 64,
+          "size": 64,
+          "incomparablePairs": 1773,
+          "count": 1
+        },
+        {
+          "population": 64,
+          "size": 64,
+          "incomparablePairs": 1786,
+          "count": 1
+        },
+        {
+          "population": 64,
+          "size": 64,
+          "incomparablePairs": 1805,
+          "count": 1
+        },
+        {
+          "population": 64,
+          "size": 64,
+          "incomparablePairs": 1809,
+          "count": 1
+        },
+        {
+          "population": 64,
+          "size": 64,
+          "incomparablePairs": 1814,
+          "count": 1
+        },
+        {
+          "population": 64,
+          "size": 64,
+          "incomparablePairs": 1816,
+          "count": 1
+        },
+        {
+          "population": 64,
+          "size": 64,
+          "incomparablePairs": 1818,
+          "count": 1
+        },
+        {
+          "population": 64,
+          "size": 64,
+          "incomparablePairs": 1826,
+          "count": 3
+        },
+        {
+          "population": 64,
+          "size": 64,
+          "incomparablePairs": 1828,
+          "count": 1
+        },
+        {
+          "population": 64,
+          "size": 64,
+          "incomparablePairs": 1832,
+          "count": 1
+        },
+        {
+          "population": 64,
+          "size": 64,
+          "incomparablePairs": 1838,
+          "count": 1
+        },
+        {
+          "population": 64,
+          "size": 64,
+          "incomparablePairs": 1840,
+          "count": 1
+        },
+        {
+          "population": 64,
+          "size": 64,
+          "incomparablePairs": 1841,
+          "count": 2
+        },
+        {
+          "population": 64,
+          "size": 64,
+          "incomparablePairs": 1845,
+          "count": 1
+        },
+        {
+          "population": 64,
+          "size": 64,
+          "incomparablePairs": 1846,
+          "count": 2
+        },
+        {
+          "population": 64,
+          "size": 64,
+          "incomparablePairs": 1854,
+          "count": 1
+        },
+        {
+          "population": 64,
+          "size": 64,
+          "incomparablePairs": 1872,
+          "count": 1
+        },
+        {
+          "population": 64,
+          "size": 64,
+          "incomparablePairs": 1876,
+          "count": 1
+        },
+        {
+          "population": 64,
+          "size": 64,
+          "incomparablePairs": 1885,
+          "count": 1
+        },
+        {
+          "population": 64,
+          "size": 64,
+          "incomparablePairs": 1886,
+          "count": 1
+        },
+        {
+          "population": 64,
+          "size": 64,
+          "incomparablePairs": 1895,
+          "count": 1
+        },
+        {
+          "population": 64,
+          "size": 64,
+          "incomparablePairs": 1908,
+          "count": 1
+        }
+      ]
+    }
+  },
+  "records": [
+    {
+      "available": {
+        "correlation": 32,
+        "cutoff": 32,
+        "entropy": 32,
+        "spectrum": 32
+      },
+      "chains": 32,
+      "field": 28.20443446157559,
+      "histories": 32,
+      "id": "abf97ed911651769dc7a7b8978f20d5e8218149c19c55b12d9c534d8c63f8d1d",
+      "intervals": [
+        {
+          "count": 32,
+          "incomparablePairs": 0,
+          "population": 31,
+          "size": 16
+        }
+      ],
+      "metrics": {
+        "correlation": 7.001399918201214e-10,
+        "cutoff": 1.0,
+        "entropy": 0.8751205128024414,
+        "spectrum": 0.0917710926304089
+      },
+      "minimumSize": 32,
+      "observed": 32,
+      "seed": 0
+    },
+    {
+      "available": {
+        "correlation": 32,
+        "cutoff": 32,
+        "entropy": 32,
+        "spectrum": 32
+      },
+      "chains": 32,
+      "field": 28.20443446157559,
+      "histories": 32,
+      "id": "abf97ed911651769dc7a7b8978f20d5e8218149c19c55b12d9c534d8c63f8d1d",
+      "intervals": [
+        {
+          "count": 32,
+          "incomparablePairs": 0,
+          "population": 31,
+          "size": 16
+        }
+      ],
+      "metrics": {
+        "correlation": 7.001399918201214e-10,
+        "cutoff": 1.0,
+        "entropy": 0.8751205128024414,
+        "spectrum": 0.0917710926304089
+      },
+      "minimumSize": 32,
+      "observed": 32,
+      "seed": 104729
+    },
+    {
+      "available": {
+        "correlation": 32,
+        "cutoff": 32,
+        "entropy": 32,
+        "spectrum": 32
+      },
+      "chains": 32,
+      "field": 28.20443446157559,
+      "histories": 32,
+      "id": "abf97ed911651769dc7a7b8978f20d5e8218149c19c55b12d9c534d8c63f8d1d",
+      "intervals": [
+        {
+          "count": 32,
+          "incomparablePairs": 0,
+          "population": 31,
+          "size": 16
+        }
+      ],
+      "metrics": {
+        "correlation": 7.001399918201214e-10,
+        "cutoff": 1.0,
+        "entropy": 0.8751205128024414,
+        "spectrum": 0.0917710926304089
+      },
+      "minimumSize": 32,
+      "observed": 32,
+      "seed": 130363
+    },
+    {
+      "available": {
+        "correlation": 32,
+        "cutoff": 32,
+        "entropy": 32,
+        "spectrum": 32
+      },
+      "chains": 32,
+      "field": 28.20443446157559,
+      "histories": 32,
+      "id": "abf97ed911651769dc7a7b8978f20d5e8218149c19c55b12d9c534d8c63f8d1d",
+      "intervals": [
+        {
+          "count": 32,
+          "incomparablePairs": 0,
+          "population": 31,
+          "size": 16
+        }
+      ],
+      "metrics": {
+        "correlation": 7.001399918201214e-10,
+        "cutoff": 1.0,
+        "entropy": 0.8751205128024414,
+        "spectrum": 0.0917710926304089
+      },
+      "minimumSize": 32,
+      "observed": 32,
+      "seed": 155921
+    },
+    {
+      "id": "9088718b5b6e5c86a5a8771aaa25bd2daffcc72928d9c06d406fb8c447307181",
+      "seed": 0,
+      "metrics": {
+        "correlation": 7.001399918201214e-10,
+        "spectrum": 0.0917710926304089,
+        "entropy": 0.8751205128024414,
+        "cutoff": 1.0
+      },
+      "available": {
+        "correlation": 32,
+        "spectrum": 32,
+        "entropy": 32,
+        "cutoff": 32
+      },
+      "field": 28.20443446157559,
+      "histories": 32,
+      "observed": 32,
+      "chains": 32,
+      "minimumSize": 32,
+      "intervals": [
+        {
+          "population": 31,
+          "size": 16,
+          "incomparablePairs": 0,
+          "count": 32
+        }
+      ]
+    },
+    {
+      "id": "9088718b5b6e5c86a5a8771aaa25bd2daffcc72928d9c06d406fb8c447307181",
+      "seed": 104729,
+      "metrics": {
+        "correlation": 7.001399918201214e-10,
+        "spectrum": 0.0917710926304089,
+        "entropy": 0.8751205128024414,
+        "cutoff": 1.0
+      },
+      "available": {
+        "correlation": 32,
+        "spectrum": 32,
+        "entropy": 32,
+        "cutoff": 32
+      },
+      "field": 28.20443446157559,
+      "histories": 32,
+      "observed": 32,
+      "chains": 32,
+      "minimumSize": 32,
+      "intervals": [
+        {
+          "population": 31,
+          "size": 16,
+          "incomparablePairs": 0,
+          "count": 32
+        }
+      ]
+    },
+    {
+      "id": "9088718b5b6e5c86a5a8771aaa25bd2daffcc72928d9c06d406fb8c447307181",
+      "seed": 130363,
+      "metrics": {
+        "correlation": 7.001399918201214e-10,
+        "spectrum": 0.0917710926304089,
+        "entropy": 0.8751205128024414,
+        "cutoff": 1.0
+      },
+      "available": {
+        "correlation": 32,
+        "spectrum": 32,
+        "entropy": 32,
+        "cutoff": 32
+      },
+      "field": 28.20443446157559,
+      "histories": 32,
+      "observed": 32,
+      "chains": 32,
+      "minimumSize": 32,
+      "intervals": [
+        {
+          "population": 31,
+          "size": 16,
+          "incomparablePairs": 0,
+          "count": 32
+        }
+      ]
+    },
+    {
+      "id": "9088718b5b6e5c86a5a8771aaa25bd2daffcc72928d9c06d406fb8c447307181",
+      "seed": 155921,
+      "metrics": {
+        "correlation": 7.001399918201214e-10,
+        "spectrum": 0.0917710926304089,
+        "entropy": 0.8751205128024414,
+        "cutoff": 1.0
+      },
+      "available": {
+        "correlation": 32,
+        "spectrum": 32,
+        "entropy": 32,
+        "cutoff": 32
+      },
+      "field": 28.20443446157559,
+      "histories": 32,
+      "observed": 32,
+      "chains": 32,
+      "minimumSize": 32,
+      "intervals": [
+        {
+          "population": 31,
+          "size": 16,
+          "incomparablePairs": 0,
+          "count": 32
+        }
+      ]
+    },
+    {
+      "id": "f9f73a756cd6786fbc58ac97eed6e47bf95ad424466b49dc03b5c5cb26202155",
+      "seed": 0,
+      "metrics": {
+        "correlation": 7.001399918201214e-10,
+        "spectrum": 0.0917710926304089,
+        "entropy": 0.8751205128024414,
+        "cutoff": 1.0
+      },
+      "available": {
+        "correlation": 32,
+        "spectrum": 32,
+        "entropy": 32,
+        "cutoff": 32
+      },
+      "field": 28.20443446157559,
+      "histories": 32,
+      "observed": 32,
+      "chains": 32,
+      "minimumSize": 32,
+      "intervals": [
+        {
+          "population": 31,
+          "size": 16,
+          "incomparablePairs": 0,
+          "count": 32
+        }
+      ]
+    },
+    {
+      "id": "f9f73a756cd6786fbc58ac97eed6e47bf95ad424466b49dc03b5c5cb26202155",
+      "seed": 104729,
+      "metrics": {
+        "correlation": 7.001399918201214e-10,
+        "spectrum": 0.0917710926304089,
+        "entropy": 0.8751205128024414,
+        "cutoff": 1.0
+      },
+      "available": {
+        "correlation": 32,
+        "spectrum": 32,
+        "entropy": 32,
+        "cutoff": 32
+      },
+      "field": 28.20443446157559,
+      "histories": 32,
+      "observed": 32,
+      "chains": 32,
+      "minimumSize": 32,
+      "intervals": [
+        {
+          "population": 31,
+          "size": 16,
+          "incomparablePairs": 0,
+          "count": 32
+        }
+      ]
+    },
+    {
+      "id": "f9f73a756cd6786fbc58ac97eed6e47bf95ad424466b49dc03b5c5cb26202155",
+      "seed": 130363,
+      "metrics": {
+        "correlation": 7.001399918201214e-10,
+        "spectrum": 0.0917710926304089,
+        "entropy": 0.8751205128024414,
+        "cutoff": 1.0
+      },
+      "available": {
+        "correlation": 32,
+        "spectrum": 32,
+        "entropy": 32,
+        "cutoff": 32
+      },
+      "field": 28.20443446157559,
+      "histories": 32,
+      "observed": 32,
+      "chains": 32,
+      "minimumSize": 32,
+      "intervals": [
+        {
+          "population": 31,
+          "size": 16,
+          "incomparablePairs": 0,
+          "count": 32
+        }
+      ]
+    },
+    {
+      "id": "f9f73a756cd6786fbc58ac97eed6e47bf95ad424466b49dc03b5c5cb26202155",
+      "seed": 155921,
+      "metrics": {
+        "correlation": 7.001399918201214e-10,
+        "spectrum": 0.0917710926304089,
+        "entropy": 0.8751205128024414,
+        "cutoff": 1.0
+      },
+      "available": {
+        "correlation": 32,
+        "spectrum": 32,
+        "entropy": 32,
+        "cutoff": 32
+      },
+      "field": 28.20443446157559,
+      "histories": 32,
+      "observed": 32,
+      "chains": 32,
+      "minimumSize": 32,
+      "intervals": [
+        {
+          "population": 31,
+          "size": 16,
+          "incomparablePairs": 0,
+          "count": 32
+        }
+      ]
+    },
+    {
+      "available": {
+        "correlation": 32,
+        "cutoff": 32,
+        "entropy": 32,
+        "spectrum": 32
+      },
+      "chains": 32,
+      "field": 28.20443446157559,
+      "histories": 32,
+      "id": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+      "intervals": [
+        {
+          "count": 7,
+          "incomparablePairs": 0,
+          "population": 30,
+          "size": 16
+        },
+        {
+          "count": 25,
+          "incomparablePairs": 0,
+          "population": 31,
+          "size": 16
+        }
+      ],
+      "metrics": {
+        "correlation": 7.001399918201214e-10,
+        "cutoff": 1.0,
+        "entropy": 0.8751205128024414,
+        "spectrum": 0.0917710926304089
+      },
+      "minimumSize": 32,
+      "observed": 32,
+      "seed": 0
+    },
+    {
+      "available": {
+        "correlation": 32,
+        "cutoff": 32,
+        "entropy": 32,
+        "spectrum": 32
+      },
+      "chains": 32,
+      "field": 28.20443446157559,
+      "histories": 32,
+      "id": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+      "intervals": [
+        {
+          "count": 5,
+          "incomparablePairs": 0,
+          "population": 30,
+          "size": 16
+        },
+        {
+          "count": 27,
+          "incomparablePairs": 0,
+          "population": 31,
+          "size": 16
+        }
+      ],
+      "metrics": {
+        "correlation": 7.001399918201214e-10,
+        "cutoff": 1.0,
+        "entropy": 0.8751205128024414,
+        "spectrum": 0.0917710926304089
+      },
+      "minimumSize": 32,
+      "observed": 32,
+      "seed": 104729
+    },
+    {
+      "available": {
+        "correlation": 32,
+        "cutoff": 32,
+        "entropy": 32,
+        "spectrum": 32
+      },
+      "chains": 32,
+      "field": 28.20443446157559,
+      "histories": 32,
+      "id": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+      "intervals": [
+        {
+          "count": 6,
+          "incomparablePairs": 0,
+          "population": 30,
+          "size": 16
+        },
+        {
+          "count": 26,
+          "incomparablePairs": 0,
+          "population": 31,
+          "size": 16
+        }
+      ],
+      "metrics": {
+        "correlation": 7.001399918201214e-10,
+        "cutoff": 1.0,
+        "entropy": 0.8751205128024414,
+        "spectrum": 0.0917710926304089
+      },
+      "minimumSize": 32,
+      "observed": 32,
+      "seed": 130363
+    },
+    {
+      "available": {
+        "correlation": 32,
+        "cutoff": 32,
+        "entropy": 32,
+        "spectrum": 32
+      },
+      "chains": 32,
+      "field": 28.20443446157559,
+      "histories": 32,
+      "id": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+      "intervals": [
+        {
+          "count": 7,
+          "incomparablePairs": 0,
+          "population": 30,
+          "size": 16
+        },
+        {
+          "count": 25,
+          "incomparablePairs": 0,
+          "population": 31,
+          "size": 16
+        }
+      ],
+      "metrics": {
+        "correlation": 7.001399918201214e-10,
+        "cutoff": 1.0,
+        "entropy": 0.8751205128024414,
+        "spectrum": 0.0917710926304089
+      },
+      "minimumSize": 32,
+      "observed": 32,
+      "seed": 155921
+    },
+    {
+      "id": "d23c51823979cbc43e087390a4208f041af008a85fdba3648b9e8e1e6f195782",
+      "seed": 0,
+      "metrics": {
+        "correlation": 7.001399918201214e-10,
+        "spectrum": 0.0917710926304089,
+        "entropy": 0.8751205128024414,
+        "cutoff": 1.0
+      },
+      "available": {
+        "correlation": 32,
+        "spectrum": 32,
+        "entropy": 32,
+        "cutoff": 32
+      },
+      "field": 28.20443446157559,
+      "histories": 32,
+      "observed": 32,
+      "chains": 32,
+      "minimumSize": 32,
+      "intervals": [
+        {
+          "population": 30,
+          "size": 16,
+          "incomparablePairs": 0,
+          "count": 8
+        },
+        {
+          "population": 31,
+          "size": 16,
+          "incomparablePairs": 0,
+          "count": 24
+        }
+      ]
+    },
+    {
+      "id": "d23c51823979cbc43e087390a4208f041af008a85fdba3648b9e8e1e6f195782",
+      "seed": 104729,
+      "metrics": {
+        "correlation": 7.001399918201214e-10,
+        "spectrum": 0.0917710926304089,
+        "entropy": 0.8751205128024414,
+        "cutoff": 1.0
+      },
+      "available": {
+        "correlation": 32,
+        "spectrum": 32,
+        "entropy": 32,
+        "cutoff": 32
+      },
+      "field": 28.20443446157559,
+      "histories": 32,
+      "observed": 32,
+      "chains": 32,
+      "minimumSize": 32,
+      "intervals": [
+        {
+          "population": 30,
+          "size": 16,
+          "incomparablePairs": 0,
+          "count": 7
+        },
+        {
+          "population": 31,
+          "size": 16,
+          "incomparablePairs": 0,
+          "count": 25
+        }
+      ]
+    },
+    {
+      "id": "d23c51823979cbc43e087390a4208f041af008a85fdba3648b9e8e1e6f195782",
+      "seed": 130363,
+      "metrics": {
+        "correlation": 7.001399918201214e-10,
+        "spectrum": 0.0917710926304089,
+        "entropy": 0.8751205128024414,
+        "cutoff": 1.0
+      },
+      "available": {
+        "correlation": 32,
+        "spectrum": 32,
+        "entropy": 32,
+        "cutoff": 32
+      },
+      "field": 28.20443446157559,
+      "histories": 32,
+      "observed": 32,
+      "chains": 32,
+      "minimumSize": 32,
+      "intervals": [
+        {
+          "population": 30,
+          "size": 16,
+          "incomparablePairs": 0,
+          "count": 8
+        },
+        {
+          "population": 31,
+          "size": 16,
+          "incomparablePairs": 0,
+          "count": 24
+        }
+      ]
+    },
+    {
+      "id": "d23c51823979cbc43e087390a4208f041af008a85fdba3648b9e8e1e6f195782",
+      "seed": 155921,
+      "metrics": {
+        "correlation": 7.001399918201214e-10,
+        "spectrum": 0.0917710926304089,
+        "entropy": 0.8751205128024414,
+        "cutoff": 1.0
+      },
+      "available": {
+        "correlation": 32,
+        "spectrum": 32,
+        "entropy": 32,
+        "cutoff": 32
+      },
+      "field": 28.20443446157559,
+      "histories": 32,
+      "observed": 32,
+      "chains": 32,
+      "minimumSize": 32,
+      "intervals": [
+        {
+          "population": 30,
+          "size": 16,
+          "incomparablePairs": 0,
+          "count": 7
+        },
+        {
+          "population": 31,
+          "size": 16,
+          "incomparablePairs": 0,
+          "count": 25
+        }
+      ]
+    },
+    {
+      "available": {
+        "correlation": 32,
+        "cutoff": 32,
+        "entropy": 32,
+        "spectrum": 32
+      },
+      "chains": 32,
+      "field": 28.20443446157559,
+      "histories": 32,
+      "id": "44efe7de279bfb1f8c971c32baf03962db19068ca284985097b1bfa942158a37",
+      "intervals": [
+        {
+          "count": 7,
+          "incomparablePairs": 0,
+          "population": 30,
+          "size": 16
+        },
+        {
+          "count": 25,
+          "incomparablePairs": 0,
+          "population": 31,
+          "size": 16
+        }
+      ],
+      "metrics": {
+        "correlation": 7.001399918201214e-10,
+        "cutoff": 1.0,
+        "entropy": 0.8751205128024414,
+        "spectrum": 0.0917710926304089
+      },
+      "minimumSize": 32,
+      "observed": 32,
+      "seed": 0
+    },
+    {
+      "available": {
+        "correlation": 32,
+        "cutoff": 32,
+        "entropy": 32,
+        "spectrum": 32
+      },
+      "chains": 32,
+      "field": 28.20443446157559,
+      "histories": 32,
+      "id": "44efe7de279bfb1f8c971c32baf03962db19068ca284985097b1bfa942158a37",
+      "intervals": [
+        {
+          "count": 4,
+          "incomparablePairs": 0,
+          "population": 30,
+          "size": 16
+        },
+        {
+          "count": 28,
+          "incomparablePairs": 0,
+          "population": 31,
+          "size": 16
+        }
+      ],
+      "metrics": {
+        "correlation": 7.001399918201214e-10,
+        "cutoff": 1.0,
+        "entropy": 0.8751205128024414,
+        "spectrum": 0.0917710926304089
+      },
+      "minimumSize": 32,
+      "observed": 32,
+      "seed": 104729
+    },
+    {
+      "available": {
+        "correlation": 32,
+        "cutoff": 32,
+        "entropy": 32,
+        "spectrum": 32
+      },
+      "chains": 32,
+      "field": 28.20443446157559,
+      "histories": 32,
+      "id": "44efe7de279bfb1f8c971c32baf03962db19068ca284985097b1bfa942158a37",
+      "intervals": [
+        {
+          "count": 5,
+          "incomparablePairs": 0,
+          "population": 30,
+          "size": 16
+        },
+        {
+          "count": 27,
+          "incomparablePairs": 0,
+          "population": 31,
+          "size": 16
+        }
+      ],
+      "metrics": {
+        "correlation": 7.001399918201214e-10,
+        "cutoff": 1.0,
+        "entropy": 0.8751205128024414,
+        "spectrum": 0.0917710926304089
+      },
+      "minimumSize": 32,
+      "observed": 32,
+      "seed": 130363
+    },
+    {
+      "available": {
+        "correlation": 32,
+        "cutoff": 32,
+        "entropy": 32,
+        "spectrum": 32
+      },
+      "chains": 32,
+      "field": 28.20443446157559,
+      "histories": 32,
+      "id": "44efe7de279bfb1f8c971c32baf03962db19068ca284985097b1bfa942158a37",
+      "intervals": [
+        {
+          "count": 8,
+          "incomparablePairs": 0,
+          "population": 30,
+          "size": 16
+        },
+        {
+          "count": 24,
+          "incomparablePairs": 0,
+          "population": 31,
+          "size": 16
+        }
+      ],
+      "metrics": {
+        "correlation": 7.001399918201214e-10,
+        "cutoff": 1.0,
+        "entropy": 0.8751205128024414,
+        "spectrum": 0.0917710926304089
+      },
+      "minimumSize": 32,
+      "observed": 32,
+      "seed": 155921
+    },
+    {
+      "id": "0472bcb840fc6e15ebfcd9ecebc8caefd7faa67e46d07c1c521a8cc651d76000",
+      "seed": 0,
+      "metrics": {
+        "correlation": 7.001399918201214e-10,
+        "spectrum": 0.0917710926304089,
+        "entropy": 0.8751205128024414,
+        "cutoff": 1.0
+      },
+      "available": {
+        "correlation": 32,
+        "spectrum": 32,
+        "entropy": 32,
+        "cutoff": 32
+      },
+      "field": 28.20443446157559,
+      "histories": 32,
+      "observed": 32,
+      "chains": 32,
+      "minimumSize": 32,
+      "intervals": [
+        {
+          "population": 30,
+          "size": 16,
+          "incomparablePairs": 0,
+          "count": 7
+        },
+        {
+          "population": 31,
+          "size": 16,
+          "incomparablePairs": 0,
+          "count": 25
+        }
+      ]
+    },
+    {
+      "id": "0472bcb840fc6e15ebfcd9ecebc8caefd7faa67e46d07c1c521a8cc651d76000",
+      "seed": 104729,
+      "metrics": {
+        "correlation": 7.001399918201214e-10,
+        "spectrum": 0.0917710926304089,
+        "entropy": 0.8751205128024414,
+        "cutoff": 1.0
+      },
+      "available": {
+        "correlation": 32,
+        "spectrum": 32,
+        "entropy": 32,
+        "cutoff": 32
+      },
+      "field": 28.20443446157559,
+      "histories": 32,
+      "observed": 32,
+      "chains": 32,
+      "minimumSize": 32,
+      "intervals": [
+        {
+          "population": 30,
+          "size": 16,
+          "incomparablePairs": 0,
+          "count": 6
+        },
+        {
+          "population": 31,
+          "size": 16,
+          "incomparablePairs": 0,
+          "count": 26
+        }
+      ]
+    },
+    {
+      "id": "0472bcb840fc6e15ebfcd9ecebc8caefd7faa67e46d07c1c521a8cc651d76000",
+      "seed": 130363,
+      "metrics": {
+        "correlation": 7.001399918201214e-10,
+        "spectrum": 0.0917710926304089,
+        "entropy": 0.8751205128024414,
+        "cutoff": 1.0
+      },
+      "available": {
+        "correlation": 32,
+        "spectrum": 32,
+        "entropy": 32,
+        "cutoff": 32
+      },
+      "field": 28.20443446157559,
+      "histories": 32,
+      "observed": 32,
+      "chains": 32,
+      "minimumSize": 32,
+      "intervals": [
+        {
+          "population": 30,
+          "size": 16,
+          "incomparablePairs": 0,
+          "count": 6
+        },
+        {
+          "population": 31,
+          "size": 16,
+          "incomparablePairs": 0,
+          "count": 26
+        }
+      ]
+    },
+    {
+      "id": "0472bcb840fc6e15ebfcd9ecebc8caefd7faa67e46d07c1c521a8cc651d76000",
+      "seed": 155921,
+      "metrics": {
+        "correlation": 7.001399918201214e-10,
+        "spectrum": 0.0917710926304089,
+        "entropy": 0.8751205128024414,
+        "cutoff": 1.0
+      },
+      "available": {
+        "correlation": 32,
+        "spectrum": 32,
+        "entropy": 32,
+        "cutoff": 32
+      },
+      "field": 28.20443446157559,
+      "histories": 32,
+      "observed": 32,
+      "chains": 32,
+      "minimumSize": 32,
+      "intervals": [
+        {
+          "population": 30,
+          "size": 16,
+          "incomparablePairs": 0,
+          "count": 7
+        },
+        {
+          "population": 31,
+          "size": 16,
+          "incomparablePairs": 0,
+          "count": 25
+        }
+      ]
+    },
+    {
+      "available": {
+        "correlation": 32,
+        "cutoff": 32,
+        "entropy": 32,
+        "spectrum": 32
+      },
+      "chains": 32,
+      "field": 28.20443446157559,
+      "histories": 32,
+      "id": "2e262fba30867b2ac8e643d35a8689623967bc6e1c8292351c54e59d0fa6cd29",
+      "intervals": [
+        {
+          "count": 32,
+          "incomparablePairs": 0,
+          "population": 31,
+          "size": 16
+        }
+      ],
+      "metrics": {
+        "correlation": 7.001399918201214e-10,
+        "cutoff": 1.0,
+        "entropy": 0.8751205128024414,
+        "spectrum": 0.0917710926304089
+      },
+      "minimumSize": 32,
+      "observed": 32,
+      "seed": 0
+    },
+    {
+      "available": {
+        "correlation": 32,
+        "cutoff": 32,
+        "entropy": 32,
+        "spectrum": 32
+      },
+      "chains": 32,
+      "field": 28.20443446157559,
+      "histories": 32,
+      "id": "2e262fba30867b2ac8e643d35a8689623967bc6e1c8292351c54e59d0fa6cd29",
+      "intervals": [
+        {
+          "count": 32,
+          "incomparablePairs": 0,
+          "population": 31,
+          "size": 16
+        }
+      ],
+      "metrics": {
+        "correlation": 7.001399918201214e-10,
+        "cutoff": 1.0,
+        "entropy": 0.8751205128024414,
+        "spectrum": 0.0917710926304089
+      },
+      "minimumSize": 32,
+      "observed": 32,
+      "seed": 104729
+    },
+    {
+      "available": {
+        "correlation": 32,
+        "cutoff": 32,
+        "entropy": 32,
+        "spectrum": 32
+      },
+      "chains": 32,
+      "field": 28.20443446157559,
+      "histories": 32,
+      "id": "2e262fba30867b2ac8e643d35a8689623967bc6e1c8292351c54e59d0fa6cd29",
+      "intervals": [
+        {
+          "count": 32,
+          "incomparablePairs": 0,
+          "population": 31,
+          "size": 16
+        }
+      ],
+      "metrics": {
+        "correlation": 7.001399918201214e-10,
+        "cutoff": 1.0,
+        "entropy": 0.8751205128024414,
+        "spectrum": 0.0917710926304089
+      },
+      "minimumSize": 32,
+      "observed": 32,
+      "seed": 130363
+    },
+    {
+      "available": {
+        "correlation": 32,
+        "cutoff": 32,
+        "entropy": 32,
+        "spectrum": 32
+      },
+      "chains": 32,
+      "field": 28.20443446157559,
+      "histories": 32,
+      "id": "2e262fba30867b2ac8e643d35a8689623967bc6e1c8292351c54e59d0fa6cd29",
+      "intervals": [
+        {
+          "count": 32,
+          "incomparablePairs": 0,
+          "population": 31,
+          "size": 16
+        }
+      ],
+      "metrics": {
+        "correlation": 7.001399918201214e-10,
+        "cutoff": 1.0,
+        "entropy": 0.8751205128024414,
+        "spectrum": 0.0917710926304089
+      },
+      "minimumSize": 32,
+      "observed": 32,
+      "seed": 155921
+    },
+    {
+      "id": "db2c0e7faae0ba5f5e5a741d7a4a3d00f449d2da75d1033e098f12688fda88fd",
+      "seed": 0,
+      "metrics": {
+        "correlation": 7.001399918201214e-10,
+        "spectrum": 0.0917710926304089,
+        "entropy": 0.8751205128024414,
+        "cutoff": 1.0
+      },
+      "available": {
+        "correlation": 32,
+        "spectrum": 32,
+        "entropy": 32,
+        "cutoff": 32
+      },
+      "field": 28.20443446157559,
+      "histories": 32,
+      "observed": 32,
+      "chains": 32,
+      "minimumSize": 32,
+      "intervals": [
+        {
+          "population": 31,
+          "size": 16,
+          "incomparablePairs": 0,
+          "count": 32
+        }
+      ]
+    },
+    {
+      "id": "db2c0e7faae0ba5f5e5a741d7a4a3d00f449d2da75d1033e098f12688fda88fd",
+      "seed": 104729,
+      "metrics": {
+        "correlation": 7.001399918201214e-10,
+        "spectrum": 0.0917710926304089,
+        "entropy": 0.8751205128024414,
+        "cutoff": 1.0
+      },
+      "available": {
+        "correlation": 32,
+        "spectrum": 32,
+        "entropy": 32,
+        "cutoff": 32
+      },
+      "field": 28.20443446157559,
+      "histories": 32,
+      "observed": 32,
+      "chains": 32,
+      "minimumSize": 32,
+      "intervals": [
+        {
+          "population": 31,
+          "size": 16,
+          "incomparablePairs": 0,
+          "count": 32
+        }
+      ]
+    },
+    {
+      "id": "db2c0e7faae0ba5f5e5a741d7a4a3d00f449d2da75d1033e098f12688fda88fd",
+      "seed": 130363,
+      "metrics": {
+        "correlation": 7.001399918201214e-10,
+        "spectrum": 0.0917710926304089,
+        "entropy": 0.8751205128024414,
+        "cutoff": 1.0
+      },
+      "available": {
+        "correlation": 32,
+        "spectrum": 32,
+        "entropy": 32,
+        "cutoff": 32
+      },
+      "field": 28.20443446157559,
+      "histories": 32,
+      "observed": 32,
+      "chains": 32,
+      "minimumSize": 32,
+      "intervals": [
+        {
+          "population": 31,
+          "size": 16,
+          "incomparablePairs": 0,
+          "count": 32
+        }
+      ]
+    },
+    {
+      "id": "db2c0e7faae0ba5f5e5a741d7a4a3d00f449d2da75d1033e098f12688fda88fd",
+      "seed": 155921,
+      "metrics": {
+        "correlation": 7.001399918201214e-10,
+        "spectrum": 0.0917710926304089,
+        "entropy": 0.8751205128024414,
+        "cutoff": 1.0
+      },
+      "available": {
+        "correlation": 32,
+        "spectrum": 32,
+        "entropy": 32,
+        "cutoff": 32
+      },
+      "field": 28.20443446157559,
+      "histories": 32,
+      "observed": 32,
+      "chains": 32,
+      "minimumSize": 32,
+      "intervals": [
+        {
+          "population": 31,
+          "size": 16,
+          "incomparablePairs": 0,
+          "count": 32
+        }
+      ]
+    },
+    {
+      "id": "31bac5519e9e38d0b4efe79677f9a724af3d73deb32bb01a4767752e2657a031",
+      "seed": 0,
+      "metrics": {
+        "correlation": 7.001399918201214e-10,
+        "spectrum": 0.0917710926304089,
+        "entropy": 0.8751205128024414,
+        "cutoff": 1.0
+      },
+      "available": {
+        "correlation": 32,
+        "spectrum": 32,
+        "entropy": 32,
+        "cutoff": 32
+      },
+      "field": 28.20443446157559,
+      "histories": 32,
+      "observed": 32,
+      "chains": 32,
+      "minimumSize": 32,
+      "intervals": [
+        {
+          "population": 31,
+          "size": 16,
+          "incomparablePairs": 0,
+          "count": 32
+        }
+      ]
+    },
+    {
+      "id": "31bac5519e9e38d0b4efe79677f9a724af3d73deb32bb01a4767752e2657a031",
+      "seed": 104729,
+      "metrics": {
+        "correlation": 7.001399918201214e-10,
+        "spectrum": 0.0917710926304089,
+        "entropy": 0.8751205128024414,
+        "cutoff": 1.0
+      },
+      "available": {
+        "correlation": 32,
+        "spectrum": 32,
+        "entropy": 32,
+        "cutoff": 32
+      },
+      "field": 28.20443446157559,
+      "histories": 32,
+      "observed": 32,
+      "chains": 32,
+      "minimumSize": 32,
+      "intervals": [
+        {
+          "population": 31,
+          "size": 16,
+          "incomparablePairs": 0,
+          "count": 32
+        }
+      ]
+    },
+    {
+      "id": "31bac5519e9e38d0b4efe79677f9a724af3d73deb32bb01a4767752e2657a031",
+      "seed": 130363,
+      "metrics": {
+        "correlation": 7.001399918201214e-10,
+        "spectrum": 0.0917710926304089,
+        "entropy": 0.8751205128024414,
+        "cutoff": 1.0
+      },
+      "available": {
+        "correlation": 32,
+        "spectrum": 32,
+        "entropy": 32,
+        "cutoff": 32
+      },
+      "field": 28.20443446157559,
+      "histories": 32,
+      "observed": 32,
+      "chains": 32,
+      "minimumSize": 32,
+      "intervals": [
+        {
+          "population": 31,
+          "size": 16,
+          "incomparablePairs": 0,
+          "count": 32
+        }
+      ]
+    },
+    {
+      "id": "31bac5519e9e38d0b4efe79677f9a724af3d73deb32bb01a4767752e2657a031",
+      "seed": 155921,
+      "metrics": {
+        "correlation": 7.001399918201214e-10,
+        "spectrum": 0.0917710926304089,
+        "entropy": 0.8751205128024414,
+        "cutoff": 1.0
+      },
+      "available": {
+        "correlation": 32,
+        "spectrum": 32,
+        "entropy": 32,
+        "cutoff": 32
+      },
+      "field": 28.20443446157559,
+      "histories": 32,
+      "observed": 32,
+      "chains": 32,
+      "minimumSize": 32,
+      "intervals": [
+        {
+          "population": 31,
+          "size": 16,
+          "incomparablePairs": 0,
+          "count": 32
+        }
+      ]
+    },
+    {
+      "available": {
+        "correlation": 32,
+        "cutoff": 32,
+        "entropy": 32,
+        "spectrum": 32
+      },
+      "chains": 32,
+      "field": 28.20443446157559,
+      "histories": 32,
+      "id": "2885971a45dcfb7ed05618b068dc797881856b236122bd399a24631a4fd89676",
+      "intervals": [
+        {
+          "count": 8,
+          "incomparablePairs": 0,
+          "population": 24,
+          "size": 16
+        },
+        {
+          "count": 24,
+          "incomparablePairs": 0,
+          "population": 31,
+          "size": 16
+        }
+      ],
+      "metrics": {
+        "correlation": 7.001399918201214e-10,
+        "cutoff": 1.0,
+        "entropy": 0.8751205128024414,
+        "spectrum": 0.0917710926304089
+      },
+      "minimumSize": 32,
+      "observed": 32,
+      "seed": 0
+    },
+    {
+      "available": {
+        "correlation": 32,
+        "cutoff": 32,
+        "entropy": 32,
+        "spectrum": 32
+      },
+      "chains": 32,
+      "field": 28.20443446157559,
+      "histories": 32,
+      "id": "2885971a45dcfb7ed05618b068dc797881856b236122bd399a24631a4fd89676",
+      "intervals": [
+        {
+          "count": 8,
+          "incomparablePairs": 0,
+          "population": 24,
+          "size": 16
+        },
+        {
+          "count": 24,
+          "incomparablePairs": 0,
+          "population": 31,
+          "size": 16
+        }
+      ],
+      "metrics": {
+        "correlation": 7.001399918201214e-10,
+        "cutoff": 1.0,
+        "entropy": 0.8751205128024414,
+        "spectrum": 0.0917710926304089
+      },
+      "minimumSize": 32,
+      "observed": 32,
+      "seed": 104729
+    },
+    {
+      "available": {
+        "correlation": 32,
+        "cutoff": 32,
+        "entropy": 32,
+        "spectrum": 32
+      },
+      "chains": 32,
+      "field": 28.20443446157559,
+      "histories": 32,
+      "id": "2885971a45dcfb7ed05618b068dc797881856b236122bd399a24631a4fd89676",
+      "intervals": [
+        {
+          "count": 8,
+          "incomparablePairs": 0,
+          "population": 24,
+          "size": 16
+        },
+        {
+          "count": 24,
+          "incomparablePairs": 0,
+          "population": 31,
+          "size": 16
+        }
+      ],
+      "metrics": {
+        "correlation": 7.001399918201214e-10,
+        "cutoff": 1.0,
+        "entropy": 0.8751205128024414,
+        "spectrum": 0.0917710926304089
+      },
+      "minimumSize": 32,
+      "observed": 32,
+      "seed": 130363
+    },
+    {
+      "available": {
+        "correlation": 32,
+        "cutoff": 32,
+        "entropy": 32,
+        "spectrum": 32
+      },
+      "chains": 32,
+      "field": 28.20443446157559,
+      "histories": 32,
+      "id": "2885971a45dcfb7ed05618b068dc797881856b236122bd399a24631a4fd89676",
+      "intervals": [
+        {
+          "count": 8,
+          "incomparablePairs": 0,
+          "population": 24,
+          "size": 16
+        },
+        {
+          "count": 24,
+          "incomparablePairs": 0,
+          "population": 31,
+          "size": 16
+        }
+      ],
+      "metrics": {
+        "correlation": 7.001399918201214e-10,
+        "cutoff": 1.0,
+        "entropy": 0.8751205128024414,
+        "spectrum": 0.0917710926304089
+      },
+      "minimumSize": 32,
+      "observed": 32,
+      "seed": 155921
+    }
+  ]
+}

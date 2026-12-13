@@ -28,7 +28,7 @@ def test_subset_counts_and_exact_small_distribution():
 
 @pytest.mark.parametrize(
     "generation,scored,singles,largest,joint",
-    [(53, 761, 523, 34, 672), (58, 800, 533, 41, 709)],
+    [(53, 761, 523, 34, 672), (58, 800, 533, 41, 709), (63, 817, 539, 41, 731)],
 )
 def test_evidence_and_prefix_match(generation, scored, singles, largest, joint):
     path = Path("results")

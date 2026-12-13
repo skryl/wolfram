@@ -1027,6 +1027,18 @@ origins](geometry.md#how-often-does-locality-sampling-miss-all-usable-events)
 showed that all 608 missing locality results came from missing the eligible
 origins during sampling. The two rosters overlap.
 
+The [round 63 replay](../results/review63/evidence.json) found 731 histories
+with all eleven observations, or 804 allowing the schedule comparison to
+be missing. All 1,408 histories still used the early fallback and yielded
+[16-event field chains](../results/review63/field_samples.json) with the
+same retained mode counts at both cutoffs. The [origin census](../results/review63/propagation_sampling.json)
+found 10 to 41 eligible events per prefix. The official draw missed them
+all in 591 histories. Of the 817 histories it measured, **539 relied on
+a single origin**. Across the 44 trials, 40 met the locality requirement.
+Increasing the draw to 128 predicts 43.9985 passes in expectation on these
+fixed histories. This calculation concerns the availability of observations
+alone. It makes no prediction about the resulting scores.
+
 At the observed field score of 28.20, **even 100 on both other families
 would give just 72.88 overall**. This bound applies only while the field
 score stays fixed. It is a reason to search for different causal orders.
