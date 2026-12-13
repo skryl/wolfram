@@ -56,3 +56,20 @@ precedes the first run. From the repository root, use
 `python -m scripts.seed_holdout --workers 4 --cache .cache/holdout --output holdout.json`.
 Run the same command to resume. The cache is keyed by the protocol,
 full rule ID and external seed. Each cached result is checked before reuse.
+
+## Separate replication of the round 68 record
+
+The original five-rule sample stays fixed. Round 68 subsequently produced
+a new leader in both the ranked validation and the three-repeat median,
+[`de6dcadd4a`](https://github.com/skryl/wolfram/commit/e2283e2). The
+second of its three repeats exceeded 58 and the third met the locality
+threshold exactly. Both facts were known when choosing this follow-up.
+
+For this one rule, register a separate set of 32 external seeds using
+the same procedure with the string `wolfram/record-68/v1/{i}`. Check
+that all internal history blocks are distinct from the five-rule study
+and the four already observed runs for this rule. Apply the same v1
+budgets, threshold of 57, reporting rules and handling of failed attempts.
+Finish all 32 trials regardless of later discoveries. Report this cohort
+separately. Do not use it to replace a score or to choose which of the
+first five results to report.
