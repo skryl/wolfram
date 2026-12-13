@@ -77,6 +77,55 @@ to the 16th previous event have identical order and midpoint estimates.
 The cone dimension changes from 1.00 to 1.62. Direct dependencies and
 causal reachability answer different questions.
 
+### Sampling can reverse the curvature ranking
+
+The [transport audit](../results/curvature_control.json) kept the v1
+flatness target and changed only the supports of the uniform neighborhood
+measures. Each sampled credit below is the mean over 64 seeds. Each
+full-support credit uses every neighbor of the same endpoints.
+
+| Graph | Degree | Sampled credit / 100 | Full-support credit / 100 |
+|---|---:|---:|---:|
+| Periodic cubic grid, axis steps | 6 | 100.00 | 100.00 |
+| Same grid, diagonal steps included | 26 | 70.42 | 100.00 |
+| Complete graph on 13 vertices | 12 | 3.24 | 3.24 |
+| Complete graph on 65 vertices | 64 | 83.77 | 1.92 |
+| Complete graph on 257 vertices | 256 | 97.89 | 1.74 |
+
+Both grids have zero Ollivier curvature for these edges. Translating the
+first neighborhood onto the second costs one step. Along a coordinate
+that changes, the mean position also changes by one step, a matching
+lower bound on transport cost. The size-nine periodic axes allow a local
+coordinate without wraparound on the two supports.
+
+On a complete graph of degree $d$, uniform neighbor measures share
+$d-1$ of their $d$ vertices. Their transport costs $1/d$ and curvature
+is $1-1/d$. Independently drawing 12 neighbors from each side when
+$d>12$ preserves an expected common fraction of only $12(d-1)/d^2$.
+The measured curvature tends toward zero on larger cliques. The table
+reports the actual nonlinear score, including its root-mean-square step.
+
+The audit replayed **192 directed edge probes** from the first validation
+history of eight selected rules. It recovered every published sample
+exactly. Of 121 pairs with a support above 12, 119 changed when recomputed
+on both full supports. Credit differences ranged from −3.12 to +8.18
+points on this component. For `aaf252cf3b` the first history changed from
+51.88 to 49.81. These comparisons do not estimate the full 32-history
+aggregate. The controls concern one metric and leave the other fifteen
+untested.
+
+**Recommendation.** Use exact transport for manageable supports.
+The [reference calculation](../scripts/curvature_control.py) uses an
+assignment for equal degrees. For unequal degrees it solves the smaller
+rectangular transport problem and verifies integer primal and dual
+solutions with matching costs. For larger cases, publish error bounds
+and the fraction of skipped probes by degree. Sampling more origins
+alone cannot remove bias in the measure on each endpoint.
+
+```bash
+python -m scripts.curvature_control --output curvature.json
+```
+
 ### Agreement can end after the last scheduled comparison
 
 We replayed the round 53 shortlist of ten challengers and one incumbent.
