@@ -76,3 +76,23 @@ first five results to report.
 
 The [separate registration](https://github.com/skryl/wolfram/blob/4856025/docs/seed-holdout.md)
 precedes these trials. Use `python -m scripts.seed_holdout --record-68 --cache .cache/holdout --workers 4 --output record68.json`.
+
+## Separate replication of the highest three-seed median through round 70
+
+At [the time of selection](https://github.com/skryl/wolfram/commit/fccc9a4)
+`0e5c3d73cd` had the highest three-seed median among 37 rules whose
+repeats all completed. Another 45 had incomplete repeats. Its
+[original validation](../results/review70/0e5c3d73cdf3bcb77a4618040cede65313adc0930895fdb0326761ff370b10c6.json)
+scored 57.82. The three repeats scored 57.56, 57.94 and 57.60.
+Two passed the locality requirement with exactly 16 usable histories.
+These four measurements were known when selecting this rule.
+
+Run 32 more attempts on this rule alone, with the same primary endpoint
+of completion at 57 or above. Use the same seed construction with
+`wolfram/median-70/v1/{i}`. Check disjoint history blocks across all
+three studies and the four previously reported trials of each rule.
+Keep all budgets, summaries and failure handling unchanged. Report this
+experiment separately even if another rule overtakes it. No result here
+changes the first two selections, affects promotion or replaces a score.
+
+Use `python -m scripts.seed_holdout --median-70 --cache .cache/holdout --workers 4 --output median70.json`.

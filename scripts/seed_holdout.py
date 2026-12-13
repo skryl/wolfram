@@ -1,4 +1,4 @@
-"""Prospective replication of a fixed five-rule sample. See docs/seed-holdout.md."""
+"""Prospective replication of fixed samples. See docs/seed-holdout.md."""
 
 import argparse
 import json
@@ -30,33 +30,51 @@ RECORD = "de6dcadd4a"
 RECORD_SEEDS = tuple(seed32(f"wolfram/record-68/v1/{i}") for i in range(32))
 
 
-def candidates(*, followup=False):
-    """Read full originals and check the disjointness of the history blocks."""
+MEDIAN = "0e5c3d73cd"
+MEDIAN_SEEDS = tuple(seed32(f"wolfram/median-70/v1/{i}") for i in range(32))
+
+
+def studies():
+    """Use registration order so later additions cannot affect earlier runs."""
+    return {
+        "seed": (KEYS, HOLDOUT, "promising"),
+        "record68": ((RECORD,), RECORD_SEEDS, "promising"),
+        "median70": ((MEDIAN,), MEDIAN_SEEDS, "review70"),
+    }
+
+
+def candidates(*, study="seed", followup=False):
+    """Check fresh stream blocks against this study and all earlier studies."""
     if PROTOCOL != "1.0" or STAGES["validation"].histories != 32:
         raise ValueError("Requires v1")
+    if followup:
+        study = "record68"
     prior = (0, *SEEDS)
-    seeds = (*HOLDOUT, *RECORD_SEEDS) if followup else HOLDOUT
-    if set(seeds) & set(prior) or len(set(seeds)) != (64 if followup else 32):
-        raise ValueError("Duplicate seed")
+    reserved = set(prior)
     roster = {}
     used = set()
-    for prefix in (*KEYS, RECORD) if followup else KEYS:
-        (path,) = (ROOT / "promising").glob(prefix + "*.json")
-        row = json.loads(path.read_bytes())
-        rule = Rule(row["lhs"], row["rhs"])
-        _check_repeat(row, rule, 0)
-        if rule.id != path.stem or row["status"] != "complete":
-            raise ValueError("Invalid original")
-        probes = RECORD_SEEDS if prefix == RECORD else HOLDOUT
-        for seed in (*prior, *probes):
-            internal = seed32(f"{PROTOCOL}/{seed}/{rule.id}/validation")
-            block = {(internal + offset) % 2**32 for offset in range(32)}
-            if block & used:
-                raise ValueError("Overlapping histories")
-            used.update(block)
-        if (prefix == RECORD) == followup:
-            roster[rule.id] = (rule, row)
-    return roster
+    for name, (prefixes, probes, folder) in studies().items():
+        if len(probes) != 32 or len(set(probes)) != 32 or set(probes) & reserved:
+            raise ValueError("Duplicate seed")
+        reserved.update(probes)
+        for prefix in prefixes:
+            (path,) = (ROOT / folder).glob(prefix + "*.json")
+            row = json.loads(path.read_bytes())
+            rule = Rule(row["lhs"], row["rhs"])
+            _check_repeat(row, rule, 0)
+            if rule.id != path.stem or row["status"] != "complete":
+                raise ValueError("Invalid original")
+            for seed in (*prior, *probes):
+                internal = seed32(f"{PROTOCOL}/{seed}/{rule.id}/validation")
+                block = {(internal + offset) % 2**32 for offset in range(32)}
+                if block & used:
+                    raise ValueError("Overlapping histories")
+                used.update(block)
+            if name == study:
+                roster[rule.id] = (rule, row)
+        if name == study:
+            return roster
+    raise ValueError(f"Unknown study {study!r}")
 
 
 def proportion(hits, total):
@@ -114,11 +132,13 @@ def record(rule, seed, compressed):
     return item
 
 
-def run(cache, workers, *, followup=False):
+def run(cache, workers, *, study="seed", followup=False):
     if workers < 1:
         raise ValueError("Use at least one worker")
-    roster = candidates(followup=followup)
-    seeds = RECORD_SEEDS if followup else HOLDOUT
+    if followup:
+        study = "record68"
+    roster = candidates(study=study)
+    seeds = studies()[study][1]
     path = cache / sha256(encoded(CONFIG).encode()).hexdigest()
     path.mkdir(parents=True, exist_ok=True)
     jobs, finished = [], {}
@@ -165,16 +185,26 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache", type=Path, required=True)
     parser.add_argument("--workers", type=int, default=4)
-    parser.add_argument(
+    group = parser.add_mutually_exclusive_group()
+    parser.set_defaults(study="seed")
+    group.add_argument(
         "--record-68",
-        action="store_true",
-        help="Run the separately registered follow-up only",
+        dest="study",
+        action="store_const",
+        const="record68",
+        help="Run only the round 68 validation leader",
+    )
+    group.add_argument(
+        "--median-70",
+        dest="study",
+        action="store_const",
+        const="median70",
+        help="Run only the round 70 three-seed median leader",
     )
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    default = "record68_holdout.json" if args.record_68 else "seed_holdout.json"
-    output = args.output or ROOT / default
-    data = run(args.cache, args.workers, followup=args.record_68)
+    output = args.output or ROOT / f"{args.study}_holdout.json"
+    data = run(args.cache, args.workers, study=args.study)
     output.write_text(json.dumps(data, allow_nan=False, indent=2) + "\n")
 
 

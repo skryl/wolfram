@@ -67,3 +67,28 @@ def test_separate_followup_leaves_originals_unchanged(monkeypatch):
     with pytest.raises(ValueError, match="Duplicate seed"):
         trial.candidates(followup=True)
     assert len(trial.candidates()) == 5
+
+
+def test_round_70_followup_is_disjoint_and_matches_the_repeat_archive(monkeypatch):
+    assert trial.MEDIAN_SEEDS == tuple(
+        int(sha256(f"wolfram/median-70/v1/{i}".encode()).hexdigest()[:8], 16)
+        for i in range(32)
+    )
+    assert len(set(trial.HOLDOUT + trial.RECORD_SEEDS + trial.MEDIAN_SEEDS)) == 96
+    roster = trial.candidates(study="median70")
+    (k,) = roster
+    assert k.startswith("0e5c3d73cd")
+    assert roster[k][1]["generation"] == 70
+    archived = json.loads((trial.ROOT / "seed_checks.json").read_bytes())["records"][k]
+    assert archived["original"]["overall"] == roster[k][1]["scores"]["overall"]
+    assert archived["median"] == pytest.approx(57.604172347451346)
+    assert (
+        trial.candidates(study="record68").keys()
+        == trial.candidates(followup=True).keys()
+    )
+    with pytest.raises(ValueError, match="Unknown study"):
+        trial.candidates(study="missing")
+    monkeypatch.setattr(trial, "MEDIAN_SEEDS", trial.RECORD_SEEDS)
+    with pytest.raises(ValueError, match="Duplicate seed"):
+        trial.candidates(study="median70")
+    assert len(trial.candidates(study="record68")) == 1
