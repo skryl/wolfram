@@ -154,7 +154,7 @@ def mesh(
     lags=(2, 2),
     tag=(2, 2),
 ):
-    """The 4 by 4 start can now supply the second input of a match."""
+    """The 3 by 3 torus start can now supply the second input of a match."""
     links = tuple(
         (row, position, key) for row, key in zip((0, 1, 4), labels, strict=True)
     )

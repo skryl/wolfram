@@ -4668,6 +4668,1202 @@
       ]
     },
     {
+      "id": "0118e31ca012295ea2adc4eecc389e922f8396f6564588a36612436c0b80d0f2",
+      "seed": 3240315569,
+      "validationInterference": 95.3859268995624,
+      "readings": [
+        {
+          "depth": 5,
+          "status": "complete",
+          "reached": 5,
+          "states": 28,
+          "width": 12,
+          "channels": 31,
+          "metrics": {
+            "norm": 0.9999999999999993,
+            "interference": 0.5000000000000001,
+            "complementary": 0.5000000000000001,
+            "inner_product": 1.0,
+            "phase_stability": 0.4999999999999998
+          },
+          "score": 71.99999999999999,
+          "rootNorm": 0.9999999999999993,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 6,
+          "status": "complete",
+          "reached": 6,
+          "states": 40,
+          "width": 12,
+          "channels": 55,
+          "metrics": {
+            "norm": 0.9999999999999992,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.30326532985631655
+          },
+          "score": 94.42612263885052,
+          "rootNorm": 0.9999999999999992,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 7,
+          "status": "complete",
+          "reached": 7,
+          "states": 52,
+          "width": 12,
+          "channels": 79,
+          "metrics": {
+            "norm": 0.9999999999999991,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.0
+          },
+          "score": 91.99999999999996,
+          "rootNorm": 0.9999999999999991,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 8,
+          "status": "complete",
+          "reached": 8,
+          "states": 64,
+          "width": 12,
+          "channels": 103,
+          "metrics": {
+            "norm": 0.9999999999999989,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.0
+          },
+          "score": 91.99999999999996,
+          "rootNorm": 0.9999999999999989,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 9,
+          "status": "complete",
+          "reached": 9,
+          "states": 76,
+          "width": 12,
+          "channels": 127,
+          "metrics": {
+            "norm": 0.9999999999999987,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.49999999999999944
+          },
+          "score": 95.99999999999996,
+          "rootNorm": 0.9999999999999987,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 10,
+          "status": "complete",
+          "reached": 10,
+          "states": 88,
+          "width": 12,
+          "channels": 151,
+          "metrics": {
+            "norm": 0.9999999999999986,
+            "interference": 0.9999999999999996,
+            "complementary": 0.9999999999999996,
+            "inner_product": 1.0,
+            "phase_stability": 0.3032653298563164
+          },
+          "score": 94.42612263885047,
+          "rootNorm": 0.9999999999999986,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 11,
+          "status": "complete",
+          "reached": 11,
+          "states": 100,
+          "width": 12,
+          "channels": 175,
+          "metrics": {
+            "norm": 0.9999999999999984,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.0
+          },
+          "score": 91.99999999999996,
+          "rootNorm": 0.9999999999999984,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 12,
+          "status": "complete",
+          "reached": 12,
+          "states": 112,
+          "width": 12,
+          "channels": 199,
+          "metrics": {
+            "norm": 0.9999999999999982,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.0
+          },
+          "score": 91.99999999999994,
+          "rootNorm": 0.9999999999999982,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 13,
+          "status": "complete",
+          "reached": 13,
+          "states": 124,
+          "width": 12,
+          "channels": 223,
+          "metrics": {
+            "norm": 0.999999999999998,
+            "interference": 0.9999999999999999,
+            "complementary": 0.9999999999999999,
+            "inner_product": 1.0,
+            "phase_stability": 0.4999999999999991
+          },
+          "score": 95.99999999999993,
+          "rootNorm": 0.999999999999998,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 14,
+          "status": "complete",
+          "reached": 14,
+          "states": 184,
+          "width": 60,
+          "channels": 295,
+          "metrics": {
+            "norm": 0.999999999999998,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.4232408624453066
+          },
+          "score": 95.3859268995624,
+          "rootNorm": 0.9999999999999984,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 15,
+          "status": "complete",
+          "reached": 15,
+          "states": 672,
+          "width": 488,
+          "channels": 1039,
+          "metrics": {
+            "norm": 0.6446741113376802,
+            "interference": 0.9630460432596494,
+            "complementary": 0.9630460432596494,
+            "inner_product": 1.0,
+            "phase_stability": 0.46225357764014974
+          },
+          "score": 83.9751138150394,
+          "rootNorm": 1.3877282923280263,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 16,
+          "status": "complete",
+          "reached": 16,
+          "states": 5204,
+          "width": 4532,
+          "channels": 8351,
+          "metrics": {
+            "norm": 0.1916011048768495,
+            "interference": 0.9327275464386137,
+            "complementary": 0.914839152652873,
+            "inner_product": 0.9820782343455533,
+            "phase_stability": 0.1634923947374055
+          },
+          "score": 66.79917619731853,
+          "rootNorm": 2.4998545708625963,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 17,
+          "status": "truncated",
+          "limit": "states",
+          "reached": 16,
+          "score": null
+        },
+        {
+          "depth": 18,
+          "status": "truncated",
+          "limit": "states",
+          "reached": 16,
+          "score": null
+        }
+      ]
+    },
+    {
+      "id": "29d55a120ead87172631bd87b2464a38bd3239a204ad0771d6eb66f2ce9fa17a",
+      "seed": 2142159180,
+      "validationInterference": 92.24549982812613,
+      "readings": [
+        {
+          "depth": 5,
+          "status": "complete",
+          "reached": 5,
+          "states": 28,
+          "width": 12,
+          "channels": 31,
+          "metrics": {
+            "norm": 0.9999999999999993,
+            "interference": 0.5000000000000001,
+            "complementary": 0.5000000000000001,
+            "inner_product": 1.0,
+            "phase_stability": 0.4999999999999998
+          },
+          "score": 71.99999999999999,
+          "rootNorm": 0.9999999999999993,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 6,
+          "status": "complete",
+          "reached": 6,
+          "states": 40,
+          "width": 12,
+          "channels": 55,
+          "metrics": {
+            "norm": 0.9999999999999992,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.1516326649281583
+          },
+          "score": 93.21306131942525,
+          "rootNorm": 0.9999999999999992,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 7,
+          "status": "complete",
+          "reached": 7,
+          "states": 52,
+          "width": 12,
+          "channels": 79,
+          "metrics": {
+            "norm": 0.9999999999999991,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.331153125676062
+          },
+          "score": 94.64922500540847,
+          "rootNorm": 0.9999999999999991,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 8,
+          "status": "complete",
+          "reached": 8,
+          "states": 64,
+          "width": 12,
+          "channels": 103,
+          "metrics": {
+            "norm": 0.999999999999999,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.32730110368780113
+          },
+          "score": 94.61840882950239,
+          "rootNorm": 0.999999999999999,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 9,
+          "status": "complete",
+          "reached": 9,
+          "states": 76,
+          "width": 12,
+          "channels": 127,
+          "metrics": {
+            "norm": 0.9999999999999987,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.10860892743226534
+          },
+          "score": 92.86887141945809,
+          "rootNorm": 0.9999999999999987,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 10,
+          "status": "complete",
+          "reached": 10,
+          "states": 88,
+          "width": 12,
+          "channels": 151,
+          "metrics": {
+            "norm": 0.9999999999999984,
+            "interference": 0.9999999999999998,
+            "complementary": 0.9999999999999998,
+            "inner_product": 1.0,
+            "phase_stability": 0.2329862015193718
+          },
+          "score": 93.86388961215492,
+          "rootNorm": 0.9999999999999984,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 11,
+          "status": "complete",
+          "reached": 11,
+          "states": 100,
+          "width": 12,
+          "channels": 175,
+          "metrics": {
+            "norm": 0.9999999999999984,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.1183519095810034
+          },
+          "score": 92.94681527664798,
+          "rootNorm": 0.9999999999999984,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 12,
+          "status": "complete",
+          "reached": 12,
+          "states": 112,
+          "width": 12,
+          "channels": 199,
+          "metrics": {
+            "norm": 0.9999999999999983,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.05437414004749947
+          },
+          "score": 92.43499312037994,
+          "rootNorm": 0.9999999999999983,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 13,
+          "status": "complete",
+          "reached": 13,
+          "states": 124,
+          "width": 12,
+          "channels": 223,
+          "metrics": {
+            "norm": 0.9999999999999981,
+            "interference": 0.9999999999999997,
+            "complementary": 0.9999999999999996,
+            "inner_product": 0.9999999999999999,
+            "phase_stability": 0.09594220788650823
+          },
+          "score": 92.76753766309201,
+          "rootNorm": 0.9999999999999981,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 14,
+          "status": "complete",
+          "reached": 14,
+          "states": 136,
+          "width": 12,
+          "channels": 247,
+          "metrics": {
+            "norm": 0.999999999999998,
+            "interference": 0.9999999999999998,
+            "complementary": 0.9999999999999997,
+            "inner_product": 0.9999999999999999,
+            "phase_stability": 0.030687478515775562
+          },
+          "score": 92.24549982812613,
+          "rootNorm": 0.999999999999998,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 15,
+          "status": "complete",
+          "reached": 15,
+          "states": 172,
+          "width": 36,
+          "channels": 295,
+          "metrics": {
+            "norm": 0.999999999999998,
+            "interference": 1.0,
+            "complementary": 0.9999999999999999,
+            "inner_product": 0.9999999999999999,
+            "phase_stability": 0.02752875182643643
+          },
+          "score": 92.22023001461143,
+          "rootNorm": 0.999999999999998,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 16,
+          "status": "complete",
+          "reached": 16,
+          "states": 440,
+          "width": 268,
+          "channels": 679,
+          "metrics": {
+            "norm": 0.7820858108606717,
+            "interference": 0.9653967019666031,
+            "complementary": 0.9653967019666029,
+            "inner_product": 0.9999999999999999,
+            "phase_stability": 0.036324940468268264
+          },
+          "score": 84.52804392224189,
+          "rootNorm": 1.2041241452319291,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 17,
+          "status": "complete",
+          "reached": 17,
+          "states": 2852,
+          "width": 2412,
+          "channels": 4367,
+          "metrics": {
+            "norm": 0.38162703943335397,
+            "interference": 0.940053930297749,
+            "complementary": 0.9192132390619939,
+            "inner_product": 0.9791401988770867,
+            "phase_stability": 0.020654678037827234
+          },
+          "score": 71.22281254004676,
+          "rootNorm": 1.921977879679013,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 18,
+          "status": "truncated",
+          "limit": "states",
+          "reached": 17,
+          "score": null
+        }
+      ]
+    },
+    {
+      "id": "2e262fba30867b2ac8e643d35a8689623967bc6e1c8292351c54e59d0fa6cd29",
+      "seed": 589891523,
+      "validationInterference": 92.07239454538235,
+      "readings": [
+        {
+          "depth": 5,
+          "status": "complete",
+          "reached": 5,
+          "states": 28,
+          "width": 12,
+          "channels": 31,
+          "metrics": {
+            "norm": 0.9999999999999993,
+            "interference": 0.5000000000000001,
+            "complementary": 0.5000000000000001,
+            "inner_product": 1.0,
+            "phase_stability": 0.4999999999999998
+          },
+          "score": 71.99999999999999,
+          "rootNorm": 0.9999999999999993,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 6,
+          "status": "complete",
+          "reached": 6,
+          "states": 40,
+          "width": 12,
+          "channels": 55,
+          "metrics": {
+            "norm": 0.9999999999999992,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.1574555175803382
+          },
+          "score": 93.25964414064269,
+          "rootNorm": 0.9999999999999992,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 7,
+          "status": "complete",
+          "reached": 7,
+          "states": 52,
+          "width": 12,
+          "channels": 79,
+          "metrics": {
+            "norm": 0.9999999999999991,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.00913439561491081
+          },
+          "score": 92.07307516491926,
+          "rootNorm": 0.9999999999999991,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 8,
+          "status": "complete",
+          "reached": 8,
+          "states": 64,
+          "width": 12,
+          "channels": 103,
+          "metrics": {
+            "norm": 0.9999999999999989,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.02541149669030294
+          },
+          "score": 92.2032919735224,
+          "rootNorm": 0.9999999999999989,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 9,
+          "status": "complete",
+          "reached": 9,
+          "states": 76,
+          "width": 12,
+          "channels": 127,
+          "metrics": {
+            "norm": 0.9999999999999987,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.05951506997328021
+          },
+          "score": 92.47612055978621,
+          "rootNorm": 0.9999999999999987,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 10,
+          "status": "complete",
+          "reached": 10,
+          "states": 88,
+          "width": 12,
+          "channels": 151,
+          "metrics": {
+            "norm": 0.9999999999999986,
+            "interference": 0.9999999999999998,
+            "complementary": 0.9999999999999998,
+            "inner_product": 1.0,
+            "phase_stability": 0.020447853147058714
+          },
+          "score": 92.16358282517642,
+          "rootNorm": 0.9999999999999986,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 11,
+          "status": "complete",
+          "reached": 11,
+          "states": 100,
+          "width": 12,
+          "channels": 175,
+          "metrics": {
+            "norm": 0.9999999999999984,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.02935536175052164
+          },
+          "score": 92.23484289400412,
+          "rootNorm": 0.9999999999999984,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 12,
+          "status": "complete",
+          "reached": 12,
+          "states": 112,
+          "width": 12,
+          "channels": 199,
+          "metrics": {
+            "norm": 0.9999999999999982,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.03554696266302428
+          },
+          "score": 92.28437570130414,
+          "rootNorm": 0.9999999999999982,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 13,
+          "status": "complete",
+          "reached": 13,
+          "states": 124,
+          "width": 12,
+          "channels": 223,
+          "metrics": {
+            "norm": 0.999999999999998,
+            "interference": 0.9999999999999998,
+            "complementary": 0.9999999999999998,
+            "inner_product": 1.0,
+            "phase_stability": 0.005639387552237239
+          },
+          "score": 92.04511510041783,
+          "rootNorm": 0.999999999999998,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 14,
+          "status": "complete",
+          "reached": 14,
+          "states": 184,
+          "width": 60,
+          "channels": 295,
+          "metrics": {
+            "norm": 0.999999999999998,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.009049318172802193
+          },
+          "score": 92.07239454538235,
+          "rootNorm": 0.9999999999999984,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 15,
+          "status": "complete",
+          "reached": 15,
+          "states": 672,
+          "width": 488,
+          "channels": 1039,
+          "metrics": {
+            "norm": 0.6446741113376797,
+            "interference": 0.9630460432596494,
+            "complementary": 0.9630460432596494,
+            "inner_product": 1.0,
+            "phase_stability": 0.011763354775383868
+          },
+          "score": 80.37119203212127,
+          "rootNorm": 1.3877282923280263,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 16,
+          "status": "complete",
+          "reached": 16,
+          "states": 5204,
+          "width": 4532,
+          "channels": 8351,
+          "metrics": {
+            "norm": 0.19160110487684867,
+            "interference": 0.9327275464386107,
+            "complementary": 0.91483915265287,
+            "inner_product": 0.9820782343455533,
+            "phase_stability": 0.012118280798554721
+          },
+          "score": 65.58818328580755,
+          "rootNorm": 2.4998545708625963,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 17,
+          "status": "truncated",
+          "limit": "states",
+          "reached": 16,
+          "score": null
+        },
+        {
+          "depth": 18,
+          "status": "truncated",
+          "limit": "states",
+          "reached": 16,
+          "score": null
+        }
+      ]
+    },
+    {
+      "id": "44efe7de279bfb1f8c971c32baf03962db19068ca284985097b1bfa942158a37",
+      "seed": 3214648263,
+      "validationInterference": 99.99999999999993,
+      "readings": [
+        {
+          "depth": 5,
+          "status": "complete",
+          "reached": 5,
+          "states": 28,
+          "width": 12,
+          "channels": 31,
+          "metrics": {
+            "norm": 0.9999999999999993,
+            "interference": 0.5000000000000001,
+            "complementary": 0.5000000000000001,
+            "inner_product": 1.0,
+            "phase_stability": 0.4999999999999998
+          },
+          "score": 71.99999999999999,
+          "rootNorm": 0.9999999999999993,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 6,
+          "status": "complete",
+          "reached": 6,
+          "states": 40,
+          "width": 12,
+          "channels": 55,
+          "metrics": {
+            "norm": 0.9999999999999992,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.9999999999999992
+          },
+          "score": 99.99999999999996,
+          "rootNorm": 0.9999999999999992,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 7,
+          "status": "complete",
+          "reached": 7,
+          "states": 52,
+          "width": 12,
+          "channels": 79,
+          "metrics": {
+            "norm": 0.9999999999999991,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.9999999999999993
+          },
+          "score": 99.99999999999996,
+          "rootNorm": 0.9999999999999991,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 8,
+          "status": "complete",
+          "reached": 8,
+          "states": 64,
+          "width": 12,
+          "channels": 103,
+          "metrics": {
+            "norm": 0.9999999999999989,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.9999999999999993
+          },
+          "score": 99.99999999999996,
+          "rootNorm": 0.9999999999999989,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 9,
+          "status": "complete",
+          "reached": 9,
+          "states": 76,
+          "width": 12,
+          "channels": 127,
+          "metrics": {
+            "norm": 0.9999999999999987,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.9999999999999989
+          },
+          "score": 99.99999999999996,
+          "rootNorm": 0.9999999999999987,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 10,
+          "status": "complete",
+          "reached": 10,
+          "states": 88,
+          "width": 12,
+          "channels": 151,
+          "metrics": {
+            "norm": 0.9999999999999986,
+            "interference": 0.9999999999999996,
+            "complementary": 0.9999999999999996,
+            "inner_product": 1.0,
+            "phase_stability": 0.9999999999999983
+          },
+          "score": 99.99999999999993,
+          "rootNorm": 0.9999999999999986,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 11,
+          "status": "complete",
+          "reached": 11,
+          "states": 100,
+          "width": 12,
+          "channels": 175,
+          "metrics": {
+            "norm": 0.9999999999999984,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.9999999999999984
+          },
+          "score": 99.99999999999994,
+          "rootNorm": 0.9999999999999984,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 12,
+          "status": "complete",
+          "reached": 12,
+          "states": 112,
+          "width": 12,
+          "channels": 199,
+          "metrics": {
+            "norm": 0.9999999999999982,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.9999999999999984
+          },
+          "score": 99.99999999999994,
+          "rootNorm": 0.9999999999999982,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 13,
+          "status": "complete",
+          "reached": 13,
+          "states": 124,
+          "width": 12,
+          "channels": 223,
+          "metrics": {
+            "norm": 0.999999999999998,
+            "interference": 0.9999999999999999,
+            "complementary": 0.9999999999999999,
+            "inner_product": 1.0,
+            "phase_stability": 0.999999999999998
+          },
+          "score": 99.99999999999991,
+          "rootNorm": 0.999999999999998,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 14,
+          "status": "complete",
+          "reached": 14,
+          "states": 184,
+          "width": 60,
+          "channels": 295,
+          "metrics": {
+            "norm": 0.999999999999998,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.9999999999999981
+          },
+          "score": 99.99999999999993,
+          "rootNorm": 0.9999999999999984,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 15,
+          "status": "complete",
+          "reached": 15,
+          "states": 672,
+          "width": 488,
+          "channels": 1039,
+          "metrics": {
+            "norm": 0.6446741113376803,
+            "interference": 0.9630460432596496,
+            "complementary": 0.9630460432596496,
+            "inner_product": 1.0,
+            "phase_stability": 0.5979079565843916
+          },
+          "score": 85.06034884659336,
+          "rootNorm": 1.3877282923280263,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 16,
+          "status": "complete",
+          "reached": 16,
+          "states": 5204,
+          "width": 4532,
+          "channels": 8351,
+          "metrics": {
+            "norm": 0.19160110487684995,
+            "interference": 0.9327275464386147,
+            "complementary": 0.9148391526528739,
+            "inner_product": 0.9820782343455532,
+            "phase_stability": 0.16349239473740634
+          },
+          "score": 66.79917619731859,
+          "rootNorm": 2.4998545708625963,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 17,
+          "status": "truncated",
+          "limit": "states",
+          "reached": 16,
+          "score": null
+        },
+        {
+          "depth": 18,
+          "status": "truncated",
+          "limit": "states",
+          "reached": 16,
+          "score": null
+        }
+      ]
+    },
+    {
+      "id": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+      "seed": 2253823494,
+      "validationInterference": 99.99999999999993,
+      "readings": [
+        {
+          "depth": 5,
+          "status": "complete",
+          "reached": 5,
+          "states": 28,
+          "width": 12,
+          "channels": 31,
+          "metrics": {
+            "norm": 0.9999999999999993,
+            "interference": 0.5000000000000001,
+            "complementary": 0.5000000000000001,
+            "inner_product": 1.0,
+            "phase_stability": 0.4999999999999998
+          },
+          "score": 71.99999999999999,
+          "rootNorm": 0.9999999999999993,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 6,
+          "status": "complete",
+          "reached": 6,
+          "states": 40,
+          "width": 12,
+          "channels": 55,
+          "metrics": {
+            "norm": 0.9999999999999992,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.9999999999999992
+          },
+          "score": 99.99999999999996,
+          "rootNorm": 0.9999999999999992,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 7,
+          "status": "complete",
+          "reached": 7,
+          "states": 52,
+          "width": 12,
+          "channels": 79,
+          "metrics": {
+            "norm": 0.9999999999999991,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.9999999999999993
+          },
+          "score": 99.99999999999996,
+          "rootNorm": 0.9999999999999991,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 8,
+          "status": "complete",
+          "reached": 8,
+          "states": 64,
+          "width": 12,
+          "channels": 103,
+          "metrics": {
+            "norm": 0.9999999999999989,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.9999999999999993
+          },
+          "score": 99.99999999999996,
+          "rootNorm": 0.9999999999999989,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 9,
+          "status": "complete",
+          "reached": 9,
+          "states": 76,
+          "width": 12,
+          "channels": 127,
+          "metrics": {
+            "norm": 0.9999999999999987,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.999999999999999
+          },
+          "score": 99.99999999999996,
+          "rootNorm": 0.9999999999999987,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 10,
+          "status": "complete",
+          "reached": 10,
+          "states": 88,
+          "width": 12,
+          "channels": 151,
+          "metrics": {
+            "norm": 0.9999999999999986,
+            "interference": 0.9999999999999997,
+            "complementary": 0.9999999999999997,
+            "inner_product": 1.0,
+            "phase_stability": 0.9999999999999982
+          },
+          "score": 99.99999999999993,
+          "rootNorm": 0.9999999999999986,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 11,
+          "status": "complete",
+          "reached": 11,
+          "states": 100,
+          "width": 12,
+          "channels": 175,
+          "metrics": {
+            "norm": 0.9999999999999984,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.9999999999999984
+          },
+          "score": 99.99999999999994,
+          "rootNorm": 0.9999999999999984,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 12,
+          "status": "complete",
+          "reached": 12,
+          "states": 112,
+          "width": 12,
+          "channels": 199,
+          "metrics": {
+            "norm": 0.9999999999999982,
+            "interference": 0.9999999999999999,
+            "complementary": 0.9999999999999999,
+            "inner_product": 1.0,
+            "phase_stability": 0.9999999999999983
+          },
+          "score": 99.99999999999993,
+          "rootNorm": 0.9999999999999982,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 13,
+          "status": "complete",
+          "reached": 13,
+          "states": 124,
+          "width": 12,
+          "channels": 223,
+          "metrics": {
+            "norm": 0.999999999999998,
+            "interference": 0.9999999999999997,
+            "complementary": 0.9999999999999997,
+            "inner_product": 1.0,
+            "phase_stability": 0.9999999999999978
+          },
+          "score": 99.99999999999991,
+          "rootNorm": 0.999999999999998,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 14,
+          "status": "complete",
+          "reached": 14,
+          "states": 184,
+          "width": 60,
+          "channels": 295,
+          "metrics": {
+            "norm": 0.999999999999998,
+            "interference": 1.0,
+            "complementary": 1.0,
+            "inner_product": 1.0,
+            "phase_stability": 0.9999999999999979
+          },
+          "score": 99.99999999999993,
+          "rootNorm": 0.9999999999999984,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 15,
+          "status": "complete",
+          "reached": 15,
+          "states": 672,
+          "width": 488,
+          "channels": 1039,
+          "metrics": {
+            "norm": 0.6446741113376803,
+            "interference": 0.9630460432596497,
+            "complementary": 0.9630460432596497,
+            "inner_product": 1.0,
+            "phase_stability": 0.5979079565843919
+          },
+          "score": 85.06034884659337,
+          "rootNorm": 1.3877282923280263,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 16,
+          "status": "complete",
+          "reached": 16,
+          "states": 5204,
+          "width": 4532,
+          "channels": 8351,
+          "metrics": {
+            "norm": 0.19160110487684867,
+            "interference": 0.93272754643861,
+            "complementary": 0.9148391526528693,
+            "inner_product": 0.9820782343455533,
+            "phase_stability": 0.16349239473740257
+          },
+          "score": 66.7991761973183,
+          "rootNorm": 2.4998545708625963,
+          "reconvergingPairs": 1
+        },
+        {
+          "depth": 17,
+          "status": "truncated",
+          "limit": "states",
+          "reached": 16,
+          "score": null
+        },
+        {
+          "depth": 18,
+          "status": "truncated",
+          "limit": "states",
+          "reached": 16,
+          "score": null
+        }
+      ]
+    },
+    {
       "id": "db823b51b272900f921b130a3e274c7d9ea0bbfe86fd50647b414749ced733a4",
       "seed": 3254858320,
       "validationInterference": 89.79512718065648,

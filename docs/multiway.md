@@ -88,6 +88,11 @@ supported a locality measurement.
 | `473d783d6e` | 100.00 | 100.00 | 100.00 | 89.80 | 75.59 | 65.85* | 64.02* |
 | `edcd8c3216` | 100.00 | 100.00 | 100.00 | 89.80 | 75.59 | 65.85* | 64.02* |
 | `7d9b6a7ce0` | 100.00 | 100.00 | 100.00 | 89.80 | 75.59 | 65.85* | 64.02* |
+| `0118e31ca0` | 72.00 | 96.00 | 95.39 | 83.98* | 66.80* | — | — |
+| `29d55a120e` | 72.00 | 92.77 | 92.25 | 92.22 | 84.53 | 71.22* | — |
+| `2e262fba30` | 72.00 | 92.05 | 92.07 | 80.37* | 65.59* | — | — |
+| `44efe7de27` | 72.00 | 100.00 | 100.00 | 85.06* | 66.80* | — | — |
+| `aaf252cf3b` | 72.00 | 100.00 | 100.00 | 85.06* | 66.80* | — | — |
 | `db823b51b2` | 100.00 | 100.00 | 89.80 | 75.59 | 65.85* | 64.02* | 64.00* |
 
 All entries use the loop input and a fixed validation detector seed per
@@ -131,6 +136,13 @@ round 57 record `7d9b6a7ce0` follow
 `a47cec0aa0` at the displayed precision, falling from 100 at depth
 14 to 64.02 at depth 18. All four fail the full-layer check at step 5.
 
+Five round 58 checkpoints reached validation scores between 92 and
+100 on interference. All five fail the full-layer test at step 5.
+The two with full endpoint credit, `44efe7de27` and `aaf252cf3b`, fall
+to 85.06 at depth 15, then 66.80 at 16. Both reach the enlarged
+experiment's 6,000-state limit before depth 17. The unmeasured
+depths carry no inferred score.
+
 For the round 49 combined-score leader `db823b51b2`, extending the test
 from depth 14 to 18 lowered interference from 89.80 to 64.00. The raw
 root norm reached 20.30 at depth 18 and the norm credit was below
@@ -144,5 +156,5 @@ physical experiment.
 
 ```bash
 python scripts/depth_sweep.py --output depth.json
-python scripts/depth_sweep.py 990185f048 2e4dbcbfbc a7a3700cc8 3c1ca7fe8e 659332a28c 43a31dd005 5b1590f2ab 4068c18195 17de0e142f f0c6c2c807 92bf4f9d4e 9c693d91ee a47cec0aa0 cc501316d8 4142128a6c 473d783d6e edcd8c3216 7d9b6a7ce0 db823b51b2 --max-channels 3000000 --max-states 6000 --output extended_depth.json
+python scripts/depth_sweep.py 990185f048 2e4dbcbfbc a7a3700cc8 3c1ca7fe8e 659332a28c 43a31dd005 5b1590f2ab 4068c18195 17de0e142f f0c6c2c807 92bf4f9d4e 9c693d91ee a47cec0aa0 cc501316d8 4142128a6c 473d783d6e edcd8c3216 7d9b6a7ce0 0118e31ca0 29d55a120e 2e262fba30 44efe7de27 aaf252cf3b db823b51b2 --max-channels 3000000 --max-states 6000 --output extended_depth.json
 ```
