@@ -12,7 +12,7 @@ from .expansion import _shape, branch
 from .rules import Rule, connected
 
 
-def make(delay=12, scheme=0, variant=True, *, contacts=(), mode=0):
+def make(delay=12, scheme=0, variant=True, *, contacts=(), mode=0, tag=False):
     if not 8 <= delay <= 22 or scheme not in (0, 1):
         raise ValueError("Choose a delay from 8 to 22 and scheme 0 or 1")
     n = delay + 10
@@ -50,6 +50,12 @@ def make(delay=12, scheme=0, variant=True, *, contacts=(), mode=0):
         four[end - 1 : end + 3] = [p, p, v if variant else p, p]
         start, token = x, w
 
+    # A single spare tag changes the degree phase when a hold is read.
+    if tag:
+        if scheme == 0:
+            four[6] = p
+        else:
+            three[3] = w
     prefix = [p, start, p, b[1]] + b[3:end] + [p, b[end + 1]]
     swapped = prefix + [1, token, a[-5], a[-6], a[-3], b[-2]]
     paired = prefix + [p, p, b[-5], b[-6], b[-3], a[-4]]
@@ -77,6 +83,8 @@ def examples():
         )
         for scheme in (0, 1)
         for edit in (True, False)
+    ) + tuple(
+        (make(scheme=i, variant=False, tag=True), f"transit{i}.tag") for i in (0, 1)
     )
 
 
@@ -91,7 +99,12 @@ def _draw(rng):
         offset = rng.randrange(count - 1, n - 4)
         contacts.append((rng.randrange(4), offset, rng.randrange(15), count))
     return make(
-        delay, scheme, bool(rng.randrange(2)), contacts=contacts, mode=mode
+        delay,
+        scheme,
+        bool(rng.randrange(2)),
+        contacts=contacts,
+        mode=mode,
+        tag=bool(rng.randrange(2)),
     ), f"transit{scheme}.{delay}"
 
 

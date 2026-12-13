@@ -405,6 +405,8 @@ def test_transits_keep_both_sets_of_delays():
         "980090142c",
         "de3f123603",
         "c61bbe1af7",
+        "2ea01b9be1",
+        "c40045d50d",
     ]
     for p, _ in examples:
         assert branch(p)[0] == 0
