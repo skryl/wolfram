@@ -1,0 +1,3583 @@
+{
+  "version": "1.0",
+  "throughGeneration": 53,
+  "rosterSha256": "a5bff3619ff6d5b83da2a8fe4379ece9c9348398df00b7113f8a9bca082740e1",
+  "events": 4096,
+  "results": [
+    {
+      "id": "4068c1819579ef615dc8dac2c19155befda2380ca8f4d324f7944ce5fd0921a2",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 0,
+      "pairs": [
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 1,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 4,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 5,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 6,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 7,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 8,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 9,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 10,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 11,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 12,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 13,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 14,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 15,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 16,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 17,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 18,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 19,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 20,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 21,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 22,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 23,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 24,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 25,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 26,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 27,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 28,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 29,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 30,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 31,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        }
+      ]
+    },
+    {
+      "id": "5b1590f2ab635d9a43aac5efc9bc3b324ec2f8ac06458a033651230605355341",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 0,
+      "pairs": [
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 1,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 4,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 5,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 6,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 7,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 8,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 9,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 10,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 11,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 12,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 13,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 14,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 15,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 16,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 17,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 18,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 19,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 20,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 21,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 22,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 23,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 24,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 25,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 26,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 27,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 28,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 29,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 30,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 31,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        }
+      ]
+    },
+    {
+      "id": "6835631b0001ffcb81229201de74dca62ee1bbaff3aab04eae3b48f76b59c949",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 0,
+      "pairs": [
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 1,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 4,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 5,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 6,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 7,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 8,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 9,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 10,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 11,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 12,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 13,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 14,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 15,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 16,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 17,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 18,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 19,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 20,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 21,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 22,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 23,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 24,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 25,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 26,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 27,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 28,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 29,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 30,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 31,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        }
+      ]
+    },
+    {
+      "id": "907f769e8862a961986a27058a5ce647e564a0242f489570ad82473a5ed92447",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 0,
+      "pairs": [
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 1,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 4,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 5,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 6,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 7,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 8,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 9,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 10,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 11,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 12,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 13,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 14,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 15,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 16,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 17,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 18,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 19,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 20,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 21,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 22,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 23,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 24,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 25,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 26,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 27,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 28,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 29,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 30,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 31,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        }
+      ]
+    },
+    {
+      "id": "b5e71c972ef4de33d3c5c557acfbb0c5a42e42f35260784117277e88de49b94f",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 0,
+      "pairs": [
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 1,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 4,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 5,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 6,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 7,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 8,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 9,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 10,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 11,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 12,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 13,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 14,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 15,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 16,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 17,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 18,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 19,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 20,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 21,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 22,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 23,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 24,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 25,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 26,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 27,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 28,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 29,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 30,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 31,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        }
+      ]
+    },
+    {
+      "id": "a48e7c34a733ffaf47d4aa5f6c621a742770e5d09998d3b8f607995cc5a8dd63",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 0,
+      "pairs": [
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 1,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 4,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 5,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 6,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 7,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 8,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 9,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 10,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 11,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 12,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 13,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 14,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 15,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 16,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 17,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 18,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 19,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 20,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 21,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 22,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 23,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 24,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 25,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 26,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 27,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 28,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 29,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 30,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 31,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        }
+      ]
+    },
+    {
+      "id": "8db8b963e6d72eee57370670e31b6d45d79c67641d1532bd0ee1198467f55374",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 0,
+      "pairs": [
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 1,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 4,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 5,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 6,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 7,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 8,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 9,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 10,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 11,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 12,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 13,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 14,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 15,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 16,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 17,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 18,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 19,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 20,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 21,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 22,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 23,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 24,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 25,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 26,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 27,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 28,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 29,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 30,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 31,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 27,
+          "firstDifference": null
+        }
+      ]
+    },
+    {
+      "id": "43a31dd005030ef0732e056d412da9c07aa20c995f09657d6c4d8c5bd9b4ec0c",
+      "agreement": 1.0,
+      "earlyPerfect": 29,
+      "laterDifferences": 29,
+      "pairs": [
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 1,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 22,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              248,
+              250
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 4,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 24,
+          "firstDifference": {
+            "generation": 25,
+            "events": [
+              657,
+              661
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 5,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 24,
+            "events": [
+              389,
+              391
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 6,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 24,
+            "events": [
+              400,
+              398
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 7,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 24,
+          "firstDifference": {
+            "generation": 24,
+            "events": [
+              795,
+              793
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 8,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 22,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              248,
+              250
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 9,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 24,
+          "firstDifference": {
+            "generation": 25,
+            "events": [
+              657,
+              659
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 10,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 24,
+            "events": [
+              400,
+              398
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 11,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 24,
+          "firstDifference": {
+            "generation": 24,
+            "events": [
+              795,
+              789
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 12,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 24,
+            "events": [
+              389,
+              391
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 13,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 22,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              248,
+              250
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 14,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 22,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              250,
+              248
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 15,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              498,
+              500
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 16,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 24,
+            "events": [
+              389,
+              391
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 17,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 24,
+            "events": [
+              389,
+              391
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 18,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 24,
+            "events": [
+              400,
+              400
+            ],
+            "reason": "nonisomorphic"
+          }
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 19,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              498,
+              500
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 20,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 22,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              248,
+              250
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 21,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 22,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              248,
+              250
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 22,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 22,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              250,
+              248
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 23,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 24,
+          "firstDifference": {
+            "generation": 24,
+            "events": [
+              795,
+              791
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 24,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 24,
+            "events": [
+              389,
+              391
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 25,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 24,
+          "firstDifference": {
+            "generation": 25,
+            "events": [
+              657,
+              663
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 26,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 24,
+            "events": [
+              400,
+              400
+            ],
+            "reason": "nonisomorphic"
+          }
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 27,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 24,
+          "firstDifference": {
+            "generation": 24,
+            "events": [
+              795,
+              793
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 28,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 24,
+            "events": [
+              389,
+              391
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 29,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 24,
+            "events": [
+              389,
+              393
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 30,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 22,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              250,
+              248
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 31,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              498,
+              500
+            ],
+            "reason": "differentEventCounts"
+          }
+        }
+      ]
+    },
+    {
+      "id": "659332a28c83af68a2116c5420963a38b8b612915f9297c4cffa12645a7fa338",
+      "agreement": 0.9655172413793104,
+      "earlyPerfect": 28,
+      "laterDifferences": 28,
+      "pairs": [
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 1,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 22,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              214,
+              212
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 4,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 24,
+            "events": [
+              361,
+              357
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 5,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 22,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              214,
+              212
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 6,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 22,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              212,
+              214
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 7,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              426,
+              424
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 8,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 22,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              214,
+              212
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 9,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 24,
+            "events": [
+              361,
+              359
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 10,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 24,
+            "events": [
+              348,
+              350
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 11,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              426,
+              424
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 12,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 24,
+            "events": [
+              361,
+              359
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 13,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 24,
+            "events": [
+              361,
+              357
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 14,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 24,
+          "firstDifference": {
+            "generation": 25,
+            "events": [
+              616,
+              618
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 15,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              426,
+              424
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 16,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 22,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              214,
+              212
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 17,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 22,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              214,
+              212
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 18,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 22,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              212,
+              214
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 19,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 24,
+          "firstDifference": {
+            "generation": 24,
+            "events": [
+              707,
+              705
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 20,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 24,
+            "events": [
+              361,
+              359
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 21,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 22,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              214,
+              212
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 22,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 24,
+            "events": [
+              348,
+              350
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 23,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              426,
+              428
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 24,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 22,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              214,
+              212
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 25,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 24,
+            "events": [
+              361,
+              357
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 26,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 22,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              212,
+              214
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 27,
+          "official": 0.0,
+          "officialCuts": 10,
+          "checked": 1,
+          "firstDifference": {
+            "generation": 1,
+            "events": [
+              2,
+              1
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 28,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 24,
+            "events": [
+              361,
+              357
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 29,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 24,
+            "events": [
+              361,
+              359
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 30,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 22,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              212,
+              214
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 31,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              426,
+              428
+            ],
+            "reason": "differentEventCounts"
+          }
+        }
+      ]
+    },
+    {
+      "id": "05a7d73194ecd8b86712ba83d3889a10f45a62e5ee310ae44425547e5e392a00",
+      "agreement": 0.9655172413793104,
+      "earlyPerfect": 28,
+      "laterDifferences": 28,
+      "pairs": [
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 1,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 22,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              248,
+              250
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 4,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 24,
+          "firstDifference": {
+            "generation": 25,
+            "events": [
+              657,
+              663
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 5,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 22,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              248,
+              250
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 6,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 24,
+            "events": [
+              402,
+              396
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 7,
+          "official": 0.0,
+          "officialCuts": 10,
+          "checked": 1,
+          "firstDifference": {
+            "generation": 1,
+            "events": [
+              2,
+              1
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 8,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 24,
+            "events": [
+              389,
+              393
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 9,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 24,
+            "events": [
+              389,
+              393
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 10,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 24,
+            "events": [
+              402,
+              398
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 11,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              498,
+              500
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 12,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 22,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              248,
+              250
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 13,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 22,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              248,
+              250
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 14,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 24,
+            "events": [
+              402,
+              398
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 15,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 24,
+          "firstDifference": {
+            "generation": 24,
+            "events": [
+              791,
+              785
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 16,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 24,
+            "events": [
+              389,
+              391
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 17,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 22,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              248,
+              250
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 18,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 24,
+            "events": [
+              402,
+              400
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 19,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              498,
+              500
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 20,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 22,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              248,
+              250
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 21,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 22,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              248,
+              250
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 22,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 24,
+            "events": [
+              402,
+              398
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 23,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              498,
+              500
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 24,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 24,
+          "firstDifference": {
+            "generation": 25,
+            "events": [
+              657,
+              663
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 25,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 22,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              248,
+              250
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 26,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 22,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              250,
+              248
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 27,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              498,
+              496
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 28,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 24,
+          "firstDifference": {
+            "generation": 25,
+            "events": [
+              657,
+              659
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 29,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 22,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              248,
+              250
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 30,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 22,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              250,
+              248
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 31,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 23,
+          "firstDifference": {
+            "generation": 23,
+            "events": [
+              498,
+              496
+            ],
+            "reason": "differentEventCounts"
+          }
+        }
+      ]
+    },
+    {
+      "id": "2885971a45dcfb7ed05618b068dc797881856b236122bd399a24631a4fd89676",
+      "agreement": 0.9655172413793104,
+      "earlyPerfect": 28,
+      "laterDifferences": 0,
+      "pairs": [
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 1,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 21,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 4,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 21,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 5,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 21,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 6,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 21,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 7,
+          "official": 1.0,
+          "officialCuts": 7,
+          "checked": 15,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 8,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 21,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 9,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 21,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 10,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 21,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 11,
+          "official": 0.0,
+          "officialCuts": 7,
+          "checked": 1,
+          "firstDifference": {
+            "generation": 1,
+            "events": [
+              9,
+              10
+            ],
+            "reason": "differentEventCounts"
+          }
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 12,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 21,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 13,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 21,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 14,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 21,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 15,
+          "official": 1.0,
+          "officialCuts": 7,
+          "checked": 15,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 16,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 21,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 17,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 21,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 18,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 21,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 19,
+          "official": 1.0,
+          "officialCuts": 7,
+          "checked": 15,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 20,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 21,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 21,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 21,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 22,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 21,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 23,
+          "official": 1.0,
+          "officialCuts": 7,
+          "checked": 15,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 24,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 21,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 25,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 21,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 26,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 21,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 27,
+          "official": 1.0,
+          "officialCuts": 7,
+          "checked": 15,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 28,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 21,
+          "firstDifference": null
+        },
+        {
+          "group": "loops",
+          "reference": 0,
+          "other": 29,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 21,
+          "firstDifference": null
+        },
+        {
+          "group": "perturbed",
+          "reference": 2,
+          "other": 30,
+          "official": 1.0,
+          "officialCuts": 10,
+          "checked": 21,
+          "firstDifference": null
+        },
+        {
+          "group": "mesh",
+          "reference": 3,
+          "other": 31,
+          "official": 1.0,
+          "officialCuts": 7,
+          "checked": 15,
+          "firstDifference": null
+        }
+      ]
+    }
+  ]
+}

@@ -77,6 +77,36 @@ to the 16th previous event have identical order and midpoint estimates.
 The cone dimension changes from 1.00 to 1.62. Direct dependencies and
 causal reachability answer different questions.
 
+### Agreement can end after the last scheduled comparison
+
+We replayed the round 53 shortlist of ten challengers and one incumbent.
+In each case the
+[extended schedule check](../results/schedule_sweep.json) reproduced
+the published seed-zero agreement score exactly. We compared the same
+pairs at every further generation completed by both histories within
+4,096 events, stopping at the first difference. All the original
+validation histories filled their event budgets.
+
+Of 319 schedule pairs, 316 agreed at every original cut. All 316 also
+had additional cuts available. **85 of those 316 diverged**, first at
+generations 23–25. In 83 cases the histories completed different numbers
+of events by that generation. Two more had the same event count and
+nonisomorphic causal graphs. For example, `43a31dd005` received full
+schedule credit, yet all 29 pairs diverged. The result is concentrated
+in three rules. The remaining eight had no newly detected disagreement
+among initially agreeing pairs in this window.
+
+These are comparisons of generation prefixes. They do not establish
+whether completed evolutions would be equivalent under other time
+slicings. The histories share reference runs, so the 316 pairs do
+not represent independent samples of rule space.
+
+```bash
+python -m scripts.schedule_sweep --report results/repeatability.json --output schedules.json
+```
+
+### Propagation and spatial position
+
 **The locality proxy can give full credit to long jumps.**
 In [three controls on the same ring](geometry.md#a-local-and-a-nonlocal-system-can-both-score-100),
 off-site signals moved one site, 30 sites, or a mean of 17.16 sites
