@@ -6,14 +6,17 @@ import type { Physics } from './types'
 const root = import.meta.env.BASE_URL + 'data/'
 const seeds = root + 'seed_checks.json'
 const labels = root + 'phase_control.json'
+const latest = 'https://raw.githubusercontent.com/skryl/wolfram/refs/heads/main/results/seed_checks.json?v=' +
+  Math.floor(Date.now() / 60000)
 const cache = new Map<string, Promise<unknown>>()
-function useReport(url: string) {
+function useReport(url: string | null) {
   const [data, setData] = useState<unknown>()
   useEffect(() => {
+    if (!url) return
     let active = true
     let request = cache.get(url)
     if (!request) {
-      request = fetch(url).then(r => r.ok ? r.json() : null).catch(() => null)
+      request = fetch(url, { credentials: 'omit' }).then(r => r.ok ? r.json() : null).catch(() => null)
       cache.set(url, request)
     }
     request.then(raw => { if (active) setData(raw) })
@@ -27,7 +30,11 @@ type Props = { ids: string[], names: string[], physics: (Physics | undefined)[] 
 export function IndependentChecks({ ids, names, physics }: Props) {
   const archive = useReport(seeds)
   const controls = useReport(labels)
-  const trials = ids.map((id, i) => independentSeeds(archive, id, physics[i]))
+  const bundled = ids.map((id, i) => independentSeeds(archive, id, physics[i]))
+  const missing = bundled.some((item, i) => !item && physics[i]?.stage === 'validation' && physics[i]?.status === 'complete')
+  const extra = useReport(archive !== undefined && missing ? latest : null)
+  const trials = bundled.map((item, i) => item ?? independentSeeds(extra, ids[i], physics[i]))
+  const updated = trials.some((item, i) => item && !bundled[i])
   const pairs = ids.map((id, i) => passiveLabel(controls, id, physics[i]))
   return <>
     {trials.some(Boolean) && <section className="dash-horizons dash-reruns">
@@ -61,7 +68,7 @@ export function IndependentChecks({ ids, names, physics }: Props) {
           </tbody>
         </table>
       ))}
-      <p><a href={seeds} download>Download seed checks</a></p>
+      <p><a href={updated ? latest : seeds} download="seed_checks.json">Download seed checks</a></p>
     </section>}
     {pairs.some(Boolean) && <section className="dash-phase">
       <h4>How sensitive is interference to the phase law?</h4>

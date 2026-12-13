@@ -147,8 +147,9 @@ The download includes the individual component credits and sample sizes.
 
 In **Diagnostics → Physics component scores**, the seed table shows the
 official validation and three independent repeats when all three attempts
-have been recorded. Rules can keep this table after leaving the current
-shortlist. The locality column counts measured histories out of 32. Fewer
+have been recorded. Rules keep this table after leaving the current shortlist. When a rule
+is missing from the release bundle, the panel also checks the seed archive
+on GitHub for newly completed triples. The locality column counts measured histories out of 32. Fewer
 than 16 leave the result unranked. Other missing tests can also make
 a run partial. Only three complete repeats get a median.
 
