@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { independentSeeds, passiveLabel, seedHistory } from './independent.ts'
+import { independentSeeds, mergeSeedChecks, passiveLabel, seedHistory } from './independent.ts'
 
 const read = name => JSON.parse(readFileSync(new URL('../../results/' + name + '.json', import.meta.url)))
 const trials = read('seed_checks')
@@ -59,4 +59,17 @@ test('rolling archive adds only valid new IDs without replacing the bundled hist
     { ...trials, records: { [ok]: { ...trials.records[ok], median: null }, bad: trials.records[failed] } }]) {
     assert.deepEqual(seedHistory(local, data), seedHistory(local, null))
   }
+})
+
+test('a fresh GitHub response fills gaps even when the cached branch tip is old', () => {
+  const ok = key('de6dcadd4a')
+  const old = structuredClone(trials)
+  delete old.records[ok]
+  const broken = { ...trials, histories: 31 }
+  const merged = mergeSeedChecks(old, trials, null)
+  assert.equal(independentSeeds(merged, ok, original(ok)).median.toFixed(2), '57.38')
+  assert.deepEqual(mergeSeedChecks(null, trials), merged)
+  assert.deepEqual(mergeSeedChecks(broken, old, undefined), old)
+  assert.deepEqual(mergeSeedChecks(trials, old), merged)
+  assert.equal(independentSeeds(mergeSeedChecks(null, broken), ok, original(ok)), null)
 })

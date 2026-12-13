@@ -42,18 +42,23 @@ export function independentSeeds(raw: unknown, id: string, p?: Physics) {
 
 // Add only new trials. Preserve the bundled data when a network copy
 // is older, inconsistent, or unavailable. Partial runs keep their counts.
-export function seedHistory(bundled: unknown, update: unknown) {
+export function mergeSeedChecks(...reports: unknown[]): Seeds {
   const records = new Map<string, Trials>()
-  for (const raw of [bundled, update]) {
+  for (const raw of reports) {
     const source = (raw as Seeds)?.records
     if (!source || typeof source !== 'object' || Array.isArray(source)) continue
     for (const id of Object.keys(source)) {
       if (records.has(id)) continue
       const item = checkedItem(raw, id)
-      if (item) records.set(id, item)
+      if (item) records.set(id, { original: item.original, runs: item.runs, median: item.median })
     }
   }
-  return Array.from(records, ([id, item]) => ({ ...item, id })).sort((a, b) =>
+  return { version: '1.0', histories: 32, threshold: 16, seeds: [...seeds], records: Object.fromEntries(records) }
+}
+
+export function seedHistory(bundled: unknown, update: unknown) {
+  const { records } = mergeSeedChecks(bundled, update)
+  return Object.entries(records).map(([id, item]) => ({ ...item, id })).sort((a, b) =>
     (b.median ?? -1) - (a.median ?? -1) || (b.original.overall ?? 0) - (a.original.overall ?? 0) ||
     a.id.localeCompare(b.id))
 }

@@ -171,7 +171,13 @@ In **Diagnostics → Physics component scores**, the seed table shows the
 official validation and three independent repeats when all three attempts
 have been recorded. Rules keep this table after leaving the current shortlist. When a rule
 is missing from the release bundle, the panel also checks the seed archive
-on GitHub for newly completed triples. The locality column counts measured histories out of 32. Fewer
+on GitHub for newly completed triples. The diagnostics and rolling
+comparison share one request to the contents API and one to the raw
+file per page load. Either can contribute validated records, so a stale
+cache or API limit does not hide the other source. A downloaded seed
+report includes the displayed repeats.
+
+The locality column counts measured histories out of 32. Fewer
 than 16 leave the result unranked. Other missing tests can also make
 a run partial. Only three complete repeats get a median.
 

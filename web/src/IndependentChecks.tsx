@@ -1,6 +1,7 @@
-import { latest, seeds, useReport } from './useReport'
+import { seeds, useReport, useSeedUpdates } from './useReport'
 import { measurement } from './frontier'
-import { independentSeeds, passiveLabel } from './independent'
+import { download } from './diagnostics'
+import { independentSeeds, mergeSeedChecks, passiveLabel } from './independent'
 import type { Physics } from './types'
 
 const labels = import.meta.env.BASE_URL + 'data/phase_control.json'
@@ -12,7 +13,7 @@ export function IndependentChecks({ ids, names, physics }: Props) {
   const controls = useReport(labels)
   const bundled = ids.map((id, i) => independentSeeds(archive, id, physics[i]))
   const missing = bundled.some((item, i) => !item && physics[i]?.stage === 'validation' && physics[i]?.status === 'complete')
-  const extra = useReport(archive !== undefined && missing ? latest : null)
+  const extra = useSeedUpdates(archive !== undefined && missing)
   const trials = bundled.map((item, i) => item ?? independentSeeds(extra, ids[i], physics[i]))
   const updated = trials.some((item, i) => item && !bundled[i])
   const pairs = ids.map((id, i) => passiveLabel(controls, id, physics[i]))
@@ -48,7 +49,11 @@ export function IndependentChecks({ ids, names, physics }: Props) {
           </tbody>
         </table>
       ))}
-      <p><a href={updated ? latest : seeds} download="seed_checks.json">Download seed checks</a></p>
+      <p>{updated ? (
+        <button type="button" className="dash-btn" onClick={() => download('seed_checks.json', mergeSeedChecks(archive, extra))}>
+          Download seed checks
+        </button>
+      ) : <a href={seeds} download="seed_checks.json">Download seed checks</a>}</p>
     </section>}
     {pairs.some(Boolean) && <section className="dash-phase">
       <h4>How sensitive is interference to the phase law?</h4>

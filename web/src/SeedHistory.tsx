@@ -2,12 +2,12 @@ import { useMemo, useState } from 'react'
 import { ChartNoAxesColumn } from 'lucide-react'
 import { number } from './diagnostics'
 import { seedHistory } from './independent'
-import { latest, seeds, useReport } from './useReport'
+import { seeds, useReport, useSeedUpdates } from './useReport'
 import type { PageProps } from './types'
 
 export default function SeedHistory({ rules, onSelect, onDetails }: PageProps) {
   const archive = useReport(seeds)
-  const update = useReport(latest)
+  const update = useSeedUpdates()
   const [filter, setFilter] = useState('all')
   const [order, setOrder] = useState('median')
   const data = useMemo(() => {
