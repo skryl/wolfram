@@ -26,6 +26,22 @@ def ports():
     )
 
 
+def balanced():
+    return Rule(
+        [
+            [1, 1, 2, 3, 4, 5, 6, 7],
+            [1, 8, 9, 10, 11, 12],
+            [8, 8, 13, 14, 15, 16, 17, 18],
+        ],
+        [
+            [1, 8, 8, 1, 1, 1, 1, 1],
+            [19, 1, 5, 20, 10, 21],
+            [19, 19, 3, 22, 23, 22, 11, 1],
+            [19, 19, 4, 24, 25, 25, 12, 1],
+        ],
+    )
+
+
 def check(rule, depth, *, reference=False):
     _, seed, _ = Evaluator("validation")._start(rule)
     graph = multiway.expand(
@@ -34,9 +50,15 @@ def check(rule, depth, *, reference=False):
     if graph.truncated or len(graph.layers) != depth + 1:
         raise ValueError("The control must reach the stated horizon")
     layers = []
+    failures = {"degree": None, "zero": None}
     for i, step in enumerate(profile(graph)):
         if witness(graph, i) is not None:
             raise ValueError(f"Non-isometric step {i + 1}")
+        for law, previous in failures.items():
+            if previous is None:
+                result = witness(graph, i, law=law)
+                if result:
+                    failures[law] = {"step": i + 1, **result}
         first = graph.layers[i + 1][0]
         channels = [
             [[e.target - first, e.repeats % 4] for e in graph.events[k]]
@@ -53,6 +75,7 @@ def check(rule, depth, *, reference=False):
             "layers": layers,
             "metrics": metrics,
             "interference": score(metrics)["interference"],
+            "otherFirstFailure": failures,
             "phaseControls": details["phase_controls"],
             "pairs": details["pairs"],
             "reconverging": details["reconverging_pairs"],
@@ -79,9 +102,15 @@ def report(rule):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument(
+        "--balanced", action="store_true", help="Test the degree-balanced rule"
+    )
     args = parser.parse_args()
     args.output.write_text(
-        json.dumps(report(ports()), indent=2, allow_nan=False) + "\n"
+        json.dumps(
+            report(balanced() if args.balanced else ports()), indent=2, allow_nan=False
+        )
+        + "\n"
     )
 
 

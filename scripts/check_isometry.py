@@ -24,13 +24,15 @@ UNITS = ((1, 0), (0, 1), (-1, 0), (0, -1))
 BUDGET = STAGES["validation"]
 
 
-def witness(graph, index):
+def witness(graph, index, *, law="repeats"):
     """First column with a wrong norm or nonzero overlap with an earlier one.
 
     Return exact numerators for T†T - I up to the positive normalization.
     Inputs are numbered from zero within a single layer. A stopped input is
     an orthogonal unit vector with no shared outputs, so can be skipped.
     """
+    if law not in {"repeats", "degree", "zero"}:
+        raise ValueError("Unknown phase law")
     previous = defaultdict(list)
     counts = []
     for col, node in enumerate(graph.layers[index]):
@@ -41,7 +43,8 @@ def witness(graph, index):
         values = {}
         for event in arcs:
             a, b = values.get(event.target, (0, 0))
-            c, d = UNITS[event.repeats % 4]
+            exponent = 0 if law == "zero" else getattr(event, law)
+            c, d = UNITS[exponent % 4]
             values[event.target] = (a + c, b + d)
         residual = sum(a * a + b * b for a, b in values.values()) - len(arcs)
         if residual:

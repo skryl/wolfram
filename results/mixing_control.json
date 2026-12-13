@@ -515,6 +515,40 @@
         "phase_stability": 0.0
       },
       "interference": 91.99999999999994,
+      "otherFirstFailure": {
+        "degree": {
+          "step": 3,
+          "kind": "overlap",
+          "columns": [
+            0,
+            1
+          ],
+          "numerator": [
+            -1,
+            1
+          ],
+          "channels": [
+            2,
+            2
+          ]
+        },
+        "zero": {
+          "step": 3,
+          "kind": "overlap",
+          "columns": [
+            0,
+            1
+          ],
+          "numerator": [
+            2,
+            0
+          ],
+          "channels": [
+            2,
+            2
+          ]
+        }
+      },
       "phaseControls": {
         "degree": {
           "norm": 0.4930686913952395,
@@ -2009,6 +2043,40 @@
         "phase_stability": 0.0
       },
       "interference": 91.9999999999998,
+      "otherFirstFailure": {
+        "degree": {
+          "step": 3,
+          "kind": "overlap",
+          "columns": [
+            0,
+            1
+          ],
+          "numerator": [
+            -1,
+            1
+          ],
+          "channels": [
+            2,
+            2
+          ]
+        },
+        "zero": {
+          "step": 3,
+          "kind": "overlap",
+          "columns": [
+            0,
+            1
+          ],
+          "numerator": [
+            2,
+            0
+          ],
+          "channels": [
+            2,
+            2
+          ]
+        }
+      },
       "phaseControls": {
         "degree": {
           "norm": 0.49306869139523873,
