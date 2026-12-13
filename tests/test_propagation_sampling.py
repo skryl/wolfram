@@ -26,22 +26,42 @@ def test_subset_counts_and_exact_small_distribution():
     assert np.allclose(probe.distribution(p), dist, rtol=0, atol=1e-15)
 
 
-def test_evidence_and_prefix_match():
+@pytest.mark.parametrize(
+    "generation,scored,singles,largest,joint",
+    [(53, 761, 523, 34, 672), (58, 800, 533, 41, 709)],
+)
+def test_evidence_and_prefix_match(generation, scored, singles, largest, joint):
     path = Path("results")
-    if (path / "review53" / "evidence.json").exists():
-        path = path / "review53"
+    if (path / f"review{generation}" / "evidence.json").exists():
+        path = path / f"review{generation}"
     e = json.loads((path / "evidence.json").read_bytes())
     r = json.loads((path / "repeatability.json").read_bytes())
     data = json.loads((path / "propagation_sampling.json").read_bytes())
     assert e["rosterSha256"] == r["rosterSha256"] == data["rosterSha256"]
+    assert (
+        e["throughGeneration"]
+        == r["throughGeneration"]
+        == data["throughGeneration"]
+        == generation
+    )
+    support = json.loads((path / "field_samples.json").read_bytes())
+    assert support["rosterSha256"] == r["rosterSha256"]
+    assert e["summary"]["joint"] == joint
+    assert e["summary"]["earlyFallback"] == 1408
+    assert e["summary"]["cutoffRanksChanged"] == 0
+    assert all(
+        h["size"] == 16 and h["incomparablePairs"] == 0
+        for x in e["records"]
+        for h in x["histories"]
+    )
     records = data["records"]
     assert len(records) == 44
-    assert sum(x["scored"] for x in records) == 761
-    assert sum(x["selected"].count(0) for x in records) == 647
-    assert sum(x["selected"].count(1) for x in records) == 523
+    assert sum(x["scored"] for x in records) == scored
+    assert sum(x["selected"].count(0) for x in records) == 1408 - scored
+    assert sum(x["selected"].count(1) for x in records) == singles
     for a, b in zip(records, e["records"], strict=True):
         assert (a["id"], a["seed"]) == (b["id"], b["seed"])
-        assert min(a["eligible"]) >= 10 and max(a["eligible"]) <= 34
+        assert min(a["eligible"]) >= 10 and max(a["eligible"]) <= largest
         assert a["hits"] == a["scored"] == b["jointCoverage"]["locality"]
         assert [z["halfOrMore"] for z in a["predictions"]] == pytest.approx(
             [probe.summarize(a["eligible"], d)["halfOrMore"] for d in probe.DRAWS]

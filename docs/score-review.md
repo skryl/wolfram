@@ -814,6 +814,16 @@ together. Allowing the schedule comparison to be missing raises the count
 to 748. The surviving measurements therefore describe different subsets
 of the same trials. The interference test has its own sample.
 
+The [round 58 replay](../results/review58/evidence.json) repeated the
+same analysis on that round's ten highest scores and the incumbent.
+Locality was observable in 800 of 1,408 histories. Of these, 709 had
+all eleven measurements, up from 672 on the earlier roster. Every
+history still used the early fallback. All [field samples](../results/review58/field_samples.json)
+were 16-event chains with unchanged mode counts. Checking [all candidate
+origins](geometry.md#how-often-does-locality-sampling-miss-all-usable-events)
+showed that all 608 missing locality results came from missing the eligible
+origins during sampling. The two rosters overlap.
+
 At the observed field score of 28.20, **even 100 on both other families
 would give just 72.88 overall**. This bound applies only while the field
 score stays fixed. It is a reason to search for different causal orders.

@@ -138,6 +138,16 @@ still apply, such as fitting shell volumes inside the spatial curve.
 Increasing the sample can change the mean shell volumes. These counts
 therefore do not predict how many rules would pass the other tests.
 
+The [round 58 replay](../results/review58/propagation_sampling.json)
+measured the same quantities on the updated shortlist. There were 10 to
+41 eligible origins per history, with a median of 25. Of 1,408 histories,
+the 64 draws found none in **608** and exactly one in **533**. Of the
+44 validation runs, 36 had measurable locality in at least 16 histories.
+For fresh independent samples on the same histories the expected numbers
+of runs with that much origin support are 32.01 at 64 draws and 43.99 at
+128. The two rosters share rules, including the same incumbent.
+To reproduce, run `python -m scripts.propagation_sampling --folder results/review58 --output propagation58.json`.
+
 For a future protocol, check all origins in this bounded window. Report
 the fraction supporting propagation and an explicit missing result for
 a window with no eligible origins. In two timings on five rules, median
