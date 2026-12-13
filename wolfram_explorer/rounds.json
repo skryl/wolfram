@@ -48,5 +48,6 @@
   {"policy": "transits", "screening": 6000, "refinement": 400, "validation": 36, "seed": 1785},
   {"policy": "orbits", "screening": 2400, "refinement": 240, "validation": 42, "seed": 1786},
   {"policy": "sparse_contacts", "screening": 2080, "refinement": 224, "validation": 34, "seed": 1787},
-  {"policy": "split_paths", "screening": 1440, "refinement": 192, "validation": 26, "seed": 1788}
+  {"policy": "split_paths", "screening": 1440, "refinement": 192, "validation": 26, "seed": 1788},
+  {"policy": "paired_clocks", "screening": 1600, "refinement": 176, "validation": 20, "seed": 1789}
 ]

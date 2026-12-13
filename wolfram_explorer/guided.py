@@ -27,6 +27,7 @@ from . import (
     lags,
     markers,
     orbits,
+    paired_clocks,
     pareto,
     ports,
     prospect,
@@ -79,6 +80,7 @@ POLICIES = {
     "orbits": orbits.sample,
     "sparse_contacts": sparse_contacts.sample,
     "split_paths": split_paths.sample,
+    "paired_clocks": paired_clocks.sample,
 }
 
 
@@ -97,6 +99,7 @@ def _examples(archive, policy):
         "orbits": orbits,
         "sparse_contacts": sparse_contacts,
         "split_paths": split_paths,
+        "paired_clocks": paired_clocks,
     }.get(policy)
     if source is not None:
         return tuple((rule, "new", op, []) for rule, op in source.examples())
@@ -133,6 +136,7 @@ def cohort(archive, n, seed, workers, policy):
         "orbits",
         "sparse_contacts",
         "split_paths",
+        "paired_clocks",
     ):
         donors = recirculation.parents
     pilots = _examples(archive, policy)
@@ -185,6 +189,7 @@ def cohort(archive, n, seed, workers, policy):
                     "orbits",
                     "sparse_contacts",
                     "split_paths",
+                    "paired_clocks",
                 )
                 else 384,
             ),
@@ -319,6 +324,7 @@ def select(archive, stage, n, workers, policy=None):
         "orbits",
         "sparse_contacts",
         "split_paths",
+        "paired_clocks",
     ):
         forecast = horizon.long_estimate
     with ProcessPoolExecutor(workers, initializer=_init_history_worker) as pool:

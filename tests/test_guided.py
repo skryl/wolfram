@@ -44,6 +44,7 @@ LEADER = Rule(
         "orbits",
         "sparse_contacts",
         "split_paths",
+        "paired_clocks",
     ],
 )
 def test_balanced_rules_are_deterministic_across_worker_counts(policy):
@@ -494,3 +495,31 @@ def test_split_paths_vary_witness_and_contacts_without_changing_defaults():
         assert (norm, *credits) == pytest.approx((1.0,) * 5)
     with pytest.raises(ValueError):
         split_paths.make(split=(3, 3))
+
+
+def test_same_key_carriers_can_share_an_update_without_a_second_port_guard():
+    from wolfram_explorer import Evaluator, paired_clocks
+    from wolfram_explorer.evaluation import score
+    from wolfram_explorer.rules import connected
+
+    pilots = paired_clocks.examples()
+    assert [r.id[:10] for r, _ in pilots] == [
+        "f4c7541810",
+        "d41c810655",
+        "a648d87445",
+        "b18d348a5d",
+    ]
+    evaluator = Evaluator("validation")
+    for i, (r, _) in enumerate(pilots):
+        assert connected(r.lhs + r.rhs)
+        assert all(len(edge) == (27, 27, 24, 24)[i] for edge in r.lhs + r.rhs)
+        assert len(r.lhs) == 2 and len(r.rhs) == (9, 9, 12, 9)[i]
+        _, seed, _ = evaluator._start(r)
+        metrics, data = evaluator._multiway(r, seed)
+        assert not data["truncated"] and data["pairs"] == 1
+        assert score(metrics)["interference"] >= 92 - 1e-8
+    args = (12001, (), 64)
+    batch = paired_clocks.sample(args)
+    assert batch and batch == paired_clocks.sample(args)
+    with pytest.raises(ValueError):
+        paired_clocks.make(lanes=(2, 0, 3))
