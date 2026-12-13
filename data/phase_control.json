@@ -1,0 +1,494 @@
+{
+  "version": "1.0",
+  "depth": 14,
+  "pairs": [
+    {
+      "base": {
+        "id": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+        "metrics": {
+          "norm": 0.999999999999998,
+          "interference": 1.0,
+          "complementary": 1.0,
+          "inner_product": 1.0,
+          "phase_stability": 0.9999999999999979
+        },
+        "controls": {
+          "degree": {
+            "norm": 0.9999999999999981,
+            "interference": 0.9999999999999999,
+            "complementary": 0.9999999999999998,
+            "inner_product": 0.9999999999999999
+          },
+          "zero": {
+            "norm": 1.1899254340275826e-222,
+            "interference": 1.0,
+            "complementary": 0.0,
+            "inner_product": 0.0
+          }
+        },
+        "score": 99.99999999999993,
+        "pairs": 1,
+        "widths": [
+          1,
+          1,
+          2,
+          4,
+          8,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          60
+        ]
+      },
+      "twin": {
+        "id": "452aaf80499253a195a66c7b9d97ff582819ff556cbdbcc36b7819d5b3c9786a",
+        "metrics": {
+          "norm": 0.999999999999998,
+          "interference": 1.0,
+          "complementary": 1.0,
+          "inner_product": 1.0,
+          "phase_stability": 0.004342892109087864
+        },
+        "controls": {
+          "degree": {
+            "norm": 0.033063188614080474,
+            "interference": 0.9174109212056886,
+            "complementary": 0.1313512789035228,
+            "inner_product": 0.21140210051275932
+          },
+          "zero": {
+            "norm": 1.1899254340275826e-222,
+            "interference": 1.0,
+            "complementary": 0.0,
+            "inner_product": 0.0
+          }
+        },
+        "score": 92.03474313687266,
+        "pairs": 1,
+        "widths": [
+          1,
+          1,
+          2,
+          4,
+          8,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          60
+        ]
+      },
+      "isomorphic": {
+        "repeats": true,
+        "degree": false
+      },
+      "histories": [
+        {
+          "initial": "loops",
+          "order": "oldest",
+          "seed": 928831,
+          "events": 4096,
+          "generations": 28
+        },
+        {
+          "initial": "loops",
+          "order": "random",
+          "seed": 928832,
+          "events": 4096,
+          "generations": 28
+        },
+        {
+          "initial": "perturbed",
+          "order": "random",
+          "seed": 928833,
+          "events": 4096,
+          "generations": 28
+        },
+        {
+          "initial": "mesh",
+          "order": "random",
+          "seed": 928834,
+          "events": 4096,
+          "generations": 27
+        }
+      ]
+    },
+    {
+      "base": {
+        "id": "2e262fba30867b2ac8e643d35a8689623967bc6e1c8292351c54e59d0fa6cd29",
+        "metrics": {
+          "norm": 0.999999999999998,
+          "interference": 1.0,
+          "complementary": 1.0,
+          "inner_product": 1.0,
+          "phase_stability": 0.009049318172802193
+        },
+        "controls": {
+          "degree": {
+            "norm": 0.15682305340384706,
+            "interference": 0.7800509675459065,
+            "complementary": 0.05770400445844273,
+            "inner_product": 0.14923579903032036
+          },
+          "zero": {
+            "norm": 1.1899254340275826e-222,
+            "interference": 1.0,
+            "complementary": 0.0,
+            "inner_product": 0.0
+          }
+        },
+        "score": 92.07239454538235,
+        "pairs": 1,
+        "widths": [
+          1,
+          1,
+          2,
+          4,
+          8,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          60
+        ]
+      },
+      "twin": {
+        "id": "c83797032b2ce7da669d777e3d6a79e58041d8cc527efc67919d4a989fcf89b0",
+        "metrics": {
+          "norm": 0.9999999999999978,
+          "interference": 1.0,
+          "complementary": 1.0,
+          "inner_product": 1.0,
+          "phase_stability": 0.4232408624453066
+        },
+        "controls": {
+          "degree": {
+            "norm": 0.846481724890613,
+            "interference": 0.5000000000000001,
+            "complementary": 0.5000000000000001,
+            "inner_product": 1.0
+          },
+          "zero": {
+            "norm": 1.1899254340275826e-222,
+            "interference": 1.0,
+            "complementary": 0.0,
+            "inner_product": 0.0
+          }
+        },
+        "score": 95.3859268995624,
+        "pairs": 1,
+        "widths": [
+          1,
+          1,
+          2,
+          4,
+          8,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          60
+        ]
+      },
+      "isomorphic": {
+        "repeats": true,
+        "degree": false
+      },
+      "histories": [
+        {
+          "initial": "loops",
+          "order": "oldest",
+          "seed": 928831,
+          "events": 4096,
+          "generations": 28
+        },
+        {
+          "initial": "loops",
+          "order": "random",
+          "seed": 928832,
+          "events": 4096,
+          "generations": 28
+        },
+        {
+          "initial": "perturbed",
+          "order": "random",
+          "seed": 928833,
+          "events": 4096,
+          "generations": 28
+        },
+        {
+          "initial": "mesh",
+          "order": "random",
+          "seed": 928834,
+          "events": 4096,
+          "generations": 28
+        }
+      ]
+    },
+    {
+      "base": {
+        "id": "9088718b5b6e5c86a5a8771aaa25bd2daffcc72928d9c06d406fb8c447307181",
+        "metrics": {
+          "norm": 0.9999999999999978,
+          "interference": 1.0,
+          "complementary": 1.0,
+          "inner_product": 1.0,
+          "phase_stability": 0.6666666666666654
+        },
+        "controls": {
+          "degree": {
+            "norm": 0.9999999999999986,
+            "interference": 0.6666666666666664,
+            "complementary": 0.6666666666666664,
+            "inner_product": 1.0
+          },
+          "zero": {
+            "norm": 1.1899254340275826e-222,
+            "interference": 1.0,
+            "complementary": 0.0,
+            "inner_product": 0.0
+          }
+        },
+        "score": 97.33333333333324,
+        "pairs": 1,
+        "widths": [
+          1,
+          1,
+          2,
+          4,
+          8,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          60
+        ]
+      },
+      "twin": {
+        "id": "318b180b37378915197e45e6f516dc444409ee43fdf89159274c8a606c008618",
+        "metrics": {
+          "norm": 0.999999999999998,
+          "interference": 1.0,
+          "complementary": 1.0,
+          "inner_product": 1.0,
+          "phase_stability": 0.06623685784226807
+        },
+        "controls": {
+          "degree": {
+            "norm": 0.10109782498721935,
+            "interference": 0.7759799931056213,
+            "complementary": 0.6551758937508462,
+            "inner_product": 0.8675050934242834
+          },
+          "zero": {
+            "norm": 1.1899254340275826e-222,
+            "interference": 1.0,
+            "complementary": 0.0,
+            "inner_product": 0.0
+          }
+        },
+        "score": 92.52989486273809,
+        "pairs": 1,
+        "widths": [
+          1,
+          1,
+          2,
+          4,
+          8,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          60
+        ]
+      },
+      "isomorphic": {
+        "repeats": true,
+        "degree": false
+      },
+      "histories": [
+        {
+          "initial": "loops",
+          "order": "oldest",
+          "seed": 928831,
+          "events": 4096,
+          "generations": 28
+        },
+        {
+          "initial": "loops",
+          "order": "random",
+          "seed": 928832,
+          "events": 4096,
+          "generations": 28
+        },
+        {
+          "initial": "perturbed",
+          "order": "random",
+          "seed": 928833,
+          "events": 4096,
+          "generations": 28
+        },
+        {
+          "initial": "mesh",
+          "order": "random",
+          "seed": 928834,
+          "events": 4096,
+          "generations": 28
+        }
+      ]
+    },
+    {
+      "base": {
+        "id": "abf97ed911651769dc7a7b8978f20d5e8218149c19c55b12d9c534d8c63f8d1d",
+        "metrics": {
+          "norm": 0.9999999999999982,
+          "interference": 1.0,
+          "complementary": 1.0,
+          "inner_product": 1.0,
+          "phase_stability": 0.6666666666666655
+        },
+        "controls": {
+          "degree": {
+            "norm": 0.9999999999999986,
+            "interference": 0.6666666666666665,
+            "complementary": 0.6666666666666665,
+            "inner_product": 1.0
+          },
+          "zero": {
+            "norm": 1.1899254340275826e-222,
+            "interference": 1.0,
+            "complementary": 0.0,
+            "inner_product": 0.0
+          }
+        },
+        "score": 97.33333333333327,
+        "pairs": 1,
+        "widths": [
+          1,
+          1,
+          2,
+          4,
+          8,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          60
+        ]
+      },
+      "twin": {
+        "id": "6eed3b60216944306efc7adfd7467b66cdd25937ffa8727cbc2933eeb5fed0cc",
+        "metrics": {
+          "norm": 0.9999999999999982,
+          "interference": 0.9999999999999999,
+          "complementary": 0.9999999999999999,
+          "inner_product": 1.0,
+          "phase_stability": 0.06623685784226808
+        },
+        "controls": {
+          "degree": {
+            "norm": 0.10109782498721939,
+            "interference": 0.7759799931056213,
+            "complementary": 0.6551758937508462,
+            "inner_product": 0.8675050934242834
+          },
+          "zero": {
+            "norm": 1.1899254340275826e-222,
+            "interference": 1.0,
+            "complementary": 0.0,
+            "inner_product": 0.0
+          }
+        },
+        "score": 92.52989486273809,
+        "pairs": 1,
+        "widths": [
+          1,
+          1,
+          2,
+          4,
+          8,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          60
+        ]
+      },
+      "isomorphic": {
+        "repeats": true,
+        "degree": false
+      },
+      "histories": [
+        {
+          "initial": "loops",
+          "order": "oldest",
+          "seed": 928831,
+          "events": 4096,
+          "generations": 28
+        },
+        {
+          "initial": "loops",
+          "order": "random",
+          "seed": 928832,
+          "events": 4096,
+          "generations": 28
+        },
+        {
+          "initial": "perturbed",
+          "order": "random",
+          "seed": 928833,
+          "events": 4096,
+          "generations": 28
+        },
+        {
+          "initial": "mesh",
+          "order": "random",
+          "seed": 928834,
+          "events": 4096,
+          "generations": 28
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1839 @@
+{
+  "version": "1.0",
+  "histories": 32,
+  "threshold": 16,
+  "seeds": [
+    104729,
+    130363,
+    155921
+  ],
+  "records": {
+    "007d24c7382b717af57b2405a9260fef7e832d5af1ce96a6dfbd96222fc58ef1": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 45.816505811349835,
+        "locality": 19
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "complete",
+          "overall": 45.320547652040986,
+          "locality": 22
+        },
+        {
+          "seed": 130363,
+          "status": "complete",
+          "overall": 45.849803997955576,
+          "locality": 18
+        },
+        {
+          "seed": 155921,
+          "status": "partial",
+          "overall": null,
+          "locality": 15
+        }
+      ],
+      "median": null
+    },
+    "0118e31ca012295ea2adc4eecc389e922f8396f6564588a36612436c0b80d0f2": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 55.96674293899588,
+        "locality": 23
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "complete",
+          "overall": 56.46582788264235,
+          "locality": 20
+        },
+        {
+          "seed": 130363,
+          "status": "complete",
+          "overall": 54.16969820056806,
+          "locality": 22
+        },
+        {
+          "seed": 155921,
+          "status": "complete",
+          "overall": 54.43910895468797,
+          "locality": 25
+        }
+      ],
+      "median": 54.43910895468797
+    },
+    "01fb276317e80b57b3296dacb837f8555d4f0a15ad3bbfe5d0232a0bc951a934": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 46.43110175109363,
+        "locality": 17
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "complete",
+          "overall": 46.89486324350296,
+          "locality": 18
+        },
+        {
+          "seed": 130363,
+          "status": "complete",
+          "overall": 46.86398948428012,
+          "locality": 22
+        },
+        {
+          "seed": 155921,
+          "status": "complete",
+          "overall": 46.75553778294622,
+          "locality": 19
+        }
+      ],
+      "median": 46.86398948428012
+    },
+    "05a7d73194ecd8b86712ba83d3889a10f45a62e5ee310ae44425547e5e392a00": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 52.467338729707784,
+        "locality": 22
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "partial",
+          "overall": null,
+          "locality": 15
+        },
+        {
+          "seed": 130363,
+          "status": "complete",
+          "overall": 51.00573041443435,
+          "locality": 16
+        },
+        {
+          "seed": 155921,
+          "status": "partial",
+          "overall": null,
+          "locality": 11
+        }
+      ],
+      "median": null
+    },
+    "13f2f9ffd559e46036486b4f532020f40b314f865f2f38a9e4e2de31a2dc0ce0": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 50.992908180281134,
+        "locality": 22
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "complete",
+          "overall": 49.786045215929875,
+          "locality": 16
+        },
+        {
+          "seed": 130363,
+          "status": "complete",
+          "overall": 51.30857404813351,
+          "locality": 19
+        },
+        {
+          "seed": 155921,
+          "status": "partial",
+          "overall": null,
+          "locality": 11
+        }
+      ],
+      "median": null
+    },
+    "14874efebd5de2e146fa061aef463b810a0894e082d305c52728bf6f74b8cdc7": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 53.50933614567214,
+        "locality": 16
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "complete",
+          "overall": 53.16567045917246,
+          "locality": 20
+        },
+        {
+          "seed": 130363,
+          "status": "complete",
+          "overall": 52.33002193289979,
+          "locality": 17
+        },
+        {
+          "seed": 155921,
+          "status": "complete",
+          "overall": 53.44777178771587,
+          "locality": 16
+        }
+      ],
+      "median": 53.16567045917246
+    },
+    "17de0e142f4fc09a7c92f044e50b48ba82116874bb8d266e6b05fe197ab9395e": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 53.87711462720116,
+        "locality": 22
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "complete",
+          "overall": 54.612856573999075,
+          "locality": 22
+        },
+        {
+          "seed": 130363,
+          "status": "complete",
+          "overall": 53.58385430092305,
+          "locality": 18
+        },
+        {
+          "seed": 155921,
+          "status": "complete",
+          "overall": 54.12169596866051,
+          "locality": 19
+        }
+      ],
+      "median": 54.12169596866051
+    },
+    "1d032cfc246abdfe8562e3fe3a05736eae745e19450754b451fb77ed3c99279e": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 53.86046966944656,
+        "locality": 18
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "complete",
+          "overall": 52.941256064679685,
+          "locality": 16
+        },
+        {
+          "seed": 130363,
+          "status": "complete",
+          "overall": 51.88474452929136,
+          "locality": 19
+        },
+        {
+          "seed": 155921,
+          "status": "partial",
+          "overall": null,
+          "locality": 13
+        }
+      ],
+      "median": null
+    },
+    "260e00007019f6ee959558dd4b69a5907bf294259d2fc8e27c7f312b10047d43": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 51.48863284462833,
+        "locality": 20
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "complete",
+          "overall": 51.31963189280413,
+          "locality": 20
+        },
+        {
+          "seed": 130363,
+          "status": "complete",
+          "overall": 51.00314676129538,
+          "locality": 20
+        },
+        {
+          "seed": 155921,
+          "status": "partial",
+          "overall": null,
+          "locality": 14
+        }
+      ],
+      "median": null
+    },
+    "2885971a45dcfb7ed05618b068dc797881856b236122bd399a24631a4fd89676": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 40.89690939921942,
+        "locality": 23
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "complete",
+          "overall": 40.799071920768746,
+          "locality": 21
+        },
+        {
+          "seed": 130363,
+          "status": "complete",
+          "overall": 40.78343628745708,
+          "locality": 17
+        },
+        {
+          "seed": 155921,
+          "status": "complete",
+          "overall": 39.60763852977255,
+          "locality": 20
+        }
+      ],
+      "median": 40.78343628745708
+    },
+    "29d55a120ead87172631bd87b2464a38bd3239a204ad0771d6eb66f2ce9fa17a": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 56.10178668154073,
+        "locality": 18
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "partial",
+          "overall": null,
+          "locality": 12
+        },
+        {
+          "seed": 130363,
+          "status": "partial",
+          "overall": null,
+          "locality": 15
+        },
+        {
+          "seed": 155921,
+          "status": "partial",
+          "overall": null,
+          "locality": 14
+        }
+      ],
+      "median": null
+    },
+    "2e262fba30867b2ac8e643d35a8689623967bc6e1c8292351c54e59d0fa6cd29": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 56.643650490692444,
+        "locality": 19
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "complete",
+          "overall": 56.744709265931824,
+          "locality": 19
+        },
+        {
+          "seed": 130363,
+          "status": "complete",
+          "overall": 56.42788760397995,
+          "locality": 21
+        },
+        {
+          "seed": 155921,
+          "status": "complete",
+          "overall": 56.217039958128495,
+          "locality": 23
+        }
+      ],
+      "median": 56.42788760397995
+    },
+    "2e4dbcbfbcf9eac1c731bfd56e523b08835c6d0834880c7c241cfb4fc4384f95": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 51.88744875694568,
+        "locality": 18
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "complete",
+          "overall": 50.58146419102661,
+          "locality": 17
+        },
+        {
+          "seed": 130363,
+          "status": "complete",
+          "overall": 51.10715154787042,
+          "locality": 17
+        },
+        {
+          "seed": 155921,
+          "status": "complete",
+          "overall": 51.40427240654533,
+          "locality": 18
+        }
+      ],
+      "median": 51.10715154787042
+    },
+    "364151d5b008d212c65b1b69abd5965ba98cd8ded725b636e1a50c5793d8435a": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 53.61813910578853,
+        "locality": 23
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "complete",
+          "overall": 53.53898933073524,
+          "locality": 18
+        },
+        {
+          "seed": 130363,
+          "status": "complete",
+          "overall": 53.594793078239555,
+          "locality": 23
+        },
+        {
+          "seed": 155921,
+          "status": "complete",
+          "overall": 53.859360031506846,
+          "locality": 18
+        }
+      ],
+      "median": 53.594793078239555
+    },
+    "3b67a19a19361d5b6ec37b04f11af67eb01a8deac7d3e01c599b418c9b3f1b28": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 54.39163970083282,
+        "locality": 21
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "partial",
+          "overall": null,
+          "locality": 15
+        },
+        {
+          "seed": 130363,
+          "status": "complete",
+          "overall": 54.06521083057058,
+          "locality": 16
+        },
+        {
+          "seed": 155921,
+          "status": "complete",
+          "overall": 54.39782968984795,
+          "locality": 18
+        }
+      ],
+      "median": null
+    },
+    "3c1ca7fe8e3229603c32246d399d94298c3d93fe49d293cdcb172c216a2dc7ac": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 52.126687458718635,
+        "locality": 16
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "partial",
+          "overall": null,
+          "locality": 15
+        },
+        {
+          "seed": 130363,
+          "status": "complete",
+          "overall": 52.958505258719626,
+          "locality": 18
+        },
+        {
+          "seed": 155921,
+          "status": "partial",
+          "overall": null,
+          "locality": 11
+        }
+      ],
+      "median": null
+    },
+    "4068c1819579ef615dc8dac2c19155befda2380ca8f4d324f7944ce5fd0921a2": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 53.548826453675524,
+        "locality": 17
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "complete",
+          "overall": 53.354996617145545,
+          "locality": 20
+        },
+        {
+          "seed": 130363,
+          "status": "complete",
+          "overall": 53.604894251115965,
+          "locality": 23
+        },
+        {
+          "seed": 155921,
+          "status": "complete",
+          "overall": 53.56051158618866,
+          "locality": 18
+        }
+      ],
+      "median": 53.56051158618866
+    },
+    "4142128a6c6ac4ac595bc8c9e804440a61986e304195c5f752911d00fcbc18ab": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 54.64968419477632,
+        "locality": 16
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "complete",
+          "overall": 54.667496868823946,
+          "locality": 21
+        },
+        {
+          "seed": 130363,
+          "status": "partial",
+          "overall": null,
+          "locality": 11
+        },
+        {
+          "seed": 155921,
+          "status": "partial",
+          "overall": null,
+          "locality": 14
+        }
+      ],
+      "median": null
+    },
+    "43a31dd005030ef0732e056d412da9c07aa20c995f09657d6c4d8c5bd9b4ec0c": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 52.75280291886384,
+        "locality": 21
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "complete",
+          "overall": 52.82968267884304,
+          "locality": 23
+        },
+        {
+          "seed": 130363,
+          "status": "partial",
+          "overall": null,
+          "locality": 12
+        },
+        {
+          "seed": 155921,
+          "status": "complete",
+          "overall": 52.661055801526004,
+          "locality": 18
+        }
+      ],
+      "median": null
+    },
+    "44efe7de279bfb1f8c971c32baf03962db19068ca284985097b1bfa942158a37": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 57.17199254094643,
+        "locality": 19
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "complete",
+          "overall": 55.767109880547885,
+          "locality": 16
+        },
+        {
+          "seed": 130363,
+          "status": "complete",
+          "overall": 55.9362981531155,
+          "locality": 18
+        },
+        {
+          "seed": 155921,
+          "status": "complete",
+          "overall": 56.71871932908354,
+          "locality": 17
+        }
+      ],
+      "median": 55.9362981531155
+    },
+    "473d783d6e687b4afe21d5d68a2d92f152fec5ca94047b0da7f6d47a09ee56d9": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 56.1311730745186,
+        "locality": 16
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "partial",
+          "overall": null,
+          "locality": 13
+        },
+        {
+          "seed": 130363,
+          "status": "complete",
+          "overall": 56.285223434227944,
+          "locality": 23
+        },
+        {
+          "seed": 155921,
+          "status": "complete",
+          "overall": 56.06152465202837,
+          "locality": 21
+        }
+      ],
+      "median": null
+    },
+    "4e79b37508ad4ea68da740924a06f8a6d47cdf4094b30ffcd5ff6481c9bf2cad": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 54.85504327884858,
+        "locality": 20
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "partial",
+          "overall": null,
+          "locality": 15
+        },
+        {
+          "seed": 130363,
+          "status": "complete",
+          "overall": 55.304076933015814,
+          "locality": 17
+        },
+        {
+          "seed": 155921,
+          "status": "complete",
+          "overall": 53.794853346243585,
+          "locality": 21
+        }
+      ],
+      "median": null
+    },
+    "4e8221a89ee2f01e513b40a1629c22ff6227a03cebb9d1e1f620073586bdffdc": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 56.066188556671065,
+        "locality": 17
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "partial",
+          "overall": null,
+          "locality": 14
+        },
+        {
+          "seed": 130363,
+          "status": "partial",
+          "overall": null,
+          "locality": 13
+        },
+        {
+          "seed": 155921,
+          "status": "complete",
+          "overall": 56.24948032208908,
+          "locality": 17
+        }
+      ],
+      "median": null
+    },
+    "4ee89f7ae5cb4e06a585c18f0e547265ee56f8190eb9783332c9a303930159fb": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 52.23303179967237,
+        "locality": 17
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "complete",
+          "overall": 51.92927767767851,
+          "locality": 18
+        },
+        {
+          "seed": 130363,
+          "status": "partial",
+          "overall": null,
+          "locality": 12
+        },
+        {
+          "seed": 155921,
+          "status": "complete",
+          "overall": 51.30526051068943,
+          "locality": 17
+        }
+      ],
+      "median": null
+    },
+    "55acc8e20dc2da078227cd2874a332a65e8aca8d28b998be48b1ccc443f14783": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 45.8950029236713,
+        "locality": 21
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "complete",
+          "overall": 45.3630547251786,
+          "locality": 18
+        },
+        {
+          "seed": 130363,
+          "status": "complete",
+          "overall": 45.778183264775514,
+          "locality": 19
+        },
+        {
+          "seed": 155921,
+          "status": "complete",
+          "overall": 43.5441770685238,
+          "locality": 19
+        }
+      ],
+      "median": 45.3630547251786
+    },
+    "580789f34225fce418dd237761ffeae556177f9fcf2018229dc56e0a9e88d271": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 51.13308838163907,
+        "locality": 22
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "complete",
+          "overall": 50.039315434633416,
+          "locality": 16
+        },
+        {
+          "seed": 130363,
+          "status": "partial",
+          "overall": null,
+          "locality": 15
+        },
+        {
+          "seed": 155921,
+          "status": "complete",
+          "overall": 50.444145354527585,
+          "locality": 25
+        }
+      ],
+      "median": null
+    },
+    "58c9aeade7bb949a979fc2e1dbe3f2f434945bc96aa5dd820e068d93839be35e": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 56.468325484323486,
+        "locality": 18
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "partial",
+          "overall": null,
+          "locality": 13
+        },
+        {
+          "seed": 130363,
+          "status": "complete",
+          "overall": 56.543157709599434,
+          "locality": 19
+        },
+        {
+          "seed": 155921,
+          "status": "complete",
+          "overall": 56.290394874836984,
+          "locality": 18
+        }
+      ],
+      "median": null
+    },
+    "5b1590f2ab635d9a43aac5efc9bc3b324ec2f8ac06458a033651230605355341": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 53.42196742167801,
+        "locality": 20
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "partial",
+          "overall": null,
+          "locality": 13
+        },
+        {
+          "seed": 130363,
+          "status": "complete",
+          "overall": 52.9522410711163,
+          "locality": 20
+        },
+        {
+          "seed": 155921,
+          "status": "complete",
+          "overall": 52.79348313599935,
+          "locality": 16
+        }
+      ],
+      "median": null
+    },
+    "659332a28c83af68a2116c5420963a38b8b612915f9297c4cffa12645a7fa338": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 52.479018251315864,
+        "locality": 18
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "partial",
+          "overall": null,
+          "locality": 13
+        },
+        {
+          "seed": 130363,
+          "status": "partial",
+          "overall": null,
+          "locality": 13
+        },
+        {
+          "seed": 155921,
+          "status": "complete",
+          "overall": 51.363033905253076,
+          "locality": 19
+        }
+      ],
+      "median": null
+    },
+    "660ca637e3bc34e8fccb216a1175dc41314b19c7d3438064cbdb5a0247357fca": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 51.70536250519515,
+        "locality": 16
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "complete",
+          "overall": 49.788336969135145,
+          "locality": 17
+        },
+        {
+          "seed": 130363,
+          "status": "partial",
+          "overall": null,
+          "locality": 15
+        },
+        {
+          "seed": 155921,
+          "status": "complete",
+          "overall": 51.68946051003184,
+          "locality": 17
+        }
+      ],
+      "median": null
+    },
+    "6835631b0001ffcb81229201de74dca62ee1bbaff3aab04eae3b48f76b59c949": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 53.044867556189274,
+        "locality": 20
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "complete",
+          "overall": 53.33332166936666,
+          "locality": 16
+        },
+        {
+          "seed": 130363,
+          "status": "partial",
+          "overall": null,
+          "locality": 15
+        },
+        {
+          "seed": 155921,
+          "status": "partial",
+          "overall": null,
+          "locality": 15
+        }
+      ],
+      "median": null
+    },
+    "68742bf3263f49b72c41a7ca20989907a50dd8914bb30674653145e5e54616fc": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 53.612592001606046,
+        "locality": 19
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "complete",
+          "overall": 52.475343667571835,
+          "locality": 16
+        },
+        {
+          "seed": 130363,
+          "status": "complete",
+          "overall": 51.52503228085868,
+          "locality": 16
+        },
+        {
+          "seed": 155921,
+          "status": "partial",
+          "overall": null,
+          "locality": 13
+        }
+      ],
+      "median": null
+    },
+    "75417cb992deed4a50f1e49cbf609e839b62a978d8ab74197d43b6458f43016e": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 51.7270144299073,
+        "locality": 23
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "complete",
+          "overall": 51.73749977136527,
+          "locality": 19
+        },
+        {
+          "seed": 130363,
+          "status": "partial",
+          "overall": null,
+          "locality": 15
+        },
+        {
+          "seed": 155921,
+          "status": "complete",
+          "overall": 51.18678154672026,
+          "locality": 17
+        }
+      ],
+      "median": null
+    },
+    "7782cc41b5a75cc13c97f47d9a79c8e069d727f33eb8ddd44d3ee3030a5b5f40": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 46.40590570931974,
+        "locality": 16
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "complete",
+          "overall": 46.0105222927615,
+          "locality": 16
+        },
+        {
+          "seed": 130363,
+          "status": "partial",
+          "overall": null,
+          "locality": 15
+        },
+        {
+          "seed": 155921,
+          "status": "complete",
+          "overall": 46.38998756382999,
+          "locality": 19
+        }
+      ],
+      "median": null
+    },
+    "778b65e420fe7ca58a669a4e843ecd2265b9be32d85691e06367a9cb0ea9cd20": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 45.653582016064284,
+        "locality": 19
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "complete",
+          "overall": 44.12092553958508,
+          "locality": 20
+        },
+        {
+          "seed": 130363,
+          "status": "complete",
+          "overall": 44.16769369539031,
+          "locality": 22
+        },
+        {
+          "seed": 155921,
+          "status": "partial",
+          "overall": null,
+          "locality": 15
+        }
+      ],
+      "median": null
+    },
+    "7930d79b8850530a97b9f9778d159ffdb749c770fff3fa4b62ac1a8b15aeebf6": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 54.7988868431068,
+        "locality": 17
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "partial",
+          "overall": null,
+          "locality": 14
+        },
+        {
+          "seed": 130363,
+          "status": "complete",
+          "overall": 55.27446803698832,
+          "locality": 23
+        },
+        {
+          "seed": 155921,
+          "status": "partial",
+          "overall": null,
+          "locality": 14
+        }
+      ],
+      "median": null
+    },
+    "7d9b6a7ce0ea76e9c52e348fa882b0865453a4e9d75066f8736e30ff2aff8006": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 56.355972388397305,
+        "locality": 21
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "partial",
+          "overall": null,
+          "locality": 14
+        },
+        {
+          "seed": 130363,
+          "status": "complete",
+          "overall": 56.18086551606296,
+          "locality": 17
+        },
+        {
+          "seed": 155921,
+          "status": "complete",
+          "overall": 55.92570180265543,
+          "locality": 18
+        }
+      ],
+      "median": null
+    },
+    "880044bbb84254173c67660fbe73acaf36f0cb43680cd27c0d96cd0bf1c558ca": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 47.37347662382318,
+        "locality": 17
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "complete",
+          "overall": 45.93881723170703,
+          "locality": 17
+        },
+        {
+          "seed": 130363,
+          "status": "partial",
+          "overall": null,
+          "locality": 15
+        },
+        {
+          "seed": 155921,
+          "status": "partial",
+          "overall": null,
+          "locality": 15
+        }
+      ],
+      "median": null
+    },
+    "8d888e99cc0d4755331e1052c8c3159091c63d2f51afcb722aeeceef33734421": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 46.11214579424882,
+        "locality": 22
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "complete",
+          "overall": 46.00191546070914,
+          "locality": 16
+        },
+        {
+          "seed": 130363,
+          "status": "complete",
+          "overall": 45.654122592313676,
+          "locality": 21
+        },
+        {
+          "seed": 155921,
+          "status": "complete",
+          "overall": 45.93640159732654,
+          "locality": 16
+        }
+      ],
+      "median": 45.93640159732654
+    },
+    "8db8b963e6d72eee57370670e31b6d45d79c67641d1532bd0ee1198467f55374": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 52.88874642627497,
+        "locality": 18
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "complete",
+          "overall": 52.64310305405875,
+          "locality": 19
+        },
+        {
+          "seed": 130363,
+          "status": "complete",
+          "overall": 52.6395264782218,
+          "locality": 16
+        },
+        {
+          "seed": 155921,
+          "status": "complete",
+          "overall": 52.95210563799134,
+          "locality": 17
+        }
+      ],
+      "median": 52.64310305405875
+    },
+    "907f769e8862a961986a27058a5ce647e564a0242f489570ad82473a5ed92447": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 53.014882705407054,
+        "locality": 17
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "complete",
+          "overall": 53.32380283802168,
+          "locality": 20
+        },
+        {
+          "seed": 130363,
+          "status": "partial",
+          "overall": null,
+          "locality": 13
+        },
+        {
+          "seed": 155921,
+          "status": "complete",
+          "overall": 53.37971530328508,
+          "locality": 18
+        }
+      ],
+      "median": null
+    },
+    "9088718b5b6e5c86a5a8771aaa25bd2daffcc72928d9c06d406fb8c447307181": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 57.66392028718975,
+        "locality": 19
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "complete",
+          "overall": 57.20853452882456,
+          "locality": 18
+        },
+        {
+          "seed": 130363,
+          "status": "complete",
+          "overall": 57.00526857258588,
+          "locality": 16
+        },
+        {
+          "seed": 155921,
+          "status": "complete",
+          "overall": 57.82403173574929,
+          "locality": 19
+        }
+      ],
+      "median": 57.20853452882456
+    },
+    "9a2e76ffb00d4801a55fc3e4e7cacf35d3977a5d4ce75a68580713273e8464a2": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 55.040528371846904,
+        "locality": 22
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "complete",
+          "overall": 55.34889272276172,
+          "locality": 18
+        },
+        {
+          "seed": 130363,
+          "status": "partial",
+          "overall": null,
+          "locality": 14
+        },
+        {
+          "seed": 155921,
+          "status": "complete",
+          "overall": 55.11816600860041,
+          "locality": 17
+        }
+      ],
+      "median": null
+    },
+    "9a97d7d289e27cbcb7bca89939ff70f239d9ce2b44ccdc877822f1546cec343a": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 53.588172113508826,
+        "locality": 19
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "complete",
+          "overall": 53.156125990203414,
+          "locality": 17
+        },
+        {
+          "seed": 130363,
+          "status": "complete",
+          "overall": 53.53770385241989,
+          "locality": 18
+        },
+        {
+          "seed": 155921,
+          "status": "complete",
+          "overall": 53.34314721792994,
+          "locality": 16
+        }
+      ],
+      "median": 53.34314721792994
+    },
+    "9c91561e1875ce36c86f35791e3f246b1e5f1a3f86978f6331b851ef338124f5": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 53.758369470758616,
+        "locality": 17
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "complete",
+          "overall": 54.038399090313106,
+          "locality": 19
+        },
+        {
+          "seed": 130363,
+          "status": "partial",
+          "overall": null,
+          "locality": 15
+        },
+        {
+          "seed": 155921,
+          "status": "complete",
+          "overall": 53.62996536702992,
+          "locality": 20
+        }
+      ],
+      "median": null
+    },
+    "a47cec0aa00c2d1588e878b66724d0c6cf3db7f42d8bf9b41c5139bf16b4052a": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 54.15758594970344,
+        "locality": 17
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "complete",
+          "overall": 53.41582735532109,
+          "locality": 20
+        },
+        {
+          "seed": 130363,
+          "status": "complete",
+          "overall": 53.67380505508226,
+          "locality": 16
+        },
+        {
+          "seed": 155921,
+          "status": "partial",
+          "overall": null,
+          "locality": 14
+        }
+      ],
+      "median": null
+    },
+    "a48e7c34a733ffaf47d4aa5f6c621a742770e5d09998d3b8f607995cc5a8dd63": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 52.91853647108336,
+        "locality": 16
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "complete",
+          "overall": 53.15572279543438,
+          "locality": 19
+        },
+        {
+          "seed": 130363,
+          "status": "complete",
+          "overall": 52.989591208854506,
+          "locality": 17
+        },
+        {
+          "seed": 155921,
+          "status": "complete",
+          "overall": 53.04497027798603,
+          "locality": 19
+        }
+      ],
+      "median": 53.04497027798603
+    },
+    "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 57.417355373247226,
+        "locality": 19
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "complete",
+          "overall": 56.338328335904095,
+          "locality": 17
+        },
+        {
+          "seed": 130363,
+          "status": "complete",
+          "overall": 56.890603722423826,
+          "locality": 19
+        },
+        {
+          "seed": 155921,
+          "status": "complete",
+          "overall": 57.379306553565975,
+          "locality": 21
+        }
+      ],
+      "median": 56.890603722423826
+    },
+    "abf97ed911651769dc7a7b8978f20d5e8218149c19c55b12d9c534d8c63f8d1d": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 57.88413622302431,
+        "locality": 18
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "partial",
+          "overall": null,
+          "locality": 10
+        },
+        {
+          "seed": 130363,
+          "status": "partial",
+          "overall": null,
+          "locality": 15
+        },
+        {
+          "seed": 155921,
+          "status": "partial",
+          "overall": null,
+          "locality": 14
+        }
+      ],
+      "median": null
+    },
+    "b5e71c972ef4de33d3c5c557acfbb0c5a42e42f35260784117277e88de49b94f": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 53.002454524656564,
+        "locality": 23
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "partial",
+          "overall": null,
+          "locality": 10
+        },
+        {
+          "seed": 130363,
+          "status": "partial",
+          "overall": null,
+          "locality": 11
+        },
+        {
+          "seed": 155921,
+          "status": "partial",
+          "overall": null,
+          "locality": 13
+        }
+      ],
+      "median": null
+    },
+    "c59f504c44e7b9abba676181ba6ea8850293f96a626534eeaf85bbf0edc71919": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 54.96034889987094,
+        "locality": 18
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "partial",
+          "overall": null,
+          "locality": 14
+        },
+        {
+          "seed": 130363,
+          "status": "complete",
+          "overall": 54.80285154468846,
+          "locality": 19
+        },
+        {
+          "seed": 155921,
+          "status": "complete",
+          "overall": 54.90866785229142,
+          "locality": 17
+        }
+      ],
+      "median": null
+    },
+    "cc501316d894684df93fa302501bfe27a483e741764c5746d9a258c87694464a": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 54.49170410424906,
+        "locality": 20
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "complete",
+          "overall": 52.9106121276117,
+          "locality": 17
+        },
+        {
+          "seed": 130363,
+          "status": "complete",
+          "overall": 52.347347475411794,
+          "locality": 22
+        },
+        {
+          "seed": 155921,
+          "status": "partial",
+          "overall": null,
+          "locality": 15
+        }
+      ],
+      "median": null
+    },
+    "db823b51b272900f921b130a3e274c7d9ea0bbfe86fd50647b414749ced733a4": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 52.000346434654084,
+        "locality": 22
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "complete",
+          "overall": 51.662071109752944,
+          "locality": 20
+        },
+        {
+          "seed": 130363,
+          "status": "complete",
+          "overall": 51.863192718328555,
+          "locality": 22
+        },
+        {
+          "seed": 155921,
+          "status": "complete",
+          "overall": 50.681187119856,
+          "locality": 17
+        }
+      ],
+      "median": 51.662071109752944
+    },
+    "e39835f30c75c3033f709addfb7fedf67f946cdf9162f6c81e10094b9a786273": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 51.48344415109539,
+        "locality": 17
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "complete",
+          "overall": 50.56502620998679,
+          "locality": 16
+        },
+        {
+          "seed": 130363,
+          "status": "partial",
+          "overall": null,
+          "locality": 14
+        },
+        {
+          "seed": 155921,
+          "status": "complete",
+          "overall": 51.136175671248715,
+          "locality": 24
+        }
+      ],
+      "median": null
+    },
+    "edcd8c3216db4fc4ee8fc5a854f4dd7dc0697996cf112ee0f1d104ad2496b043": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 56.259372294413566,
+        "locality": 20
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "complete",
+          "overall": 55.52458908215797,
+          "locality": 16
+        },
+        {
+          "seed": 130363,
+          "status": "complete",
+          "overall": 55.72014626650166,
+          "locality": 17
+        },
+        {
+          "seed": 155921,
+          "status": "complete",
+          "overall": 55.85645322026714,
+          "locality": 17
+        }
+      ],
+      "median": 55.72014626650166
+    },
+    "ede9c3799e1fffbcc24211569eb74d618964a152154f7c0f1163bf887ca9dcd9": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 54.51648226842294,
+        "locality": 21
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "complete",
+          "overall": 54.438494594988335,
+          "locality": 23
+        },
+        {
+          "seed": 130363,
+          "status": "partial",
+          "overall": null,
+          "locality": 14
+        },
+        {
+          "seed": 155921,
+          "status": "partial",
+          "overall": null,
+          "locality": 12
+        }
+      ],
+      "median": null
+    },
+    "edeb9b2f150d1f852de175cdebccd875a463ccf2d146369d55d1c678d6fed144": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 51.2390187286835,
+        "locality": 19
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "partial",
+          "overall": null,
+          "locality": 15
+        },
+        {
+          "seed": 130363,
+          "status": "complete",
+          "overall": 51.28416640805895,
+          "locality": 17
+        },
+        {
+          "seed": 155921,
+          "status": "partial",
+          "overall": null,
+          "locality": 15
+        }
+      ],
+      "median": null
+    },
+    "f0c6c2c807a5a621b668d3477433c141bb6c306149070e7655a4aee53f0e1898": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 54.048529936703034,
+        "locality": 17
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "complete",
+          "overall": 53.94214268461123,
+          "locality": 18
+        },
+        {
+          "seed": 130363,
+          "status": "complete",
+          "overall": 53.9483120888609,
+          "locality": 17
+        },
+        {
+          "seed": 155921,
+          "status": "complete",
+          "overall": 54.05407599745374,
+          "locality": 19
+        }
+      ],
+      "median": 53.9483120888609
+    },
+    "f54958db981075c0f43f1140aec4cabdf6cebae8271863d272722f6deb98967c": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 51.27669361064519,
+        "locality": 21
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "partial",
+          "overall": null,
+          "locality": 14
+        },
+        {
+          "seed": 130363,
+          "status": "complete",
+          "overall": 50.14694840238467,
+          "locality": 19
+        },
+        {
+          "seed": 155921,
+          "status": "partial",
+          "overall": null,
+          "locality": 13
+        }
+      ],
+      "median": null
+    },
+    "f81db0d14651c26754cea5183a7ad4c24524ab059c727ea5c8552ec5dbd9f5bf": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 47.74911119810391,
+        "locality": 17
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "complete",
+          "overall": 47.93900230610814,
+          "locality": 19
+        },
+        {
+          "seed": 130363,
+          "status": "complete",
+          "overall": 47.84952030878066,
+          "locality": 16
+        },
+        {
+          "seed": 155921,
+          "status": "complete",
+          "overall": 47.960323247868466,
+          "locality": 17
+        }
+      ],
+      "median": 47.93900230610814
+    },
+    "f9f73a756cd6786fbc58ac97eed6e47bf95ad424466b49dc03b5c5cb26202155": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 57.61759051103631,
+        "locality": 19
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "complete",
+          "overall": 57.07787688558804,
+          "locality": 16
+        },
+        {
+          "seed": 130363,
+          "status": "complete",
+          "overall": 57.21922195991705,
+          "locality": 16
+        },
+        {
+          "seed": 155921,
+          "status": "complete",
+          "overall": 57.521824148130435,
+          "locality": 17
+        }
+      ],
+      "median": 57.21922195991705
+    },
+    "fa037585d910d3698153068de5dc97178c01997162f0fd2655f33650c7f6a449": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 45.63141439650235,
+        "locality": 16
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "complete",
+          "overall": 43.78732978058148,
+          "locality": 22
+        },
+        {
+          "seed": 130363,
+          "status": "partial",
+          "overall": null,
+          "locality": 10
+        },
+        {
+          "seed": 155921,
+          "status": "complete",
+          "overall": 45.55160758742034,
+          "locality": 25
+        }
+      ],
+      "median": null
+    },
+    "fb01d5bb91a0b58e30d255f0f2de8c9545aeeb0d7a1e0da6842cfc07bc943f35": {
+      "original": {
+        "seed": 0,
+        "status": "complete",
+        "overall": 53.774376017021375,
+        "locality": 18
+      },
+      "runs": [
+        {
+          "seed": 104729,
+          "status": "complete",
+          "overall": 53.32316768091866,
+          "locality": 19
+        },
+        {
+          "seed": 130363,
+          "status": "partial",
+          "overall": null,
+          "locality": 14
+        },
+        {
+          "seed": 155921,
+          "status": "complete",
+          "overall": 53.59833254341471,
+          "locality": 16
+        }
+      ],
+      "median": null
+    }
+  }
+}
