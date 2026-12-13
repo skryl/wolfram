@@ -232,17 +232,30 @@ class Evaluator:
     collect all diagnostics. The default runs the full protocol serially.
     """
 
+    def __new__(cls, *args, protocol="v1", **kwargs):
+        if protocol == "v2":
+            from .v2.evaluation import EvaluatorV2
+
+            return EvaluatorV2(*args, **kwargs)
+        if protocol != "v1":
+            raise ValueError("Choose protocol v1 or v2")
+        return super().__new__(cls)
+
     def __init__(
         self,
         preset="screening",
         seed=0,
         *,
+        protocol="v1",
         budget=None,
         trace_dir=None,
         fast=False,
         history_workers=1,
         backend="auto",
+        repeat=False,
     ):
+        if repeat:
+            raise ValueError("Independent verification repeats require v2")
         if type(history_workers) is not int or history_workers < 1:
             raise ValueError("history_workers must be a positive integer")
         if backend != "reference":

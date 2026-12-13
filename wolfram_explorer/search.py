@@ -22,11 +22,13 @@ def encoded(x):
     return json.dumps(x, separators=(",", ":"), sort_keys=True, allow_nan=False)
 
 
-def _worker(task, fast=False, backend="auto", pool=None):
+def _worker(task, fast=False, backend="auto", pool=None, protocol="v1"):
     rule, stage, seed, folder = task
 
     def run():
-        ev = Evaluator(stage, seed, trace_dir=folder, fast=fast, backend=backend)
+        ev = Evaluator(
+            stage, seed, trace_dir=folder, fast=fast, backend=backend, protocol=protocol
+        )
         return ev._evaluate(rule, pool=pool)
 
     return _pack(task, run)
@@ -61,7 +63,7 @@ def _failure(task, exc):
     return "error", zlib.compress(encoded(row).encode())
 
 
-def _validation_tasks(pool, tasks, backend):
+def _validation_tasks(pool, tasks, backend, protocol="v1"):
     """Let idle workers start the next rule while preserving ledger order."""
     pending = deque()
     while True:
@@ -71,7 +73,9 @@ def _validation_tasks(pool, tasks, backend):
                 break
             rule, stage, seed, folder = task
             try:
-                ev = Evaluator(stage, seed, trace_dir=folder, backend=backend)
+                ev = Evaluator(
+                    stage, seed, trace_dir=folder, backend=backend, protocol=protocol
+                )
                 collect = ev._submit(rule, ev._start(rule), pool)
             except Exception as exc:
                 pending.append((task, None, _failure(task, exc)))
@@ -83,29 +87,29 @@ def _validation_tasks(pool, tasks, backend):
         yield task, error if error is not None else _pack(task, collect)
 
 
-def _tasks(tasks, workers, *, fast=False, backend="auto"):
+def _tasks(tasks, workers, *, fast=False, backend="auto", protocol="v1"):
     # A validation history can take longer than an entire refinement. Reuse
     # the same process budget for these histories instead of nesting pools.
     with threadpool_limits(limits=1):
         if workers == 1:
             for task in tasks:
-                yield task, _worker(task, fast, backend)
+                yield task, _worker(task, fast, backend, protocol=protocol)
             return
         with futures.ProcessPoolExecutor(
             workers, initializer=_init_history_worker
         ) as pool:
             for validation, group in groupby(tasks, lambda t: t[1] == "validation"):
-                if validation and not fast:
-                    yield from _validation_tasks(pool, group, backend)
+                if validation and (not fast or protocol == "v2"):
+                    yield from _validation_tasks(pool, group, backend, protocol)
                     continue
                 if validation:
                     for task in group:
                         yield task, _worker(task, fast, backend, pool)
                     continue
-                yield from _rule_tasks(pool, group, workers, fast, backend)
+                yield from _rule_tasks(pool, group, workers, fast, backend, protocol)
 
 
-def _rule_tasks(pool, tasks, workers, fast, backend):
+def _rule_tasks(pool, tasks, workers, fast, backend, protocol="v1"):
     """Bound the number of in-flight rules when histories are short."""
     pending = {}
     while True:
@@ -113,7 +117,7 @@ def _rule_tasks(pool, tasks, workers, fast, backend):
             task = next(tasks, None)
             if task is None:
                 break
-            pending[pool.submit(_worker, task, fast, backend)] = task
+            pending[pool.submit(_worker, task, fast, backend, None, protocol)] = task
         if not pending:
             break
         done, _ = futures.wait(pending, return_when=futures.FIRST_COMPLETED)
@@ -132,7 +136,14 @@ def _provisional(row):
     return (-score(m, 0.15)["overall"], -row["potential"], row["id"])
 
 
-def mark_front(rows):
+def mark_front(rows, *, protocol="v1"):
+    if protocol == "v2":
+        from .v2.ledger import frontier
+
+        ids = frontier(rows)
+        for row in rows:
+            row["pareto"] = row["id"] in ids
+        return
     front = []
     for row in rows:
         row["pareto"] = False
@@ -152,16 +163,37 @@ def mark_front(rows):
 
 class Search:
     def __init__(
-        self, database="candidates.sqlite", campaign="reference", *, backend="auto"
+        self, database=None, campaign="reference", *, backend="auto", protocol="v1"
     ):
         from . import _native
 
         if backend != "reference":
             _native.check_backend(backend)
+        if protocol not in ("v1", "v2"):
+            raise ValueError("Choose protocol v1 or v2")
+        self.protocol = protocol
+        self.config = CONFIG
+        if protocol == "v2":
+            from .v2.protocol import config
+
+            self.config = config()
+        if database is None:
+            database = (
+                "candidates-v2.sqlite" if protocol == "v2" else "candidates.sqlite"
+            )
         self.backend = backend
         self.database = str(database)
         self.campaign = campaign
         self.db = sqlite3.connect(database, timeout=60)
+        if self.db.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='campaigns'"
+        ).fetchone():
+            for (raw,) in self.db.execute("SELECT config FROM campaigns"):
+                if (json.loads(raw).get("version") == "2.0") != (protocol == "v2"):
+                    self.db.close()
+                    raise ValueError(
+                        "Protocol mismatch. Keep v1 and v2 in separate databases."
+                    )
         self.db.executescript("""
         PRAGMA journal_mode=WAL;
         PRAGMA synchronous=NORMAL;
@@ -182,6 +214,25 @@ class Search:
           SELECT ratings.*,jobs.rule FROM ratings JOIN jobs USING(name,stage,id)
           WHERE ratings.status='complete' ORDER BY name,stage,lower DESC,overall DESC,id;
         """)
+        if protocol == "v2":
+            self.db.executescript("""
+            CREATE TABLE IF NOT EXISTS verification(
+              name TEXT, stage TEXT, id TEXT, verified REAL NOT NULL,
+              PRIMARY KEY(name,stage,id));
+            CREATE TRIGGER IF NOT EXISTS invalidate_verification AFTER UPDATE OF result ON jobs
+              BEGIN DELETE FROM verification WHERE name=new.name AND stage=new.stage AND id=new.id; END;
+            CREATE VIEW IF NOT EXISTS discovery_candidates AS
+              SELECT ratings.*,jobs.rule FROM ratings JOIN jobs USING(name,stage,id)
+              WHERE ratings.overall IS NOT NULL ORDER BY name,stage,overall DESC,id;
+            """)
+            if self.db.execute(
+                "SELECT 1 FROM campaigns WHERE name=?", (self.campaign,)
+            ).fetchone():
+                try:
+                    self._check(self.meta())
+                except Exception:
+                    self.close()
+                    raise
 
     def _index(self):
         """Recover missing summary rows after an interruption or importing shards."""
@@ -201,6 +252,14 @@ class Search:
     def _rate(self, stage, ident, blob):
         row = json.loads(zlib.decompress(blob))
         s = row["scores"]
+        if self.protocol == "v2" and row["status"] != "error":
+            if row["details"]["fingerprint"] != self.config["fingerprint"]:
+                raise ValueError("Incompatible v2 result fingerprint")
+            if row["verified"] is not None:
+                self.db.execute(
+                    "INSERT OR REPLACE INTO verification VALUES(?,?,?,?)",
+                    (self.campaign, stage, ident, row["verified"]),
+                )
         self.db.execute(
             "INSERT OR REPLACE INTO ratings VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
             (
@@ -215,7 +274,7 @@ class Search:
                 s["field"],
                 s["interference"],
                 None
-                if row["details"].get("skipped_histories")
+                if self.protocol == "v2" or row["details"].get("skipped_histories")
                 else -_provisional(row)[0],
                 row["potential"],
             ),
@@ -274,7 +333,7 @@ class Search:
         part, n = partition
         if n < 1 or not 0 <= part < n or count < 1:
             raise ValueError("Use a positive count and a zero-based partition i/n")
-        config = dict(CONFIG, preset=preset, seed=seed, count=count)
+        config = dict(self.config, preset=preset, seed=seed, count=count)
         if fast:
             config["fast"] = True
         if rules is not None:
@@ -322,7 +381,7 @@ class Search:
         *,
         partition=(0, 1),
         wave=None,
-        traces=True,
+        traces=None,
     ):
         if workers < 1 or (limit is not None and limit < 0):
             raise ValueError("Invalid worker count or task limit")
@@ -354,6 +413,10 @@ class Search:
         # for a campaign originally started in full mode, or vice versa.
         fast = meta["config"].get("fast", False)
         options = {}
+        if traces is None:
+            traces = self.protocol == "v1"
+        if self.protocol != "v1":
+            options["protocol"] = self.protocol
         if fast:
             options["fast"] = True
         if self.backend != "auto":
@@ -394,9 +457,10 @@ class Search:
         self._index()
         return dict(counts)
 
-    @staticmethod
-    def _check(meta):
-        if any(encoded(meta["config"][k]) != encoded(v) for k, v in CONFIG.items()):
+    def _check(self, meta):
+        if any(
+            encoded(meta["config"].get(k)) != encoded(v) for k, v in self.config.items()
+        ):
             raise ValueError("Protocol mismatch. Use a new campaign.")
 
     def rows(self, stage=None):
@@ -410,7 +474,7 @@ class Search:
             for (blob,) in self.db.execute(sql + " ORDER BY stage,id", params)
         ]
         for s in STAGES:
-            mark_front([r for r in rows if r["stage"] == s])
+            mark_front([r for r in rows if r["stage"] == s], protocol=self.protocol)
         return rows
 
     def leaderboard(
@@ -420,7 +484,17 @@ class Search:
         family="overall",
         provisional=False,
         pareto=False,
+        *,
+        verified=False,
     ):
+        if self.protocol == "v2":
+            from .v2.ledger import leaderboard
+
+            return leaderboard(
+                self, limit, stage, family, provisional, pareto, verified
+            )
+        if verified:
+            raise ValueError("The verified leaderboard requires v2")
         if family not in ("overall", "space", "field", "interference") or limit < 0:
             raise ValueError("Invalid family or limit")
         self._index()
@@ -478,7 +552,9 @@ class Search:
         if k < 1:
             raise ValueError("Need at least one candidate")
         ranked = self.leaderboard(k, base)
-        uncertain = self.leaderboard(k, base, provisional=True)
+        uncertain = (
+            [] if self.protocol == "v2" else self.leaderboard(k, base, provisional=True)
+        )
         selected = (
             ranked[:k]
             + uncertain[
@@ -509,6 +585,7 @@ class Search:
             ).fetchone()
             if not meta:
                 raise ValueError("No matching campaign")
+            self._check({"config": json.loads(meta[1])})
             with self.db:
                 self.db.execute("INSERT OR IGNORE INTO campaigns VALUES(?,?,?,?)", meta)
                 if self.meta()["config_hash"] != sha256(meta[1].encode()).hexdigest():

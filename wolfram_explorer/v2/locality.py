@@ -12,6 +12,7 @@ from collections import Counter
 import numpy as np
 from scipy.sparse.csgraph import dijkstra
 
+from .. import _native
 from ..geometry import _projection
 from ..simulator import Simulator
 from .distance import compare
@@ -63,22 +64,24 @@ def _signature(row, anchors):
     )
 
 
-def changed(left, right, anchors):
+def changed(left, right, anchors, right_anchors=None):
     """Changed original vertices, invariant under renumbering fresh vertices."""
     delta = Counter(_signature(row, anchors) for row in left)
-    delta.subtract(_signature(row, anchors) for row in right)
+    if right_anchors is None:
+        right_anchors = anchors
+    delta.subtract(_signature(row, right_anchors) for row in right)
     return {v for row, n in delta.items() if n for v in row if v >= 0}
 
 
-def _slice(history, step):
+def _boundary(history, step):
     if len(history.generations) >= step:
-        return history.edges_at(history.generations[step - 1])
+        return history.generations[step - 1]
     if history.status == "terminated":
-        return history.edges
+        return history.event_count
     return None
 
 
-def perturb(rule, edges, rng):
+def perturb(rule, edges, rng, *, reference=False):
     """Delete an occurrence used by the control's first generation.
 
     A single random permutation is shared by both arms. Oldest-first then
@@ -109,18 +112,29 @@ def perturb(rule, edges, rng):
     deleted = int(rng.choice(event))
     vertices = sorted({v for e in state for v in e})
     index = {v: i for i, v in enumerate(vertices)}
-    graph = _projection(state, "reference")
+    if not reference and len({len(e) for e in state}) == 1:
+        graph = _projection(np.asarray(state, dtype=np.int32))
+    else:
+        graph = _projection(state, "reference")
     origins = [index[v] for v in set(state[deleted])]
     d = dijkstra(graph, directed=False, unweighted=True, indices=origins, min_only=True)
     if not np.any(np.isfinite(d) & (d > STEPS[-1])):
         return {"status": "too_small", "credit": None}
-    treated = run(state[:deleted] + state[deleted + 1 :])
+    reduced = state[:deleted] + state[deleted + 1 :]
+    treated = run(reduced)
+    if reference:
+        remaining = {v for row in reduced for v in row}
     distances = []
     for step in STEPS:
-        left, right = _slice(control, step), _slice(treated, step)
+        left, right = _boundary(control, step), _boundary(treated, step)
         if left is None or right is None:
             return {"status": "limited", "credit": None}
-        affected = changed(left, right, index)
+        if reference:
+            affected = changed(
+                control.edges_at(left), treated.edges_at(right), index, remaining
+            )
+        else:
+            affected = _native.changed_anchors(control, treated, left, right)
         distances.append([d[index[v]] for v in affected])
     return dict(
         **front(distances),
@@ -129,7 +143,7 @@ def perturb(rule, edges, rng):
     )
 
 
-def observe(rule, sim, rng, warmup):
+def observe(rule, sim, rng, warmup, *, reference=False):
     # Bound the *actual* live occurrence count even for very wide rules.
     net = len(rule.rhs) - len(rule.lhs)
     limit = min(warmup, 4096 // max(1, net))
@@ -138,4 +152,6 @@ def observe(rule, sim, rng, warmup):
     if k == 0:
         return {"status": "no_boundary", "credit": None}
     cut = cuts[k - 1]
-    return dict(boundary=cut, **perturb(rule, sim.edges_at(cut), rng))
+    return dict(
+        boundary=cut, **perturb(rule, sim.edges_at(cut), rng, reference=reference)
+    )

@@ -1,0 +1,32 @@
+{
+  "fingerprint": "69bfb6350c9744fd33e3890c3563848fb74ff954c4a59cd7771c1487e6129424",
+  "cpu": {
+    "avx512": true,
+    "compiled_simd": true,
+    "native_build": false,
+    "auto": "avx512"
+  },
+  "stage": "screening",
+  "rules": [
+    "177ceb4512916bf5d1f0c016a9ab5e415d8b6ba0ea24f24e645fb8d2835bba46",
+    "10c2c2ea15f0efe32ed61e09df82fc951e066533ac437815ad03566022f6c832",
+    "73811b7310b3dfb9ff6170f97164b2f2705783e3fe0b7a22ab53c3db8e3a8382",
+    "4068c1819579ef615dc8dac2c19155befda2380ca8f4d324f7944ce5fd0921a2",
+    "5704190808f9febf2ec5e6e9727ef1645ad7e4c0fdd87e99f051e921510db730"
+  ],
+  "digest": "c8ff9ccd5aed2d91196bf520fa8d140dd989786e61d1340a234b8be722e66a55",
+  "observations_equal": true,
+  "process_seconds": {
+    "reference": [
+      8.675423289000001,
+      8.209448785999996,
+      7.995857747999999
+    ],
+    "auto": [
+      0.8673265000000026,
+      0.9006870449999997,
+      1.1131366100000015
+    ]
+  },
+  "median_speedup": 9.114651788957394
+}

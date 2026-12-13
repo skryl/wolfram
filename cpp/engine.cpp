@@ -43,6 +43,46 @@ static Graph history_edges_at(const History& h, size_t n) {
     return edges;
 }
 
+// Identify the changed support directly on the two intervention logs.
+// A simulation allocates new vertices strictly above the largest input
+// label *of that arm*. Deleting the highest vertex can change this bound.
+static Edge changed_anchors(const History& a, const History& b, size_t x, size_t y) {
+    std::unordered_map<Edge, int, Hash> delta;
+    auto add = [&](const History& h, size_t n, int sign) {
+        if (n > h.parents.size()) throw std::invalid_argument("Unknown boundary");
+        const size_t initial = h.all_edges.size() - h.created.first_rows(h.created.size()).size();
+        auto input = h.all_edges.first_rows(initial);
+        int last = input.empty() ? -1 : *std::max_element(input.begin(), input.end());
+        std::vector<char> live(initial + h.created.first_rows(n).size(), true);
+        for (int id : h.consumed.first_rows(n)) live[id] = false;
+        Edge key, fresh;
+        for (size_t i = 0; i < live.size(); ++i) if (live[i]) {
+            key.clear();
+            fresh.clear();
+            bool anchored = false;
+            for (int v : h.all_edges[i]) {
+                if (v <= last) {
+                    key.push_back(v);
+                    anchored = true;
+                } else {
+                    auto pos = std::find(fresh.begin(), fresh.end(), v);
+                    key.push_back(-1 - int(pos - fresh.begin()));
+                    if (pos == fresh.end()) fresh.push_back(v);
+                }
+            }
+            if (anchored) delta[key] += sign;
+        }
+    };
+    add(a, x, 1);
+    add(b, y, -1);
+    std::unordered_set<int> changed;
+    for (const auto& [row, amount] : delta) if (amount)
+        for (int v : row) if (v >= 0) changed.insert(v);
+    Edge out(changed.begin(), changed.end());
+    std::sort(out.begin(), out.end());
+    return out;
+}
+
 static Graph sample_edges_at(const MetricSample& s, size_t n) {
     auto live = s.live_at(n);
     Graph edges;
@@ -228,6 +268,7 @@ PYBIND11_MODULE(_native, m) {
         .def_readonly("probes",&History::probes)
         .def_property_readonly("event_count", [](const History& h) { return h.parents.size(); });
     m.def("probe_pair", &probe_pair, py::call_guard<py::gil_scoped_release>());
+    m.def("changed_anchors", &changed_anchors, py::call_guard<py::gil_scoped_release>());
     m.def("complexity", &complexity, py::call_guard<py::gil_scoped_release>());
     m.def("_trace", &trace);
     py::class_<MetricSample>(m, "_MetricSample")
