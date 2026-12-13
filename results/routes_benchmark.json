@@ -1,0 +1,413 @@
+{
+  "events": 131072,
+  "cpu": {
+    "avx512": true,
+    "compiled_simd": true,
+    "native_build": false,
+    "auto": "avx512"
+  },
+  "repeat": 3,
+  "medianPairedRatios": {
+    "simulate": 1.7895986439162708,
+    "project": 1.1302113348298244,
+    "combined": 1.4138916487919277
+  },
+  "pairs": [
+    {
+      "rule": "d0264de7219a6b6d67104512779b4fd18581d7acf42772c04e51436c887d1b28",
+      "inputs": 2,
+      "outputs": 13,
+      "start": "loops",
+      "seed": 203131,
+      "status": "limit",
+      "events": 131072,
+      "digest": "a900532de29b77fff785db1160b9f6fbbf782f6fe845b9405ade3648a587af57",
+      "measurements": {
+        "full": {
+          "simulate": 1.0384057859999998,
+          "project": 1.081067903,
+          "combined": 2.119473689
+        },
+        "bindings": {
+          "simulate": 0.4486708420000003,
+          "project": 0.961975829,
+          "combined": 1.4106466710000003
+        }
+      }
+    },
+    {
+      "rule": "50e599d0e6fe7bb6744734fa21a6dca46f3f31c6c3dde6bb621eae893bb7512e",
+      "inputs": 2,
+      "outputs": 14,
+      "start": "loops",
+      "seed": 203132,
+      "status": "limit",
+      "events": 131072,
+      "digest": "fbe70596aa2bf263751f4435225b8a2f79a59b9af13054084dc76c0f791f63f5",
+      "measurements": {
+        "bindings": {
+          "simulate": 0.23054017699999996,
+          "project": 1.141306372999999,
+          "combined": 1.371846549999999
+        },
+        "full": {
+          "simulate": 1.6217104050000017,
+          "project": 1.3506351559999992,
+          "combined": 2.972345561000001
+        }
+      }
+    },
+    {
+      "rule": "caea20aba08f58c51920de1ccab54f77c3e7cc1f8da1d5381abe8c548258fda8",
+      "inputs": 2,
+      "outputs": 15,
+      "start": "loops",
+      "seed": 203133,
+      "status": "limit",
+      "events": 131072,
+      "digest": "7c18282fe22ef76f4f8eb44dcd02cc525f19d264367e289a918310e9871d538b",
+      "measurements": {
+        "full": {
+          "simulate": 1.2793034679999984,
+          "project": 1.129121853000001,
+          "combined": 2.4084253209999993
+        },
+        "bindings": {
+          "simulate": 0.37673556700000077,
+          "project": 0.9149532130000004,
+          "combined": 1.2916887800000012
+        }
+      }
+    },
+    {
+      "rule": "c0d86569337927d7aa6de7f9105989a6dd511190428ab3e8ab53cd583011caf4",
+      "inputs": 3,
+      "outputs": 13,
+      "start": "loops",
+      "seed": 203134,
+      "status": "limit",
+      "events": 131072,
+      "digest": "bc77b0ac6b069105b532b7a98fce6a07604c7fef4de77372dd4b56a1153a4fd6",
+      "measurements": {
+        "bindings": {
+          "simulate": 1.2880269349999978,
+          "project": 0.6279555030000026,
+          "combined": 1.9159824380000003
+        },
+        "full": {
+          "simulate": 1.9333260450000012,
+          "project": 0.7399131159999968,
+          "combined": 2.673239160999998
+        }
+      }
+    },
+    {
+      "rule": "6edd9ce7177e6018465b83bde913474c7080cbb5b9dea75cc29ff6098e14114e",
+      "inputs": 3,
+      "outputs": 14,
+      "start": "loops",
+      "seed": 203135,
+      "status": "limit",
+      "events": 131072,
+      "digest": "85d8d1265746fc922f18d4a5f358c2f3db4045ab1d80d7d8611b0a13851962f6",
+      "measurements": {
+        "full": {
+          "simulate": 1.8098544239999939,
+          "project": 0.8330150320000058,
+          "combined": 2.6428694559999997
+        },
+        "bindings": {
+          "simulate": 1.2182811449999988,
+          "project": 0.8048725359999978,
+          "combined": 2.0231536809999966
+        }
+      }
+    },
+    {
+      "rule": "5d5585bdcc7b39b2ab0dc61fc9acd3b20f29c9829d60597351ac878ed47b5bc3",
+      "inputs": 3,
+      "outputs": 15,
+      "start": "loops",
+      "seed": 203136,
+      "status": "limit",
+      "events": 131072,
+      "digest": "d1c4f05bad9dfe22c52aaea7a5e7bb3b4bdebc09be26851ca1903abfc25aa517",
+      "measurements": {
+        "bindings": {
+          "simulate": 1.714579318999995,
+          "project": 0.9091736240000046,
+          "combined": 2.6237529429999995
+        },
+        "full": {
+          "simulate": 2.153507185999999,
+          "project": 0.8258374730000071,
+          "combined": 2.979344659000006
+        }
+      }
+    },
+    {
+      "rule": "d0264de7219a6b6d67104512779b4fd18581d7acf42772c04e51436c887d1b28",
+      "inputs": 2,
+      "outputs": 13,
+      "start": "perturbed",
+      "seed": 203231,
+      "status": "limit",
+      "events": 131072,
+      "digest": "6619cc99e9f7d81ead710b698f958c6e0df576134916a7c54170f975cbd74ff5",
+      "measurements": {
+        "bindings": {
+          "simulate": 0.29162207699999954,
+          "project": 0.7136718120000012,
+          "combined": 1.0052938890000007
+        },
+        "full": {
+          "simulate": 0.8287661429999957,
+          "project": 1.083506975000006,
+          "combined": 1.9122731180000017
+        }
+      }
+    },
+    {
+      "rule": "50e599d0e6fe7bb6744734fa21a6dca46f3f31c6c3dde6bb621eae893bb7512e",
+      "inputs": 2,
+      "outputs": 14,
+      "start": "perturbed",
+      "seed": 203232,
+      "status": "limit",
+      "events": 131072,
+      "digest": "187c5d66681014c09fd6da2bb748a22faff1a0a666add6276c08f344b500f209",
+      "measurements": {
+        "full": {
+          "simulate": 0.9414855950000032,
+          "project": 0.9422376259999936,
+          "combined": 1.8837232209999968
+        },
+        "bindings": {
+          "simulate": 0.32195251800000335,
+          "project": 0.9929900199999935,
+          "combined": 1.3149425379999968
+        }
+      }
+    },
+    {
+      "rule": "caea20aba08f58c51920de1ccab54f77c3e7cc1f8da1d5381abe8c548258fda8",
+      "inputs": 2,
+      "outputs": 15,
+      "start": "perturbed",
+      "seed": 203233,
+      "status": "limit",
+      "events": 131072,
+      "digest": "153cc3888ff1878deee5fb569c21436d2da1156df708a4192e18235bf55c2fdb",
+      "measurements": {
+        "bindings": {
+          "simulate": 0.3663290989999979,
+          "project": 0.924813131999997,
+          "combined": 1.291142230999995
+        },
+        "full": {
+          "simulate": 1.0972857309999995,
+          "project": 1.0516977009999948,
+          "combined": 2.1489834319999943
+        }
+      }
+    },
+    {
+      "rule": "c0d86569337927d7aa6de7f9105989a6dd511190428ab3e8ab53cd583011caf4",
+      "inputs": 3,
+      "outputs": 13,
+      "start": "perturbed",
+      "seed": 203234,
+      "status": "limit",
+      "events": 131072,
+      "digest": "b3ba19fa8fbad32baae23286205b318dc52455b8d8bc0ec947e2aad1a502ee41",
+      "measurements": {
+        "full": {
+          "simulate": 1.5518755499999912,
+          "project": 0.6998388910000131,
+          "combined": 2.2517144410000043
+        },
+        "bindings": {
+          "simulate": 1.211332415000001,
+          "project": 0.662803052000001,
+          "combined": 1.874135467000002
+        }
+      }
+    },
+    {
+      "rule": "6edd9ce7177e6018465b83bde913474c7080cbb5b9dea75cc29ff6098e14114e",
+      "inputs": 3,
+      "outputs": 14,
+      "start": "perturbed",
+      "seed": 203235,
+      "status": "limit",
+      "events": 131072,
+      "digest": "4312b43d750da8629c06e7006a6140a23d0d59c5bb8b4144d1eb4c0c5f33a64f",
+      "measurements": {
+        "bindings": {
+          "simulate": 1.3121488409999955,
+          "project": 0.8734711639999944,
+          "combined": 2.18562000499999
+        },
+        "full": {
+          "simulate": 1.8114047000000113,
+          "project": 1.057172401999992,
+          "combined": 2.8685771020000033
+        }
+      }
+    },
+    {
+      "rule": "5d5585bdcc7b39b2ab0dc61fc9acd3b20f29c9829d60597351ac878ed47b5bc3",
+      "inputs": 3,
+      "outputs": 15,
+      "start": "perturbed",
+      "seed": 203236,
+      "status": "limit",
+      "events": 131072,
+      "digest": "87a175d26dab47d285c4d0456a41f68584ae5ad0df012a7075469ae4ec215872",
+      "measurements": {
+        "full": {
+          "simulate": 2.1979393759999937,
+          "project": 0.939380338999996,
+          "combined": 3.1373197149999896
+        },
+        "bindings": {
+          "simulate": 1.6842537539999967,
+          "project": 0.973185739999991,
+          "combined": 2.6574394939999877
+        }
+      }
+    },
+    {
+      "rule": "d0264de7219a6b6d67104512779b4fd18581d7acf42772c04e51436c887d1b28",
+      "inputs": 2,
+      "outputs": 13,
+      "start": "mesh",
+      "seed": 203331,
+      "status": "limit",
+      "events": 131072,
+      "digest": "7d907951a6f99d8f23c2442712a4cc0e83ea2f2e5eb7b2af9738b418501a6070",
+      "measurements": {
+        "full": {
+          "simulate": 0.934806167000005,
+          "project": 1.0834690149999915,
+          "combined": 2.0182751819999964
+        },
+        "bindings": {
+          "simulate": 0.4767553679999992,
+          "project": 1.076958354999988,
+          "combined": 1.5537137229999871
+        }
+      }
+    },
+    {
+      "rule": "50e599d0e6fe7bb6744734fa21a6dca46f3f31c6c3dde6bb621eae893bb7512e",
+      "inputs": 2,
+      "outputs": 14,
+      "start": "mesh",
+      "seed": 203332,
+      "status": "limit",
+      "events": 131072,
+      "digest": "1136535897a6bc0250958dff3d23b913547e7116dae74f46fba498152f8837d2",
+      "measurements": {
+        "bindings": {
+          "simulate": 0.3798803829999997,
+          "project": 0.893117674999985,
+          "combined": 1.2729980579999847
+        },
+        "full": {
+          "simulate": 1.3294396950000191,
+          "project": 1.0053849749999983,
+          "combined": 2.3348246700000175
+        }
+      }
+    },
+    {
+      "rule": "caea20aba08f58c51920de1ccab54f77c3e7cc1f8da1d5381abe8c548258fda8",
+      "inputs": 2,
+      "outputs": 15,
+      "start": "mesh",
+      "seed": 203333,
+      "status": "limit",
+      "events": 131072,
+      "digest": "7d3e333c9d1a3fcfb16a739d7ec4b4b4122238cb65ba8f48071fcde0c26d06ea",
+      "measurements": {
+        "full": {
+          "simulate": 1.3364270620000127,
+          "project": 1.2001981049999983,
+          "combined": 2.536625167000011
+        },
+        "bindings": {
+          "simulate": 0.676787513000022,
+          "project": 0.9864977780000004,
+          "combined": 1.6632852910000224
+        }
+      }
+    },
+    {
+      "rule": "c0d86569337927d7aa6de7f9105989a6dd511190428ab3e8ab53cd583011caf4",
+      "inputs": 3,
+      "outputs": 13,
+      "start": "mesh",
+      "seed": 203334,
+      "status": "limit",
+      "events": 131072,
+      "digest": "7772ea0982aa64612ee3625dac41f139e7c004f4fc24647500d66cabe54077c7",
+      "measurements": {
+        "bindings": {
+          "simulate": 1.2033720290000076,
+          "project": 0.6724612159999879,
+          "combined": 1.8758332449999955
+        },
+        "full": {
+          "simulate": 1.947573804000001,
+          "project": 0.7630551729999979,
+          "combined": 2.710628976999999
+        }
+      }
+    },
+    {
+      "rule": "6edd9ce7177e6018465b83bde913474c7080cbb5b9dea75cc29ff6098e14114e",
+      "inputs": 3,
+      "outputs": 14,
+      "start": "mesh",
+      "seed": 203335,
+      "status": "limit",
+      "events": 131072,
+      "digest": "f2577a14c16b001b0fee25e9631dced801c302f68c0f5b194f71e57c9a6a0564",
+      "measurements": {
+        "full": {
+          "simulate": 1.704540105999996,
+          "project": 0.8165093389999925,
+          "combined": 2.5210494449999885
+        },
+        "bindings": {
+          "simulate": 1.4884561660000202,
+          "project": 0.7515075249999938,
+          "combined": 2.239963691000014
+        }
+      }
+    },
+    {
+      "rule": "5d5585bdcc7b39b2ab0dc61fc9acd3b20f29c9829d60597351ac878ed47b5bc3",
+      "inputs": 3,
+      "outputs": 15,
+      "start": "mesh",
+      "seed": 203336,
+      "status": "limit",
+      "events": 131072,
+      "digest": "a1a106038fb9cfdf62f13680fdb46480fed570c554d9c90627810082d7ffa251",
+      "measurements": {
+        "bindings": {
+          "simulate": 1.617798198999992,
+          "project": 0.8180245880000143,
+          "combined": 2.4358227870000064
+        },
+        "full": {
+          "simulate": 1.9289251550000017,
+          "project": 0.9298696200000052,
+          "combined": 2.858794775000007
+        }
+      }
+    }
+  ]
+}

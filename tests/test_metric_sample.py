@@ -91,3 +91,76 @@ def test_three_input_bindings(mode):
         sparse, [[2, 711], [711], [711, 6]], mode, 1, (120, 16, 500, 1024, 18000)
     )
     check_sample(Rule([[1], [1], [1]], []), [[8]] * 9, mode, 77, (8, 8, 6, 12, 100))
+
+
+def test_extra_products_use_compact_histories():
+    from scripts.benchmark_routes import examples
+
+    cases = tuple(examples())
+    assert [(len(r.lhs), len(r.rhs)) for r in cases] == [
+        (n, m) for n in (2, 3) for m in (13, 14, 15)
+    ]
+    for rule in cases:
+        assert isinstance(
+            _metric_history(rule, None, 203131, 16), _native._MetricSample
+        )
+        assert hasattr(_metric_history(rule, None, 203131, 16, full=True), "edge_array")
+        for i, mode in ((0, 0), (2, 1), (3, 1)):
+            state, _ = _state(rule, "validation", i)
+            check_sample(rule, state, mode, 203131, (1059, 80, 20000, 20000, 500000))
+            # A limit can interrupt the last generation.
+            check_sample(rule, state, mode, 203131, (1059, 80, 20000, 8192, 500000))
+
+
+def test_recorded_product_timings_and_validation_parity():
+    import json
+    import re
+    from collections import Counter
+    from pathlib import Path
+    from statistics import median
+
+    from scripts.benchmark_routes import examples
+    from wolfram_explorer.evaluation import CONFIG, STAGES
+
+    root = Path(__file__).resolve().parents[1] / "results"
+    benchmark = json.loads((root / "routes_benchmark.json").read_bytes())
+    parity = json.loads((root / "routes_verification.json").read_bytes())
+    cases = [(r.id, len(r.lhs), len(r.rhs)) for r in examples()]
+    assert benchmark["repeat"] == 3
+    assert benchmark["events"] == STAGES["validation"].events
+    pairs = benchmark["pairs"]
+    assert Counter(
+        (r["rule"], r["inputs"], r["outputs"], r["start"]) for r in pairs
+    ) == Counter(
+        (*case, start) for case in cases for start in ("loops", "perturbed", "mesh")
+    )
+    for row in pairs:
+        assert row["status"] == "limit"
+        assert row["events"] == benchmark["events"]
+        assert re.fullmatch("[0-9a-f]{64}", row["digest"])
+        for numbers in row["measurements"].values():
+            assert numbers["simulate"] > 0 and numbers["project"] > 0
+            assert numbers["simulate"] + numbers["project"] == pytest.approx(
+                numbers["combined"]
+            )
+    for work in ("simulate", "project", "combined"):
+        assert benchmark["medianPairedRatios"][work] == median(
+            row["measurements"]["full"][work] / row["measurements"]["bindings"][work]
+            for row in pairs
+        )
+    assert parity["protocol"] == json.loads(json.dumps(CONFIG)) and parity["seed"] == 0
+    rows = parity["results"]
+    assert Counter(
+        (r["id"], r["inputs"], r["outputs"], r["stage"]) for r in rows
+    ) == Counter(
+        (*case, stage)
+        for case in cases
+        for stage in STAGES
+        if stage != "validation" or case[2] == 15
+    )
+    for row in rows:
+        budget = STAGES[row["stage"]]
+        assert row["events"] == budget.events * budget.histories
+        assert re.fullmatch("[0-9a-f]{64}", row["digest"])
+        assert row["status"] in ("complete", "partial")
+        assert (row["scores"]["overall"] is None) == (row["status"] == "partial")

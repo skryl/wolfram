@@ -1,0 +1,31 @@
+{
+  "attempts": 60,
+  "statuses": {
+    "complete": 34,
+    "partial": 26
+  },
+  "pareto": [
+    "26bd76f65302f98ecc8c9802d8a93ef9f2fff98504ab7053583d73e4320b34c6",
+    "38e2d41500d4dcab52c1fbd4e61fba231fa67bbcad06b2a8118dfb7bb3213418",
+    "8d888e99cc0d4755331e1052c8c3159091c63d2f51afcb722aeeceef33734421",
+    "c756cd150d0a7464aa3410735c04c84e9012f33e08c0736815c50c7576532845",
+    "f81db0d14651c26754cea5183a7ad4c24524ab059c727ea5c8552ec5dbd9f5bf"
+  ],
+  "hypervolume_fraction": 0.1184880560064565,
+  "highest_overall": {
+    "id": "f81db0d14651c26754cea5183a7ad4c24524ab059c727ea5c8552ec5dbd9f5bf",
+    "score": 47.74911119810391
+  },
+  "results_sha256": "11bb21adf9ca60eaf65e4a4d1d491f7cf61581262e71172d4c2e41abf989522c",
+  "features": {
+    "avx512": true,
+    "compiled_simd": true,
+    "native_build": false,
+    "auto": "avx512"
+  },
+  "selection": {
+    "through": 39,
+    "min_arity": 9
+  },
+  "comparison": "Exact full validation records excluding elapsed seconds"
+}

@@ -16,7 +16,7 @@ def _metric_history(rule, state, seed, events, *, order="random", full=False):
         not full
         and len(rule.lhs) in (2, 3)
         and (len(rule.lhs) == 2 or order != "least_recent")
-        and 6 <= len(rule.rhs) <= 12
+        and 6 <= len(rule.rhs) <= 15
         and 9 <= len(rule.lhs[0]) <= 32
         and all(len(e) <= 32 for e in (*rule.lhs, *rule.rhs))
     ):

@@ -269,8 +269,9 @@ matching engine, and causal provenance all stay the same. The public
 simulator, the representative history, reference comparisons and traces
 retain the materialized rows.
 
-The default measurement path enables this for two-input rules with 6–12
+The default measurement path uses this for two or three inputs with 6–15
 outputs and first input width 9–32, provided no edge exceeds 32 positions.
+Three-input histories under the least-recent schedule still use full rows.
 The [paired experiment](../results/bindings_benchmark.json) used the four
 rules above. Compared with ca56f2e, storing substitutions reduced median
 simulation CPU time from 2.572 to 1.840 seconds. Simulation and geometry
@@ -282,6 +283,43 @@ separately when comparing campaign throughput.
 
 ```bash
 python scripts/benchmark_wide.py --observables --baseline ../old/bin/python --output samples.json
+```
+
+### Projection and simulation with 13 to 15 products
+
+The larger proposals introduced for round 69 originally used the full
+history representation. The same native substitution engine can carry the
+extra products. The Python measurement dispatcher now selects it for
+these rules too, keeping the public simulator and full traces unchanged.
+
+The [paired timings](../results/routes_benchmark.json) cover one rule at
+each of two and three inputs with 13, 14 and 15 products. Each rule ran
+to 131,072 events on each of three initial graphs with random priorities.
+On this shared CPU the order of the old and new path alternated. The table
+sums single-threaded CPU seconds for the pairs.
+
+| Work | Full histories | Substitutions | Speedup |
+|---|---:|---:|---:|
+| Simulation only, all 18 pairs | 27.447 | 16.308 | 1.68× |
+| Simulation and projection, two inputs | 20.335 | 12.176 | 1.67× |
+| Simulation and projection, three inputs | 24.644 | 19.832 | 1.24× |
+| Simulation and projection, all pairs | 44.978 | 32.007 | **1.41×** |
+
+Every pair agreed on the status, probes, parents, completed generation
+boundaries, projected adjacency, largest component and geometry at 64
+origins. Geometry checks, the field and the multiway graph are outside
+these timings. The speedups apply only to the measured work and rules.
+
+The [end-to-end parity check](../results/routes_verification.json) ran
+both paths for all six rules at screening and refinement, plus both
+15-output rules at validation. All 14 reports matched after removing
+elapsed seconds, including eight partial results. Each full validation
+covered 4,194,304 events across 32 histories. The scores were 45.48097
+for `caea20aba0` and 43.75229 for `5d5585bdcc` on both paths.
+
+```bash
+python -m scripts.benchmark_routes --output routes_benchmark.json
+python -m scripts.verify_routes --output routes_verification.json
 ```
 
 ### Two occurrences per join slot
@@ -358,6 +396,16 @@ only that subset. Reproduce with full ledgers from the search.
 
 ```bash
 python scripts/verify_cpu.py --results results --through 38 --min-arity 9 --output projection_replay.json
+```
+
+A second [wide-rule replay](../results/bindings_replay.json) extends
+the check to round 39, using the optimized CPU evaluator and automatic
+AVX-512 dispatch. All 60 results (34 complete, 26 partial) match the
+full archived records after excluding elapsed seconds. The earlier
+36 records are included in these 60.
+
+```bash
+python scripts/verify_cpu.py --results results --through 39 --min-arity 9 --output bindings_replay.json
 ```
 
 ### Dense spatial neighborhoods
