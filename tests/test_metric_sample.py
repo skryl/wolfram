@@ -164,3 +164,42 @@ def test_recorded_product_timings_and_validation_parity():
         assert re.fullmatch("[0-9a-f]{64}", row["digest"])
         assert row["status"] in ("complete", "partial")
         assert (row["scores"]["overall"] is None) == (row["status"] == "partial")
+
+
+@pytest.mark.parametrize(
+    "rule",
+    [
+        SIGNAL,
+        WIDE,
+        Rule([[1, 2], [2, 3]], [[1, 2], [2, 4], [4, 3]]),
+        Rule([[1], [1, 2]], [[2], [1, 3], [3]]),
+        Rule([[1, 2], [2], [2, 3]], [[2], [1, 4], [4], [4, 3], [4, 4]]),
+        Rule([[1, 2], [2, 3]], []),
+    ],
+)
+def test_recorded_boundaries_match_independent_replay(rule):
+    state, _ = _state(rule, "validation", 3)
+    args = rule.lhs, rule.rhs, state, 317, 1
+    limits = 1000, 20_000, 20_000, 5_000_000
+    full = _native.simulate(*args, 347, *limits)
+    compact = _native.metric_sample(*args, 347, *limits, True)
+    n = full.event_count
+    assert compact.parent_rows.same_prefix(full.parent_rows, n)
+    for k in set([0, n // 2, n, *full.generations[-2:]]):
+        direct = _native.simulate(*args, k, *limits)
+        assert direct.edges == full.edges_at(k) == compact.edges_at(k)
+        assert direct.parent_rows.same_prefix(compact.parent_rows, k)
+        graph, components, largest = geometry._projection(
+            direct.edges, "reference", with_component=True
+        )
+        p, ix, c, ids = compact.project_at(k)
+        assert c == components
+        for a, b in ((p, graph.indptr), (ix, graph.indices), (ids, largest)):
+            assert np.array_equal(a, b)
+    for method in (compact.edges_at, compact.project_at, full.edges_at):
+        with pytest.raises(ValueError):
+            method(n + 1)
+    if n:
+        unrecorded = _native.metric_sample(*args, 347, *limits)
+        with pytest.raises(ValueError):
+            unrecorded.edges_at(0)

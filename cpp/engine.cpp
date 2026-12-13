@@ -10,6 +10,7 @@ namespace py = pybind11;
 
 void bind_cpu(py::module_& m);
 py::object project_sample(const MetricSample& sample);
+py::object project_at(const MetricSample& sample, size_t n);
 void bind_scout(py::module_& m);
 void bind_branches(py::module_& m);
 void bind_incidence(py::module_& m);
@@ -25,6 +26,49 @@ static py::list as_lists(const PackedRows& rows) {
     py::list result(rows.size());
     for (size_t i=0; i<rows.size(); ++i) result[i] = as_list(rows[i]);
     return result;
+}
+
+// Live occurrences in allocation order at arbitrary event boundaries.
+// Used for paired perturbations and independent reference projections.
+static Graph history_edges_at(const History& h, size_t n) {
+    if (n > h.parents.size()) throw std::invalid_argument("Unknown history boundary");
+    const size_t initial = h.all_edges.size() - h.created.first_rows(h.created.size()).size();
+    std::vector<char> live(initial + h.created.first_rows(n).size(), true);
+    for (int id : h.consumed.first_rows(n)) live[id] = false;
+    Graph edges;
+    for (size_t i = 0; i < live.size(); ++i) if (live[i]) {
+        const auto row = h.all_edges[i];
+        edges.emplace_back(row.begin(), row.end());
+    }
+    return edges;
+}
+
+static Graph sample_edges_at(const MetricSample& s, size_t n) {
+    auto live = s.live_at(n);
+    Graph edges;
+    size_t id = 0;
+    for (; id < s.initial.size(); ++id) if (live[id]) {
+        const auto row = s.initial[id];
+        edges.emplace_back(row.begin(), row.end());
+    }
+    for (size_t i = 0; i < n; ++i) {
+        auto binding = s.substitutions[i];
+        for (const auto& product : s.ordered_products) {
+            if (!live[id++]) continue;
+            auto& output = edges.emplace_back();
+            for (int slot : product) output.push_back(binding[slot]);
+        }
+    }
+    return edges;
+}
+
+static bool same_prefix(const PackedRows& a, const PackedRows& b, size_t n) {
+    if (n > std::min(a.size(), b.size())) throw std::invalid_argument("Unknown boundary");
+    for (size_t i = 0; i < n; ++i) {
+        auto u = a[i], v = b[i];
+        if (!std::equal(u.begin(), u.end(), v.begin(), v.end())) return false;
+    }
+    return true;
 }
 
 // Immutable storage is owned by the History object passed as array.base.
@@ -108,6 +152,7 @@ PYBIND11_MODULE(_native, m) {
     // the invariance check can request its small prefix independently.
     py::class_<PackedRows>(m, "_ParentRows")
         .def("__len__", &PackedRows::size)
+        .def("same_prefix", &same_prefix, py::call_guard<py::gil_scoped_release>())
         .def("__getitem__", [](const PackedRows& rows, py::ssize_t i) {
             const auto n = static_cast<py::ssize_t>(rows.size());
             if (i < 0) i += n;
@@ -135,6 +180,7 @@ PYBIND11_MODULE(_native, m) {
         .def_property_readonly("parents", [](const History& h){ return as_lists(h.parents); })
         .def_property_readonly("edge_array", &edge_array,
             "Read-only live-edge matrix, or nested lists for mixed arities.")
+        .def("edges_at", &history_edges_at, py::call_guard<py::gil_scoped_release>())
         .def("prefix_edges", &prefix_edges, py::arg("n"),
              "Up to 40 live edges by occurrence ID after the first n events.")
         .def_readonly("generations",&History::generations)
@@ -152,13 +198,17 @@ PYBIND11_MODULE(_native, m) {
         .def_readonly("status", &MetricSample::status)
         .def_readonly("probes", &MetricSample::probes)
         .def_property_readonly("event_count", [](const MetricSample& s){return s.parents.size();})
-        .def("project", &project_sample);
+        .def("project", &project_sample)
+        .def("project_at", &project_at)
+        .def("edges_at", &sample_edges_at, py::call_guard<py::gil_scoped_release>());
     m.def("metric_sample", [](Graph left, Graph right, Graph state, U64 seed, int order,
-                              int me, int mg, int mv, int mx, U64 mm) {
+                              int me, int mg, int mv, int mx, U64 mm, bool chronology) {
         py::gil_scoped_release release;
         return Simulation(std::move(left),std::move(right),std::move(state),seed,order,
-                          me,mg,mv,mx,mm).sample();
-    });
+                          me,mg,mv,mx,mm).sample(chronology);
+    }, py::arg("left"), py::arg("right"), py::arg("state"), py::arg("seed"),
+       py::arg("order"), py::arg("events"), py::arg("generations"), py::arg("vertices"),
+       py::arg("edges"), py::arg("matches"), py::arg("chronology") = false);
     m.def("simulate", [](Graph left, Graph right, Graph state, U64 seed, int order,
                          int me, int mg, int mv, int mx, U64 mm) {
         py::gil_scoped_release release;

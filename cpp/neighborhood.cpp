@@ -758,11 +758,11 @@ py::object project(const py::array_t<std::int32_t, py::array::c_style>& edges,
 }
 }  // namespace
 
-py::object project_sample(const MetricSample& sample) {
-    return compact_projection(sample.high, sample.live.size()*5, true, [&](auto emit) {
+static py::object project_slice(const MetricSample& sample, size_t n, std::span<const char> live) {
+    return compact_projection(sample.high, live.size()*5, true, [&](auto emit) {
         size_t id = 0;
         for (; id<sample.initial.size(); ++id)
-            if (sample.live[id]) emit(sample.initial[id]);
+            if (live[id]) emit(sample.initial[id]);
         // Products use sorted, distinct variable indices. Within one event
         // a live superset covers every vertex and pair of a contained product,
         // even after substitution identifies some of the variables. Prefer
@@ -781,13 +781,13 @@ py::object project_sample(const MetricSample& sample) {
                 }
             }
         }
-        for (size_t i = 0; i < sample.substitutions.size(); ++i, id += width) {
+        for (size_t i = 0; i < n; ++i, id += width) {
             auto binding = sample.substitutions[i];
             for (size_t j = 0; j < width; ++j) {
-                if (!sample.live[id + j]) continue;
+                if (!live[id + j]) continue;
                 bool covered = false;
                 for (size_t k : witnesses[j]) {
-                    if (sample.live[id + k]) {
+                    if (live[id + k]) {
                         covered = true;
                         break;
                     }
@@ -796,6 +796,16 @@ py::object project_sample(const MetricSample& sample) {
             }
         }
     });
+}
+
+py::object project_sample(const MetricSample& sample) {
+    return project_slice(sample, sample.parents.size(), sample.live);
+}
+
+py::object project_at(const MetricSample& sample, size_t n) {
+    if (n == sample.parents.size()) return project_sample(sample);
+    auto live = sample.live_at(n);
+    return project_slice(sample, n, live);
 }
 
 void bind_neighborhood(py::module_& m) {

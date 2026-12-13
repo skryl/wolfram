@@ -93,6 +93,17 @@ struct MetricSample {
     std::string status;
     U64 probes;
     int high;
+    // Optional v2 chronology. Leave both empty for final-slice-only users.
+    PackedRows consumed;
+    Graph ordered_products;
+
+    std::vector<char> live_at(size_t n) const {
+        if (n > parents.size() || consumed.size() != parents.size())
+            throw std::invalid_argument("Unknown sample boundary");
+        std::vector<char> mask(initial.size() + n * products.size(), true);
+        for (int id : consumed.first_rows(n)) mask[id] = false;
+        return mask;
+    }
 };
 struct SubstitutedRow {
     Row pattern, values;
@@ -137,6 +148,7 @@ class Simulation {
     int max_events, max_generations, max_vertices, max_edges;
     U64 max_matches;
     History h;
+    bool chronology = false;
     PackedRows substitutions;
     Edge creator, values;
     std::vector<char> live;
@@ -330,6 +342,7 @@ class Simulation {
         nvertices += fresh;
         if constexpr (sample) {
             substitutions.push_back(values);
+            if (chronology) h.consumed.push_back(ids);
             for (size_t i=0; i<rhs.size(); ++i) register_edge(event);
         } else {
             auto out = h.created.append(rhs.size());
@@ -694,7 +707,7 @@ private:
         }
     }
 public:
-    MetricSample sample() {
+    MetricSample sample(bool record = false) {
         // The simple clique projection uses int32 offsets, a direct index on
         // vertex IDs, and at most 32*31 arcs per surviving edge.
         if ((lhs.size()!=2 && lhs.size()!=3) || max_edges>2'000'000 || max_vertices>2'000'000 ||
@@ -706,7 +719,10 @@ public:
         for (size_t i=0; i<h.all_edges.size(); ++i)
             if (h.all_edges[i].size()>32)
                 throw std::invalid_argument("Sample arity exceeds 32");
+        chronology = record;
         evolve<true>();
+        Graph ordered;
+        if (record) ordered = rhs;
         // No more rewrites. Equal labels within a product now only need
         // to be emitted once when constructing the spatial projection.
         for (auto& pattern : rhs) {
@@ -715,7 +731,8 @@ public:
         }
         return {std::move(h.all_edges), std::move(substitutions),
                 std::move(h.parents), std::move(rhs), std::move(h.generations),
-                std::move(live), std::move(h.status), h.probes, next_id};
+                std::move(live), std::move(h.status), h.probes, next_id,
+                std::move(h.consumed), std::move(ordered)};
     }
     History run() {
         evolve<false>();
