@@ -78,3 +78,50 @@ def test_archives_keep_measurability_separate_from_conditional_discrimination():
             if size["size"] == 64:
                 assert test["field"] < samples[4]["field"]
                 assert test["favor4D"]["field"]["low"] > 0.8
+
+
+def test_recalibration_matches_protocol_including_no_links_and_underflow():
+    from scripts import calibration_sensitivity as cs
+    from wolfram_explorer import field
+
+    size = 32
+    rng = np.random.default_rng(field._CALIBRATION + size)
+    curves = np.asarray(
+        [field._diagnostics(field.sprinkle(size, rng), rng)[0] for _ in range(24)]
+    )
+    center, scale = cs.fit(curves)
+    ref, spread = field._reference(size)
+    np.testing.assert_array_equal(center, ref[0])
+    assert scale == spread[0]
+    other = np.array([center, np.full(4, np.inf), center + scale * 60])
+    assert cs.credit(other, center, scale).tolist() == [1, 0, 0]
+    assert cs.win(other[:1], other, center, scale) == 5 / 6
+    assert cs.win(other, other, center, scale) == 0.5
+    assert cs.fit(np.zeros((24, 4)))[1] == 1e-6
+
+
+def test_refits_hold_test_diamonds_fixed():
+    import json
+    from pathlib import Path
+
+    from scripts import calibration_sensitivity as cs
+
+    folder = Path(__file__).resolve().parents[1] / "results"
+    report = json.loads((folder / "calibration_sensitivity.json").read_bytes())
+    controls = json.loads((folder / "field_replication.json").read_bytes())
+    assert report["testSeed"] == controls["seed"] == fs.REPLICATION_SEED
+    assert report["calibrationSize"] == 24
+    assert report["repeats"] == cs.REPEATS
+    for row, control in zip(report["results"], controls["results"], strict=True):
+        assert row["size"] == control["size"]
+        target, alternative = control["populations"]
+        assert report["testPerDimension"] == target["trials"] == alternative["trials"]
+        assert row["originalWin"] == alternative["favor4D"]["correlation"]["estimate"]
+        assert row["noLinks5D"] == alternative["status"].get("no_links", 0)
+        assert len(row["refits"]["values"]) == report["repeats"]
+        assert cs.summarize(row["refits"]["values"]) == row["refits"]
+        if row["size"] == 32:
+            assert row["refits"]["minimum"] < 0.4
+            assert row["refits"]["maximum"] > 0.6
+        else:
+            assert row["refits"]["minimum"] > 0.5

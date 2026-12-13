@@ -134,6 +134,13 @@ component, was available in every sample and showed the same reversal.
 This comparison holds the calibration fixed and says nothing about
 the frequency of 5D histories in the search.
 
+[Changing only the correlation reference sample](field.md#does-the-reference-sample-change-the-conclusion)
+moved its 32-event win fraction from 31.2% to 72.3% across 64 refits.
+It fell below chance in 28 refits. At 64 events it remained above chance
+in all 64. Pooling the 1,536 reference orders per size gave 51.1% and
+81.3% respectively. Report calibration uncertainty separately from
+variation across test orders.
+
 **Recommendation.** Begin testing at 64 events with distinct regions
 and require confirmation at 128 or more. Keep smaller-sample results
 available as diagnostics. Validate any new threshold on independent

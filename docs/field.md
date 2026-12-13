@@ -171,6 +171,27 @@ rows use all samples with that component. In particular all 1,024
 samples per group contribute to the correlation and spectrum rows.
 “Field score” uses only samples with all four components.
 
+### Does the reference sample change the conclusion?
+
+[We refitted the correlation test](../results/calibration_sensitivity.json)
+on 64 independent batches of 24 flat 4D diamonds per size. The 1,024
+4D and 1,024 5D test orders at each size were held fixed. We recomputed
+both the componentwise median and residual scale with the protocol's
+exponential credit, including ties at numerical zero. On the published
+reference sample this reproduces both original win fractions exactly.
+
+| Events | Published reference | Median of refits | Range of refits | Refits below 50% | Pooled 1,536-sample reference |
+|---:|---:|---:|---:|---:|---:|
+| 32 | 33.8% | 51.0% | 31.2–72.3% | 28/64 | 51.1% |
+| 64 | 86.1% | 80.1% | 58.1–93.8% | 0/64 | 81.3% |
+
+These are ranges over calibrations on the same test data. They are
+different from bootstrap intervals over test orders. The apparent 32-event
+preference for 5D replicates with the published calibration, yet its
+direction depends on the reference sample. Pooling brings the correlation
+test close to chance at 32 events. The 64-event result is more consistent.
+Only the correlation component was recalibrated in this experiment.
+
 **Recommendation.** For a second protocol, begin at 64 events and
 require a second measurement at 128 or more. Keep smaller intervals
 visible as diagnostics. Check the new thresholds on withheld families
@@ -182,4 +203,5 @@ alone cannot establish that a physical field emerges from rewriting.
 ```bash
 python -m scripts.field_specificity --output field_specificity.json
 python -m scripts.field_specificity --replicate --output field_replication.json
+python -m scripts.calibration_sensitivity --output calibration_sensitivity.json
 ```
