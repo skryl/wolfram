@@ -143,9 +143,21 @@ def catalog(page: Page):
     physics = [p for _, p in scores]
     assert len(physics) > 1 and physics == sorted(physics, reverse=True)
     item = rows.nth(1).get_attribute("title").split()[0]
-    page.get_by_label("Search ID or expression").fill(item)
+    # Submit before a deferred search can commit. The selected rule must
+    # match the pasted ID even if the old first row still has focus.
+    search = page.get_by_label("Search ID or expression")
+    search.focus()
+    search.evaluate(
+        """async (el, id) => {
+          const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set
+          setter.call(el, id)
+          el.dispatchEvent(new InputEvent('input', {bubbles: true, data: id}))
+          await Promise.resolve()
+          el.dispatchEvent(new KeyboardEvent('keydown', {key: 'Enter', bubbles: true}))
+        }""",
+        item[:10].upper(),
+    )
     expect(rows).to_have_count(1)
-    rows.click()
     expect(page).to_have_url(re.compile(r"#/explore/" + re.escape(item) + "$"))
     expect(rows).to_have_attribute("aria-current", "true")
     button(page, "Bookmark rule").click()

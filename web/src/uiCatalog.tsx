@@ -31,6 +31,7 @@ type CatalogProps = {
 
 const clean = (s: string) =>
   s.toLowerCase().replace(/\s+/g, '').replaceAll('[', '{').replaceAll(']', '}').replaceAll('->', '→')
+const isId = (text: string) => /^[a-f0-9]{8,64}$/.test(text)
 const columnNames: Record<OrderKey, string> = {
   id: 'Rule ID',
   complexity: 'Complexity',
@@ -105,7 +106,12 @@ export default function Catalog({
     [discoveries],
   )
   const [query, setQuery] = useState('')
-  const term = clean(useDeferredValue(query))
+  const input = clean(query)
+  const deferred = useDeferredValue(input)
+  // Keep pasted IDs in sync with the keyboard while the simulation is busy.
+  // Only expression and metadata searches need the full text index.
+  const term = !input || isId(input) ? input : deferred
+  const [submitted, setSubmitted] = useState<string>()
   const [bookmarks, setBookmarks] = useState(false)
   const [sig, setSig] = useState('')
   const [tag, setTag] = useState('')
@@ -130,7 +136,7 @@ export default function Catalog({
   }, [rules])
   // Visiting a rule or pasting an ID needs no expression index. Build the
   // larger text index only while a visitor is using general text search.
-  const needsText = !!term && !/^[a-f0-9]{8,64}$/.test(term)
+  const needsText = !!term && !isId(term)
   const haystack = useMemo(() => {
     if (!needsText) return null
     return rules.map((r) =>
@@ -167,6 +173,11 @@ export default function Catalog({
       ),
     [rules, recent, term, haystack, requiredBookmarks, sig, tag, proof, minC, minP, sort, desc],
   )
+  useEffect(() => {
+    if (submitted === undefined || term !== submitted) return
+    setSubmitted(undefined)
+    if (submitted === input && filtered.length) onSelect(filtered[0])
+  }, [submitted, term, input, filtered, onSelect])
   useEffect(() => {
     // Choose a high-complexity pool independent of the column being sorted.
     const scored = filtered.filter((r) => r.complexity !== null)
@@ -274,11 +285,15 @@ export default function Catalog({
               <input
                 ref={search}
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
+                onChange={(e) => {
+                  setSubmitted(undefined)
+                  setQuery(e.target.value)
+                }}
+                onBlur={() => setSubmitted(undefined)}
                 placeholder="Search ID or expression"
                 aria-label="Search ID or expression"
                 onKeyDown={(e) => {
-                  if (e.key === 'Enter' && filtered.length) onSelect(filtered[0])
+                  if (e.key === 'Enter' && !e.nativeEvent.isComposing) setSubmitted(clean(e.currentTarget.value))
                 }}
               />
               {query ? (
