@@ -107,3 +107,79 @@ orders. Report the probability of finding an eligible interval separately.
 ```bash
 python -m scripts.field_sweep --output measurements.json
 ```
+
+## Can the field benchmark distinguish dimensions?
+
+We held the field law and its 24 calibration diamonds per size fixed.
+The [first experiment](../results/field_specificity.json) used 3,200
+independent flat causal diamonds of known dimension, from two through
+six spacetime dimensions. Each test used the induced order on all
+points. It bypasses the history sampler so the dimension and size are
+known. Applying the same 4D prescription to every input asks how well
+the benchmark discriminates between orders. It makes no claim to
+simulate the correct scalar field theory in other dimensions.
+
+For each size and alternative, we compare every measurable 4D diamond
+with every measurable alternative diamond. A higher score wins and
+ties count as half. This is the area under the ROC curve, with 4D as
+the positive class. A value of 50% represents chance. We bootstrap the
+two sets of diamonds separately in 1,024 draws, since pairs that share a
+diamond are dependent. Percentile intervals describe sampling variation
+conditional on the frozen calibration and measured cases. They do not
+include calibration uncertainty or correct for multiple comparisons.
+
+| Events | Measurable field scores in 4D | In 5D | 4D wins vs 3D | 4D wins vs 5D |
+|---:|---:|---:|---:|---:|
+| 16 | 58/128 | 19/128 | 80.7% | 72.0% |
+| 32 | 118/128 | 51/128 | 95.7% | 38.2% |
+| 64 | 128/128 | 115/128 | 98.0% | 85.7% |
+| 128 | 128/128 | 128/128 | 98.0% | 96.9% |
+| 256 | 64/64 | 64/64 | 98.5% | 98.5% |
+| 512 | 64/64 | 64/64 | 97.3% | 100.0% |
+
+Here “measurable” means the current code returns a number for every
+component. Orders with no links receive four zeros, which are included.
+For example, 10 of 128 5D orders at 16 events had no links. The status
+counts in the files separate these cases from successful measurements.
+At 32 events the 5D group misses the protocol's 50% support threshold
+for a **group** field score. The comparisons above concern individual
+samples with scores. The reversal also occurs on the correlation test,
+which has full coverage at that size.
+
+### A second sample
+
+The unexpected 32-event reversal motivated a
+[fresh comparison](../results/field_replication.json) with 1,024
+independent samples per dimension and size. It used new seeds for
+the diamonds and region selection, with the same frozen calibration.
+
+| Comparison with 5D | 32 events | 64 events |
+|---|---:|---:|
+| 4D field scores available | 956/1,024 | 1,024/1,024 |
+| 5D field scores available | 467/1,024 | 941/1,024 |
+| 4D wins, field score (95% interval) | 38.3% (35.4–41.2%) | 86.5% (84.9–88.2%) |
+| Correlation | 33.8% | 86.1% |
+| Spectrum | 79.8% | 88.7% |
+| Entropy | 58.6% | 57.0% |
+| Cutoff | 42.4% | 48.1% |
+| Ordering fraction on the same measurable field cases | 74.7% | 93.9% |
+
+The last row uses only closeness to 0.1, the expected fraction of
+related pairs in a 4D flat causal diamond. It has no field eigenproblem
+and is a useful baseline for dimension discrimination. The component
+rows use all samples with that component. In particular all 1,024
+samples per group contribute to the correlation and spectrum rows.
+“Field score” uses only samples with all four components.
+
+**Recommendation.** For a second protocol, begin at 64 events and
+require a second measurement at 128 or more. Keep smaller intervals
+visible as diagnostics. Check the new thresholds on withheld families
+of orders and independent calibrations before using them for ranking.
+A field benchmark should also predict correlations not already
+explained by order density. Its ability to identify 4D flat orders
+alone cannot establish that a physical field emerges from rewriting.
+
+```bash
+python -m scripts.field_specificity --output field_specificity.json
+python -m scripts.field_specificity --replicate --output field_replication.json
+```

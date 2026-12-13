@@ -115,12 +115,29 @@ were chains. The number of retained events went from 16 to 32, dropping
 the field score from 28.20 to 6.21.
 
 All ten leading rules have 16-event field samples in their first
-history. The earlier [all-history replay](../results/field_samples.json)
+history. The [all-history replay](../results/field_samples.json)
 also documents how little causal diversity survived interval selection.
-A reasonable first experiment is to require at least 64 events and
-distinct subregions for an evidence-qualified field result. Select a
-threshold using larger independent controls before adopting it. Keep
-insufficient evidence visible even if no rule qualifies.
+
+### Does the benchmark favor four dimensions?
+
+We tested [3,200 independent causal diamonds of known dimension](field.md#can-the-field-benchmark-distinguish-dimensions).
+At 32 events the 4D field score beat the 5D field score on only 38.2%
+of pairs for which both were available. At 128 events it won 96.9%.
+A [fresh comparison](../results/field_replication.json) with 1,024
+diamonds per group confirmed the reversal. The 4D win rate was 38.3%
+at 32 events and 86.5% at 64. Ties earned half credit.
+
+The smaller samples are also less likely to have all four field
+measurements. Only 467 of the 1,024 5D samples at 32 events did, too few
+to earn an aggregated family score. Correlation, the largest field
+component, was available in every sample and showed the same reversal.
+This comparison holds the calibration fixed and says nothing about
+the frequency of 5D histories in the search.
+
+**Recommendation.** Begin testing at 64 events with distinct regions
+and require confirmation at 128 or more. Keep smaller-sample results
+available as diagnostics. Validate any new threshold on independent
+orders and reference calibrations before applying it to the ranking.
 
 ## Multiway interference
 

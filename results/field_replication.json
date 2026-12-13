@@ -1,0 +1,163 @@
+{
+  "version": "1.0",
+  "seed": 949243,
+  "bootstrapDraws": 1024,
+  "results": [
+    {
+      "size": 32,
+      "populations": [
+        {
+          "dimension": 4,
+          "trials": 1024,
+          "status": {
+            "insufficient_subregion": 68,
+            "ok": 956
+          },
+          "support": {
+            "correlation": 1024,
+            "spectrum": 1024,
+            "entropy": 956,
+            "cutoff": 956,
+            "field": 956,
+            "ordering": 1024,
+            "orderingObserved": 956
+          },
+          "field": 56.368506790734216
+        },
+        {
+          "dimension": 5,
+          "trials": 1024,
+          "status": {
+            "insufficient_subregion": 557,
+            "no_links": 1,
+            "ok": 466
+          },
+          "support": {
+            "correlation": 1024,
+            "spectrum": 1024,
+            "entropy": 467,
+            "cutoff": 467,
+            "field": 467,
+            "ordering": 1024,
+            "orderingObserved": 467
+          },
+          "field": null,
+          "favor4D": {
+            "correlation": {
+              "estimate": 0.3377828598022461,
+              "low": 0.312450909614563,
+              "high": 0.3611498951911926
+            },
+            "spectrum": {
+              "estimate": 0.7982158660888672,
+              "low": 0.7791849493980407,
+              "high": 0.8165631294250488
+            },
+            "entropy": {
+              "estimate": 0.5855075125657405,
+              "low": 0.5532136153494658,
+              "high": 0.6153730972198569
+            },
+            "cutoff": {
+              "estimate": 0.42351025418186056,
+              "low": 0.41066606824473784,
+              "high": 0.43678707341438633
+            },
+            "field": {
+              "estimate": 0.38283622875471496,
+              "low": 0.35408845743775363,
+              "high": 0.41164509286552625
+            },
+            "ordering": {
+              "estimate": 0.8306527137756348,
+              "low": 0.8105565428733825,
+              "high": 0.8495659828186035
+            },
+            "orderingObserved": {
+              "estimate": 0.7470332756936916,
+              "low": 0.721478792792953,
+              "high": 0.7739112491376439
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 64,
+      "populations": [
+        {
+          "dimension": 4,
+          "trials": 1024,
+          "status": {
+            "ok": 1024
+          },
+          "support": {
+            "correlation": 1024,
+            "spectrum": 1024,
+            "entropy": 1024,
+            "cutoff": 1024,
+            "field": 1024,
+            "ordering": 1024,
+            "orderingObserved": 1024
+          },
+          "field": 51.965795840535705
+        },
+        {
+          "dimension": 5,
+          "trials": 1024,
+          "status": {
+            "insufficient_subregion": 83,
+            "ok": 941
+          },
+          "support": {
+            "correlation": 1024,
+            "spectrum": 1024,
+            "entropy": 941,
+            "cutoff": 941,
+            "field": 941,
+            "ordering": 1024,
+            "orderingObserved": 941
+          },
+          "field": 26.65616897221258,
+          "favor4D": {
+            "correlation": {
+              "estimate": 0.8606147766113281,
+              "low": 0.8429059505462646,
+              "high": 0.8763170003890991
+            },
+            "spectrum": {
+              "estimate": 0.8866548538208008,
+              "low": 0.8730322122573853,
+              "high": 0.8999057531356811
+            },
+            "entropy": {
+              "estimate": 0.5696016123140276,
+              "low": 0.5440268829702445,
+              "high": 0.5951311458056588
+            },
+            "cutoff": {
+              "estimate": 0.48070329104675874,
+              "low": 0.45412383611600027,
+              "high": 0.5083022601039452
+            },
+            "field": {
+              "estimate": 0.8649801159006376,
+              "low": 0.8484760799266072,
+              "high": 0.8817280071068012
+            },
+            "ordering": {
+              "estimate": 0.9431619644165039,
+              "low": 0.9333322048187256,
+              "high": 0.9525848150253295
+            },
+            "orderingObserved": {
+              "estimate": 0.9388309685507439,
+              "low": 0.9283640554430127,
+              "high": 0.9493626528667972
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
