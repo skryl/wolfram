@@ -26,7 +26,10 @@ board is empty, it shows how many candidates met individual conditions.
 The [control comparison](v2-controls.md) tests the method separately.
 
 Use **All evidence** for the unfiltered [ZIP](https://skryl.github.io/wolfram/data/v2/evidence.zip)
-including every repeat and the calibration. **CSV** exports the current
+including every repeat and the calibration. The [offline report](https://skryl.github.io/wolfram/data/v2/report.html)
+is an interactive HTML file you can save and reopen without a server.
+It includes both v2 stages and the independent repeat summaries.
+**CSV** exports the current
 filtered ranking. The displayed v1 column is the original validation.
 Different stage budgets, weights and handling of missing data make
 differences in points between versions hard to interpret. Compare the

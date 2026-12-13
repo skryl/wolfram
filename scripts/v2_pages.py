@@ -22,6 +22,7 @@ from wolfram_explorer.v2.publication import (
     check_inputs,
     read,
 )
+from wolfram_explorer.v2.report import render_report
 
 SOURCE = Path("results/v2")
 ROOT = Path("web/public/data")
@@ -325,6 +326,18 @@ def build(folder, source, *, check=False):
             path.write_bytes(raw)
 
     output("index.bin", _pack(index))
+    # The standalone report has no CDN, server or local-file dependencies.
+    # Build it before turning the simulation seeds into browser-safe strings.
+    output(
+        "report.html",
+        render_report(
+            [*data["screening"], *data["validation"]],
+            {
+                "campaign": "V2 finalist comparison",
+                "config": {**decision["protocol"], "study": report["manifest"]},
+            },
+        ).encode("utf-8"),
+    )
     for prefix, items in shards.items():
         output(f"{version}/{prefix}.bin", _browser_evidence(items))
     output("evidence.zip", _archive(folder, shards, index["rows"]))

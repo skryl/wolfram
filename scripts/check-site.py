@@ -387,6 +387,17 @@ def comparison(page: Page, published: bool):
     search = page.get_by_label("Search v2 rules")
     if published:
         report = json.loads(Path("results/v2/comparison.json").read_bytes())
+        offline = download(page, page.get_by_role("link", name="Offline report"))
+        assert report["validation"]["best"].encode() in offline
+        offline_page = page.context.new_page()
+        offline_page.set_content(offline.decode())
+        expect(offline_page.locator("#detail")).to_contain_text(
+            report["validation"]["best"][:10]
+        )
+        offline_page.locator("#verified").click()
+        if not report["validation"]["verified"]:
+            expect(offline_page.locator("#empty")).to_be_visible()
+        offline_page.close()
         raw = download(page, page.get_by_role("link", name="All evidence"))
         with zipfile.ZipFile(io.BytesIO(raw)) as files:
             assert json.loads(files.read("comparison.json")) == report

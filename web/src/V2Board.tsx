@@ -255,6 +255,13 @@ function Ranking({
           <a className="dash-btn" download href={import.meta.env.BASE_URL + 'data/v2/evidence.zip'}>
             All evidence
           </a>
+          <a
+            className="dash-btn"
+            download="wolfram-v2.html"
+            href={import.meta.env.BASE_URL + 'data/v2/report.html'}
+          >
+            Offline report
+          </a>
         </div>
       </div>
       <div className="v2-stats">

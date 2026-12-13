@@ -175,6 +175,10 @@ def test_recreate_published_study_without_a_database(tmp_path, monkeypatch):
     (site / "index.bin").write_bytes(gzip.compress(b'{"rows":[],"columns":[]}'))
     index = v2_pages.build(output, site)
     assert v2_pages.build(output, site, check=True) == index
+    portable = (site / "v2" / "report.html").read_text()
+    assert "V2 finalist comparison" in portable
+    assert report["validation"]["best"] in portable
+    assert "<script src=" not in portable
     assert len(index["rules"]) == 9 and all(
         r["measurementOnly"] for r in index["rules"]
     )

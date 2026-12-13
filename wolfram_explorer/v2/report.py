@@ -99,7 +99,7 @@ def export(rows, path):
         raise ValueError("Use .csv or .json")
 
 
-def write_report(rows, meta, output):
+def render_report(rows, meta):
     """No network requests or external assets are needed to open the file."""
     from .template import TEMPLATE
 
@@ -121,8 +121,21 @@ def write_report(rows, meta, output):
             )
         }
         item.update(overview(r))
+        if item.get("replication"):
+            # Keep unsigned simulator seeds exact through JSON.parse.
+            repeat = item["replication"]
+            item["replication"] = {
+                **repeat,
+                "runs": [
+                    {**run, "run_seed": str(run["run_seed"])} for run in repeat["runs"]
+                ],
+            }
         data["rows"].append(item)
     payload = json.dumps(data, separators=(",", ":"), allow_nan=False).replace(
         "<", "\\u003c"
     )
-    Path(output).write_text(TEMPLATE.replace("{{DATA}}", payload), encoding="utf-8")
+    return TEMPLATE.replace("{{DATA}}", payload)
+
+
+def write_report(rows, meta, output):
+    Path(output).write_text(render_report(rows, meta), encoding="utf-8")
