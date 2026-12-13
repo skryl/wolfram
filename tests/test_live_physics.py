@@ -85,11 +85,16 @@ def test_streamed_validation_requires_contiguous_finished_prefix(monkeypatch):
         assert checked == [62]
         db.executemany(
             "INSERT INTO jobs VALUES (?,?,'validation',?,?)",
-            [(1, live.NAME, "partial", b"x"), (2, live.NAME, "pending", None),
-             (3, "different", "complete", b"x")],
+            [
+                (1, live.NAME, "partial", b"x"),
+                (2, live.NAME, "pending", None),
+                (3, "different", "complete", b"x"),
+            ],
         )
         assert live.require_prefix(db, 63)
-        db.execute("INSERT INTO jobs VALUES(3,?,'validation','complete',?)", (live.NAME, b"x"))
+        db.execute(
+            "INSERT INTO jobs VALUES(3,?,'validation','complete',?)", (live.NAME, b"x")
+        )
         for state, result in [("pending", None), ("complete", None), ("error", b"x")]:
             db.execute("UPDATE jobs SET status=?,result=? WHERE id=2", (state, result))
             with pytest.raises(ValueError, match="uninterrupted"):

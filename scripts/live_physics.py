@@ -217,6 +217,14 @@ def build(root, output, *, through=None, in_progress=None):
             (NAME, through),
         ):
             grouped.setdefault(g, []).append((key, status, blob))
+        if not closed:
+            # The default checkpoint command can run while later attempts
+            # in the latest discovery's round are still being evaluated.
+            expected = db.execute(
+                "SELECT count(*) FROM batches WHERE generation=? AND stage='validation'",
+                (through,),
+            ).fetchone()[0]
+            partial = len(grouped.get(through, ())) < expected
         for g in range(1, through + 1):
             collect(grouped.pop(g, []), g)
             snap, current = snapshot(archive, "validation", g)
@@ -224,6 +232,7 @@ def build(root, output, *, through=None, in_progress=None):
         if not closed and current != set(discovery["frontier"]):
             # A newer candidate has just completed. Stop at the saved discovery
             # in the last round (a one-host validation ledger runs in ID order).
+            partial = True
             final = discovery["discoveries"][-1]["id"]
             for k, (_, g) in list(attempts.items()):
                 if g == through and k > final:
