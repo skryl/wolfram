@@ -763,10 +763,37 @@ py::object project_sample(const MetricSample& sample) {
         size_t id = 0;
         for (; id<sample.initial.size(); ++id)
             if (sample.live[id]) emit(sample.initial[id]);
-        for (size_t i=0; i<sample.substitutions.size(); ++i) {
+        // Products use sorted, distinct variable indices. Within one event
+        // a live superset covers every vertex and pair of a contained product,
+        // even after substitution identifies some of the variables. Prefer
+        // the first live occurrence for equal sets so a witness always remains.
+        const auto& rows = sample.products;
+        const size_t width = rows.size();
+        std::vector<std::vector<size_t>> witnesses(width);
+        if (width <= 15 && sample.substitutions.size() >= 128) {
+            for (size_t j = 0; j < width; ++j) {
+                const auto& e = rows[j];
+                for (size_t k = 0; k < width; ++k) {
+                    const auto& f = rows[k];
+                    if ((f.size() > e.size() || (f.size() == e.size() && k < j)) &&
+                        std::includes(f.begin(), f.end(), e.begin(), e.end()))
+                        witnesses[j].push_back(k);
+                }
+            }
+        }
+        for (size_t i = 0; i < sample.substitutions.size(); ++i, id += width) {
             auto binding = sample.substitutions[i];
-            for (const auto& pattern : sample.products)
-                if (sample.live[id++]) emit(SubstitutedRow{pattern,binding});
+            for (size_t j = 0; j < width; ++j) {
+                if (!sample.live[id + j]) continue;
+                bool covered = false;
+                for (size_t k : witnesses[j]) {
+                    if (sample.live[id + k]) {
+                        covered = true;
+                        break;
+                    }
+                }
+                if (!covered) emit(SubstitutedRow{rows[j], binding});
+            }
         }
     });
 }

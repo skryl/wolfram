@@ -713,3 +713,42 @@ entry in the execution order, saving each output separately.
 ```bash
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m scripts.benchmark_neighborhood --rules aaf252cf3b --repeats 1 --full --output full.json
 ```
+
+### Skipping covered products during spatial projection
+
+For each rewrite, all live output hyperedges contribute cliques to the
+final spatial graph. A live product already supplies all the vertices
+and pairs of any product whose variable set it contains. This holds for
+every substitution, including ones that identify different variables.
+The compact history now checks for such witnesses at projection time,
+after consumption is known. Among equal sets the first surviving
+occurrence wins. A chain of witnesses ends at a surviving maximal
+product. Only graph emission changes. Matching, the occurrence history
+and the causal dependencies retain every individual product.
+
+For histories of at least 128 rewrites with at most 15 products per
+event, the kernel precomputes the containment relation once. Wider rules
+and shorter histories keep the ordinary emission path. These bounds keep
+the setup work small.
+
+The [paired timings](../results/projection_subsets.json) cover 14 graphs
+with 131,072 events each. Seven rules with two or three inputs and 12
+or 15 outputs each ran on loops and on a mesh. Both extensions produced
+identical row offsets, column indices and largest components. We used
+the same process CPU timer around projection only, with the old, new,
+new and old binaries run in that order. Each process made three
+measurements per graph. The last two processes reversed the starting
+state order. The sum of per-graph medians fell from 9.731 to 8.849
+seconds, a **1.10×** speedup. The median of individual ratios was 1.09×.
+Twelve cases improved. The ratios ranged from 0.915 to 1.330 on this
+shared CPU. Search time also includes simulation and all subsequent tests.
+
+[Five full validation replays](../results/covered_history.json) matched
+the published records exactly apart from elapsed time. To repeat the
+comparison, install the code at `e93ad0e` and the new code in separate
+environments. Run the benchmark driver from the newer checkout.
+
+```bash
+python -m scripts.benchmark_subsets --baseline ../old/bin/python --current ../new/bin/python --output projection.json
+python -m scripts.verify_cpu --checkpoints 4068c18195 aaf252cf3b de6dcadd4a 5704190808 707a31b209 --workers 1 --output replay.json
+```
