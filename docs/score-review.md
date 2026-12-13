@@ -833,6 +833,40 @@ controls still apply. To reproduce the four rows, run
 python -m scripts.front_census --report results/review63/repeatability.json --rule abf97ed911 --workers 2 --cache-dir .cache/origins --output origins.json
 ```
 
+### Can twelve-step propagation be tested late in the history?
+
+Even with the full history, **none** of the 1,280 histories for the ten
+round 63 challengers has a usable starting event later than event 154.
+The [full-history check](../results/review63/propagation_extent.json)
+uses shortest directed paths from every event, allowing all 131,072
+events as endpoints. A start needs a nonempty twelfth shell. Later
+events cannot supply an earlier start with a shorter path to an existing
+endpoint because every dependency points forward.
+
+| Cohort | Histories | Eligible starts in first 2,048 | Eligible starts in full history | Latest eligible start |
+|---|---:|---:|---:|---:|
+| `abf97ed911` | 128 | 23–28 | 92–98 | 98 |
+| All ten challengers | 1,280 | 19–41 | 86–154 | 154 |
+| Earlier leader `2885971a45` | 128 | 10–31 | 2,046–2,143 | 2,960 |
+
+The table shows ranges across all four seeds and counts event positions
+from one. The first row is part of the second. Each prefix count matched
+the [independent sampling audit](../results/review63/propagation_sampling.json).
+The earlier leader had starts after event 2,048 in 36 histories.
+
+The challengers completed only 31 or 32 parallel generations. Twelve
+successive links require at least twelve later generations, including
+a possible partial final one. By that bound, at most the first 154
+events could ever qualify. Counting more origins can reduce missing
+readings within the prefix, but the experiment still describes the
+initial growth. Before using the result as evidence about mature
+propagation, report the positions of starts and endpoints, repeat at
+several shell depths and extend the number of generations far enough to
+measure a later window. Explicitly flag any window that cannot be tested.
+
+To reproduce the eligibility check without changing the benchmark, run
+`python -m scripts.propagation_extent --report results/review63/repeatability.json --cache-dir .cache/extent --output extent.json`.
+
 ### Can two rule IDs describe the same update?
 
 Yes. The [position audit](../results/position_symmetry.json) checks all
