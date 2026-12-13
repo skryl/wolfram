@@ -53,3 +53,17 @@ def test_rates_use_all_trials_and_distribution_excludes_failures():
         trial.summarize([{**fake(60), "status": "partial"}], limits)
     with pytest.raises(ValueError):
         trial.summarize([{**fake(60), "locality": 2}], limits)
+
+
+def test_separate_followup_leaves_originals_unchanged(monkeypatch):
+    assert trial.RECORD_SEEDS == tuple(
+        int(sha256(f"wolfram/record-68/v1/{i}".encode()).hexdigest()[:8], 16)
+        for i in range(32)
+    )
+    assert len(set(trial.HOLDOUT + trial.RECORD_SEEDS)) == 64
+    followup = trial.candidates(followup=True)
+    assert [key[:10] for key in followup] == ["de6dcadd4a"]
+    monkeypatch.setattr(trial, "RECORD_SEEDS", trial.HOLDOUT)
+    with pytest.raises(ValueError, match="Duplicate seed"):
+        trial.candidates(followup=True)
+    assert len(trial.candidates()) == 5

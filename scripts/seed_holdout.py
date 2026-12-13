@@ -26,29 +26,36 @@ def seed32(text):
 HOLDOUT = tuple(seed32(f"wolfram/seed-holdout/v1/{i}") for i in range(32))
 
 
-def candidates():
+RECORD = "de6dcadd4a"
+RECORD_SEEDS = tuple(seed32(f"wolfram/record-68/v1/{i}") for i in range(32))
+
+
+def candidates(*, followup=False):
     """Read full originals and check the disjointness of the history blocks."""
     if PROTOCOL != "1.0" or STAGES["validation"].histories != 32:
         raise ValueError("Requires v1")
     prior = (0, *SEEDS)
-    if set(HOLDOUT) & set(prior) or len(set(HOLDOUT)) != 32:
+    seeds = (*HOLDOUT, *RECORD_SEEDS) if followup else HOLDOUT
+    if set(seeds) & set(prior) or len(set(seeds)) != (64 if followup else 32):
         raise ValueError("Duplicate seed")
     roster = {}
     used = set()
-    for prefix in KEYS:
+    for prefix in (*KEYS, RECORD) if followup else KEYS:
         (path,) = (ROOT / "promising").glob(prefix + "*.json")
         row = json.loads(path.read_bytes())
         rule = Rule(row["lhs"], row["rhs"])
         _check_repeat(row, rule, 0)
         if rule.id != path.stem or row["status"] != "complete":
             raise ValueError("Invalid original")
-        for seed in (*prior, *HOLDOUT):
+        probes = RECORD_SEEDS if prefix == RECORD else HOLDOUT
+        for seed in (*prior, *probes):
             internal = seed32(f"{PROTOCOL}/{seed}/{rule.id}/validation")
             block = {(internal + offset) % 2**32 for offset in range(32)}
             if block & used:
                 raise ValueError("Overlapping histories")
             used.update(block)
-        roster[rule.id] = (rule, row)
+        if (prefix == RECORD) == followup:
+            roster[rule.id] = (rule, row)
     return roster
 
 
@@ -107,10 +114,11 @@ def record(rule, seed, compressed):
     return item
 
 
-def run(cache, workers):
+def run(cache, workers, *, followup=False):
     if workers < 1:
         raise ValueError("Use at least one worker")
-    roster = candidates()
+    roster = candidates(followup=followup)
+    seeds = RECORD_SEEDS if followup else HOLDOUT
     path = cache / sha256(encoded(CONFIG).encode()).hexdigest()
     path.mkdir(parents=True, exist_ok=True)
     jobs, finished = [], {}
@@ -119,14 +127,14 @@ def run(cache, workers):
         return path / f"{rule.id}-{seed}.z"
 
     # Interleave the five cases. Keep the output ordered by registered seed.
-    for seed in HOLDOUT:
+    for seed in seeds:
         for p, _ in roster.values():
             target = location(p, seed)
             if target.exists():
                 finished[p.id, seed] = record(p, seed, target.read_bytes())
             else:
                 jobs.append((p, "validation", seed, None))
-    total = len(roster) * len(HOLDOUT)
+    total = len(roster) * len(seeds)
     print("Retained", len(finished), "of", total, flush=True)
     for (p, _, seed, _), (status, blob) in _tasks(jobs, workers):
         item = record(p, seed, blob)
@@ -141,7 +149,7 @@ def run(cache, workers):
 
     rows = []
     for key, (_, original) in roster.items():
-        runs = [finished[key, s] for s in HOLDOUT]
+        runs = [finished[key, s] for s in seeds]
         rows.append(
             {
                 "id": key,
@@ -150,17 +158,24 @@ def run(cache, workers):
                 "summary": summarize(runs, original),
             }
         )
-    return {"protocol": CONFIG, "seeds": HOLDOUT, "threshold": TARGET, "rows": rows}
+    return {"protocol": CONFIG, "seeds": seeds, "threshold": TARGET, "rows": rows}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache", type=Path, required=True)
     parser.add_argument("--workers", type=int, default=4)
-    parser.add_argument("--output", type=Path, default=ROOT / "seed_holdout.json")
+    parser.add_argument(
+        "--record-68",
+        action="store_true",
+        help="Run the separately registered follow-up only",
+    )
+    parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    data = run(args.cache, args.workers)
-    args.output.write_text(json.dumps(data, allow_nan=False, indent=2) + "\n")
+    default = "record68_holdout.json" if args.record_68 else "seed_holdout.json"
+    output = args.output or ROOT / default
+    data = run(args.cache, args.workers, followup=args.record_68)
+    output.write_text(json.dumps(data, allow_nan=False, indent=2) + "\n")
 
 
 if __name__ == "__main__":

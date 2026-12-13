@@ -73,3 +73,6 @@ budgets, threshold of 57, reporting rules and handling of failed attempts.
 Finish all 32 trials regardless of later discoveries. Report this cohort
 separately. Do not use it to replace a score or to choose which of the
 first five results to report.
+
+The [separate registration](https://github.com/skryl/wolfram/blob/4856025/docs/seed-holdout.md)
+precedes these trials. Use `python -m scripts.seed_holdout --record-68 --cache .cache/holdout --workers 4 --output record68.json`.
