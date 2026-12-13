@@ -42,6 +42,17 @@ def balanced():
     )
 
 
+def uniform():
+    return Rule(
+        [[1, 2, 3, 4, 5, 6, 7, 8, 9, 10], [2, 11, 12, 13, 14, 15, 16, 17, 18, 19]],
+        [
+            [11, 20, 21, 22, 12, 3, 23, 24, 8, 25],
+            [11, 20, 21, 22, 13, 4, 26, 24, 10, 25],
+            [27, 1, 23, 26, 11, 11, 11, 2, 11, 28],
+        ],
+    )
+
+
 def check(rule, depth, *, reference=False):
     _, seed, _ = Evaluator("validation")._start(rule)
     graph = multiway.expand(
@@ -102,16 +113,16 @@ def report(rule):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, type=Path)
-    parser.add_argument(
+    control = parser.add_mutually_exclusive_group()
+    control.add_argument(
+        "--uniform", action="store_true", help="Test the uniform 2-input rule"
+    )
+    control.add_argument(
         "--balanced", action="store_true", help="Test the degree-balanced rule"
     )
     args = parser.parse_args()
-    args.output.write_text(
-        json.dumps(
-            report(balanced() if args.balanced else ports()), indent=2, allow_nan=False
-        )
-        + "\n"
-    )
+    rule = uniform() if args.uniform else balanced() if args.balanced else ports()
+    args.output.write_text(json.dumps(report(rule), indent=2, allow_nan=False) + "\n")
 
 
 if __name__ == "__main__":

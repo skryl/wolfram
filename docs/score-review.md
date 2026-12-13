@@ -257,11 +257,15 @@ Removing phases first breaks orthogonality at step 3. Even that broken
 control retains perfect visibility because both arms feed the same
 outcomes. Its complementary transfer drops to zero. This is a concrete
 example of why visibility needs the other checks. The 100 applies to
-one family and one starting state. It is not a combined physics score.
+one family and one starting state. The
+[uniform rule `177ceb4512`](../results/uniform_control.json)
+reproduces this result with two inputs and three outputs, each of
+arity ten. Neither control establishes a high combined physics score.
 
 ```bash
 python -m scripts.mixing_control --output mixing.json
 python -m scripts.mixing_control --balanced --output balanced.json
+python -m scripts.mixing_control --uniform --output uniform.json
 ```
 
 ### How to verify a failure exactly
@@ -289,7 +293,8 @@ To reproduce, use the local ledgers or a downloaded
 covering round 53 or later. The archive reader checks the protocol,
 rule hashes and counts. Use `--reference` for Python matching and
 incidence canonicalization. The reference and optimized implementations
-share the same phase hypothesis.
+share the same phase hypothesis. They produced byte-identical reports
+for all 1,171 complete validations using the local ledgers.
 
 ```bash
 python -m scripts.check_isometry --results results --through 53 --output check.json

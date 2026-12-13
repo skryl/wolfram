@@ -149,11 +149,14 @@ def test_constructed_mixing_rule_preserves_all_layer_norms():
     assert all(s["defect"] < 1e-12 for s in result["layers"])
 
 
-def test_balanced_control_preserves_norms_with_either_nonzero_phase_law():
-    from scripts.mixing_control import balanced, check
+@pytest.mark.parametrize(
+    "name, prefix", [("balanced", "c326a571ab"), ("uniform", "177ceb4512")]
+)
+def test_balanced_control_preserves_norms_with_either_nonzero_phase_law(name, prefix):
+    from scripts.mixing_control import balanced, check, uniform
 
-    rule = balanced()
-    assert rule.id.startswith("c326a571ab")
+    rule = balanced() if name == "balanced" else uniform()
+    assert rule.id.startswith(prefix)
     result = check(rule, 14)
     assert result == check(rule, 14, reference=True)
     assert result["interference"] == pytest.approx(100)
