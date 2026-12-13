@@ -1,5 +1,7 @@
 # How much do the sixteen physics tests tell us?
 
+This review covers v1. The [new scoring system](protocol-v2.md) addresses the failures below. See the [held-out comparison](v2-controls.md) for improvements and remaining limitations.
+
 **Protocol 1.0, frozen at round 53.** The implementation recomputes every
 family and combined score exactly from the stored components in all 1,171
 complete validations. Another 292 attempts are partial and 87 reached a

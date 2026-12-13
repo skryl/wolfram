@@ -1,5 +1,7 @@
 # Evaluation protocol 1.0
 
+This page documents the historical **v1** scoring system. For new experiments, see [Physics v2](protocol-v2.md). Request `--protocol v1` or `Evaluator(protocol="v1")` to reproduce the scores below.
+
 ## Search and observations
 
 The reference catalogue contains left-connected ordered binary hypergraph rules, two edges in and three out. The enumeration traverses all set partitions of ten slots. Renaming variables and permuting the edges within each side of a rule leave its identity unchanged. Renaming never interchanges positions inside one edge. The SHA-256 key hashes compact JSON of both canonical sides. Registry numbers are not keys in this database.

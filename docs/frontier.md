@@ -222,7 +222,7 @@ Use the [editable installation](../README.md#install). On a clean checkout first
 
 ```bash
 python scripts/reproduce.py --workers 4
-wolfram-explorer search --preset fixed --database results/fixed.sqlite --workers 4
+wolfram-explorer search --protocol v1 --preset fixed --database results/fixed.sqlite --workers 4
 wolfram-explorer frontier-search --results results --workers 4
 python -c "import json; from wolfram_explorer.release import frozen_rounds; print(json.dumps(frozen_rounds()))" > release-plan.json
 wolfram-explorer frontier-extend --results results --workers 4 --plan release-plan.json

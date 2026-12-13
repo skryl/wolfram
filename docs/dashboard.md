@@ -2,13 +2,52 @@
 
 [Open the 3D viewer](https://skryl.github.io/wolfram/) or [browse the leaderboards](https://skryl.github.io/wolfram/#/leaderboards). The site runs on GitHub Pages. A WebAssembly worker applies the selected rule in the browser using the same C++ matcher as the native simulator. The rankings come from recorded experiments. Changing the playback settings leaves the measurements intact.
 
-## Find new candidates
+## Compare the two physics versions
+
+Start with [Discovery · V2](https://skryl.github.io/wolfram/#/leaderboards/v2).
+The graph and table share the selected stage. **V2 validation** shows the
+deep comparison. **V2 screens** includes every attempted v1 finalist on
+a smaller budget. Use the two sliders to narrow discovery score and
+visual complexity independently. Change the axes or sort by one test
+family. **Pareto only** selects rules that no other rule beats on at
+least one family while matching or beating the others.
+
+Open a rule's **Diagnostics**. Under **Physics V2**, compare the two
+phase laws, find the first exact probability failure and inspect the
+available field measurements at 32, 64 and 128 events. For repeated
+rules, compare the original score with the independent median and
+range. A zero for an unresolved measurement means the experiment
+could not award credit. Read the support counts alongside the scores.
+
+**[Verified · V2](https://skryl.github.io/wolfram/#/leaderboards/verified)**
+requires the original and three independent validations to meet every
+[verification criterion](protocol-v2.md#when-a-rule-qualifies). If the
+board is empty, it shows how many candidates met individual conditions.
+The [control comparison](v2-controls.md) tests the method separately.
+
+Use **All evidence** for the unfiltered [ZIP](https://skryl.github.io/wolfram/data/v2/evidence.zip)
+including every repeat and the calibration. **CSV** exports the current
+filtered ranking. The displayed v1 column is the original validation.
+Different stage budgets, weights and handling of missing data make
+differences in points between versions hard to interpret. Compare the
+observations and failure reasons directly.
+
+The viewer starts on a v2 candidate. Its play button opens the live
+WASM simulator. A playback run uses the settings in the player. It
+cannot replace a full statistical evaluation. Searching by ID also
+finds rules outside the v2 study. An untested rule has no v2 score.
+Switch to **All · V1** to browse the historical catalog, or open
+**V1 & complexity** in Diagnostics for earlier measurements. A rule
+added to the study before its catalog audit may have only the v2
+measurements and its historical validation summary.
+
+## Find new v1 candidates
 
 Open [Discoveries](https://skryl.github.io/wolfram/#/leaderboards/discoveries) to see rules that joined the three-score validation frontier after round 10. Sort by **Newest round** for the latest entries. Select a rule ID for its diagnostics, or the play button to run the rule. The CSV and JSON buttons export all filtered discoveries across pages. This list preserves earlier discoveries even after a stronger candidate overtakes them. [Physics Pareto](https://skryl.github.io/wolfram/#/leaderboards/frontier) shows current membership.
 
 On the [Physics leaderboard](https://skryl.github.io/wolfram/#/leaderboards/physics), select **Validation** and **Point estimate** to see the highest combined scores. Between releases, the feed also includes every rule that entered the combined top ten in campaign order. These entries remain playable if they move out of the top ten. Only rules that reached the three-score frontier appear in Discoveries.
 
-In Explore, click **New discoveries** at the top of the rule catalog or the adjacent best score to play the validation leader. On a phone, open the catalog with the panel icon at top left. You can also use a link of the form `#/explore/<unique ID prefix>` with at least eight digits.
+In Explore, select **All · V1** and click **New discoveries** at the top of the rule catalog or the adjacent best score to play the validation leader. On a phone, open the catalog with the panel icon at top left. You can also use a link of the form `#/explore/<unique ID prefix>` with at least eight digits.
 
 The site bundles the checked feed at build time. On GitHub Pages it reads the [repository feed](../results/live.json) through the GitHub contents API on arrival and when a shared ID is missing. The raw CDN provides a fallback, a refresh every 90 seconds while visible and an update on return to the tab. GitHub caching can add a delay. An unavailable or incompatible feed leaves the bundled snapshot usable. Live entries include full physics diagnostics, behavioral screening and an unverified proof status until the next Lean audit. The release ZIP and stage-wide screening and refinement plots cover the last full release. The live validation chart includes experiments through the indicated checkpoint.
 
@@ -19,7 +58,7 @@ also showed interference. Click the ID to see all 16 tests or the play
 button for the 3D simulation. This supplementary table has no effect on
 the ranking. These rules remain playable between releases.
 
-## Compare physics results
+## Compare historical v1 physics results
 
 Open [Physics Pareto](https://skryl.github.io/wolfram/#/leaderboards/frontier) to compare the three physics scores at the same budget. Start with validation. Look for changes in the occupied fraction of the score cube, then inspect the best combined score separately. A larger number of points alone says little about the improvement.
 
@@ -55,9 +94,9 @@ Open **Simulation settings** at the bottom right. **Point limit** sets how many 
 
 ## Read scores and reproduce a result
 
-The [complexity score](complexity.md) is a separate 0–100 ranking for sustained, structured change. The [behavior checks](controls.md) include moving and colliding cellular automaton patterns. A computation candidate is a lead for testing information transport. No tag establishes Turing completeness. The [physics score](protocol.md) requires spacetime, field and interference evidence. Its default leaderboard order uses the lower bootstrap bound. A blank score means insufficient evidence.
+The [complexity score](complexity.md) is a separate 0–100 ranking for sustained, structured change. The [behavior checks](controls.md) include moving and colliding cellular automaton patterns. A computation candidate is a lead for testing information transport. No tag establishes Turing completeness. The [historical v1 physics score](protocol.md) requires spacetime, field and interference evidence. Its default leaderboard order uses the lower bootstrap bound. A blank score means insufficient evidence.
 
-The catalog uses the deepest available score for each family separately. On Leaderboards, select a stage for equal-budget comparisons, including earlier scores of promoted rules. The two-score Pareto plot uses point estimates. The separate Physics Pareto view pools campaigns within each stage. Each score has a stage selector and exports. The schedule table shows individual complexity trials, including companion-run status. The observed score range across trials has a different meaning from the physics bootstrap interval.
+The v1 catalog uses the deepest available score for each family separately. On Leaderboards, select a stage for equal-budget comparisons, including earlier scores of promoted rules. The two-score Pareto plot uses point estimates. The separate Physics Pareto view pools campaigns within each stage. Each score has a stage selector and exports. The schedule table shows individual complexity trials, including companion-run status. The observed score range across trials has a different meaning from the physics bootstrap interval.
 
 Evaluate a rule through the CLI or Python after [installation](../README.md#install).
 
@@ -91,7 +130,7 @@ Open the printed local URL under `/wolfram/`. To recompute the catalog from scra
 
 ```bash
 python scripts/reproduce.py --workers 4
-wolfram-explorer search --preset fixed --database results/fixed.sqlite --workers 4
+wolfram-explorer search --protocol v1 --preset fixed --database results/fixed.sqlite --workers 4
 wolfram-explorer frontier-search --results results --workers 4
 python -c "import json; from wolfram_explorer.release import frozen_rounds; print(json.dumps(frozen_rounds()))" > release-plan.json
 wolfram-explorer frontier-extend --results results --workers 4 --plan release-plan.json
@@ -102,7 +141,7 @@ python scripts/catalog.py --workers 4
 Each stage is resumable. Repeat the same command after interruption. Individual stages and the exporter are available independently.
 
 ```bash
-wolfram-explorer search --preset fixed --database results/fixed.sqlite
+wolfram-explorer search --protocol v1 --preset fixed --database results/fixed.sqlite
 wolfram-explorer complexity --database results/complexity.sqlite --workers 4
 wolfram-explorer complexity --database results/complexity.sqlite --refine --workers 4
 wolfram-explorer complexity --database results/complexity.sqlite --validate --workers 4
@@ -110,7 +149,13 @@ wolfram-explorer leaderboard --database results/complexity.sqlite --family compl
 wolfram-explorer export-site --results results --output web/public/data
 ```
 
-The probes and raw trials stay in SQLite. The site reads `index.bin`, the physics comparison in `frontier.json`, the matching version directory of 256 gzip-compressed JSON shards, and 256 Lean source files in `web/public/proofs`. Reuse the source files from the archive above or generate them with [the Lean toolchain](../formal/README.md#reproduce) and `wolfram-explorer prove --all`. Each shard is keyed by the first byte of the canonical rule ID. The deployment script publishes just the version referenced by the index.
+The v1 probes and raw trials stay in SQLite. The site reads `index.bin`, the physics comparison in `frontier.json`, the matching version directory of 256 gzip-compressed JSON shards, and 256 Lean source files in `web/public/proofs`. Reuse the source files from the archive above or generate them with [the Lean toolchain](../formal/README.md#reproduce) and `wolfram-explorer prove --all`. Each shard is keyed by the first byte of the canonical rule ID. The deployment script publishes just the version referenced by the index.
+
+With the Python package installed, `npm run build --prefix web` also
+generates a separate v2 index, rule-level evidence and the downloadable
+archive from `results/v2`. The deploy check compares these files with a
+fresh reconstruction. To check the raw inputs independently first, run
+`python -m scripts.publish_v2 --verify` from the project root.
 
 For native changes, rebuild the Python extension and use Emscripten 4.0.23 for the browser module. To test the generated site, run the preview server and point the smoke test at it from another shell.
 

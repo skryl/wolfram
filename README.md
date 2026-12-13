@@ -1,12 +1,20 @@
 # Wolfram Physics Explorer
 
-[**Open the live 3D explorer**](https://skryl.github.io/wolfram/) · [New discoveries](https://skryl.github.io/wolfram/#/leaderboards/discoveries) · [Leaderboards](https://skryl.github.io/wolfram/#/leaderboards) · [Physics Pareto](https://skryl.github.io/wolfram/#/leaderboards/frontier) · [Universality](https://skryl.github.io/wolfram/#/leaderboards/universality) · [Dashboard guide](docs/dashboard.md)
+[**Open the 3D explorer**](https://skryl.github.io/wolfram/) · [Discovery](https://skryl.github.io/wolfram/#/leaderboards/v2) · [Verified](https://skryl.github.io/wolfram/#/leaderboards/verified) · [V1 discoveries](https://skryl.github.io/wolfram/#/leaderboards/discoveries) · [Universality](https://skryl.github.io/wolfram/#/leaderboards/universality) · [Dashboard guide](docs/dashboard.md)
+
+**Physics v2 is the default for new searches.** [Discovery](docs/protocol-v2.md) ranks every measured rule, including those with missing observations. **Verified** requires support across scales and starts, exact probability preservation and interference under two phase laws, and three successful independent repeats. An empty verified leaderboard is a valid result.
+
+On [2,176 held-out control comparisons](docs/v2-controls.md), v2 ranked the positive above its matched alternative 98.51% of the time by equal-family average, up from 84.87% for v1. Ties count half. This is a test of the scoring method on specific synthetic examples. It gives no probability that a rule describes our universe. The [registered comparison](docs/v2-registration.md) covers all 2,140 v1 validation attempts through round 72, then 100 deeper tests with additional repeats for the leaders.
 
 Search **179,164 released rules** plus live discoveries, play spatial hypergraphs and causal histories, and filter by [visual complexity](docs/complexity.md) and physics. Open **Diagnostics** to inspect a score, compare two rules, or replay a particular starting graph and schedule. The complexity ranking favors persistent local patterns that move or interact.
 
-**[See the ongoing search](https://skryl.github.io/wolfram/#/leaderboards/discoveries)**. The leaderboard lists every rule that reached the validation frontier since round 10, including those later displaced. Sort by newest round, combined score or lower bound. The [checkpoint](results/discoveries.json) links scores to full rule IDs. The [individual observations](results/promising) contain both quantum tests and all 32 history summaries. In Explore, use **New discoveries** to filter the catalog or **Best** to play the highest combined validation score.
+### Historical physics v1
+
+**[See the adaptive search](https://skryl.github.io/wolfram/#/leaderboards/discoveries)**. The leaderboard lists every rule that reached the validation frontier since round 10, including those later displaced. Sort by newest round, combined score or lower bound. The [checkpoint](results/discoveries.json) links scores to full rule IDs. The [individual observations](results/promising) contain both quantum tests and all 32 history summaries. In Explore, switch to **All · V1** and use **New discoveries** to filter the catalog or **Best** to play the highest combined validation score.
 
 **The audited catalog through round 29 covers 7.5485% of the three-score validation cube**, up from 2.1572% for the original experiments. The best combined validation rose from 29.63 to 41.68 with [69465b0cd0](https://skryl.github.io/wolfram/#/explore/69465b0cd0). None of the 661 complete validations met both dimension targets. [Compare stages](docs/frontier.md) · [Download audited attempts](https://skryl.github.io/wolfram/data/physics.zip) · [Review the 16 tests and their limitations](docs/score-review.md)
+
+### Computation and visual complexity
 
 **Can a rule compute anything a Turing machine can?** Open **Formal Proof** for a rule's [Lean theorem or open goal](formal/README.md). With oldest-first generations and unary output, the results exclude 2,778 rules under both readouts and 127,700 more under global halting alone. Another 48,686 are unclassified. No rule has a verified universal simulation, so none received the universality bonus. [Replay rule 1773b431](https://skryl.github.io/wolfram/#/explore/1773b431?demo=successor&input=3) to see a smaller result that Lean proves for all natural inputs. It computes n + 1.
 
@@ -30,13 +38,13 @@ python -m pytest -q
 wolfram-explorer benchmark --workers 4
 ```
 
-If you have another compiler, select it with CXX. Reinstall after editing C++ sources. See [the run summary](docs/results.md), [research review](docs/research.md) and [protocol](docs/protocol.md).
+If you have another compiler, select it with CXX. Reinstall after editing C++ sources. See [the run summary](docs/results.md), [research review](docs/research.md) and [scoring protocols](docs/protocol-v2.md).
 
 ### CPU performance
 
-The portable build automatically selects scalar or AVX-512 code. On a four-core AMD EPYC allocation, five full validation attempts took **74.6 s on one worker** and **29.7 s on four**, down from 403.9 s with the previous single-rule evaluator. One expensive rule accounted for 78% of the original runtime. With four workers on both versions, the campaign scheduler processed the other four validation attempts **2.10× faster**. See the [benchmarks and reproduction instructions](docs/performance.md) for individual times, equal-worker comparisons and the score checks.
+The portable CPU build selects scalar or AVX-512 kernels at runtime. In the [paired v2 benchmark](docs/performance.md), five screens used 1.02 seconds of CPU time with automatic dispatch versus 7.18 seconds for the reference implementation. All observations agreed. Across all 2,140 finalists, the native scalar and automatic runs also returned identical observations. Validation costs depend on rule behavior.
 
-Use `evaluate --workers 4` for a single deep run or `search --workers 4` for a campaign. The default collects every diagnostic. The optional `--fast` mode skips deep histories when multiway expansion has already hit a cap. Those attempts remain unranked. Use full mode for published results.
+Use `evaluate --workers 4` for a single deep run or `search --workers 4` for a campaign. V2 always measures every family. In v1, `--fast` can skip deep histories if multiway expansion has hit a cap. These v1 attempts remain unranked. Use full mode for published results.
 
 ## Inspect the results
 
@@ -44,7 +52,7 @@ The [formal verification guide](formal/README.md) explains how to reproduce the 
 
 The [complexity ranking](results/complexity.json), [behavior checks](results/behavior.json) and [fixed-edge physics run](results/fixed.json) accompany the [dashboard guide](docs/dashboard.md).
 
-The repository includes [reference](results/reference.json) and [extended](results/extended.json) summaries, [controls](results/controls.json) and [kernel timings](results/benchmark.json). To generate the original reference and extended databases, CSV files and offline reports, run `python scripts/reproduce.py` from the repository root. Use `--reference-only` to skip the extended campaign. For the 133,900 additional rules, see the [adaptive search guide](docs/frontier.md#reproduction).
+The v1 archive includes [reference](results/reference.json) and [extended](results/extended.json) summaries, [controls](results/controls.json) and [kernel timings](results/benchmark.json). To generate the original reference and extended databases, CSV files and offline reports, run `python scripts/reproduce.py` from the repository root. Use `--reference-only` to skip the extended campaign. For the 133,900 additional rules, see the [adaptive search guide](docs/frontier.md#reproduction).
 
 Open `results/reference.html` directly in a browser. The report works without a server. Pick a stage, click any row, then pin it to compare with another row. Use the controls to filter, rotate the Pareto plot and export selected records. Complete, partial, degenerate, resource-limited and terminated runs are kept separate. The potential column is an optimistic ceiling obtained by filling missing measurements with full credit.
 
@@ -61,7 +69,7 @@ wolfram-explorer audit --database results/reference.sqlite
 
 ## Start an experiment
 
-Commands below use a new local `candidates.sqlite` by default. The reference campaign covers every canonical left-connected rule replacing two binary edges with three. The pilot is a fixed random sample of 100. Commands are restartable. A second invocation of search inserts only new jobs in the same configuration.
+New campaigns use v2 and `candidates-v2.sqlite` by default. Use `--protocol v1` for the historical scoring system and its default `candidates.sqlite`. An explicitly selected existing database keeps its own protocol. Merge requires a matching calibration and protocol. The reference campaign covers every canonical left-connected rule replacing two binary edges with three. The pilot is a fixed random sample of 100. Commands are restartable. A second invocation of search inserts only new jobs in the same configuration.
 
 ```bash
 wolfram-explorer search --preset pilot --workers 4
@@ -69,14 +77,15 @@ wolfram-explorer search --preset reference --workers 4
 wolfram-explorer resume --campaign reference --workers 4
 wolfram-explorer refine --stage refinement --workers 4
 wolfram-explorer refine --stage validation --top 25 --workers 4
-wolfram-explorer leaderboard --stage validation --provisional
+wolfram-explorer leaderboard --stage validation
+wolfram-explorer leaderboard --stage validation --verified
 wolfram-explorer report --output results.html
 wolfram-explorer export --output scores.csv
 wolfram-explorer export --output full.json
 wolfram-explorer audit > audit.json
 ```
 
-The extended campaign defaults to 10,000 unique proposals per signature. For a short experiment use a different campaign name and a smaller count. Evolve draws from the campaign's current top 25 complete screening results. Seven of every ten proposals mutate parents. Three are independent samples. The ledger skips existing rule IDs. For repeated generations use distinct proposal seeds. If the goal is to preserve the original run, evolve a copy of the database.
+The extended campaign defaults to 10,000 unique proposals per signature. For a short experiment use a different campaign name and a smaller count. Evolve draws from the campaign's current top 25 screening results. Seven of every ten proposals mutate parents. Three are independent samples. The ledger skips existing rule IDs. For repeated generations use distinct proposal seeds. If the goal is to preserve the original run, evolve a copy of the database.
 
 ```bash
 wolfram-explorer search --preset extended --count 100 --campaign sample
@@ -118,16 +127,17 @@ with Search("examples.sqlite", "examples") as db:
 
 `Simulator.run` accepts `order="oldest"`, `"random"` and, for at most two inputs, `"least_recent"`. Maximal generations defer output edges until the next generation. An event limit can interrupt a generation. The `generations` list only counts completed boundaries. `parents`, `consumed`, `created` and `all_edges` reconstruct the history. These lists are copied from C++ on access. For a uniform live slice, `sim.edge_array` provides a read-only NumPy view without a copy. Mixed arities return nested lists. `sim.prefix_edges(n)` returns up to 40 live edges after the first n events. Keep a local reference for repeated indexing. Bound resources with `max_events`, `max_generations`, `max_matches`, `max_vertices` and `max_edges`. The last two include historical allocations.
 
-For a custom single evaluation pass a `wolfram_explorer.evaluation.Budget` to `Evaluator(budget=...)`. The public geometry, field and multiway modules expose standalone probes. For a new scoring protocol, register metrics in the evaluator, add controls and change the protocol version before starting a new campaign. Keep prior databases for comparison.
+For a custom single evaluation pass a `wolfram_explorer.evaluation.Budget` to `Evaluator(protocol="v1", budget=...)`. V2 fixes the calibrated budgets for each stage. The public geometry, field and multiway modules expose standalone probes. For a new scoring protocol, register metrics in the evaluator, add controls and change the protocol version before starting a new campaign. Keep prior databases for comparison.
 
 ## Implementation map
 
 - `cpp/engine.hpp` and `simulator.py` implement indexed matching, scheduling and provenance. A two-input join uses the shared-variable tuple as its key, with priority queues and lazy removal. Larger joins choose position indexes constrained by previously bound variables. The native kernel releases the GIL.
 - `cpp/complexity.hpp` measures local patterns and causal interactions. `complexity.py` runs the paired histories and maintains a separate ledger. `site.py` joins results by canonical rule ID for the React and Three.js application in `web/`.
 - `rules.py` uses restricted-growth strings to enumerate partitions. A lexicographic search over tied edge prefixes gives the exact canonical representative. Larger rules use biased seeded proposals and deduplication.
-- [Geometry](docs/geometry.md), [field](docs/field.md) and [multiway](docs/multiway.md) document the tests. [The research note](docs/research.md) gives the sources and explains which aspects remain conjectural.
-- [Review of all 16 physics tests](docs/score-review.md) includes failure cases, controls, validation coverage and proposed improvements.
+- [Physics v2](docs/protocol-v2.md) documents the seven current components, exact interference failures, verification, [calibration and controls](docs/v2-controls.md) and replay instructions. `wolfram_explorer/v2/` contains the evaluator, study, audit and standalone report.
+- [Geometry](docs/geometry.md), [field](docs/field.md) and [multiway](docs/multiway.md) document the v1 tests. [The research note](docs/research.md) gives the sources and explains which aspects remain conjectural.
+- [Review of all 16 v1 physics tests](docs/score-review.md) includes failure cases, controls, validation coverage and proposed improvements.
 - `search.py` runs a bounded process pool with one numerical thread per worker. A coordinator commits one compressed result and scalar rating per task in SQLite WAL mode. `SELECT * FROM best_candidates WHERE name='reference' AND stage='validation'` reads the materialized results. `audit` checks score reconstruction, counts and database integrity.
-- `report.py` embeds the complete snapshot in HTML. For large experiments the CLI leaderboard and CSV use less browser memory. The generated extended report is a clearly labeled shortlist. Run `report --campaign extended --database results/extended.sqlite` for the full snapshot.
+- The v1 `report.py` embeds the complete snapshot in HTML. For large experiments the CLI leaderboard and CSV use less browser memory. The generated extended report is a clearly labeled shortlist. Run `report --campaign extended --database results/extended.sqlite` for the full snapshot.
 
 Use `python scripts/reproduce.py` to create fresh campaign artifacts, including the 40,000-rule extension, or `--reference-only` to run only the pilot and reference campaign. Stages are intentionally costly. On large machines increase workers within available memory and CPU limits.
