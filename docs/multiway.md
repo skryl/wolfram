@@ -104,6 +104,7 @@ supported a locality measurement.
 | `707a31b209` | 100.00 | 100.00 | 100.00 | 100.00 | 90.72 | 77.37 | 66.48* |
 | `70dc71d14d` | 100.00 | 92.00 | 84.78 | 74.40 | 65.93* | 64.02* | — |
 | `87d0385cc1` | 100.00 | 100.00 | 100.00 | 100.00 | 90.72 | 77.37 | 66.48* |
+| `bc540471dd` | 100.00 | 100.00 | 94.67 | 89.05 | 77.37 | 66.48* | 64.03* |
 | `db823b51b2` | 100.00 | 100.00 | 89.80 | 75.59 | 65.85* | 64.02* | 64.00* |
 
 All entries use the loop input and a fixed validation detector seed per
@@ -163,13 +164,15 @@ interference scores range from 97.33 to 100 at step 14. All four score
 change](score-review.md#can-a-passive-label-change-the-interference-result)
 also changes the alternate phase credit with the same default transfer.
 
-The three round 69 arrivals `707a31b209`, `70dc71d14d` and `87d0385cc1`
+The first three round 69 arrivals `707a31b209`, `70dc71d14d` and `87d0385cc1`
 each test one pair. For all three, the step 5 map between eight inputs
 and eight outputs sends one unit vector to zero and doubles the squared
 norm of another, while the selected root retains unit norm. The first and
 third rules retain 100 points through step 15, then fall to 66.48 by
 step 18. The second falls from 84.78 at step 14 to 64.02 at step 17.
-Its final step exceeds even the higher budget.
+Its final step exceeds even the higher budget. A fourth candidate,
+`bc540471dd`, also fails the transfer test at step 5. It scores 94.67 at
+step 14 and 64.03 at step 18.
 
 The round 68 combined-score leader `de6dcadd4a` reaches 100 on
 interference at step 14 with one tested pair. The smallest squared
@@ -202,5 +205,5 @@ physical experiment.
 
 ```bash
 python scripts/depth_sweep.py --output depth.json
-python scripts/depth_sweep.py 990185f048 2e4dbcbfbc a7a3700cc8 3c1ca7fe8e 659332a28c 43a31dd005 5b1590f2ab 4068c18195 17de0e142f f0c6c2c807 92bf4f9d4e 9c693d91ee a47cec0aa0 cc501316d8 4142128a6c 473d783d6e edcd8c3216 7d9b6a7ce0 0118e31ca0 29d55a120e 2e262fba30 44efe7de27 aaf252cf3b 9088718b5b abf97ed911 d23c518239 f9f73a756c 43c2901ca1 5704190808 751c15f2e1 de6dcadd4a 707a31b209 70dc71d14d 87d0385cc1 db823b51b2 --max-channels 3000000 --max-states 6000 --output extended_depth.json
+python scripts/depth_sweep.py 990185f048 2e4dbcbfbc a7a3700cc8 3c1ca7fe8e 659332a28c 43a31dd005 5b1590f2ab 4068c18195 17de0e142f f0c6c2c807 92bf4f9d4e 9c693d91ee a47cec0aa0 cc501316d8 4142128a6c 473d783d6e edcd8c3216 7d9b6a7ce0 0118e31ca0 29d55a120e 2e262fba30 44efe7de27 aaf252cf3b 9088718b5b abf97ed911 d23c518239 f9f73a756c 43c2901ca1 5704190808 751c15f2e1 de6dcadd4a 707a31b209 70dc71d14d 87d0385cc1 bc540471dd db823b51b2 --max-channels 3000000 --max-states 6000 --output extended_depth.json
 ```
