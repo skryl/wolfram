@@ -389,14 +389,27 @@ locally from a source installation, unzip it into `study` and run
 
 ```sh
 python -m scripts.publish_v2 --verify --output study
+python -m scripts.verify_v2_transfers --study study --workers 2 --output replay.json
 ```
 
-The verifier reaggregates the acceptance contrasts, selection, rankings,
+The first command reaggregates the acceptance contrasts, selection, rankings,
 bootstrap and replication decisions, and recomputes field observations
 from the stored orders. For n events, `orders[str(n)]` is a lowercase
 hex string of row-major bits packed most significant bit first.
 [The decoder](../wolfram_explorer/v2/evidence.py) checks each strict
-order. Treat simulation seeds as unsigned 64-bit integers. To rerun
+order. Treat simulation seeds as unsigned 64-bit integers.
+
+The [second check](../scripts/verify_v2_transfers.py) expands the multiway
+system again with the Python matcher and incidence encoder. It uses
+separate integer sparse matrices for the real and imaginary parts of
+each layer. It checks preservation through each claimed prefix and the
+exact residual for each failure. Four detector intensities at relative
+phases 0, π/2, π and 3π/2 recover the response independently. The two
+calculations share the definition of isomorphism and the recorded
+preparations. This checks numerical and implementation consistency.
+The phase assumptions still need physical justification.
+
+To rerun
 simulations, supply the original v1 campaign directory or the
 [physics archive](https://skryl.github.io/wolfram/data/physics.zip)
 covering all 72 rounds.

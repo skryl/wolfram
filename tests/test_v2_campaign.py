@@ -190,6 +190,13 @@ def test_recreate_published_study_without_a_database(tmp_path, monkeypatch):
         assert sum(bool(r["independent_median"]) for r in c) == 5
         z.extractall(tmp_path / "unpacked")
     assert publication.verify(tmp_path / "unpacked") == report
+    from scripts import verify_v2_transfers
+
+    independent = verify_v2_transfers.verify(tmp_path / "unpacked", workers=2)
+    checks = independent["checks"]
+    assert checks["screening"]["runs"] == 9
+    assert checks["validation"]["laws"] == 10
+    assert checks["independent"]["laws"] == 30
     for filename, message in (
         ("manifest.json", "frozen manifest"),
         ("selection.json", "frozen selection"),
