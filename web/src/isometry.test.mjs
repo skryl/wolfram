@@ -21,12 +21,14 @@ test('the exact check covers every entry with the right first failure type', () 
     assert.equal(check?.kind, r.kind, r.id)
     assert.equal(check?.step, r.step)
     if (r.interference >= 100 - 1e-10) {
-      assert.deepEqual(check, { kind: 'overlap', step: 5, identical: true })
+      assert.equal(check.kind, 'overlap')
+      assert.equal(check.step, 5)
+      assert.equal(check.identical || check.phaseOnly, true)
       perfect++
     }
   }
   assert.equal(perfect, report.perfect.total)
-  assert.deepEqual(checkedIsometry(report, trial.id, trial), { kind: 'overlap', step: 5, identical: true })
+  assert.deepEqual(checkedIsometry(report, trial.id, trial), { kind: 'overlap', step: 5, identical: true, phaseOnly: false })
 })
 
 test('an unavailable or conflicting audit cannot give a rule a result', () => {
@@ -54,6 +56,11 @@ test('only an inner product of exactly +1 supports an identical-output claim', (
   for (const numerator of [[-2, 0], [0, 2], [1, -1]]) {
     assert.equal(entry({ ...leader, numerator }).identical, false)
   }
+  assert.equal(entry({ ...leader, numerator: [0, -2] }).phaseOnly, true)
+  assert.equal(entry({ ...leader, numerator: [-2, 0] }).phaseOnly, true)
+  assert.equal(entry({ ...leader, numerator: [1, -1] }).phaseOnly, false)
+  const second = report.results.find(r => r.id.startsWith('44efe7de27'))
+  assert.equal(entry(second).phaseOnly, true)
   const norm = { ...leader, kind: 'norm', columns: [3, 3] }
   assert.equal(entry({ ...norm, numerator: [-2, 0] }).ratio, 0)
   for (const numerator of [[-3, 0], [0, 0], [1, 1], [3, 0]]) {

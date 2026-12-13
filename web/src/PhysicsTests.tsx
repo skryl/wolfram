@@ -41,7 +41,9 @@ function WholeLayerCheck({ ids, physics, names }: Props) {
               ? <>A unit input has squared output norm {Number(r.ratio.toPrecision(6))}.</>
               : r.identical
                 ? 'Two different inputs have identical outputs. Their difference disappears.'
-                : 'Two orthogonal inputs have outputs with nonzero overlap.'}</>
+                : r.phaseOnly
+                  ? 'Two different inputs produce the same state up to a phase. A superposition of them disappears.'
+                  : 'Two orthogonal inputs have outputs with nonzero overlap.'}</>
           )}
         </p>
       ))}

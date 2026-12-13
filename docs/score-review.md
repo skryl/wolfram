@@ -338,7 +338,7 @@ We checked all **1,171 complete validations through round 53** using
 the same loops, matched occurrences and default phases. The
 [exact test](../scripts/check_isometry.py) looks for the first step
 where the full map fails to preserve inner products. The
-[per-rule results](../results/isometry.json) contain the column indices
+[per-rule results](../results/review53/isometry.json) contain the column indices
 and integer arithmetic for each failure. These are necessary
 conditions for the specified orthogonal-state model. An isometry on
 a finite layer alone cannot establish reversible quantum dynamics.
@@ -362,6 +362,27 @@ family scores are 28 and 44, respectively. Their best **combined** score
 is 8.21. The current search has selected for some favorable endpoint
 statistics, often in closely related rules. The results leave open the
 existence of other rules that preserve all columns and mix the arms.
+
+### The same failure persists through round 61
+
+The [expanded check](../results/isometry.json) includes 1,341 complete
+validations. All 1,171 earlier records matched exactly. The 170 additional
+rules each failed the full-layer test. In total, 134 first failed a norm
+check, 1,191 had overlapping outputs and 16 preserved inner products.
+None of those 16 had measurable nonzero interference between the tested arms.
+
+Of **155 interference scores within $10^{-10}$ of 100**, every one loses
+an input direction at step 5. In 152 cases, including `aaf252cf3b`, the
+witness is a pair of identical outputs. In three cases, including
+`44efe7de27`, the normalized inner product is $-i$. Both output columns
+have unit length, so one is a phase multiple of the other. A suitable
+superposition still maps to zero. These are results for the chosen
+basis, normalization and phase law. They do not exclude a different
+physical interpretation of a rewrite rule.
+
+```bash
+python -m scripts.check_isometry --results results --through 61 --output isometry61.json
+```
 
 ### A positive rewrite control
 

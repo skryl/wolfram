@@ -52,7 +52,8 @@ export function checkedIsometry(data: IsometryReport | null, id: string, row: Ph
       x * x + y * y > 0 && x * x + y * y <= m * n) {
     // Both columns passed the norm check. Inner product +1 implies equal outputs.
     const identical = y === 0 && x > 0 && x * x === m * n
-    return { step: r.step, kind: r.kind, identical } as const
+    const phaseOnly = !identical && x * x + y * y === m * n
+    return { step: r.step, kind: r.kind, identical, phaseOnly } as const
   }
   return null
 }

@@ -174,7 +174,7 @@ def test_frozen_inventory_matches_validation_review_and_full_layer_matrices():
 
     root = Path(__file__).resolve().parents[1] / "results"
     matrix = json.loads((root / "transfer_check.json").read_bytes())
-    frozen = json.loads((root / "isometry.json").read_bytes())
+    frozen = json.loads((root / "review53/isometry.json").read_bytes())
     validation = json.loads((root / "score_review.json").read_bytes())["validation"]
     assert frozen["version"] == matrix["protocol"]
     assert frozen["depth"] == matrix["depth"]
@@ -201,8 +201,28 @@ def test_frozen_inventory_matches_validation_review_and_full_layer_matrices():
     assert all(r["mixing"]["visibility"] == 0 for r in preserved)
     assert frozen["preservedWithVisibility"] == 0
     assert validation["leader"]["id"] in index
+    current = json.loads((root / "isometry.json").read_bytes())
+    assert current["throughGeneration"] >= 61
+    assert current["depth"] == frozen["depth"]
+    assert current["version"] == frozen["version"]
+    full = {r["id"]: r for r in current["results"]}
+    assert len(full) == len(current["results"]) == current["allComplete"]["total"]
+    assert all(full[k] == v for k, v in index.items())
+    assert current["perfect"]["total"] == sum(
+        r["interference"] >= 100 - 1e-10 for r in full.values()
+    )
+    if current["throughGeneration"] == 61:
+        perfect_now = [r for r in full.values() if r["interference"] >= 100 - 1e-10]
+        assert len(full) == 1341
+        assert len(perfect_now) == 155
+        assert current["preservedWithVisibility"] == 0
+        assert sum(r["numerator"] == [2, 0] for r in perfect_now) == 152
+        assert sum(r["numerator"] == [0, -2] for r in perfect_now) == 3
+        for item in perfect_now:
+            assert item["step"] == 5 and item["kind"] == "overlap"
+            assert item["channels"] == [2, 2]
     for row in matrix["results"]:
-        r = index.get(row["id"])
+        r = full.get(row["id"])
         if r is None:
             continue
         assert r["interference"] == pytest.approx(row["interference"])
