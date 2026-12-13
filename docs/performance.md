@@ -780,21 +780,21 @@ orders. The timings were taken under different loads. They cannot isolate
 the cost of that addition or predict a full validation speedup.
 
 The [larger comparison](../results/v2/dispatch.json) repeated every one of
-the 2,108 v1 finalists through round 71 at v2 screening depth, once with
+the 2,140 v1 finalists through round 72 at v2 screening depth, once with
 automatic CPU dispatch on an AVX-512 host and once with the scalar geometry
-backend. All 7,541 stored causal orders and every other observation,
+backend. All 7,647 stored causal orders and every other observation,
 including missing measurements, witnesses and scores, were identical
 apart from timings. This is an equality test of the two native paths.
 Some graph sizes dispatch to the same routine in both modes.
 
-With the published v1 archive through at least round 71, use fresh
+With the published v1 archive through at least round 72, use fresh
 directories for each backend.
 
 ```bash
 python -m scripts.benchmark_v2 --rounds 3 --output timings.json
 for backend in auto scalar; do
-  wolfram-explorer compare-protocols --source physics.zip --through 71 \
-    --work "check-$backend" --workers 2 --backend "$backend" --limit 2108
+  wolfram-explorer compare-protocols --source physics.zip --through 72 \
+    --work "check-$backend" --workers 2 --backend "$backend" --limit 2140
 done
 python -m scripts.verify_v2 check-auto/comparison.sqlite check-scalar/comparison.sqlite \
   --output dispatch.json

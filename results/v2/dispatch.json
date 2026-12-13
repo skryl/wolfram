@@ -2,14 +2,14 @@
   "campaign": "v2-comparison",
   "fingerprint": "69bfb6350c9744fd33e3890c3563848fb74ff954c4a59cd7771c1487e6129424",
   "stage": "screening",
-  "paired": 2108,
+  "paired": 2140,
   "status": {
-    "limited": 340,
-    "partial": 1768
+    "limited": 371,
+    "partial": 1769
   },
   "equal": true,
-  "shared_orders": 7541,
+  "shared_orders": 7647,
   "additional_orders": 0,
-  "scores_sha256": "ca493475cbdbbea1be102f3fa98bd950b38bc99023ba04de20c8be7626e96538",
-  "observations_sha256": "3b52e3c9f4834edf28a643a4c73d25cb76669708a2168cd8ce07025cdb0a777e"
+  "scores_sha256": "c76f5f0922cc9c7efb163478620c5f868c9e0ab7a72b4b6375a2af64b25e2b0a",
+  "observations_sha256": "38868c9c6bbceb230f0bef26ed6329255bf997b5a297914f8187ef857241a8b6"
 }
