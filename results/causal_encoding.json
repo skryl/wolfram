@@ -1,0 +1,2436 @@
+{
+  "protocol": {
+    "version": "1.0",
+    "weights": {
+      "space": {
+        "spatial": 12,
+        "causal": 10,
+        "invariance": 8,
+        "homogeneity": 6,
+        "locality": 5,
+        "curvature": 4,
+        "stability": 5
+      },
+      "field": {
+        "correlation": 12,
+        "spectrum": 6,
+        "entropy": 4,
+        "cutoff": 3
+      },
+      "interference": {
+        "norm": 7,
+        "interference": 7,
+        "complementary": 5,
+        "inner_product": 4,
+        "phase_stability": 2
+      }
+    },
+    "budgets": {
+      "screening": {
+        "events": 1024,
+        "histories": 3,
+        "depth": 5,
+        "states": 256,
+        "interval": 64,
+        "origins": 16
+      },
+      "refinement": {
+        "events": 16384,
+        "histories": 12,
+        "depth": 9,
+        "states": 4096,
+        "interval": 256,
+        "origins": 64
+      },
+      "validation": {
+        "events": 131072,
+        "histories": 32,
+        "depth": 14,
+        "states": 32768,
+        "interval": 512,
+        "origins": 256
+      }
+    }
+  },
+  "seed": 66184792,
+  "drawsPerSize": 512,
+  "resamples": 2048,
+  "tieTolerance": 1e-12,
+  "results": [
+    {
+      "events": 16,
+      "ordersSha256": "0467b6b0be79ff92fe7c6eae9d7b7cf2172a91fd995476a4f34b03931f2691a1",
+      "flat": {
+        "status": {
+          "ok": 247,
+          "insufficient_subregion": 263,
+          "no_links": 2
+        },
+        "medianDimension": 4.103221459619859,
+        "scores": {
+          "correlation": {
+            "available": 512,
+            "mean": 0.7756633190597666
+          },
+          "spectrum": {
+            "available": 512,
+            "mean": 0.562127156113843
+          },
+          "entropy": {
+            "available": 249,
+            "mean": 0.3411773297232511
+          },
+          "cutoff": {
+            "available": 249,
+            "mean": 0.9919678714859438
+          },
+          "family": {
+            "available": 249,
+            "mean": 0.5635350441608405
+          }
+        }
+      },
+      "encodings": [
+        {
+          "cap": 2,
+          "medianSize": 18.0,
+          "medianVisible": 14.0,
+          "noAuxiliary": 135,
+          "queue": {
+            "status": {
+              "ok": 405,
+              "insufficient_subregion": 105,
+              "no_links": 2
+            },
+            "medianDimension": 3.816326936030735,
+            "scores": {
+              "correlation": {
+                "available": 512,
+                "mean": 0.33016260321242624
+              },
+              "spectrum": {
+                "available": 512,
+                "mean": 0.5465938924177456
+              },
+              "entropy": {
+                "available": 407,
+                "mean": 0.38670848062687485
+              },
+              "cutoff": {
+                "available": 407,
+                "mean": 0.9901719901719902
+              },
+              "family": {
+                "available": 407,
+                "mean": 0.3900720669303402
+              }
+            }
+          },
+          "serial": {
+            "status": {
+              "ok": 409,
+              "insufficient_subregion": 101,
+              "no_links": 2
+            },
+            "medianDimension": 3.7337641973733042,
+            "scores": {
+              "correlation": {
+                "available": 512,
+                "mean": 0.30043697486301435
+              },
+              "spectrum": {
+                "available": 512,
+                "mean": 0.550350581416829
+              },
+              "entropy": {
+                "available": 411,
+                "mean": 0.4115949537160152
+              },
+              "cutoff": {
+                "available": 411,
+                "mean": 0.9878345498783455
+              },
+              "family": {
+                "available": 411,
+                "mean": 0.3817999922020678
+              }
+            }
+          },
+          "flatMinusQueue": {
+            "correlation": {
+              "pairs": 512,
+              "mean": 0.44550071584734036,
+              "interval": [
+                0.41124579785883325,
+                0.4806031826342297
+              ],
+              "medianAbsolute": 0.4440721363211232,
+              "leftWins": 359,
+              "ties": 148,
+              "rightWins": 5,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "spectrum": {
+              "pairs": 512,
+              "mean": 0.015533263696097357,
+              "interval": [
+                0.0010781297614403578,
+                0.029688736182673193
+              ],
+              "medianAbsolute": 0.06082431867589122,
+              "leftWins": 211,
+              "ties": 142,
+              "rightWins": 159,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "entropy": {
+              "pairs": 248,
+              "mean": 0.0753951524207845,
+              "interval": [
+                0.02525844643759671,
+                0.12707088396086827
+              ],
+              "medianAbsolute": 0.09095096347764609,
+              "leftWins": 119,
+              "ties": 53,
+              "rightWins": 76,
+              "onlyLeft": 1,
+              "onlyRight": 159
+            },
+            "cutoff": {
+              "pairs": 248,
+              "mean": 0.004032258064516129,
+              "interval": [
+                0.0,
+                0.012096774193548387
+              ],
+              "medianAbsolute": 0.0,
+              "leftWins": 1,
+              "ties": 247,
+              "rightWins": 0,
+              "onlyLeft": 1,
+              "onlyRight": 159
+            },
+            "family": {
+              "pairs": 248,
+              "mean": 0.2103100168713656,
+              "interval": [
+                0.18793021952208183,
+                0.23391829662032493
+              ],
+              "medianAbsolute": 0.21306248624945215,
+              "leftWins": 194,
+              "ties": 44,
+              "rightWins": 10,
+              "onlyLeft": 1,
+              "onlyRight": 159
+            }
+          },
+          "flatMinusSerial": {
+            "correlation": {
+              "pairs": 512,
+              "mean": 0.47522634419675225,
+              "interval": [
+                0.4409038636245171,
+                0.5083325564183977
+              ],
+              "medianAbsolute": 0.5051293940770887,
+              "leftWins": 367,
+              "ties": 144,
+              "rightWins": 1,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "spectrum": {
+              "pairs": 512,
+              "mean": 0.011776574697013835,
+              "interval": [
+                -0.002204139717401974,
+                0.02571237576721604
+              ],
+              "medianAbsolute": 0.062015306206875204,
+              "leftWins": 213,
+              "ties": 142,
+              "rightWins": 157,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "entropy": {
+              "pairs": 248,
+              "mean": 0.04166767451767966,
+              "interval": [
+                -0.008851253147055906,
+                0.0929867430197354
+              ],
+              "medianAbsolute": 0.09480214809616483,
+              "leftWins": 107,
+              "ties": 52,
+              "rightWins": 89,
+              "onlyLeft": 1,
+              "onlyRight": 163
+            },
+            "cutoff": {
+              "pairs": 248,
+              "mean": 0.012096774193548387,
+              "interval": [
+                0.0,
+                0.028225806451612902
+              ],
+              "medianAbsolute": 0.0,
+              "leftWins": 3,
+              "ties": 245,
+              "rightWins": 0,
+              "onlyLeft": 1,
+              "onlyRight": 163
+            },
+            "family": {
+              "pairs": 248,
+              "mean": 0.21745814500132674,
+              "interval": [
+                0.1944874927944364,
+                0.24056638721230306
+              ],
+              "medianAbsolute": 0.22589003459002696,
+              "leftWins": 194,
+              "ties": 44,
+              "rightWins": 10,
+              "onlyLeft": 1,
+              "onlyRight": 163
+            }
+          },
+          "queueMinusSerial": {
+            "correlation": {
+              "pairs": 512,
+              "mean": 0.02972562834941189,
+              "interval": [
+                0.02107445543637766,
+                0.03987608008330739
+              ],
+              "medianAbsolute": 0.0,
+              "leftWins": 151,
+              "ties": 263,
+              "rightWins": 98,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "spectrum": {
+              "pairs": 512,
+              "mean": -0.0037566889990835236,
+              "interval": [
+                -0.007406739172153496,
+                -0.00024229336396591647
+              ],
+              "medianAbsolute": 0.0,
+              "leftWins": 110,
+              "ties": 272,
+              "rightWins": 130,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "entropy": {
+              "pairs": 407,
+              "mean": -0.022697514005260627,
+              "interval": [
+                -0.044237601481686706,
+                -0.0023747318341289297
+              ],
+              "medianAbsolute": 0.00025917014218187817,
+              "leftWins": 104,
+              "ties": 172,
+              "rightWins": 131,
+              "onlyLeft": 0,
+              "onlyRight": 4
+            },
+            "cutoff": {
+              "pairs": 407,
+              "mean": 0.002457002457002457,
+              "interval": [
+                -0.007371007371007371,
+                0.012285012285012284
+              ],
+              "medianAbsolute": 0.0,
+              "leftWins": 3,
+              "ties": 402,
+              "rightWins": 2,
+              "onlyLeft": 0,
+              "onlyRight": 4
+            },
+            "family": {
+              "pairs": 407,
+              "mean": 0.010582361876077934,
+              "interval": [
+                0.005164042871633612,
+                0.01647205030232306
+              ],
+              "medianAbsolute": 0.003900228528822547,
+              "leftWins": 136,
+              "ties": 162,
+              "rightWins": 109,
+              "onlyLeft": 0,
+              "onlyRight": 4
+            }
+          }
+        },
+        {
+          "cap": 3,
+          "medianSize": 17.0,
+          "medianVisible": 15.5,
+          "noAuxiliary": 248,
+          "queue": {
+            "status": {
+              "ok": 343,
+              "insufficient_subregion": 167,
+              "no_links": 2
+            },
+            "medianDimension": 3.952380438632418,
+            "scores": {
+              "correlation": {
+                "available": 512,
+                "mean": 0.5186969461432602
+              },
+              "spectrum": {
+                "available": 512,
+                "mean": 0.5701551909711575
+              },
+              "entropy": {
+                "available": 345,
+                "mean": 0.4172303266844879
+              },
+              "cutoff": {
+                "available": 345,
+                "mean": 0.9884057971014493
+              },
+              "family": {
+                "available": 345,
+                "mean": 0.45919722556166165
+              }
+            }
+          },
+          "serial": {
+            "status": {
+              "ok": 347,
+              "insufficient_subregion": 163,
+              "no_links": 2
+            },
+            "medianDimension": 3.904760877264836,
+            "scores": {
+              "correlation": {
+                "available": 512,
+                "mean": 0.5081846130809382
+              },
+              "spectrum": {
+                "available": 512,
+                "mean": 0.570680257840922
+              },
+              "entropy": {
+                "available": 349,
+                "mean": 0.4274902467866948
+              },
+              "cutoff": {
+                "available": 349,
+                "mean": 0.9856733524355301
+              },
+              "family": {
+                "available": 349,
+                "mean": 0.4571627183546405
+              }
+            }
+          },
+          "flatMinusQueue": {
+            "correlation": {
+              "pairs": 512,
+              "mean": 0.25696637291650637,
+              "interval": [
+                0.2273490463446156,
+                0.28711268355286135
+              ],
+              "medianAbsolute": 0.0,
+              "leftWins": 245,
+              "ties": 260,
+              "rightWins": 7,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "spectrum": {
+              "pairs": 512,
+              "mean": -0.008028034857314648,
+              "interval": [
+                -0.01879015814924286,
+                0.002049234515894378
+              ],
+              "medianAbsolute": 0.0009729999009960855,
+              "leftWins": 132,
+              "ties": 256,
+              "rightWins": 124,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "entropy": {
+              "pairs": 246,
+              "mean": 0.024415662310486027,
+              "interval": [
+                -0.011770044001926919,
+                0.06221469229049776
+              ],
+              "medianAbsolute": 0.0004129269022217221,
+              "leftWins": 79,
+              "ties": 104,
+              "rightWins": 63,
+              "onlyLeft": 3,
+              "onlyRight": 99
+            },
+            "cutoff": {
+              "pairs": 246,
+              "mean": 0.008130081300813009,
+              "interval": [
+                0.0,
+                0.02032520325203252
+              ],
+              "medianAbsolute": 0.0,
+              "leftWins": 2,
+              "ties": 244,
+              "rightWins": 0,
+              "onlyLeft": 3,
+              "onlyRight": 99
+            },
+            "family": {
+              "pairs": 246,
+              "mean": 0.13281826963074833,
+              "interval": [
+                0.11241310131447263,
+                0.1545635375372625
+              ],
+              "medianAbsolute": 0.06500939045070614,
+              "leftWins": 136,
+              "ties": 96,
+              "rightWins": 14,
+              "onlyLeft": 3,
+              "onlyRight": 99
+            }
+          },
+          "flatMinusSerial": {
+            "correlation": {
+              "pairs": 512,
+              "mean": 0.26747870597882833,
+              "interval": [
+                0.2387928514306098,
+                0.2967058126933364
+              ],
+              "medianAbsolute": 0.0,
+              "leftWins": 250,
+              "ties": 258,
+              "rightWins": 4,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "spectrum": {
+              "pairs": 512,
+              "mean": -0.008553101727079035,
+              "interval": [
+                -0.018743138263577937,
+                0.0012848522118102676
+              ],
+              "medianAbsolute": 0.00038781158646150615,
+              "leftWins": 131,
+              "ties": 256,
+              "rightWins": 125,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "entropy": {
+              "pairs": 248,
+              "mean": 0.018932395659257674,
+              "interval": [
+                -0.018962070996593475,
+                0.056610007297295165
+              ],
+              "medianAbsolute": 0.0005832146832133559,
+              "leftWins": 82,
+              "ties": 104,
+              "rightWins": 62,
+              "onlyLeft": 1,
+              "onlyRight": 101
+            },
+            "cutoff": {
+              "pairs": 248,
+              "mean": 0.008064516129032258,
+              "interval": [
+                0.0,
+                0.020161290322580645
+              ],
+              "medianAbsolute": 0.0,
+              "leftWins": 2,
+              "ties": 246,
+              "rightWins": 0,
+              "onlyLeft": 1,
+              "onlyRight": 101
+            },
+            "family": {
+              "pairs": 248,
+              "mean": 0.1341374621193584,
+              "interval": [
+                0.11319577484592133,
+                0.15443658746238778
+              ],
+              "medianAbsolute": 0.07204317636988462,
+              "leftWins": 137,
+              "ties": 96,
+              "rightWins": 15,
+              "onlyLeft": 1,
+              "onlyRight": 101
+            }
+          },
+          "queueMinusSerial": {
+            "correlation": {
+              "pairs": 512,
+              "mean": 0.010512333062321952,
+              "interval": [
+                0.005448600659887822,
+                0.01646631591371296
+              ],
+              "medianAbsolute": 0.0,
+              "leftWins": 48,
+              "ties": 430,
+              "rightWins": 34,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "spectrum": {
+              "pairs": 512,
+              "mean": -0.0005250668697643855,
+              "interval": [
+                -0.0019554047853253486,
+                0.0006635983175647912
+              ],
+              "medianAbsolute": 0.0,
+              "leftWins": 38,
+              "ties": 433,
+              "rightWins": 41,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "entropy": {
+              "pairs": 345,
+              "mean": -0.005017431946148001,
+              "interval": [
+                -0.01745014333552277,
+                0.005704674277334719
+              ],
+              "medianAbsolute": 0.0,
+              "leftWins": 34,
+              "ties": 272,
+              "rightWins": 39,
+              "onlyLeft": 0,
+              "onlyRight": 4
+            },
+            "cutoff": {
+              "pairs": 345,
+              "mean": 0.002898550724637681,
+              "interval": [
+                0.0,
+                0.008695652173913044
+              ],
+              "medianAbsolute": 0.0,
+              "leftWins": 1,
+              "ties": 344,
+              "rightWins": 0,
+              "onlyLeft": 0,
+              "onlyRight": 4
+            },
+            "family": {
+              "pairs": 345,
+              "mean": 0.004490784201700821,
+              "interval": [
+                0.001093449073566744,
+                0.008204052697820525
+              ],
+              "medianAbsolute": 0.0,
+              "leftWins": 47,
+              "ties": 267,
+              "rightWins": 31,
+              "onlyLeft": 0,
+              "onlyRight": 4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "events": 32,
+      "ordersSha256": "b5d844b0f3b10a95adf0cb517f7a89d3954169a12960f582d62ee4cab987908a",
+      "flat": {
+        "status": {
+          "ok": 471,
+          "insufficient_subregion": 41
+        },
+        "medianDimension": 3.990455548642003,
+        "scores": {
+          "correlation": {
+            "available": 512,
+            "mean": 0.43913290186003306
+          },
+          "spectrum": {
+            "available": 512,
+            "mean": 0.5413072016658158
+          },
+          "entropy": {
+            "available": 471,
+            "mean": 0.6135978770311827
+          },
+          "cutoff": {
+            "available": 471,
+            "mean": 0.909877178405792
+          },
+          "family": {
+            "available": 471,
+            "mean": 0.5450068491621565
+          }
+        }
+      },
+      "encodings": [
+        {
+          "cap": 2,
+          "medianSize": 50.0,
+          "medianVisible": 21.0,
+          "noAuxiliary": 0,
+          "queue": {
+            "status": {
+              "ok": 511,
+              "insufficient_subregion": 1
+            },
+            "medianDimension": 3.8769842152430156,
+            "scores": {
+              "correlation": {
+                "available": 512,
+                "mean": 0.025091068703706025
+              },
+              "spectrum": {
+                "available": 512,
+                "mean": 0.1919891602518006
+              },
+              "entropy": {
+                "available": 511,
+                "mean": 0.5563327503030169
+              },
+              "cutoff": {
+                "available": 511,
+                "mean": 0.9055895390269787
+              },
+              "family": {
+                "available": 511,
+                "mean": 0.25519847375514965
+              }
+            }
+          },
+          "serial": {
+            "status": {
+              "ok": 511,
+              "insufficient_subregion": 1
+            },
+            "medianDimension": 3.520929471726583,
+            "scores": {
+              "correlation": {
+                "available": 512,
+                "mean": 0.01295311877850703
+              },
+              "spectrum": {
+                "available": 512,
+                "mean": 0.1746103533750405
+              },
+              "entropy": {
+                "available": 511,
+                "mean": 0.5028334995051429
+              },
+              "cutoff": {
+                "available": 511,
+                "mean": 0.8882410543193309
+              },
+              "family": {
+                "available": 511,
+                "mean": 0.23454008199362258
+              }
+            }
+          },
+          "flatMinusQueue": {
+            "correlation": {
+              "pairs": 512,
+              "mean": 0.41404183315632703,
+              "interval": [
+                0.38413223559411064,
+                0.44111269515716134
+              ],
+              "medianAbsolute": 0.38088453286647794,
+              "leftWins": 501,
+              "ties": 1,
+              "rightWins": 10,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "spectrum": {
+              "pairs": 512,
+              "mean": 0.34931804141401523,
+              "interval": [
+                0.32094920127816035,
+                0.3774996250038438
+              ],
+              "medianAbsolute": 0.39654341374277136,
+              "leftWins": 441,
+              "ties": 1,
+              "rightWins": 70,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "entropy": {
+              "pairs": 471,
+              "mean": 0.05155051096894736,
+              "interval": [
+                0.019167907577442123,
+                0.08434271532766749
+              ],
+              "medianAbsolute": 0.2400954875008129,
+              "leftWins": 255,
+              "ties": 0,
+              "rightWins": 216,
+              "onlyLeft": 0,
+              "onlyRight": 40
+            },
+            "cutoff": {
+              "pairs": 471,
+              "mean": 0.012305512922169703,
+              "interval": [
+                -0.021145175488711088,
+                0.04323880302102881
+              ],
+              "medianAbsolute": 0.0,
+              "leftWins": 64,
+              "ties": 341,
+              "rightWins": 66,
+              "onlyLeft": 0,
+              "onlyRight": 40
+            },
+            "family": {
+              "pairs": 471,
+              "mean": 0.29187482250800556,
+              "interval": [
+                0.27328440851850494,
+                0.3092902473289647
+              ],
+              "medianAbsolute": 0.2903406939857097,
+              "leftWins": 437,
+              "ties": 0,
+              "rightWins": 34,
+              "onlyLeft": 0,
+              "onlyRight": 40
+            }
+          },
+          "flatMinusSerial": {
+            "correlation": {
+              "pairs": 512,
+              "mean": 0.42617978308152604,
+              "interval": [
+                0.3990308099870039,
+                0.4556531026038253
+              ],
+              "medianAbsolute": 0.39523432389495916,
+              "leftWins": 507,
+              "ties": 1,
+              "rightWins": 4,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "spectrum": {
+              "pairs": 512,
+              "mean": 0.3666968482907754,
+              "interval": [
+                0.34024585337623275,
+                0.3939935553120573
+              ],
+              "medianAbsolute": 0.39615328973335795,
+              "leftWins": 443,
+              "ties": 1,
+              "rightWins": 68,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "entropy": {
+              "pairs": 471,
+              "mean": 0.10710178440823365,
+              "interval": [
+                0.07391269928261825,
+                0.14025730725501973
+              ],
+              "medianAbsolute": 0.2636987422881477,
+              "leftWins": 295,
+              "ties": 0,
+              "rightWins": 176,
+              "onlyLeft": 0,
+              "onlyRight": 40
+            },
+            "cutoff": {
+              "pairs": 471,
+              "mean": 0.029004276284730433,
+              "interval": [
+                -0.004319163350122319,
+                0.06251288747270045
+              ],
+              "medianAbsolute": 0.0,
+              "leftWins": 76,
+              "ties": 333,
+              "rightWins": 62,
+              "onlyLeft": 0,
+              "onlyRight": 40
+            },
+            "family": {
+              "pairs": 471,
+              "mean": 0.31254144501938536,
+              "interval": [
+                0.2938083469361884,
+                0.33233299812515577
+              ],
+              "medianAbsolute": 0.3030726447991925,
+              "leftWins": 444,
+              "ties": 0,
+              "rightWins": 27,
+              "onlyLeft": 0,
+              "onlyRight": 40
+            }
+          },
+          "queueMinusSerial": {
+            "correlation": {
+              "pairs": 512,
+              "mean": 0.012137949925198996,
+              "interval": [
+                0.00656723143154492,
+                0.01891652963636209
+              ],
+              "medianAbsolute": 5.0578618848918974e-06,
+              "leftWins": 422,
+              "ties": 38,
+              "rightWins": 52,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "spectrum": {
+              "pairs": 512,
+              "mean": 0.017378806876760123,
+              "interval": [
+                0.011705565027877897,
+                0.023692862739883518
+              ],
+              "medianAbsolute": 0.02405859584301863,
+              "leftWins": 287,
+              "ties": 14,
+              "rightWins": 211,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "entropy": {
+              "pairs": 511,
+              "mean": 0.05349925079787391,
+              "interval": [
+                0.027839552355320003,
+                0.07948774105360469
+              ],
+              "medianAbsolute": 0.17659165473167865,
+              "leftWins": 295,
+              "ties": 14,
+              "rightWins": 202,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "cutoff": {
+              "pairs": 511,
+              "mean": 0.017348484707647827,
+              "interval": [
+                -0.012272986284121956,
+                0.04908445198064736
+              ],
+              "medianAbsolute": 0.0,
+              "leftWins": 68,
+              "ties": 382,
+              "rightWins": 61,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "family": {
+              "pairs": 511,
+              "mean": 0.02065839176152705,
+              "interval": [
+                0.013758426350963792,
+                0.02764179006980543
+              ],
+              "medianAbsolute": 0.0398804468208836,
+              "leftWins": 301,
+              "ties": 12,
+              "rightWins": 198,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            }
+          }
+        },
+        {
+          "cap": 3,
+          "medianSize": 39.0,
+          "medianVisible": 26.0,
+          "noAuxiliary": 12,
+          "queue": {
+            "status": {
+              "ok": 505,
+              "insufficient_subregion": 7
+            },
+            "medianDimension": 3.898861175525826,
+            "scores": {
+              "correlation": {
+                "available": 512,
+                "mean": 0.07949127081292084
+              },
+              "spectrum": {
+                "available": 512,
+                "mean": 0.3036080260445897
+              },
+              "entropy": {
+                "available": 505,
+                "mean": 0.6068615190492503
+              },
+              "cutoff": {
+                "available": 505,
+                "mean": 0.8761730544418843
+              },
+              "family": {
+                "available": 505,
+                "mean": 0.3105216692755789
+              }
+            }
+          },
+          "serial": {
+            "status": {
+              "ok": 505,
+              "insufficient_subregion": 7
+            },
+            "medianDimension": 3.7337641973733042,
+            "scores": {
+              "correlation": {
+                "available": 512,
+                "mean": 0.05872959501639058
+              },
+              "spectrum": {
+                "available": 512,
+                "mean": 0.2891875665250371
+              },
+              "entropy": {
+                "available": 505,
+                "mean": 0.5650969733369174
+              },
+              "cutoff": {
+                "available": 505,
+                "mean": 0.8776943961983374
+              },
+              "family": {
+                "available": 505,
+                "mean": 0.29040927820105744
+              }
+            }
+          },
+          "flatMinusQueue": {
+            "correlation": {
+              "pairs": 512,
+              "mean": 0.3596416310471122,
+              "interval": [
+                0.33054000107659465,
+                0.38734899923474464
+              ],
+              "medianAbsolute": 0.33401979185513,
+              "leftWins": 474,
+              "ties": 12,
+              "rightWins": 26,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "spectrum": {
+              "pairs": 512,
+              "mean": 0.23769917562122617,
+              "interval": [
+                0.2116226890169282,
+                0.26362752856619825
+              ],
+              "medianAbsolute": 0.2654389747181443,
+              "leftWins": 399,
+              "ties": 12,
+              "rightWins": 101,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "entropy": {
+              "pairs": 471,
+              "mean": -0.0016383397350960584,
+              "interval": [
+                -0.031902419122377255,
+                0.028192981440232644
+              ],
+              "medianAbsolute": 0.2155511906427106,
+              "leftWins": 230,
+              "ties": 5,
+              "rightWins": 236,
+              "onlyLeft": 0,
+              "onlyRight": 34
+            },
+            "cutoff": {
+              "pairs": 471,
+              "mean": 0.0380247324220476,
+              "interval": [
+                0.004676176653764024,
+                0.07296235689481231
+              ],
+              "medianAbsolute": 0.0,
+              "leftWins": 88,
+              "ties": 319,
+              "rightWins": 64,
+              "onlyLeft": 0,
+              "onlyRight": 34
+            },
+            "family": {
+              "pairs": 471,
+              "mean": 0.2406638680124114,
+              "interval": [
+                0.22275875597750433,
+                0.2588206540114803
+              ],
+              "medianAbsolute": 0.2221244573021863,
+              "leftWins": 414,
+              "ties": 5,
+              "rightWins": 52,
+              "onlyLeft": 0,
+              "onlyRight": 34
+            }
+          },
+          "flatMinusSerial": {
+            "correlation": {
+              "pairs": 512,
+              "mean": 0.38040330684364243,
+              "interval": [
+                0.35180631769790405,
+                0.4086532209159638
+              ],
+              "medianAbsolute": 0.3449400002661447,
+              "leftWins": 484,
+              "ties": 12,
+              "rightWins": 16,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "spectrum": {
+              "pairs": 512,
+              "mean": 0.25211963514077884,
+              "interval": [
+                0.22543024208960938,
+                0.2786177176254014
+              ],
+              "medianAbsolute": 0.2723492639001038,
+              "leftWins": 406,
+              "ties": 12,
+              "rightWins": 94,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "entropy": {
+              "pairs": 471,
+              "mean": 0.04126940954989734,
+              "interval": [
+                0.011471062378289754,
+                0.06965827849290634
+              ],
+              "medianAbsolute": 0.20747787045431615,
+              "leftWins": 257,
+              "ties": 5,
+              "rightWins": 209,
+              "onlyLeft": 0,
+              "onlyRight": 34
+            },
+            "cutoff": {
+              "pairs": 471,
+              "mean": 0.03765964973260154,
+              "interval": [
+                0.005777044265921469,
+                0.0713383180143091
+              ],
+              "medianAbsolute": 0.0,
+              "leftWins": 81,
+              "ties": 328,
+              "rightWins": 62,
+              "onlyLeft": 0,
+              "onlyRight": 34
+            },
+            "family": {
+              "pairs": 471,
+              "mean": 0.2600199779191131,
+              "interval": [
+                0.2416152176303001,
+                0.27795432568259476
+              ],
+              "medianAbsolute": 0.23879646852676445,
+              "leftWins": 423,
+              "ties": 5,
+              "rightWins": 43,
+              "onlyLeft": 0,
+              "onlyRight": 34
+            }
+          },
+          "queueMinusSerial": {
+            "correlation": {
+              "pairs": 512,
+              "mean": 0.02076167579653027,
+              "interval": [
+                0.013185969509803106,
+                0.02910639096928088
+              ],
+              "medianAbsolute": 2.5100123450348428e-05,
+              "leftWins": 332,
+              "ties": 101,
+              "rightWins": 79,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "spectrum": {
+              "pairs": 512,
+              "mean": 0.014420459519552661,
+              "interval": [
+                0.010016437831864726,
+                0.018887038745412553
+              ],
+              "medianAbsolute": 0.019095078661550774,
+              "leftWins": 261,
+              "ties": 101,
+              "rightWins": 150,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "entropy": {
+              "pairs": 505,
+              "mean": 0.04176454571233294,
+              "interval": [
+                0.022992429798037256,
+                0.060480880979674585
+              ],
+              "medianAbsolute": 0.05563081565727612,
+              "leftWins": 235,
+              "ties": 94,
+              "rightWins": 176,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "cutoff": {
+              "pairs": 505,
+              "mean": -0.0015213417564530467,
+              "interval": [
+                -0.031008904438260484,
+                0.027818236783428752
+              ],
+              "medianAbsolute": 0.0,
+              "leftWins": 77,
+              "ties": 354,
+              "rightWins": 74,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "family": {
+              "pairs": 505,
+              "mean": 0.020112391074521507,
+              "interval": [
+                0.014015815752476507,
+                0.02645042257519411
+              ],
+              "medianAbsolute": 0.02094084614360303,
+              "leftWins": 255,
+              "ties": 94,
+              "rightWins": 156,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "events": 64,
+      "ordersSha256": "de3b1b5b9760d2a971e9a31aae0352ecfc25d868903a17ab7b870d8aea913e49",
+      "flat": {
+        "status": {
+          "ok": 512
+        },
+        "medianDimension": 4.0334536331333055,
+        "scores": {
+          "correlation": {
+            "available": 512,
+            "mean": 0.5343588556829493
+          },
+          "spectrum": {
+            "available": 512,
+            "mean": 0.5053132074752432
+          },
+          "entropy": {
+            "available": 512,
+            "mean": 0.5686581191171765
+          },
+          "cutoff": {
+            "available": 512,
+            "mean": 0.5467477952673396
+          },
+          "family": {
+            "available": 512,
+            "mean": 0.5343624550127031
+          }
+        }
+      },
+      "encodings": [
+        {
+          "cap": 2,
+          "medianSize": 150.5,
+          "medianVisible": 27.0,
+          "noAuxiliary": 0,
+          "queue": {
+            "status": {
+              "ok": 512
+            },
+            "medianDimension": 4.389381932847161,
+            "scores": {
+              "correlation": {
+                "available": 512,
+                "mean": 0.0012032247620080646
+              },
+              "spectrum": {
+                "available": 512,
+                "mean": 0.0034160755032279417
+              },
+              "entropy": {
+                "available": 512,
+                "mean": 0.5775460917801881
+              },
+              "cutoff": {
+                "available": 512,
+                "mean": 0.6430676103741677
+              },
+              "family": {
+                "available": 512,
+                "mean": 0.17097289393626877
+              }
+            }
+          },
+          "serial": {
+            "status": {
+              "ok": 512
+            },
+            "medianDimension": 3.743311412600475,
+            "scores": {
+              "correlation": {
+                "available": 512,
+                "mean": 3.0801875971716016e-07
+              },
+              "spectrum": {
+                "available": 512,
+                "mean": 0.0012804958342653304
+              },
+              "entropy": {
+                "available": 512,
+                "mean": 0.5675850399589217
+              },
+              "cutoff": {
+                "available": 512,
+                "mean": 0.6460785866607954
+              },
+              "family": {
+                "available": 512,
+                "mean": 0.1686505036419513
+              }
+            }
+          },
+          "flatMinusQueue": {
+            "correlation": {
+              "pairs": 512,
+              "mean": 0.5331556309209412,
+              "interval": [
+                0.5129646220241235,
+                0.5542846128572929
+              ],
+              "medianAbsolute": 0.5525097228234007,
+              "leftWins": 510,
+              "ties": 0,
+              "rightWins": 2,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "spectrum": {
+              "pairs": 512,
+              "mean": 0.5018971319720151,
+              "interval": [
+                0.4751852688913949,
+                0.5288963086040169
+              ],
+              "medianAbsolute": 0.5310070930687649,
+              "leftWins": 502,
+              "ties": 0,
+              "rightWins": 10,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "entropy": {
+              "pairs": 512,
+              "mean": -0.008887972663011529,
+              "interval": [
+                -0.04323161973798819,
+                0.024941217605921284
+              ],
+              "medianAbsolute": 0.2860744043233916,
+              "leftWins": 241,
+              "ties": 0,
+              "rightWins": 271,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "cutoff": {
+              "pairs": 512,
+              "mean": -0.09631981510682802,
+              "interval": [
+                -0.13126292859414002,
+                -0.060502116697624654
+              ],
+              "medianAbsolute": 0.24362644541685863,
+              "leftWins": 224,
+              "ties": 17,
+              "rightWins": 271,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "family": {
+              "pairs": 512,
+              "mean": 0.3633895610764343,
+              "interval": [
+                0.34818446809763576,
+                0.38008901228794967
+              ],
+              "medianAbsolute": 0.36981911180553684,
+              "leftWins": 494,
+              "ties": 0,
+              "rightWins": 18,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            }
+          },
+          "flatMinusSerial": {
+            "correlation": {
+              "pairs": 512,
+              "mean": 0.5343585476641897,
+              "interval": [
+                0.5146815102302602,
+                0.5540915741429924
+              ],
+              "medianAbsolute": 0.5552851224952421,
+              "leftWins": 512,
+              "ties": 0,
+              "rightWins": 0,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "spectrum": {
+              "pairs": 512,
+              "mean": 0.5040327116409777,
+              "interval": [
+                0.4773600802201546,
+                0.5315586043331313
+              ],
+              "medianAbsolute": 0.5327129497481071,
+              "leftWins": 505,
+              "ties": 0,
+              "rightWins": 7,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "entropy": {
+              "pairs": 512,
+              "mean": 0.0010730791582547116,
+              "interval": [
+                -0.03309261628679153,
+                0.034920574222204
+              ],
+              "medianAbsolute": 0.2674937324643786,
+              "leftWins": 259,
+              "ties": 0,
+              "rightWins": 253,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "cutoff": {
+              "pairs": 512,
+              "mean": -0.09933079139345594,
+              "interval": [
+                -0.13846194318628827,
+                -0.06239550212972804
+              ],
+              "medianAbsolute": 0.2710962168485203,
+              "leftWins": 215,
+              "ties": 6,
+              "rightWins": 291,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "family": {
+              "pairs": 512,
+              "mean": 0.3657119513707517,
+              "interval": [
+                0.3502409695409125,
+                0.38143152373463746
+              ],
+              "medianAbsolute": 0.38004069394440765,
+              "leftWins": 494,
+              "ties": 0,
+              "rightWins": 18,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            }
+          },
+          "queueMinusSerial": {
+            "correlation": {
+              "pairs": 512,
+              "mean": 0.0012029167432483475,
+              "interval": [
+                0.0007952542262882848,
+                0.0016440252681520307
+              ],
+              "medianAbsolute": 1.989053651636605e-05,
+              "leftWins": 510,
+              "ties": 1,
+              "rightWins": 1,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "spectrum": {
+              "pairs": 512,
+              "mean": 0.0021355796689626113,
+              "interval": [
+                0.0008959424037880997,
+                0.0038376751233622944
+              ],
+              "medianAbsolute": 6.43114909514553e-06,
+              "leftWins": 328,
+              "ties": 1,
+              "rightWins": 183,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "entropy": {
+              "pairs": 512,
+              "mean": 0.009961051821266241,
+              "interval": [
+                -0.02167066150840108,
+                0.03973400903669532
+              ],
+              "medianAbsolute": 0.2438704707254522,
+              "leftWins": 254,
+              "ties": 0,
+              "rightWins": 258,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "cutoff": {
+              "pairs": 512,
+              "mean": -0.003010976286627922,
+              "interval": [
+                -0.03279440073840453,
+                0.026330887468532783
+              ],
+              "medianAbsolute": 0.1573407036122072,
+              "leftWins": 188,
+              "ties": 97,
+              "rightWins": 227,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "family": {
+              "pairs": 512,
+              "mean": 0.0023223902943174837,
+              "interval": [
+                -0.004201272887295367,
+                0.008601049622521202
+              ],
+              "medianAbsolute": 0.04591547786676739,
+              "leftWins": 260,
+              "ties": 0,
+              "rightWins": 252,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            }
+          }
+        },
+        {
+          "cap": 3,
+          "medianSize": 102.0,
+          "medianVisible": 40.0,
+          "noAuxiliary": 0,
+          "queue": {
+            "status": {
+              "ok": 512
+            },
+            "medianDimension": 4.13110207884017,
+            "scores": {
+              "correlation": {
+                "available": 512,
+                "mean": 0.0039912639027336275
+              },
+              "spectrum": {
+                "available": 512,
+                "mean": 0.019623060703216483
+              },
+              "entropy": {
+                "available": 512,
+                "mean": 0.48409774205286715
+              },
+              "cutoff": {
+                "available": 512,
+                "mean": 0.6912681111254926
+              },
+              "family": {
+                "available": 512,
+                "mean": 0.16703315330560195
+              }
+            }
+          },
+          "serial": {
+            "status": {
+              "ok": 512
+            },
+            "medianDimension": 3.772398936290646,
+            "scores": {
+              "correlation": {
+                "available": 512,
+                "mean": 0.0003419039598852397
+              },
+              "spectrum": {
+                "available": 512,
+                "mean": 0.013524102108920959
+              },
+              "entropy": {
+                "available": 512,
+                "mean": 0.5178248061981319
+              },
+              "cutoff": {
+                "available": 512,
+                "mean": 0.6878781928616495
+              },
+              "family": {
+                "available": 512,
+                "mean": 0.16880725054198498
+              }
+            }
+          },
+          "flatMinusQueue": {
+            "correlation": {
+              "pairs": 512,
+              "mean": 0.5303675917802156,
+              "interval": [
+                0.5087650850729193,
+                0.5519103671446209
+              ],
+              "medianAbsolute": 0.5492446485758171,
+              "leftWins": 509,
+              "ties": 0,
+              "rightWins": 3,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "spectrum": {
+              "pairs": 512,
+              "mean": 0.48569014677202665,
+              "interval": [
+                0.4563439301469813,
+                0.5140765177503821
+              ],
+              "medianAbsolute": 0.5302286226834791,
+              "leftWins": 485,
+              "ties": 0,
+              "rightWins": 27,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "entropy": {
+              "pairs": 512,
+              "mean": 0.08456037706430937,
+              "interval": [
+                0.0547573637170693,
+                0.11664520036292156
+              ],
+              "medianAbsolute": 0.2523794390018105,
+              "leftWins": 299,
+              "ties": 0,
+              "rightWins": 213,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "cutoff": {
+              "pairs": 512,
+              "mean": -0.14452031585815298,
+              "interval": [
+                -0.18116311914314556,
+                -0.10837390198542915
+              ],
+              "medianAbsolute": 0.23790736485787184,
+              "leftWins": 186,
+              "ties": 7,
+              "rightWins": 319,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "family": {
+              "pairs": 512,
+              "mean": 0.3673293017071011,
+              "interval": [
+                0.3510763608534797,
+                0.3831736973713733
+              ],
+              "medianAbsolute": 0.37810210714720893,
+              "leftWins": 497,
+              "ties": 0,
+              "rightWins": 15,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            }
+          },
+          "flatMinusSerial": {
+            "correlation": {
+              "pairs": 512,
+              "mean": 0.534016951723064,
+              "interval": [
+                0.5132656019687131,
+                0.5546471706078016
+              ],
+              "medianAbsolute": 0.554895971652579,
+              "leftWins": 512,
+              "ties": 0,
+              "rightWins": 0,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "spectrum": {
+              "pairs": 512,
+              "mean": 0.4917891053663222,
+              "interval": [
+                0.4658202897263731,
+                0.5196720774138857
+              ],
+              "medianAbsolute": 0.5264551786871489,
+              "leftWins": 491,
+              "ties": 0,
+              "rightWins": 21,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "entropy": {
+              "pairs": 512,
+              "mean": 0.050833312919044644,
+              "interval": [
+                0.018536496568392104,
+                0.0823513357166575
+              ],
+              "medianAbsolute": 0.2806496896378363,
+              "leftWins": 279,
+              "ties": 0,
+              "rightWins": 233,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "cutoff": {
+              "pairs": 512,
+              "mean": -0.14113039759430993,
+              "interval": [
+                -0.1792072612944583,
+                -0.10310949628338162
+              ],
+              "medianAbsolute": 0.2688086041957247,
+              "leftWins": 185,
+              "ties": 7,
+              "rightWins": 320,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "family": {
+              "pairs": 512,
+              "mean": 0.365555204470718,
+              "interval": [
+                0.3501700996394289,
+                0.38198881295195947
+              ],
+              "medianAbsolute": 0.3858586808914262,
+              "leftWins": 499,
+              "ties": 0,
+              "rightWins": 13,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            }
+          },
+          "queueMinusSerial": {
+            "correlation": {
+              "pairs": 512,
+              "mean": 0.003649359942848389,
+              "interval": [
+                0.002530555519904648,
+                0.005082686267952949
+              ],
+              "medianAbsolute": 0.000148866019748488,
+              "leftWins": 496,
+              "ties": 0,
+              "rightWins": 16,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "spectrum": {
+              "pairs": 512,
+              "mean": 0.006098958594295522,
+              "interval": [
+                0.003426234193532855,
+                0.009130970608344077
+              ],
+              "medianAbsolute": 0.000207738460784964,
+              "leftWins": 364,
+              "ties": 0,
+              "rightWins": 148,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "entropy": {
+              "pairs": 512,
+              "mean": -0.03372706414526472,
+              "interval": [
+                -0.0647023481794527,
+                -0.004196944550495886
+              ],
+              "medianAbsolute": 0.20848527276569345,
+              "leftWins": 225,
+              "ties": 0,
+              "rightWins": 287,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "cutoff": {
+              "pairs": 512,
+              "mean": 0.0033899182638430607,
+              "interval": [
+                -0.027337224943946633,
+                0.03349730698108404
+              ],
+              "medianAbsolute": 0.19628864575806548,
+              "leftWins": 239,
+              "ties": 18,
+              "rightWins": 255,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "family": {
+              "pairs": 512,
+              "mean": -0.001774097236383037,
+              "interval": [
+                -0.008163488742313303,
+                0.004552749022518725
+              ],
+              "medianAbsolute": 0.04660876565370565,
+              "leftWins": 253,
+              "ties": 0,
+              "rightWins": 259,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "events": 128,
+      "ordersSha256": "417ef33d5f50748eac7ae82374421f7d37aa3636f58866c26de9d5aa0182e08d",
+      "flat": {
+        "status": {
+          "ok": 512
+        },
+        "medianDimension": 3.971534744404513,
+        "scores": {
+          "correlation": {
+            "available": 512,
+            "mean": 0.4172715316603237
+          },
+          "spectrum": {
+            "available": 512,
+            "mean": 0.3998236358562176
+          },
+          "entropy": {
+            "available": 512,
+            "mean": 0.6166536130449483
+          },
+          "cutoff": {
+            "available": 512,
+            "mean": 0.42597020401670593
+          },
+          "family": {
+            "available": 512,
+            "mean": 0.44602901037164405
+          }
+        }
+      },
+      "encodings": [
+        {
+          "cap": 2,
+          "medianSize": 508.0,
+          "medianVisible": 32.0,
+          "noAuxiliary": 0,
+          "queue": {
+            "status": {
+              "ok": 512
+            },
+            "medianDimension": 4.895765332787532,
+            "scores": {
+              "correlation": {
+                "available": 512,
+                "mean": 2.477198199295185e-07
+              },
+              "spectrum": {
+                "available": 512,
+                "mean": 3.8056023706994907e-08
+              },
+              "entropy": {
+                "available": 512,
+                "mean": 0.5540671316638243
+              },
+              "cutoff": {
+                "available": 512,
+                "mean": 0.4084855721790355
+              },
+              "family": {
+                "available": 512,
+                "mean": 0.1376691377666554
+              }
+            }
+          },
+          "serial": {
+            "status": {
+              "ok": 512
+            },
+            "medianDimension": 4.036043370682592,
+            "scores": {
+              "correlation": {
+                "available": 512,
+                "mean": 1.888388633239413e-15
+              },
+              "spectrum": {
+                "available": 512,
+                "mean": 4.1927300289558014e-11
+              },
+              "entropy": {
+                "available": 512,
+                "mean": 0.6241098407593704
+              },
+              "cutoff": {
+                "available": 512,
+                "mean": 0.468425215125589
+              },
+              "family": {
+                "available": 512,
+                "mean": 0.1560686003466334
+              }
+            }
+          },
+          "flatMinusQueue": {
+            "correlation": {
+              "pairs": 512,
+              "mean": 0.4172712839405038,
+              "interval": [
+                0.3905536253649412,
+                0.44284823011527147
+              ],
+              "medianAbsolute": 0.40392139455655346,
+              "leftWins": 512,
+              "ties": 0,
+              "rightWins": 0,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "spectrum": {
+              "pairs": 512,
+              "mean": 0.39982359780019394,
+              "interval": [
+                0.37249205540309327,
+                0.4272339510392925
+              ],
+              "medianAbsolute": 0.3622707470177197,
+              "leftWins": 512,
+              "ties": 0,
+              "rightWins": 0,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "entropy": {
+              "pairs": 512,
+              "mean": 0.06258648138112397,
+              "interval": [
+                0.029688257412050327,
+                0.09509606642042596
+              ],
+              "medianAbsolute": 0.2796283320302149,
+              "leftWins": 304,
+              "ties": 0,
+              "rightWins": 208,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "cutoff": {
+              "pairs": 512,
+              "mean": 0.01748463183767042,
+              "interval": [
+                -0.018172817675981282,
+                0.05416713239455009
+              ],
+              "medianAbsolute": 0.2965080329903696,
+              "leftWins": 251,
+              "ties": 9,
+              "rightWins": 252,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "family": {
+              "pairs": 512,
+              "mean": 0.30835987260498865,
+              "interval": [
+                0.29092652317171624,
+                0.32673228932211784
+              ],
+              "medianAbsolute": 0.3012808175715219,
+              "leftWins": 473,
+              "ties": 0,
+              "rightWins": 39,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            }
+          },
+          "flatMinusSerial": {
+            "correlation": {
+              "pairs": 512,
+              "mean": 0.4172715316603218,
+              "interval": [
+                0.39089081658570385,
+                0.44399964760863386
+              ],
+              "medianAbsolute": 0.40392139495010726,
+              "leftWins": 512,
+              "ties": 0,
+              "rightWins": 0,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "spectrum": {
+              "pairs": 512,
+              "mean": 0.3998236358142903,
+              "interval": [
+                0.37328928345452955,
+                0.4269315621627326
+              ],
+              "medianAbsolute": 0.3622707470177197,
+              "leftWins": 512,
+              "ties": 0,
+              "rightWins": 0,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "entropy": {
+              "pairs": 512,
+              "mean": -0.0074562277144221145,
+              "interval": [
+                -0.037944667334835896,
+                0.024398240768395814
+              ],
+              "medianAbsolute": 0.25754117014655614,
+              "leftWins": 273,
+              "ties": 0,
+              "rightWins": 239,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "cutoff": {
+              "pairs": 512,
+              "mean": -0.042455011108883035,
+              "interval": [
+                -0.08238462708222738,
+                -0.002795206720138762
+              ],
+              "medianAbsolute": 0.33731506417880375,
+              "leftWins": 230,
+              "ties": 22,
+              "rightWins": 260,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "family": {
+              "pairs": 512,
+              "mean": 0.2899604100250106,
+              "interval": [
+                0.2719274407642581,
+                0.3077079378613348
+              ],
+              "medianAbsolute": 0.283784294537888,
+              "leftWins": 469,
+              "ties": 0,
+              "rightWins": 43,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            }
+          },
+          "queueMinusSerial": {
+            "correlation": {
+              "pairs": 512,
+              "mean": 2.477198180411298e-07,
+              "interval": [
+                1.5425914325305204e-07,
+                3.5257914069321055e-07
+              ],
+              "medianAbsolute": 1.206160804660782e-09,
+              "leftWins": 452,
+              "ties": 60,
+              "rightWins": 0,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "spectrum": {
+              "pairs": 512,
+              "mean": 3.801409640670534e-08,
+              "interval": [
+                5.6406679822442184e-11,
+                9.794195678611559e-08
+              ],
+              "medianAbsolute": 1.0390536982718843e-21,
+              "leftWins": 30,
+              "ties": 480,
+              "rightWins": 2,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "entropy": {
+              "pairs": 512,
+              "mean": -0.07004270909554608,
+              "interval": [
+                -0.09520637696390855,
+                -0.04504538633662126
+              ],
+              "medianAbsolute": 0.1998269884305261,
+              "leftWins": 198,
+              "ties": 0,
+              "rightWins": 314,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "cutoff": {
+              "pairs": 512,
+              "mean": -0.05993964294655346,
+              "interval": [
+                -0.09573174585938213,
+                -0.02512954096133202
+              ],
+              "medianAbsolute": 0.2848260959984166,
+              "leftWins": 201,
+              "ties": 5,
+              "rightWins": 306,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "family": {
+              "pairs": 512,
+              "mean": -0.018399462579977988,
+              "interval": [
+                -0.02446720735797846,
+                -0.01217219595486226
+              ],
+              "medianAbsolute": 0.052450508211457976,
+              "leftWins": 205,
+              "ties": 0,
+              "rightWins": 307,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            }
+          }
+        },
+        {
+          "cap": 3,
+          "medianSize": 302.5,
+          "medianVisible": 54.5,
+          "noAuxiliary": 0,
+          "queue": {
+            "status": {
+              "ok": 512
+            },
+            "medianDimension": 4.510014499103466,
+            "scores": {
+              "correlation": {
+                "available": 512,
+                "mean": 9.232064895041582e-07
+              },
+              "spectrum": {
+                "available": 512,
+                "mean": 8.547106914968192e-05
+              },
+              "entropy": {
+                "available": 512,
+                "mean": 0.5821018844046084
+              },
+              "cutoff": {
+                "available": 512,
+                "mean": 0.4861796147442573
+              },
+              "family": {
+                "available": 512,
+                "mean": 0.15149881146975913
+              }
+            }
+          },
+          "serial": {
+            "status": {
+              "ok": 512
+            },
+            "medianDimension": 3.917729985779628,
+            "scores": {
+              "correlation": {
+                "available": 512,
+                "mean": 1.2865673394927158e-12
+              },
+              "spectrum": {
+                "available": 512,
+                "mean": 1.2930519076907436e-06
+              },
+              "entropy": {
+                "available": 512,
+                "mean": 0.6041430787760568
+              },
+              "cutoff": {
+                "available": 512,
+                "mean": 0.4828740389516773
+              },
+              "family": {
+                "available": 512,
+                "mean": 0.15460808761144573
+              }
+            }
+          },
+          "flatMinusQueue": {
+            "correlation": {
+              "pairs": 512,
+              "mean": 0.41727060845383424,
+              "interval": [
+                0.3916752411701485,
+                0.4440919534978107
+              ],
+              "medianAbsolute": 0.40392133315546574,
+              "leftWins": 512,
+              "ties": 0,
+              "rightWins": 0,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "spectrum": {
+              "pairs": 512,
+              "mean": 0.3997381647870679,
+              "interval": [
+                0.37265342347840447,
+                0.4279133348829746
+              ],
+              "medianAbsolute": 0.3622707470177189,
+              "leftWins": 509,
+              "ties": 0,
+              "rightWins": 3,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "entropy": {
+              "pairs": 512,
+              "mean": 0.034551728640339785,
+              "interval": [
+                0.00017816256639464987,
+                0.06773185576292637
+              ],
+              "medianAbsolute": 0.291268757960075,
+              "leftWins": 274,
+              "ties": 0,
+              "rightWins": 238,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "cutoff": {
+              "pairs": 512,
+              "mean": -0.06020941072755133,
+              "interval": [
+                -0.09931917510792554,
+                -0.018819993908039918
+              ],
+              "medianAbsolute": 0.3450080684309649,
+              "leftWins": 226,
+              "ties": 31,
+              "rightWins": 255,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "family": {
+              "pairs": 512,
+              "mean": 0.294530198901885,
+              "interval": [
+                0.2754805319167007,
+                0.31158410744674647
+              ],
+              "medianAbsolute": 0.295710787043591,
+              "leftWins": 475,
+              "ties": 0,
+              "rightWins": 37,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            }
+          },
+          "flatMinusSerial": {
+            "correlation": {
+              "pairs": 512,
+              "mean": 0.4172715316590372,
+              "interval": [
+                0.39216391250940563,
+                0.444368033217778
+              ],
+              "medianAbsolute": 0.40392139495010454,
+              "leftWins": 512,
+              "ties": 0,
+              "rightWins": 0,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "spectrum": {
+              "pairs": 512,
+              "mean": 0.39982234280430995,
+              "interval": [
+                0.3719864828235879,
+                0.4280827091329202
+              ],
+              "medianAbsolute": 0.3622707470177169,
+              "leftWins": 511,
+              "ties": 0,
+              "rightWins": 1,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "entropy": {
+              "pairs": 512,
+              "mean": 0.012510534268891428,
+              "interval": [
+                -0.019915490881327012,
+                0.044545975743079495
+              ],
+              "medianAbsolute": 0.2689508453593912,
+              "leftWins": 263,
+              "ties": 0,
+              "rightWins": 249,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "cutoff": {
+              "pairs": 512,
+              "mean": -0.056903834934971344,
+              "interval": [
+                -0.09996093848926949,
+                -0.01843985187137946
+              ],
+              "medianAbsolute": 0.33939612690097626,
+              "leftWins": 228,
+              "ties": 29,
+              "rightWins": 255,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "family": {
+              "pairs": 512,
+              "mean": 0.29142092276019826,
+              "interval": [
+                0.27387659839720285,
+                0.3107060174420577
+              ],
+              "medianAbsolute": 0.29246621785419863,
+              "leftWins": 467,
+              "ties": 0,
+              "rightWins": 45,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            }
+          },
+          "queueMinusSerial": {
+            "correlation": {
+              "pairs": 512,
+              "mean": 9.232052029368185e-07,
+              "interval": [
+                4.658138452023241e-07,
+                1.4706040667771338e-06
+              ],
+              "medianAbsolute": 2.5364887411101967e-09,
+              "leftWins": 467,
+              "ties": 45,
+              "rightWins": 0,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "spectrum": {
+              "pairs": 512,
+              "mean": 8.417801724199117e-05,
+              "interval": [
+                1.9442005073069823e-06,
+                0.00021567506129425502
+              ],
+              "medianAbsolute": 2.312963136153857e-15,
+              "leftWins": 129,
+              "ties": 366,
+              "rightWins": 17,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "entropy": {
+              "pairs": 512,
+              "mean": -0.022041194371448358,
+              "interval": [
+                -0.05264396175271649,
+                0.007618097987765479
+              ],
+              "medianAbsolute": 0.22907377943999718,
+              "leftWins": 226,
+              "ties": 0,
+              "rightWins": 286,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "cutoff": {
+              "pairs": 512,
+              "mean": 0.003305575792579993,
+              "interval": [
+                -0.038048940089991004,
+                0.04281025768172286
+              ],
+              "medianAbsolute": 0.2946056990640898,
+              "leftWins": 243,
+              "ties": 35,
+              "rightWins": 234,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            },
+            "family": {
+              "pairs": 512,
+              "mean": -0.0031092761416866522,
+              "interval": [
+                -0.010277504769790086,
+                0.0035260285914460072
+              ],
+              "medianAbsolute": 0.05333226310992385,
+              "leftWins": 246,
+              "ties": 0,
+              "rightWins": 266,
+              "onlyLeft": 0,
+              "onlyRight": 0
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

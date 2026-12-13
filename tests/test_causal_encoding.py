@@ -82,3 +82,51 @@ def test_singletons_and_missing_values_are_visible_in_contrasts():
     assert results["onlyLeft"] == results["onlyRight"] == 1
     assert results["mean"] == pytest.approx(0.2)
     assert e.experiment(16, 8, seed=1103) == e.experiment(16, 8, seed=1103)
+
+
+def test_recorded_margins_preserve_coverage_and_the_fixed_field_weights():
+    import json
+    from pathlib import Path
+
+    data = json.loads(Path("results/causal_encoding.json").read_bytes())
+    assert data["drawsPerSize"] == e.DRAWS == 512
+    assert data["resamples"] == e.RESAMPLES and data["seed"] == e.SEED
+    assert data["tieTolerance"] == e.TIE
+    assert [d["events"] for d in data["results"]] == list(e.SIZES)
+    support = []
+    for d in data["results"]:
+        assert len(bytes.fromhex(d["ordersSha256"])) == 32
+        assert [r["cap"] for r in d["encodings"]] == list(e.CAPS)
+        for r in d["encodings"]:
+            assert r["medianSize"] >= d["events"] >= r["medianVisible"]
+            for group in (d["flat"], r["queue"], r["serial"]):
+                assert sum(group["status"].values()) == e.DRAWS
+                assert group["scores"]["family"]["available"] == e.DRAWS - group[
+                    "status"
+                ].get("insufficient_subregion", 0)
+            for name, a, b in [
+                ("flatMinusQueue", d["flat"], r["queue"]),
+                ("flatMinusSerial", d["flat"], r["serial"]),
+                ("queueMinusSerial", r["queue"], r["serial"]),
+            ]:
+                for k, row in r[name].items():
+                    assert (
+                        row["pairs"] == row["leftWins"] + row["rightWins"] + row["ties"]
+                    )
+                    assert row["pairs"] + row["onlyLeft"] == a["scores"][k]["available"]
+                    assert (
+                        row["pairs"] + row["onlyRight"] == b["scores"][k]["available"]
+                    )
+                    assert row["interval"][0] <= row["mean"] <= row["interval"][1]
+                    if row["pairs"] == e.DRAWS:
+                        assert row["mean"] == pytest.approx(
+                            a["scores"][k]["mean"] - b["scores"][k]["mean"]
+                        )
+                if r[name]["family"]["pairs"] == e.DRAWS:
+                    w = e.WEIGHTS["field"]
+                    delta = sum(
+                        r[name][k]["mean"] * weight for k, weight in w.items()
+                    ) / sum(w.values())
+                    assert r[name]["family"]["mean"] == pytest.approx(delta)
+            support.append(r["flatMinusQueue"]["family"]["pairs"])
+    assert support == [248, 246, 471, 471, 512, 512, 512, 512]

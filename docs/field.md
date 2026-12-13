@@ -277,6 +277,11 @@ quantile, so matching them does not require matching the median link count.
 These are necessary conditions on a **single interval**. They do not
 bound the whole field family or the overall score of a rule.
 
+A [controlled experiment after thinning](causal-encoding.md#results)
+compares a known 4D order with two finer dependency networks that
+preserve all relations among the original events. The readout depends
+strongly on whether the sampler can distinguish those events.
+
 ### Why links constrain these quantiles
 
 Let L be the zero-one cover matrix of the retained causal order, with h

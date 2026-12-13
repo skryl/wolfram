@@ -333,6 +333,15 @@ cannot reach even 0.001/100. Thinning changes this calculation because
 discarding an intermediate event can create new links. Count the retained
 links and compare against controls with similar link density.
 
+In a [control with 2,048 known 4D orders](causal-encoding.md#results),
+we added intermediate events so that each event needed at most two
+or three causal inputs. Keeping the original events recovered every
+original order exactly. Uniformly sampling 64 events from the finer
+graphs gave a mean field score of 17.10 with two inputs and 16.70 with
+three, versus 53.44 for the original diamonds. This illustrates the
+importance of choosing the observable scale. It provides no evidence
+that an actual rewrite history contains a hidden flat order.
+
 ### A finite-size check
 
 All values here use fresh control seeds. Each flat score averages observable
