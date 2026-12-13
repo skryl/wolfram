@@ -54,6 +54,31 @@ Only 17 of the 32 histories support the locality test. All three independent
 repeats completed, with combined scores 53.35, 53.60 and 53.56. Repeating
 the benchmark does not remove these shared limitations.
 
+## What would it take to reach 60 or 100?
+
+For spacetime $S$, scalar field $F$ and interference $Q$ on a 0–100
+scale, v1 computes $C=(S^2FQ)^{1/4}$. At a fixed field score the upper
+bound is $100(F/100)^{1/4}$, even if both other families reach 100.
+These examples use the original validation of each rule.
+
+| Example | Spacetime | Field | Interference | Combined | Ceiling at this field score |
+|---|---:|---:|---:|---:|---:|
+| [`de6dcadd4a`](https://skryl.github.io/wolfram/#/explore/de6dcadd4a) | 63.16 | 28.20 | 100.00 | 57.92 | 72.88 |
+| [`5704190808`](https://skryl.github.io/wolfram/#/explore/5704190808) | 53.16 | 29.45 | 100.00 | 53.71 | 73.67 |
+
+For the round 68 leader to reach 60 by improving just one family, it
+would need about 67.79 in spacetime or 32.48 in the field. Its current
+interference score leaves effectively no room on that axis. These
+thresholds come from the unrounded inputs. In practice a single rule
+change can affect all three.
+
+Correlation carries 12 of the 25 field points. If it stays at zero,
+even perfect performance on the other 15 tests gives at most
+$100(13/25)^{1/4}$, or **84.92** overall. A score of 100 requires full
+credit on every test. Independent flat controls themselves show sampling
+variation. Better discrimination against known alternatives and stronger
+replication would make a gain more credible than its magnitude alone.
+
 ## Spacetime
 
 The [geometry code](../wolfram_explorer/geometry.py) measures a final
