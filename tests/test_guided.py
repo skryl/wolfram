@@ -47,6 +47,7 @@ LEADER = Rule(
         "paired_clocks",
         "launches",
         "mesh_paths",
+        "returns",
         "crosslinks",
     ],
 )
@@ -596,3 +597,28 @@ def test_crosslinks_keep_parentage_and_avoid_new_vertices_in_the_parent_cohort()
     new = crosslinks.sample((1399, (), 64))
     assert {len(entry[0].lhs) for entry, _ in new} == {2, 3}
     assert all(entry[1] == "new" and not entry[3] for entry, _ in new)
+
+
+def test_returns_reuse_feedback_without_adding_shared_vertices():
+    from wolfram_explorer import orbits, returns
+    from wolfram_explorer.expansion import branch
+    from wolfram_explorer.rules import connected
+
+    base = orbits.mesh()
+    assert returns.make(taps=()) == base
+    examples = returns.examples()
+    assert [r.id[:12] for r, _ in examples] == ["8044efab3a9a", "8bb2ec6f8d8f"]
+    for rule, _ in examples:
+        assert branch(rule)[4:] == pytest.approx([1] * 5)
+    for side, position in ((-1, 7), (1, 3), (0, 14), (2, 10)):
+        with pytest.raises(ValueError, match="return position"):
+            returns.make(taps=((side, position),))
+    args = (81265, ((base, ()),), 45)
+    rows = returns.sample(args)
+    assert rows and rows == returns.sample(args)
+    for (rule, stream, op, parents), _ in rows:
+        assert stream == "leaders" and parents == [base.id]
+        assert connected(rule.lhs + rule.rhs)
+        assert len(set(sum(rule.rhs, ())) - set(sum(rule.lhs, ()))) <= 9
+    new = returns.sample((3217, (), 48))
+    assert new and all(row[1] == "new" and not row[3] for row, _ in new)

@@ -52,5 +52,6 @@
   {"policy": "paired_clocks", "screening": 1600, "refinement": 176, "validation": 20, "seed": 1789},
   {"policy": "launches", "screening": 1600, "refinement": 176, "validation": 22, "seed": 1790},
   {"policy": "mesh_paths", "screening": 2400, "refinement": 240, "validation": 38, "seed": 1791},
-  {"policy": "crosslinks", "screening": 1800, "refinement": 208, "validation": 32, "seed": 1792}
+  {"policy": "crosslinks", "screening": 1800, "refinement": 208, "validation": 32, "seed": 1792},
+  {"policy": "returns", "screening": 1536, "refinement": 176, "validation": 24, "seed": 1793}
 ]

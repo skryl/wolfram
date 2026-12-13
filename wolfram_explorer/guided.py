@@ -38,6 +38,7 @@ from . import (
     registers,
     relays,
     rendezvous,
+    returns,
     satellites,
     shuttles,
     siblings,
@@ -86,6 +87,7 @@ POLICIES = {
     "paired_clocks": paired_clocks.sample,
     "launches": launches.sample,
     "mesh_paths": mesh_paths.sample,
+    "returns": returns.sample,
     "crosslinks": crosslinks.sample,
 }
 
@@ -108,6 +110,7 @@ def _examples(archive, policy):
         "paired_clocks": paired_clocks,
         "launches": launches,
         "mesh_paths": mesh_paths,
+        "returns": returns,
     }.get(policy)
     if source is not None:
         return tuple((rule, "new", op, []) for rule, op in source.examples())
@@ -150,7 +153,7 @@ def cohort(archive, n, seed, workers, policy):
         "launches",
     ):
         donors = recirculation.parents
-    elif policy in ("mesh_paths", "crosslinks"):
+    elif policy in ("mesh_paths", "crosslinks", "returns"):
         donors = mesh_paths.parents
     pilots = _examples(archive, policy)
     for fraction, parents, stream in (
@@ -205,6 +208,7 @@ def cohort(archive, n, seed, workers, policy):
                     "paired_clocks",
                     "launches",
                     "mesh_paths",
+                    "returns",
                     "crosslinks",
                 )
                 else 384,
@@ -343,6 +347,7 @@ def select(archive, stage, n, workers, policy=None):
         "paired_clocks",
         "launches",
         "mesh_paths",
+        "returns",
         "crosslinks",
     ):
         forecast = horizon.long_estimate
