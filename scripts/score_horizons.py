@@ -17,7 +17,14 @@ from wolfram_explorer.evidence import _trial
 
 BUDGET = STAGES["validation"]
 STOPS = (BUDGET.events, 163840, 98304, 147456, 196608)
-EXAMPLES = ("aaf252cf3b", "44efe7de27", "2e262fba30", "cc501316d8", "4068c18195")
+EXAMPLES = (
+    "aaf252cf3b",
+    "44efe7de27",
+    "2e262fba30",
+    "9088718b5b",
+    "abf97ed911",
+    "d23c518239",
+)
 
 
 def reading(rule, original, events):

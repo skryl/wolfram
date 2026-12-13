@@ -57,7 +57,7 @@ def test_five_paired_budgets_agree_with_independent_long_trajectory_prefixes():
     separate = {
         r["id"]: {x["events"]: x for x in r["readings"]} for r in extended["results"]
     }
-    assert [r["id"][:10] for r in report["results"]] == [audit.EXAMPLES[0]]
+    assert [r["id"][:10] for r in report["results"]] == list(audit.EXAMPLES)
     for result in report["results"]:
         saved = checkpoint(result["id"])
         assert saved["details"]["seed"] == result["startSeed"]

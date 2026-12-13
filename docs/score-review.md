@@ -306,8 +306,26 @@ property of the experiment. It provides no evidence of a physical phase
 transition. A larger budget extends each schedule. The sampled causal tip
 and final graph can depend on that budget.
 
+Here is the paired comparison for six rules, preserving every failure.
+The changes at 163,840 events reverse the ordering of the original
+leader and `44efe7de27`. Every earlier score uses only 16-event field
+samples. The final column counts 32-event samples at 163,840.
+
+| Rule | 98,304 | Ranked | 147,456 | 163,840 | 196,608 | Larger samples |
+|---|---:|---:|---:|---:|---|---:|
+| `abf97ed911` | 57.56 | 57.88 | 57.76 | 39.60 | Limited | 32/32 |
+| `9088718b5b` | 57.52 | 57.66 | 57.73 | 39.51 | Limited | 32/32 |
+| `aaf252cf3b` | 57.28 | 57.42 | 57.57 | 45.58 | Limited | 25/32 |
+| `d23c518239` | 57.18 | 57.30 | 57.36 | 46.09 | Limited | 24/32 |
+| `44efe7de27` | 57.23 | 57.17 | 57.14 | 57.31 | Limited | 0/32 |
+| `2e262fba30` | 56.59 | 56.64 | 56.89 | 39.02 | Limited | 32/32 |
+
+The corresponding [larger-storage field replay](field.md#what-changes-if-the-storage-ceilings-are-raised)
+shows that `44efe7de27` also crosses this threshold at 180,224 events.
+A favorable result one budget further out cannot establish convergence.
+
 ```bash
-python -m scripts.score_horizons aaf252cf3b --output paired.json
+python -m scripts.score_horizons --output paired.json
 ```
 
 ### Does the benchmark favor four dimensions?
