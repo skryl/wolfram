@@ -19,3 +19,4 @@ web/.vite/
 web/public/proofs/
 
 !results/promising/
+!results/mixing_rules/
