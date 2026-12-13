@@ -164,8 +164,8 @@ def _structure(row):
         len(inputs | outputs) / slots,
         sum(len(set(e)) for e in (*left, *right)) / slots,
         sum(len(set(e) & inputs) for e in right) / slots,
-        len(set(left)),
-        len(set(right)),
+        len(set(map(tuple, left))),
+        len(set(map(tuple, right))),
         max(sum(v in e for e in (*left, *right)) for v in inputs | outputs),
     ]
 

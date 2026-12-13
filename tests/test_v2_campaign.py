@@ -137,3 +137,34 @@ def test_resume_raw_and_repeated_jobs_across_worker_counts(monkeypatch, tmp_path
     (folder / "manifest.json").write_text(json.dumps(contents))
     with pytest.raises(ValueError, match="Frozen comparison"):
         run(workers=1)
+
+
+def test_recreate_published_study_without_a_database(tmp_path, monkeypatch):
+    import shutil
+    from pathlib import Path
+
+    from wolfram_explorer.v2 import publication
+
+    rows = sorted(fixture(), key=lambda r: r["id"])
+    for module in (campaign, publication):
+        monkeypatch.setattr(module, "load", lambda *args: rows)
+        monkeypatch.setattr(module, "PER_GROUP", 1)
+    work = tmp_path / "work"
+    output = tmp_path / "public"
+    output.mkdir()
+    for name in ("acceptance.json", "controls.json.gz"):
+        shutil.copyfile(
+            Path(__file__).resolve().parents[1] / "results" / "v2" / name, output / name
+        )
+    campaign.compare_protocols("test", work, workers=2)
+    report = publication.publish("test", work, output)
+    shutil.rmtree(work)
+    assert publication.verify(output) == report
+    assert report["independent"]["count"] == 15
+    assert len(report["comparisons"]) == 5
+    assert report["validation"]["verified"] == 0
+    assert report["acceptance"]["passed"]
+    report["validation"]["verified"] = 1
+    campaign.write(output / "comparison.json", report)
+    with pytest.raises(ValueError, match="does not reproduce"):
+        publication.verify(output)
