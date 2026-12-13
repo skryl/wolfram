@@ -1,6 +1,6 @@
 // Pack the same colored incidence graph used by multiway._canon_reference.
-// igraph remains the canonical labeller for all official measurements. This
-// only removes per-slot Python allocation and relabels the returned states.
+// Unresolved partitions always use the reference igraph labeller.
+#include "incidence_order.hpp"
 #include <pybind11/numpy.h>
 #include <pybind11/pybind11.h>
 #include <pybind11/stl.h>
@@ -13,30 +13,9 @@
 namespace py = pybind11;
 
 namespace {
-py::object canonical_incidence(py::tuple raw, int fixed, const py::function& label) {
-    const auto edges = raw.size();
-    if (!edges || edges > 256 || fixed < 0 || fixed > 4096) return py::none();
-
-    std::vector<int> cells, offsets{0};
-    bool binary = true;
-    int high = 0;
-    cells.reserve(6 * edges);
-    for (auto e : raw) {
-        if (!py::isinstance<py::tuple>(e)) return py::none();
-        auto edge = py::reinterpret_borrow<py::tuple>(e);
-        if (edge.empty() || edge.size() > 32) return py::none();
-        binary = binary && edge.size() == 2;
-        for (auto atom : edge) {
-            if (!PyLong_CheckExact(atom.ptr())) return py::none();
-            int overflow = 0;
-            long value = PyLong_AsLongAndOverflow(atom.ptr(), &overflow);
-            if (overflow || value < 0 || value > 4096) return py::none();
-            cells.push_back(static_cast<int>(value));
-            high = std::max(high, static_cast<int>(value));
-        }
-        offsets.push_back(static_cast<int>(cells.size()));
-    }
-
+std::vector<int> label_incidence(const std::vector<int>& cells, const std::vector<int>& offsets,
+                                 int fixed, int high, bool binary, const py::function& label) {
+    const auto edges = offsets.size() - 1;
     // Assign atom nodes by increasing label, preserving holes in fixed IDs.
     std::vector<int> numbers(high + 1, -1), vertices;
     for (int atom : cells) numbers[atom] = 0;
@@ -83,6 +62,43 @@ py::object canonical_incidence(py::tuple raw, int fixed, const py::function& lab
             mapping[v] = v < fixed ? v : next++;
         }
     }
+    return mapping;
+}
+
+py::object canonical_incidence(py::tuple raw, int fixed, const py::function& label, bool partition) {
+    const auto edges = raw.size();
+    if (!edges || edges > 256 || fixed < 0 || fixed > 4096) return py::none();
+
+    std::vector<int> cells, offsets{0};
+    int width = 0;
+    int high = 0;
+    cells.reserve(6 * edges);
+    for (auto e : raw) {
+        if (!py::isinstance<py::tuple>(e)) return py::none();
+        auto edge = py::reinterpret_borrow<py::tuple>(e);
+        if (edge.empty() || edge.size() > 32) return py::none();
+        if (width == 0) width = static_cast<int>(edge.size());
+        else if (width != static_cast<int>(edge.size())) width = -1;
+        for (auto atom : edge) {
+            if (!PyLong_CheckExact(atom.ptr())) return py::none();
+            int overflow = 0;
+            long value = PyLong_AsLongAndOverflow(atom.ptr(), &overflow);
+            if (overflow || value < 0 || value > 4096) return py::none();
+            cells.push_back(static_cast<int>(value));
+            high = std::max(high, static_cast<int>(value));
+        }
+        offsets.push_back(static_cast<int>(cells.size()));
+    }
+
+    std::vector<int> mapping;
+    if (partition && width >= 2) {
+        mapping.resize(high + 1, -1);
+        incidence_order::IncidenceBlocks blocks(cells.data(), static_cast<int>(edges), width,
+                                               fixed, high + 1);
+        if (!blocks.run(mapping.data())) mapping.clear();
+    }
+    if (mapping.empty())
+        mapping = label_incidence(cells, offsets, fixed, high, width == 2, label);
     for (int& x : cells) x = mapping[x];
 
     // Stable ordering is essential for occurrence lineage on parallel edges.
@@ -189,5 +205,7 @@ void bind_incidence(py::module_& m) {
     py::class_<PairMatcher>(m, "_PairMatcher")
         .def(py::init<const py::tuple&>())
         .def("matches", &PairMatcher::matches);
-    m.def("canonical_incidence", &canonical_incidence);
+    m.attr("ordered_incidence") = true;
+    m.def("canonical_incidence", &canonical_incidence, py::arg("raw"), py::arg("fixed"),
+          py::arg("label"), py::arg("partition") = false);
 }

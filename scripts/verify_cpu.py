@@ -4,16 +4,107 @@ import argparse
 import hashlib
 import json
 import sqlite3
+import sys
 import zlib
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from contextlib import closing
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
-from wolfram_explorer import Rule, cpu_features
+import igraph
+import numpy as np
+import scipy
+
+from wolfram_explorer import (
+    Rule,
+    _native,
+    cpu_features,
+    evaluation,
+    field,
+    geometry,
+    metric_sample,
+    multiway,
+    rules,
+    search,
+)
 from wolfram_explorer.evaluation import CONFIG, _init_history_worker
 from wolfram_explorer.pareto import front, hypervolume
 from wolfram_explorer.search import _worker, encoded
+
+
+class ReplayCache:
+    """Optional local recovery for long comparisons on a trusted machine.
+
+    Write only successfully compared payloads. Include the exact engine,
+    active dependencies and verifier in the namespace. Always compare a
+    restored result to the requested ledger entry again.
+    """
+
+    def __init__(self, root, *, verifier=None):
+        self.folder = None
+        if root is None:
+            return
+        fingerprint = hashlib.sha256(
+            encoded(
+                [
+                    CONFIG,
+                    sys.version,
+                    np.__version__,
+                    scipy.__version__,
+                    igraph.__version__,
+                    igraph.__igraph_version__,
+                    cpu_features(),
+                    multiway._PARTITION_ORDER,
+                ]
+            ).encode()
+        )
+        paths = [
+            Path(module.__file__)
+            for module in (
+                _native,
+                evaluation,
+                field,
+                geometry,
+                metric_sample,
+                multiway,
+                rules,
+                search,
+            )
+        ]
+        paths.append(Path(__file__))
+        if verifier is not None:
+            paths.append(Path(verifier))
+        for path in paths:
+            fingerprint.update(hashlib.sha256(path.read_bytes()).digest())
+        self.folder = Path(root) / fingerprint.hexdigest()
+        self.folder.mkdir(exist_ok=True, parents=True)
+
+    def _path(self, task):
+        rule, stage, seed, _ = task
+        if stage != "validation" or type(seed) is not int:
+            raise ValueError("Expected a validation task with an integer seed")
+        return self.folder / f"{rule.id}-{seed}.z"
+
+    def load(self, task):
+        if self.folder is None:
+            return None
+        path = self._path(task)
+        if not path.exists():
+            return None
+        raw = path.read_bytes()
+        if raw[:32] != hashlib.sha256(raw[32:]).digest():
+            raise ValueError(f"Corrupt replay cache entry {path}")
+        return json.loads(zlib.decompress(raw[32:]))
+
+    def store(self, task, value):
+        if self.folder is None:
+            return
+        path = self._path(task)
+        raw = zlib.compress(encoded(value).encode())
+        with NamedTemporaryFile(dir=self.folder, delete=False) as file:
+            file.write(hashlib.sha256(raw).digest() + raw)
+        Path(file.name).replace(path)
 
 
 def load_jobs(root, name, *, through=None):
@@ -109,6 +200,11 @@ def main():
         metavar="ID",
         help="Replay public results/promising files by ID prefix without SQLite",
     )
+    p.add_argument(
+        "--cache-dir",
+        type=Path,
+        help="Resume from verified rows stored in this local directory",
+    )
     args = p.parse_args()
     if args.checkpoints:
         if args.min_arity != 1 or args.through is not None:
@@ -125,15 +221,27 @@ def main():
             p.error("No matching validation attempts")
         # Start expensive rules early. Each job replays all histories serially.
         jobs.sort(key=lambda job: -job[1]["details"]["seconds"])
+    cache = ReplayCache(args.cache_dir)
     rows = []
+    outstanding = []
+    for task, expected in jobs:
+        saved = cache.load(task)
+        if saved is None:
+            outstanding.append((task, expected))
+        else:
+            verify(expected, saved)
+            rows.append(saved)
+    if rows:
+        print(f"Restored {len(rows)}/{len(jobs)} matching records", flush=True)
     with ProcessPoolExecutor(args.workers, initializer=_init_history_worker) as pool:
-        pending = {pool.submit(_worker, task): old for task, old in jobs}
+        pending = {pool.submit(_worker, task): (task, old) for task, old in outstanding}
         for future in as_completed(pending):
-            expected = pending[future]
+            task, expected = pending[future]
             status, blob = future.result()
             actual = json.loads(zlib.decompress(blob))
             duration = actual["details"]["seconds"]
             verify(expected, actual)
+            cache.store(task, actual)
             rows.append(actual)
             print(
                 f"{len(rows)}/{len(jobs)} {actual['id'][:8]} {status} {duration:.2f}s",

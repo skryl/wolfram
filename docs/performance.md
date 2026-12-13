@@ -539,3 +539,52 @@ statistics in that file refer only to the five examples.
 python scripts/benchmark_neighborhood.py --repeats 3 --output neighborhood.json
 python scripts/verify_cpu.py --checkpoints 473d783d6e cc501316d8 5d231ab50c a47cec0aa0 2e4dbcbfbc --workers 1 --output replay.json
 ```
+
+### Canonical labeling of the multiway graph
+
+On Python igraph 1.0.0 with C igraph 1.0.0, the native incidence adapter
+can often determine the canonical label of each atom during partition
+refinement. Once all atom classes are singletons, further splits among
+rows and slots cannot reorder the atoms. A second case accepts identical
+copies when every arc between nonsingleton classes pairs equal ranks.
+A permutation of these ranks is then a symmetry. The adapter must also
+reproduce the reference order within the class. In both cases the
+occurrence indices are kept in the original order when the labeled rows
+tie. Occurrence ordering affects which events fit a finite match budget.
+
+This shortcut depends on the particular partition and permutation
+conventions of the installed library. It checks both version strings,
+the permutation direction and three small examples at import. Other
+versions and uncertified partitions use ordinary canonicalization.
+The [implementation](../cpp/incidence_order.hpp) is local C++ code.
+The Python path remains available for differential checks.
+
+| Depth 14, ten validation rules | Sum of median CPU seconds |
+|---|---:|
+| Packed incidence graphs with igraph labeling | 6.180 |
+| Ordered partition with igraph fallback | 1.464 |
+| Ratio | 4.22× |
+
+The [benchmark](../results/incidence_benchmark.json) alternated both
+methods for five repetitions per rule with the state caches cleared.
+All complete layered graphs matched, including every event, permutation,
+phase input and stored interference measurement. Individual speedups
+were 2.55× to 9.05× on this machine. These timings cover multiway
+expansion. Full validation also runs 32 histories and estimates their
+spatial and causal geometry.
+
+```bash
+python -m scripts.benchmark_incidence --output timings.json
+python -m scripts.verify_incidence --checkpoints db823b51b2 aaf252cf3b --output comparisons.json
+python -m scripts.verify_cpu --checkpoints 44efe7de27 aaf252cf3b --workers 1 --output replay.json
+```
+
+Both verification commands optionally take `--cache-dir /path/to/local-cache`.
+The cache is for recovery during a long run on a trusted machine.
+Successful comparisons write one compressed record per rule and seed
+using atomic replacement. The directory key includes the binary,
+evaluation and verifier sources, Python and library versions, and CPU
+dispatch. A resumed run checks the stored checksum and compares the
+result with the requested ledger or checkpoint again. Omit the option
+to start an independent replay. A fresh replay is appropriate after
+changes to the system environment or numerical libraries.

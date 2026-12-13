@@ -15,6 +15,7 @@ from math import exp, sqrt
 from random import Random
 from typing import NamedTuple
 
+import igraph
 import numpy as np
 from igraph import Graph
 
@@ -36,7 +37,11 @@ def _label(colors, links):
 
 @lru_cache(maxsize=8192)
 def _canon(raw: State, fixed=0):
-    fast = _native.canonical_incidence(raw, fixed, _label)
+    fast = (
+        _native.canonical_incidence(raw, fixed, _label, True)
+        if _PARTITION_ORDER
+        else _native.canonical_incidence(raw, fixed, _label)
+    )
     return _canon_reference(raw, fixed) if fast is None else fast
 
 
@@ -68,6 +73,31 @@ def _canon_reference(raw: State, fixed=0):
     mapped = [tuple(mapping[v] for v in edge) for edge in raw]
     perm = tuple(sorted(range(len(raw)), key=mapped.__getitem__))
     return tuple(mapped[i] for i in perm), perm
+
+
+def _supports_partition_order():
+    # A different Bliss order could change which match is sampled at a
+    # finite budget. Require the exact versions and permutation convention
+    # and compare small directed incidence cases before dispatching.
+    if not (
+        getattr(_native, "ordered_incidence", False)
+        and _NEW_TO_OLD
+        and getattr(igraph, "__version__", None) == "1.0.0"
+        and getattr(igraph, "__igraph_version__", None) == "1.0.0"
+    ):
+        return False
+    for raw, fixed in (
+        (((3, 1, 2), (2, 3, 2), (0, 3, 3)), 0),
+        (((0, 3), (0, 4), (0, 5)), 1),
+        (((5, 6, 5), (5, 9, 5), (5, 9, 5)), 6),
+    ):
+        got = _native.canonical_incidence(raw, fixed, _label, True)
+        if got != _canon_reference(raw, fixed):
+            return False
+    return True
+
+
+_PARTITION_ORDER = _supports_partition_order()
 
 
 def canonical_state(edges) -> State:

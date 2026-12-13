@@ -91,3 +91,28 @@ def test_checkpoint_replay_uses_canonical_seed_and_unambiguous_rule(tmp_path):
     (folder / "bad.json").write_text(json.dumps(dict(expected, generation=55)))
     with pytest.raises(ValueError, match="Invalid"):
         load_checkpoints(tmp_path, ["bad"])
+
+
+def test_saved_replays_are_checked_and_bound_to_the_task_and_engine(tmp_path):
+    from scripts.verify_cpu import ReplayCache
+    from wolfram_explorer import Rule
+
+    p = Rule([[1, 2], [2, 3]], [[1, 3]])
+    task = (p, "validation", 0, None)
+    row = {"id": p.id, "details": {"seconds": 19}, "status": "complete"}
+    disabled = ReplayCache(None)
+    disabled.store(task, row)
+    assert disabled.load(task) is None
+    cache = ReplayCache(tmp_path)
+    cache.store(task, row)
+    assert cache.load(task) == row
+    assert cache.load((p, "validation", 1, None)) is None
+    assert ReplayCache(tmp_path, verifier=__file__).load(task) is None
+    with pytest.raises(ValueError, match="validation task"):
+        cache.load((p, "screening", 0, None))
+    with pytest.raises(ValueError, match="Validation mismatch"):
+        verify(row | {"status": "partial"}, cache.load(task))
+    (p,) = cache.folder.glob("*.z")
+    p.write_bytes(p.read_bytes()[:-1])
+    with pytest.raises(ValueError, match="Corrupt"):
+        cache.load(task)
