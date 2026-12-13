@@ -1,0 +1,1268 @@
+{
+  "namespace": "observer-study-84731",
+  "fingerprint": "69bfb6350c9744fd33e3890c3563848fb74ff954c4a59cd7771c1487e6129424",
+  "observations": "09a67d55b15d40e1f8aa49f78204d207405a36ebe9dcd72d535bd48bdb1032e8",
+  "draws_per_stage": 32,
+  "results": {
+    "screening": {
+      "events": 1024,
+      "attempt_limit": 2,
+      "flat": {
+        "pairs": 16,
+        "pairs_by_size": {
+          "causal": 0,
+          "32": 0,
+          "64": 0,
+          "128": 0
+        },
+        "joint_field_pairs": 0,
+        "field_thresholds": false,
+        "passes_field": false,
+        "regions": 96,
+        "attempts": 192,
+        "capped": 0,
+        "causal": {
+          "observations": 0,
+          "credit": 0.0,
+          "mm": null,
+          "midpoint": null
+        },
+        "scales": {
+          "32": {
+            "sampled": 0,
+            "resolved": 0,
+            "correlation": 0.0,
+            "spectrum": 0.0,
+            "credit": 0.0,
+            "conditional": {
+              "correlation": null,
+              "spectrum": null
+            }
+          },
+          "64": {
+            "sampled": 0,
+            "resolved": 0,
+            "correlation": 0.0,
+            "spectrum": 0.0,
+            "credit": 0.0,
+            "conditional": {
+              "correlation": null,
+              "spectrum": null
+            }
+          },
+          "128": {
+            "sampled": 0,
+            "resolved": 0,
+            "correlation": 0.0,
+            "spectrum": 0.0,
+            "credit": 0.0,
+            "conditional": {
+              "correlation": null,
+              "spectrum": null
+            }
+          }
+        },
+        "field": 0.0,
+        "blocks": 4,
+        "passing_blocks": 0,
+        "joint_by_block": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "bands": [
+          {
+            "regions": 32,
+            "attempts": 64,
+            "capped": 0,
+            "causal": {
+              "observations": 0,
+              "credit": 0.0,
+              "mm": null,
+              "midpoint": null
+            },
+            "scales": {
+              "32": {
+                "sampled": 0,
+                "resolved": 0,
+                "correlation": 0.0,
+                "spectrum": 0.0,
+                "credit": 0.0,
+                "conditional": {
+                  "correlation": null,
+                  "spectrum": null
+                }
+              },
+              "64": {
+                "sampled": 0,
+                "resolved": 0,
+                "correlation": 0.0,
+                "spectrum": 0.0,
+                "credit": 0.0,
+                "conditional": {
+                  "correlation": null,
+                  "spectrum": null
+                }
+              },
+              "128": {
+                "sampled": 0,
+                "resolved": 0,
+                "correlation": 0.0,
+                "spectrum": 0.0,
+                "credit": 0.0,
+                "conditional": {
+                  "correlation": null,
+                  "spectrum": null
+                }
+              }
+            },
+            "field": 0.0
+          },
+          {
+            "regions": 32,
+            "attempts": 64,
+            "capped": 0,
+            "causal": {
+              "observations": 0,
+              "credit": 0.0,
+              "mm": null,
+              "midpoint": null
+            },
+            "scales": {
+              "32": {
+                "sampled": 0,
+                "resolved": 0,
+                "correlation": 0.0,
+                "spectrum": 0.0,
+                "credit": 0.0,
+                "conditional": {
+                  "correlation": null,
+                  "spectrum": null
+                }
+              },
+              "64": {
+                "sampled": 0,
+                "resolved": 0,
+                "correlation": 0.0,
+                "spectrum": 0.0,
+                "credit": 0.0,
+                "conditional": {
+                  "correlation": null,
+                  "spectrum": null
+                }
+              },
+              "128": {
+                "sampled": 0,
+                "resolved": 0,
+                "correlation": 0.0,
+                "spectrum": 0.0,
+                "credit": 0.0,
+                "conditional": {
+                  "correlation": null,
+                  "spectrum": null
+                }
+              }
+            },
+            "field": 0.0
+          },
+          {
+            "regions": 32,
+            "attempts": 64,
+            "capped": 0,
+            "causal": {
+              "observations": 0,
+              "credit": 0.0,
+              "mm": null,
+              "midpoint": null
+            },
+            "scales": {
+              "32": {
+                "sampled": 0,
+                "resolved": 0,
+                "correlation": 0.0,
+                "spectrum": 0.0,
+                "credit": 0.0,
+                "conditional": {
+                  "correlation": null,
+                  "spectrum": null
+                }
+              },
+              "64": {
+                "sampled": 0,
+                "resolved": 0,
+                "correlation": 0.0,
+                "spectrum": 0.0,
+                "credit": 0.0,
+                "conditional": {
+                  "correlation": null,
+                  "spectrum": null
+                }
+              },
+              "128": {
+                "sampled": 0,
+                "resolved": 0,
+                "correlation": 0.0,
+                "spectrum": 0.0,
+                "credit": 0.0,
+                "conditional": {
+                  "correlation": null,
+                  "spectrum": null
+                }
+              }
+            },
+            "field": 0.0
+          }
+        ]
+      },
+      "chain": {
+        "pairs": 16,
+        "pairs_by_size": {
+          "causal": 16,
+          "32": 0,
+          "64": 0,
+          "128": 0
+        },
+        "joint_field_pairs": 0,
+        "field_thresholds": false,
+        "passes_field": false,
+        "regions": 96,
+        "attempts": 96,
+        "capped": 0,
+        "causal": {
+          "observations": 96,
+          "credit": 0.016065195473172682,
+          "mm": 0.9944326534625549,
+          "midpoint": 0.9776321869715456
+        },
+        "scales": {
+          "32": {
+            "sampled": 96,
+            "resolved": 0,
+            "correlation": 0.0,
+            "spectrum": 0.1983846716499916,
+            "credit": 0.0991923358249958,
+            "conditional": {
+              "correlation": null,
+              "spectrum": null
+            }
+          },
+          "64": {
+            "sampled": 96,
+            "resolved": 0,
+            "correlation": 0.0,
+            "spectrum": 0.10235633756103128,
+            "credit": 0.05117816878051564,
+            "conditional": {
+              "correlation": null,
+              "spectrum": null
+            }
+          },
+          "128": {
+            "sampled": 96,
+            "resolved": 0,
+            "correlation": 0.0,
+            "spectrum": 0.03535798055730327,
+            "credit": 0.017678990278651635,
+            "conditional": {
+              "correlation": null,
+              "spectrum": null
+            }
+          }
+        },
+        "field": 5.601649829472103,
+        "blocks": 4,
+        "passing_blocks": 0,
+        "joint_by_block": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "bands": [
+          {
+            "regions": 32,
+            "attempts": 32,
+            "capped": 0,
+            "causal": {
+              "observations": 32,
+              "credit": 0.016065195473172682,
+              "mm": 0.9944326534625549,
+              "midpoint": 0.9776321869715456
+            },
+            "scales": {
+              "32": {
+                "sampled": 32,
+                "resolved": 0,
+                "correlation": 0.0,
+                "spectrum": 0.19838467164999157,
+                "credit": 0.09919233582499579,
+                "conditional": {
+                  "correlation": null,
+                  "spectrum": null
+                }
+              },
+              "64": {
+                "sampled": 32,
+                "resolved": 0,
+                "correlation": 0.0,
+                "spectrum": 0.10235633756103127,
+                "credit": 0.051178168780515634,
+                "conditional": {
+                  "correlation": null,
+                  "spectrum": null
+                }
+              },
+              "128": {
+                "sampled": 32,
+                "resolved": 0,
+                "correlation": 0.0,
+                "spectrum": 0.03535798055730327,
+                "credit": 0.017678990278651635,
+                "conditional": {
+                  "correlation": null,
+                  "spectrum": null
+                }
+              }
+            },
+            "field": 5.601649829472102
+          },
+          {
+            "regions": 32,
+            "attempts": 32,
+            "capped": 0,
+            "causal": {
+              "observations": 32,
+              "credit": 0.016065195473172682,
+              "mm": 0.9944326534625549,
+              "midpoint": 0.9776321869715456
+            },
+            "scales": {
+              "32": {
+                "sampled": 32,
+                "resolved": 0,
+                "correlation": 0.0,
+                "spectrum": 0.19838467164999157,
+                "credit": 0.09919233582499579,
+                "conditional": {
+                  "correlation": null,
+                  "spectrum": null
+                }
+              },
+              "64": {
+                "sampled": 32,
+                "resolved": 0,
+                "correlation": 0.0,
+                "spectrum": 0.10235633756103127,
+                "credit": 0.051178168780515634,
+                "conditional": {
+                  "correlation": null,
+                  "spectrum": null
+                }
+              },
+              "128": {
+                "sampled": 32,
+                "resolved": 0,
+                "correlation": 0.0,
+                "spectrum": 0.03535798055730327,
+                "credit": 0.017678990278651635,
+                "conditional": {
+                  "correlation": null,
+                  "spectrum": null
+                }
+              }
+            },
+            "field": 5.601649829472102
+          },
+          {
+            "regions": 32,
+            "attempts": 32,
+            "capped": 0,
+            "causal": {
+              "observations": 32,
+              "credit": 0.016065195473172682,
+              "mm": 0.9944326534625549,
+              "midpoint": 0.9776321869715456
+            },
+            "scales": {
+              "32": {
+                "sampled": 32,
+                "resolved": 0,
+                "correlation": 0.0,
+                "spectrum": 0.19838467164999157,
+                "credit": 0.09919233582499579,
+                "conditional": {
+                  "correlation": null,
+                  "spectrum": null
+                }
+              },
+              "64": {
+                "sampled": 32,
+                "resolved": 0,
+                "correlation": 0.0,
+                "spectrum": 0.10235633756103127,
+                "credit": 0.051178168780515634,
+                "conditional": {
+                  "correlation": null,
+                  "spectrum": null
+                }
+              },
+              "128": {
+                "sampled": 32,
+                "resolved": 0,
+                "correlation": 0.0,
+                "spectrum": 0.03535798055730327,
+                "credit": 0.017678990278651635,
+                "conditional": {
+                  "correlation": null,
+                  "spectrum": null
+                }
+              }
+            },
+            "field": 5.601649829472102
+          }
+        ]
+      }
+    },
+    "refinement": {
+      "events": 16384,
+      "attempt_limit": 4,
+      "flat": {
+        "pairs": 16,
+        "pairs_by_size": {
+          "causal": 10,
+          "32": 4,
+          "64": 1,
+          "128": 0
+        },
+        "joint_field_pairs": 0,
+        "field_thresholds": false,
+        "passes_field": false,
+        "regions": 96,
+        "attempts": 358,
+        "capped": 2,
+        "causal": {
+          "observations": 56,
+          "credit": 0.49105789643337144,
+          "mm": 3.9968199777768527,
+          "midpoint": 3.9049209215276055
+        },
+        "scales": {
+          "32": {
+            "sampled": 45,
+            "resolved": 45,
+            "correlation": 0.35971847142412416,
+            "spectrum": 0.3786188056577233,
+            "credit": 0.36916863854092374,
+            "conditional": {
+              "correlation": 0.7673994057047983,
+              "spectrum": 0.8077201187364764
+            }
+          },
+          "64": {
+            "sampled": 32,
+            "resolved": 32,
+            "correlation": 0.26656280293762086,
+            "spectrum": 0.2840055812030843,
+            "credit": 0.2752841920703526,
+            "conditional": {
+              "correlation": 0.7996884088128626,
+              "spectrum": 0.8520167436092528
+            }
+          },
+          "128": {
+            "sampled": 14,
+            "resolved": 14,
+            "correlation": 0.10827962980568374,
+            "spectrum": 0.10970059586918586,
+            "credit": 0.1089901128374348,
+            "conditional": {
+              "correlation": 0.7424888900961172,
+              "spectrum": 0.752232657388703
+            }
+          }
+        },
+        "field": 25.114764781623705,
+        "blocks": 4,
+        "passing_blocks": 0,
+        "joint_by_block": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "bands": [
+          {
+            "regions": 32,
+            "attempts": 102,
+            "capped": 0,
+            "causal": {
+              "observations": 32,
+              "credit": 0.8194503520867877,
+              "mm": 3.970710593332174,
+              "midpoint": 3.943801263037922
+            },
+            "scales": {
+              "32": {
+                "sampled": 28,
+                "resolved": 28,
+                "correlation": 0.6432955765732264,
+                "spectrum": 0.6868951837626809,
+                "credit": 0.6650953801679537,
+                "conditional": {
+                  "correlation": 0.7351949446551159,
+                  "spectrum": 0.7850230671573496
+                }
+              },
+              "64": {
+                "sampled": 25,
+                "resolved": 25,
+                "correlation": 0.6131312851493071,
+                "spectrum": 0.6691371543714969,
+                "credit": 0.641134219760402,
+                "conditional": {
+                  "correlation": 0.7848080449911131,
+                  "spectrum": 0.856495557595516
+                }
+              },
+              "128": {
+                "sampled": 13,
+                "resolved": 13,
+                "correlation": 0.29716357209636984,
+                "spectrum": 0.2986278401018625,
+                "credit": 0.2978957060991162,
+                "conditional": {
+                  "correlation": 0.731479562083372,
+                  "spectrum": 0.7350839140968923
+                }
+              }
+            },
+            "field": 53.470843534249056
+          },
+          {
+            "regions": 32,
+            "attempts": 128,
+            "capped": 0,
+            "causal": {
+              "observations": 0,
+              "credit": 0.0,
+              "mm": null,
+              "midpoint": null
+            },
+            "scales": {
+              "32": {
+                "sampled": 0,
+                "resolved": 0,
+                "correlation": 0.0,
+                "spectrum": 0.0,
+                "credit": 0.0,
+                "conditional": {
+                  "correlation": null,
+                  "spectrum": null
+                }
+              },
+              "64": {
+                "sampled": 0,
+                "resolved": 0,
+                "correlation": 0.0,
+                "spectrum": 0.0,
+                "credit": 0.0,
+                "conditional": {
+                  "correlation": null,
+                  "spectrum": null
+                }
+              },
+              "128": {
+                "sampled": 0,
+                "resolved": 0,
+                "correlation": 0.0,
+                "spectrum": 0.0,
+                "credit": 0.0,
+                "conditional": {
+                  "correlation": null,
+                  "spectrum": null
+                }
+              }
+            },
+            "field": 0.0
+          },
+          {
+            "regions": 32,
+            "attempts": 128,
+            "capped": 2,
+            "causal": {
+              "observations": 24,
+              "credit": 0.6537233372133266,
+              "mm": 4.031632490369758,
+              "midpoint": 3.853080466180517
+            },
+            "scales": {
+              "32": {
+                "sampled": 17,
+                "resolved": 17,
+                "correlation": 0.43585983769914605,
+                "spectrum": 0.44896123321048903,
+                "credit": 0.44241053545481757,
+                "conditional": {
+                  "correlation": 0.8204420474336866,
+                  "spectrum": 0.8451034978079793
+                }
+              },
+              "64": {
+                "sampled": 7,
+                "resolved": 7,
+                "correlation": 0.18655712366355554,
+                "spectrum": 0.18287958923775588,
+                "credit": 0.1847183564506557,
+                "conditional": {
+                  "correlation": 0.852832565319111,
+                  "spectrum": 0.8360209793725983
+                }
+              },
+              "128": {
+                "sampled": 1,
+                "resolved": 1,
+                "correlation": 0.02767531732068139,
+                "spectrum": 0.03047394750569507,
+                "credit": 0.02907463241318823,
+                "conditional": {
+                  "correlation": 0.8856101542618044,
+                  "spectrum": 0.9751663201822423
+                }
+              }
+            },
+            "field": 21.87345081062205
+          }
+        ]
+      },
+      "chain": {
+        "pairs": 16,
+        "pairs_by_size": {
+          "causal": 16,
+          "32": 0,
+          "64": 0,
+          "128": 0
+        },
+        "joint_field_pairs": 0,
+        "field_thresholds": false,
+        "passes_field": false,
+        "regions": 96,
+        "attempts": 96,
+        "capped": 0,
+        "causal": {
+          "observations": 96,
+          "credit": 0.016065195473172682,
+          "mm": 0.9944326534625549,
+          "midpoint": 0.9776321869715456
+        },
+        "scales": {
+          "32": {
+            "sampled": 96,
+            "resolved": 0,
+            "correlation": 0.0,
+            "spectrum": 0.1983846716499916,
+            "credit": 0.0991923358249958,
+            "conditional": {
+              "correlation": null,
+              "spectrum": null
+            }
+          },
+          "64": {
+            "sampled": 96,
+            "resolved": 0,
+            "correlation": 0.0,
+            "spectrum": 0.10235633756103128,
+            "credit": 0.05117816878051564,
+            "conditional": {
+              "correlation": null,
+              "spectrum": null
+            }
+          },
+          "128": {
+            "sampled": 96,
+            "resolved": 0,
+            "correlation": 0.0,
+            "spectrum": 0.03535798055730327,
+            "credit": 0.017678990278651635,
+            "conditional": {
+              "correlation": null,
+              "spectrum": null
+            }
+          }
+        },
+        "field": 5.601649829472103,
+        "blocks": 4,
+        "passing_blocks": 0,
+        "joint_by_block": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "bands": [
+          {
+            "regions": 32,
+            "attempts": 32,
+            "capped": 0,
+            "causal": {
+              "observations": 32,
+              "credit": 0.016065195473172682,
+              "mm": 0.9944326534625549,
+              "midpoint": 0.9776321869715456
+            },
+            "scales": {
+              "32": {
+                "sampled": 32,
+                "resolved": 0,
+                "correlation": 0.0,
+                "spectrum": 0.19838467164999157,
+                "credit": 0.09919233582499579,
+                "conditional": {
+                  "correlation": null,
+                  "spectrum": null
+                }
+              },
+              "64": {
+                "sampled": 32,
+                "resolved": 0,
+                "correlation": 0.0,
+                "spectrum": 0.10235633756103127,
+                "credit": 0.051178168780515634,
+                "conditional": {
+                  "correlation": null,
+                  "spectrum": null
+                }
+              },
+              "128": {
+                "sampled": 32,
+                "resolved": 0,
+                "correlation": 0.0,
+                "spectrum": 0.03535798055730327,
+                "credit": 0.017678990278651635,
+                "conditional": {
+                  "correlation": null,
+                  "spectrum": null
+                }
+              }
+            },
+            "field": 5.601649829472102
+          },
+          {
+            "regions": 32,
+            "attempts": 32,
+            "capped": 0,
+            "causal": {
+              "observations": 32,
+              "credit": 0.016065195473172682,
+              "mm": 0.9944326534625549,
+              "midpoint": 0.9776321869715456
+            },
+            "scales": {
+              "32": {
+                "sampled": 32,
+                "resolved": 0,
+                "correlation": 0.0,
+                "spectrum": 0.19838467164999157,
+                "credit": 0.09919233582499579,
+                "conditional": {
+                  "correlation": null,
+                  "spectrum": null
+                }
+              },
+              "64": {
+                "sampled": 32,
+                "resolved": 0,
+                "correlation": 0.0,
+                "spectrum": 0.10235633756103127,
+                "credit": 0.051178168780515634,
+                "conditional": {
+                  "correlation": null,
+                  "spectrum": null
+                }
+              },
+              "128": {
+                "sampled": 32,
+                "resolved": 0,
+                "correlation": 0.0,
+                "spectrum": 0.03535798055730327,
+                "credit": 0.017678990278651635,
+                "conditional": {
+                  "correlation": null,
+                  "spectrum": null
+                }
+              }
+            },
+            "field": 5.601649829472102
+          },
+          {
+            "regions": 32,
+            "attempts": 32,
+            "capped": 0,
+            "causal": {
+              "observations": 32,
+              "credit": 0.016065195473172682,
+              "mm": 0.9944326534625549,
+              "midpoint": 0.9776321869715456
+            },
+            "scales": {
+              "32": {
+                "sampled": 32,
+                "resolved": 0,
+                "correlation": 0.0,
+                "spectrum": 0.19838467164999157,
+                "credit": 0.09919233582499579,
+                "conditional": {
+                  "correlation": null,
+                  "spectrum": null
+                }
+              },
+              "64": {
+                "sampled": 32,
+                "resolved": 0,
+                "correlation": 0.0,
+                "spectrum": 0.10235633756103127,
+                "credit": 0.051178168780515634,
+                "conditional": {
+                  "correlation": null,
+                  "spectrum": null
+                }
+              },
+              "128": {
+                "sampled": 32,
+                "resolved": 0,
+                "correlation": 0.0,
+                "spectrum": 0.03535798055730327,
+                "credit": 0.017678990278651635,
+                "conditional": {
+                  "correlation": null,
+                  "spectrum": null
+                }
+              }
+            },
+            "field": 5.601649829472102
+          }
+        ]
+      }
+    },
+    "validation": {
+      "events": 131072,
+      "attempt_limit": 8,
+      "flat": {
+        "pairs": 16,
+        "pairs_by_size": {
+          "causal": 16,
+          "32": 13,
+          "64": 16,
+          "128": 0
+        },
+        "joint_field_pairs": 0,
+        "field_thresholds": false,
+        "passes_field": false,
+        "regions": 96,
+        "attempts": 542,
+        "capped": 68,
+        "causal": {
+          "observations": 64,
+          "credit": 0.5305479914044581,
+          "mm": 4.023421356408477,
+          "midpoint": 3.9550434111259563
+        },
+        "scales": {
+          "32": {
+            "sampled": 64,
+            "resolved": 61,
+            "correlation": 0.48316942014434305,
+            "spectrum": 0.5491619327108012,
+            "credit": 0.5161656764275722,
+            "conditional": {
+              "correlation": 0.7603977759648678,
+              "spectrum": 0.8305333513849121
+            }
+          },
+          "64": {
+            "sampled": 64,
+            "resolved": 64,
+            "correlation": 0.5113145635005139,
+            "spectrum": 0.5297435015733754,
+            "credit": 0.5205290325369446,
+            "conditional": {
+              "correlation": 0.7669718452507708,
+              "spectrum": 0.794615252360063
+            }
+          },
+          "128": {
+            "sampled": 37,
+            "resolved": 37,
+            "correlation": 0.31106996613703336,
+            "spectrum": 0.2929450512761173,
+            "credit": 0.30200750870657533,
+            "conditional": {
+              "correlation": 0.8071004526798704,
+              "spectrum": 0.7600736465542504
+            }
+          }
+        },
+        "field": 44.62340725570307,
+        "blocks": 4,
+        "passing_blocks": 0,
+        "joint_by_block": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "bands": [
+          {
+            "regions": 32,
+            "attempts": 48,
+            "capped": 0,
+            "causal": {
+              "observations": 32,
+              "credit": 0.8004519077780439,
+              "mm": 4.0281420050395615,
+              "midpoint": 3.9222837263200314
+            },
+            "scales": {
+              "32": {
+                "sampled": 32,
+                "resolved": 31,
+                "correlation": 0.7328984611340578,
+                "spectrum": 0.8156186802364408,
+                "credit": 0.7742585706852493,
+                "conditional": {
+                  "correlation": 0.7565403469770919,
+                  "spectrum": 0.8165803902736457
+                }
+              },
+              "64": {
+                "sampled": 32,
+                "resolved": 32,
+                "correlation": 0.7532699763735412,
+                "spectrum": 0.7842314447810644,
+                "credit": 0.7687507105773028,
+                "conditional": {
+                  "correlation": 0.7532699763735412,
+                  "spectrum": 0.7842314447810644
+                }
+              },
+              "128": {
+                "sampled": 32,
+                "resolved": 32,
+                "correlation": 0.8153443917802888,
+                "spectrum": 0.7604590490400831,
+                "credit": 0.7879017204101859,
+                "conditional": {
+                  "correlation": 0.8153443917802888,
+                  "spectrum": 0.7604590490400831
+                }
+              }
+            },
+            "field": 77.69703338909126
+          },
+          {
+            "regions": 32,
+            "attempts": 256,
+            "capped": 0,
+            "causal": {
+              "observations": 0,
+              "credit": 0.0,
+              "mm": null,
+              "midpoint": null
+            },
+            "scales": {
+              "32": {
+                "sampled": 0,
+                "resolved": 0,
+                "correlation": 0.0,
+                "spectrum": 0.0,
+                "credit": 0.0,
+                "conditional": {
+                  "correlation": null,
+                  "spectrum": null
+                }
+              },
+              "64": {
+                "sampled": 0,
+                "resolved": 0,
+                "correlation": 0.0,
+                "spectrum": 0.0,
+                "credit": 0.0,
+                "conditional": {
+                  "correlation": null,
+                  "spectrum": null
+                }
+              },
+              "128": {
+                "sampled": 0,
+                "resolved": 0,
+                "correlation": 0.0,
+                "spectrum": 0.0,
+                "credit": 0.0,
+                "conditional": {
+                  "correlation": null,
+                  "spectrum": null
+                }
+              }
+            },
+            "field": 0.0
+          },
+          {
+            "regions": 32,
+            "attempts": 238,
+            "capped": 68,
+            "causal": {
+              "observations": 32,
+              "credit": 0.7911920664353304,
+              "mm": 4.018700707777393,
+              "midpoint": 3.987803095931881
+            },
+            "scales": {
+              "32": {
+                "sampled": 32,
+                "resolved": 30,
+                "correlation": 0.7166097992989713,
+                "spectrum": 0.8318671178959627,
+                "credit": 0.774238458597467,
+                "conditional": {
+                  "correlation": 0.7643837859189027,
+                  "spectrum": 0.8449514111998874
+                }
+              },
+              "64": {
+                "sampled": 32,
+                "resolved": 32,
+                "correlation": 0.7806737141280005,
+                "spectrum": 0.8049990599390617,
+                "credit": 0.7928363870335311,
+                "conditional": {
+                  "correlation": 0.7806737141280005,
+                  "spectrum": 0.8049990599390617
+                }
+              },
+              "128": {
+                "sampled": 5,
+                "resolved": 5,
+                "correlation": 0.11786550663081127,
+                "spectrum": 0.11837610478826897,
+                "credit": 0.11812080570954012,
+                "conditional": {
+                  "correlation": 0.7543392424371922,
+                  "spectrum": 0.7576070706449214
+                }
+              }
+            },
+            "field": 56.17318837801793
+          }
+        ]
+      },
+      "chain": {
+        "pairs": 16,
+        "pairs_by_size": {
+          "causal": 16,
+          "32": 0,
+          "64": 0,
+          "128": 0
+        },
+        "joint_field_pairs": 0,
+        "field_thresholds": false,
+        "passes_field": false,
+        "regions": 96,
+        "attempts": 96,
+        "capped": 0,
+        "causal": {
+          "observations": 96,
+          "credit": 0.016065195473172682,
+          "mm": 0.9944326534625549,
+          "midpoint": 0.9776321869715456
+        },
+        "scales": {
+          "32": {
+            "sampled": 96,
+            "resolved": 0,
+            "correlation": 0.0,
+            "spectrum": 0.1983846716499916,
+            "credit": 0.0991923358249958,
+            "conditional": {
+              "correlation": null,
+              "spectrum": null
+            }
+          },
+          "64": {
+            "sampled": 96,
+            "resolved": 0,
+            "correlation": 0.0,
+            "spectrum": 0.10235633756103128,
+            "credit": 0.05117816878051564,
+            "conditional": {
+              "correlation": null,
+              "spectrum": null
+            }
+          },
+          "128": {
+            "sampled": 96,
+            "resolved": 0,
+            "correlation": 0.0,
+            "spectrum": 0.03535798055730327,
+            "credit": 0.017678990278651635,
+            "conditional": {
+              "correlation": null,
+              "spectrum": null
+            }
+          }
+        },
+        "field": 5.601649829472103,
+        "blocks": 4,
+        "passing_blocks": 0,
+        "joint_by_block": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "bands": [
+          {
+            "regions": 32,
+            "attempts": 32,
+            "capped": 0,
+            "causal": {
+              "observations": 32,
+              "credit": 0.016065195473172682,
+              "mm": 0.9944326534625549,
+              "midpoint": 0.9776321869715456
+            },
+            "scales": {
+              "32": {
+                "sampled": 32,
+                "resolved": 0,
+                "correlation": 0.0,
+                "spectrum": 0.19838467164999157,
+                "credit": 0.09919233582499579,
+                "conditional": {
+                  "correlation": null,
+                  "spectrum": null
+                }
+              },
+              "64": {
+                "sampled": 32,
+                "resolved": 0,
+                "correlation": 0.0,
+                "spectrum": 0.10235633756103127,
+                "credit": 0.051178168780515634,
+                "conditional": {
+                  "correlation": null,
+                  "spectrum": null
+                }
+              },
+              "128": {
+                "sampled": 32,
+                "resolved": 0,
+                "correlation": 0.0,
+                "spectrum": 0.03535798055730327,
+                "credit": 0.017678990278651635,
+                "conditional": {
+                  "correlation": null,
+                  "spectrum": null
+                }
+              }
+            },
+            "field": 5.601649829472102
+          },
+          {
+            "regions": 32,
+            "attempts": 32,
+            "capped": 0,
+            "causal": {
+              "observations": 32,
+              "credit": 0.016065195473172682,
+              "mm": 0.9944326534625549,
+              "midpoint": 0.9776321869715456
+            },
+            "scales": {
+              "32": {
+                "sampled": 32,
+                "resolved": 0,
+                "correlation": 0.0,
+                "spectrum": 0.19838467164999157,
+                "credit": 0.09919233582499579,
+                "conditional": {
+                  "correlation": null,
+                  "spectrum": null
+                }
+              },
+              "64": {
+                "sampled": 32,
+                "resolved": 0,
+                "correlation": 0.0,
+                "spectrum": 0.10235633756103127,
+                "credit": 0.051178168780515634,
+                "conditional": {
+                  "correlation": null,
+                  "spectrum": null
+                }
+              },
+              "128": {
+                "sampled": 32,
+                "resolved": 0,
+                "correlation": 0.0,
+                "spectrum": 0.03535798055730327,
+                "credit": 0.017678990278651635,
+                "conditional": {
+                  "correlation": null,
+                  "spectrum": null
+                }
+              }
+            },
+            "field": 5.601649829472102
+          },
+          {
+            "regions": 32,
+            "attempts": 32,
+            "capped": 0,
+            "causal": {
+              "observations": 32,
+              "credit": 0.016065195473172682,
+              "mm": 0.9944326534625549,
+              "midpoint": 0.9776321869715456
+            },
+            "scales": {
+              "32": {
+                "sampled": 32,
+                "resolved": 0,
+                "correlation": 0.0,
+                "spectrum": 0.19838467164999157,
+                "credit": 0.09919233582499579,
+                "conditional": {
+                  "correlation": null,
+                  "spectrum": null
+                }
+              },
+              "64": {
+                "sampled": 32,
+                "resolved": 0,
+                "correlation": 0.0,
+                "spectrum": 0.10235633756103127,
+                "credit": 0.051178168780515634,
+                "conditional": {
+                  "correlation": null,
+                  "spectrum": null
+                }
+              },
+              "128": {
+                "sampled": 32,
+                "resolved": 0,
+                "correlation": 0.0,
+                "spectrum": 0.03535798055730327,
+                "credit": 0.017678990278651635,
+                "conditional": {
+                  "correlation": null,
+                  "spectrum": null
+                }
+              }
+            },
+            "field": 5.601649829472102
+          }
+        ]
+      }
+    }
+  }
+}
