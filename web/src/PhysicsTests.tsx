@@ -1,12 +1,61 @@
+import { useEffect, useState } from 'react'
+import { checkedIsometry, type IsometryReport } from './isometry'
 import type { Physics } from './types'
 import { measurement } from './frontier'
 import { families, gain, resampleCoverage, support } from './protocol'
 
-type Props = { physics: (Physics | undefined)[], names: string[] }
+type Props = { physics: (Physics | undefined)[], names: string[], ids: string[] }
 
-export default function PhysicsTests({ physics, names }: Props) {
+let report: Promise<IsometryReport | null> | undefined
+function wholeLayerData() {
+  return report ??= fetch(import.meta.env.BASE_URL + 'data/isometry.json')
+    .then((response) => response.ok ? response.json() : null)
+    .catch(() => null)
+}
+
+function WholeLayerCheck({ ids, physics, names }: Props) {
+  const [data, setData] = useState<IsometryReport | null>(null)
+  useEffect(() => {
+    let active = true
+    wholeLayerData().then((rows) => { if (active) setData(rows) })
+    return () => { active = false }
+  }, [])
+  const checks = ids.map((id, i) => checkedIsometry(data, id, physics[i]))
+  if (!checks.some(Boolean)) return null
   return (
-    <details className="dash-collapsible dash-tests">
+    <section className="dash-isometry">
+      <h4>Does each step preserve probability?</h4>
+      <p>
+        This extra check tests every superposition at each step, assuming orthogonal graph states
+        and the default phases. It does not affect the ranking.
+      </p>
+      {checks.map((r, i) => (
+        <p key={ids[i]}>
+          <b>{names[i]}</b>{' '}
+          {!r ? 'No matching audit.' : r.kind === 'preserved' ? (
+            <>All steps through depth {r.step} passed. {r.pairs === 0
+              ? 'There was no distinct pair to test.'
+              : r.visibility === 0 ? 'The tested arms had zero visibility.' : 'The tested arms showed interference.'}</>
+          ) : (
+            <>The first failure is at step {r.step}. {r.kind === 'norm'
+              ? <>A unit input has squared output norm {Number(r.ratio.toPrecision(6))}.</>
+              : r.identical
+                ? 'Two different inputs have identical outputs. Their difference disappears.'
+                : 'Two orthogonal inputs have outputs with nonzero overlap.'}</>
+          )}
+        </p>
+      ))}
+      <p><a href={import.meta.env.BASE_URL + 'data/isometry.json'} download>Download exact checks</a></p>
+    </section>
+  )
+}
+
+export default function PhysicsTests({ physics, names, ids }: Props) {
+  const [opened, setOpened] = useState(false)
+  return (
+    <details className="dash-collapsible dash-tests" onToggle={(e) => {
+      if (e.currentTarget.open) setOpened(true)
+    }}>
       <summary>Physics component scores</summary>
       <p>
         Each test earns up to 100. Its weight sets its share within the family.
@@ -57,6 +106,8 @@ export default function PhysicsTests({ physics, names }: Props) {
           ))}
         </section>
       ))}
+      {opened && physics.some((p) => p?.stage === 'validation' && p.status === 'complete') &&
+        <WholeLayerCheck ids={ids} names={names} physics={physics} />}
       <p>
         These finite tests describe specific models and sample sizes. A high score
         can coexist with chain-like causal intervals or a loss of interference

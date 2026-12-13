@@ -6,7 +6,7 @@ const output = 'public/data/live.json'
 if (existsSync(source)) copyFileSync(source, output)
 else writeFileSync(output, '{"version":1,"items":{}}\n')
 
-for (const file of ['repeatability', 'field_samples', 'transfer_check', 'depth', 'extended_depth', 'evidence']) {
+for (const file of ['repeatability', 'field_samples', 'transfer_check', 'depth', 'extended_depth', 'evidence', 'isometry']) {
   const input = '../results/' + file + '.json'
   const destination = 'public/data/' + file + '.json'
   if (existsSync(input)) copyFileSync(input, destination)

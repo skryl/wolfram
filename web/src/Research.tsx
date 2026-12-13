@@ -13,6 +13,7 @@ const readings = [
   ['Research review', 'A guide to the benchmark assumptions and sources', repo + 'research.md'],
   ['Complexity protocol', 'Scoring, seed graphs and long runs', repo + 'complexity.md'],
   ['Behavior controls', 'Reference systems for structural comparisons', repo + 'controls.md'],
+  ['Physics test review', 'Controls, weaknesses and improvements for all 16 tests', repo + 'score-review.md'],
   ['Experimental protocol', 'Observation schedules, budgets and scoring weights', repo + 'protocol.md'],
   ['Physics search', 'Selection, hypervolume and per-stage results', repo + 'frontier.md'],
   ['Run summary', 'Reference and extended campaigns', repo + 'results.md'],
@@ -195,6 +196,19 @@ export default function Research({ rules, onDetails, onSelect }: PageProps) {
           In the original reference campaign, 9 of 25 finalists completed all validation tests. None of those
           nine recovered the target dimensions. Fifteen reached the multiway channel cap and one reached the
           match limit.
+        </p>
+        <h3>What can a perfect score miss?</h3>
+        <p>
+          Through round 53, 26 of 1,171 complete validations earned 100 on interference. In all 26,
+          two different inputs gave identical outputs at step 5. Their difference vanished even though
+          the chosen starting state retained its norm. A separate control rule preserved every input
+          through 48 steps while scoring 100 on the same family.
+        </p>
+        <p>
+          <a href={repo + 'score-review.md#can-a-perfect-pair-score-preserve-every-input'}
+            className="dash-link" target="_blank" rel="noreferrer">
+            Read the full audit and controls <ArrowUpRight size={16} />
+          </a>
         </p>
         <h3>Three physics objectives</h3>
         <p>

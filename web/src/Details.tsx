@@ -662,7 +662,11 @@ function Breakdown({
           )}
         </details>
       )}
-      <PhysicsTests physics={physics} names={samples.map((s) => ruleLabel(s.rule))} />
+      <PhysicsTests
+        physics={physics}
+        names={samples.map((s) => ruleLabel(s.rule))}
+        ids={samples.map((s) => s.rule.id)}
+      />
       {p?.stage === 'validation' && <TransferChecks samples={samples} physics={physics} />}
       <h3>Observed dynamics</h3>
       <p>
