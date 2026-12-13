@@ -34,7 +34,7 @@ def test_independent_projection_and_link_demand():
     for r in json.loads(sc.DEFAULT.read_bytes())["intervals"]:
         n = r["size"]
         basis = np.tri(n // 2)  # monotone suffix indicators
-        cumulative = np.quantile(basis, [.1, .25, .5, .75, .9, 1.], axis=0)
+        cumulative = np.quantile(basis, [0.1, 0.25, 0.5, 0.75, 0.9, 1.0], axis=0)
         q = -np.diff(cumulative, axis=1, append=0.0)
         assert np.array_equal(q, np.asarray(sc.interpolation(n), dtype=float))
         for item in [r, *r["unthinned"]]:
@@ -52,10 +52,12 @@ def test_independent_projection_and_link_demand():
                 i = j
             d = sum(F(x) * y for x, y in zip(r["center"], weights))
             if item is r:
-                assert math.ceil(d**2 / norm2 / F(sc.A)**2) == r["necessaryLinks"]
+                assert math.ceil(d**2 / norm2 / F(sc.A) ** 2) == r["necessaryLinks"]
             else:
                 residual = float(d) - math.sqrt(float(norm2) * item["links"]) * sc.A
-                loss = residual**2 / sum(x*x for x in weights) / (12 * r["scale"]**2)
+                loss = (
+                    residual**2 / sum(x * x for x in weights) / (12 * r["scale"] ** 2)
+                )
                 assert residual > 0 and loss == pytest.approx(item["loss"], rel=1e-10)
 
 
@@ -70,7 +72,7 @@ def test_actual_reference_and_spectra():
             rng = np.random.default_rng(730 + n)
             for order in [np.tri(n, k=-1, dtype=bool), field.sprinkle(n, rng)]:
                 h = np.count_nonzero(order & (np.asarray(order, int) @ order == 0))
-                vals = field._operators(order)[1][n//2:]
+                vals = field._operators(order)[1][n // 2 :]
                 assert vals @ vals == pytest.approx(sc.A**2 * h, rel=1e-12)
                 score = field._compare(order, rng)[0]["spectrum"]
                 for cap in row["unthinned"]:
@@ -87,7 +89,11 @@ def test_thinning_can_violate_the_unthinned_cap():
         for p in ps:
             order[i, p] = True
             order[i] |= order[p]
-    assert max(map(len, parents)) == max(sum(i in p for p in parents) for i in range(13)) == 2
+    assert (
+        max(map(len, parents))
+        == max(sum(i in p for p in parents) for i in range(13))
+        == 2
+    )
     keep = [0, 1, 2, 3, 9, 10, 11, 12]
     thinned = order[np.ix_(keep, keep)]
     assert not (thinned @ thinned).any()

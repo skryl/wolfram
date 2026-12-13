@@ -97,9 +97,9 @@ def bounds(n, center, scale, z, h=0):
     norm2 = dot(u, u)
     if d <= 0 or norm2 == 0:
         raise ValueError("Witness gives no positive finite demand")
-    demand = math.ceil(d**2 / (F(A)**2 * norm2))
+    demand = math.ceil(d**2 / (F(A) ** 2 * norm2))
     residual = max(F(0), d - F(A) * upper_root(h * norm2))
-    loss = residual**2 / (2 * len(z) * F(scale)**2 * dot(z, z))
+    loss = residual**2 / (2 * len(z) * F(scale) ** 2 * dot(z, z))
     return demand, loss
 
 
@@ -129,12 +129,20 @@ def propose(n, center, h=None, start=None):
         )
 
     if h is None:
-        constraint = dict(type="eq", fun=lambda z: z @ ref - 1, jac=lambda z: ref)
+        constraint = {"type": "eq", "fun": lambda z: z @ ref - 1, "jac": lambda z: ref}
     else:
-        constraint = dict(type="ineq", fun=lambda z: 1 - z @ z, jac=lambda z: -2 * z)
+        constraint = {
+            "type": "ineq",
+            "fun": lambda z: 1 - z @ z,
+            "jac": lambda z: -2 * z,
+        }
     x = ref if start is None else start / np.linalg.norm(start)
     sol = minimize(
-        objective, x, jac=True, method="SLSQP", constraints=[constraint],
+        objective,
+        x,
+        jac=True,
+        method="SLSQP",
+        constraints=[constraint],
         options={"ftol": 1e-13, "maxiter": 250},
     )
     z = sol.x if np.linalg.norm(sol.x) > 1e-9 else x
@@ -164,15 +172,31 @@ def control(n):
             break
         candidates = [z, propose(n, center, h, z)]
         loss, best = max((bounds(n, center, s, w, h)[1], w) for w in candidates)
-        caps.append(dict(degree=m, links=h, witness=best,
-                         loss=float(loss), credit=math.exp(-float(loss))))
-    return dict(size=n, center=center, scale=s, referenceLinks=reference_links(n),
-                necessaryLinks=need, witness=z, unthinned=caps)
+        caps.append(
+            {
+                "degree": m,
+                "links": h,
+                "witness": best,
+                "loss": float(loss),
+                "credit": math.exp(-float(loss)),
+            }
+        )
+    return {
+        "size": n,
+        "center": center,
+        "scale": s,
+        "referenceLinks": reference_links(n),
+        "necessaryLinks": need,
+        "witness": z,
+        "unthinned": caps,
+    }
 
 
 def verify(data):
     """Verify the archived claims relative to the exact stored binary64 reference."""
-    if data["protocol"] != PROTOCOL or [r["size"] for r in data["intervals"]] != list(SIZES):
+    if data["protocol"] != PROTOCOL or [r["size"] for r in data["intervals"]] != list(
+        SIZES
+    ):
         raise ValueError("Wrong protocol or sizes")
     for r in data["intervals"]:
         n, center, scale = r["size"], r["center"], r["scale"]
@@ -186,8 +210,13 @@ def verify(data):
         for row in caps:
             h = link_limit(n, row["degree"], row["degree"])
             _, loss = bounds(n, center, scale, row["witness"], h)
-            if (row["links"] != h or float(loss) != row["loss"]
-                    or not math.isclose(math.exp(-float(loss)), row["credit"], rel_tol=1e-14)):
+            if (
+                row["links"] != h
+                or float(loss) != row["loss"]
+                or not math.isclose(
+                    math.exp(-float(loss)), row["credit"], rel_tol=1e-14
+                )
+            ):
                 raise ValueError("Incorrect spectral bound")
 
 
@@ -200,11 +229,15 @@ def main():
         data = json.loads(args.output.read_bytes())
     else:
         with threadpool_limits(limits=1):
-            data = dict(protocol=PROTOCOL, intervals=[control(n) for n in SIZES])
+            data = {"protocol": PROTOCOL, "intervals": [control(n) for n in SIZES]}
     verify(data)
     for r in data["intervals"]:
-        print(r["size"], np.median(r["referenceLinks"]), r["necessaryLinks"],
-              {row["degree"]: f"{row['credit']:.5g}" for row in r["unthinned"]})
+        print(
+            r["size"],
+            np.median(r["referenceLinks"]),
+            r["necessaryLinks"],
+            {row["degree"]: f"{row['credit']:.5g}" for row in r["unthinned"]},
+        )
     if not args.verify:
         args.output.write_text(json.dumps(data, indent=2, allow_nan=False) + "\n")
 
