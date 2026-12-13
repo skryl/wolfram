@@ -724,6 +724,40 @@ rules. The seeds recur across rounds and the scores share a finite field
 test. A gap of a tenth of a point is too small to resolve with three
 repeats.
 
+### How sensitive is qualification to the number of origin events?
+
+For `abf97ed911`, all three partial reruns qualified after increasing
+the number of origins from 64 to 128 per causal window. The
+[paired replay](../results/review63/front_census.json) holds the 32
+histories per seed fixed, including their spatial samples and the
+intervals used for the two causal dimension estimates. Each larger draw
+extends the original order of sampling without replacement. Each entry
+in the middle three columns is the number of usable histories out of 32.
+
+| Seed | 64 origins | 128 | 512 | v1 overall | All 2,048, locality only | All 2,048, both terms |
+|---|---:|---:|---:|---:|---:|---:|
+| Original | 18 | 28 | 32 | 57.88 | 59.13 | 59.59 |
+| 104729 | 10 | 22 | 32 | partial | 58.70 | 59.36 |
+| 130363 | 15 | 26 | 32 | partial | 58.91 | 59.58 |
+| 155921 | 14 | 27 | 32 | partial | 58.87 | 59.55 |
+
+The same shell counts feed both locality and the cone term of the causal
+score. The last two columns isolate the effect on locality first and then
+allow both credits to change. In every row the 64-origin replay reproduced
+the original per-history credits. With the full window, all 32 histories
+had locality readings and 29 supported all eleven history tests. Three
+start-group references lack a schedule comparison by construction.
+
+The last two columns are **unranked sensitivity estimates**. Averaging
+more fronts changes the radius estimate itself and can smooth out
+variation. This does not supply additional independent histories, repair
+the early-window fallback or detect long jumps. The ring and flat-space
+controls still apply. To reproduce the four rows, run
+
+```bash
+python -m scripts.front_census --report results/review63/repeatability.json --rule abf97ed911 --workers 2 --cache-dir .cache/origins --output origins.json
+```
+
 ### Can two rule IDs describe the same update?
 
 Yes. The [position audit](../results/position_symmetry.json) checks all
