@@ -142,3 +142,26 @@ open **Diagnostics** and expand **Physics component scores**. The paired
 runs use the same schedules at different event limits. The highlighted
 row is the ranked validation. Missing totals indicate incomplete runs.
 The download includes the individual component credits and sample sizes.
+
+### Check whether a validation repeats
+
+In **Diagnostics → Physics component scores**, the seed table shows the
+official validation and three independent repeats when all three attempts
+have been recorded. Rules can keep this table after leaving the current
+shortlist. The locality column counts measured histories out of 32. Fewer
+than 16 leave the result unranked. Other missing tests can also make
+a run partial. Only three complete repeats get a median.
+
+The [seed archive](../results/seed_checks.json) covers previously selected
+rules and is separate from the frozen round-by-round shortlist. Its
+records must match the original validation and the campaign's three
+repeat seeds. Refresh it with
+`python -m scripts.seed_checks --results results --cache repeats.sqlite`.
+The command reads the campaign and repeat ledgers, checks the results,
+and refuses to replace a previously exported triple with a different one.
+
+Four rules also have a [phase comparison](../results/phase_control.json).
+The alternate label assignment preserves the observed spatial incidence
+and the default transfer through step 14. The degree-based phase changes
+the stability component. These additional checks never alter an official
+validation score.

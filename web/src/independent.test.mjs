@@ -1,0 +1,42 @@
+import { readFileSync } from 'node:fs'
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { independentSeeds, passiveLabel } from './independent.ts'
+
+const read = name => JSON.parse(readFileSync(new URL('../../results/' + name + '.json', import.meta.url)))
+const trials = read('seed_checks')
+const phases = read('phase_control')
+const key = prefix => Object.keys(trials.records).find(k => k.startsWith(prefix))
+const original = id => read('promising/' + id)
+
+test('historical runs show partial attempts and retain the all-three rule', () => {
+  const failed = key('abf97ed911')
+  const item = independentSeeds(trials, failed, original(failed))
+  assert.equal(item.median, null)
+  assert.deepEqual(item.runs.map(r => r.locality), [10, 15, 14])
+  const ok = key('f9f73a756c')
+  assert.equal(independentSeeds(trials, ok, original(ok)).median.toFixed(2), '57.22')
+  assert.equal(independentSeeds(null, ok, original(ok)), null)
+  assert.equal(independentSeeds(trials, failed, original(ok)), null)
+  for (const change of [
+    t => t.median = 57,
+    t => t.runs[0].overall = 57,
+    t => t.runs[0].seed = 0,
+    t => t.runs.pop(),
+    t => t.original.locality--,
+    t => t.runs[0].locality = -1,
+  ]) {
+    const copy = structuredClone(trials)
+    change(copy.records[failed])
+    assert.equal(independentSeeds(copy, failed, original(failed)), null)
+  }
+})
+
+test('only the paired control belonging to the displayed validation is shown', () => {
+  const id = key('aaf252cf3b')
+  assert.equal(passiveLabel(phases, id, original(id)).twin.score.toFixed(2), '92.03')
+  assert.equal(passiveLabel(phases, id, original(key('abf97ed911'))), null)
+  const copy = structuredClone(phases)
+  copy.pairs.find(r => r.base.id === id).isomorphic.repeats = false
+  assert.equal(passiveLabel(copy, id, original(id)), null)
+})
