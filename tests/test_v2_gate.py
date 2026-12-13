@@ -35,3 +35,22 @@ def test_detects_tampered_witness_outside_acceptance_roster():
     assert controls.transfers_correct(checks)
     checks["late_loss"]["laws"]["degree"]["witness"]["step"] = 3
     assert not controls.transfers_correct(checks)
+
+
+def test_published_acceptance_reaggregates_every_pair_and_witness():
+    import gzip
+    import json
+    from pathlib import Path
+
+    from wolfram_explorer.v2.protocol import digest
+
+    results = Path(__file__).resolve().parents[1] / "results" / "v2"
+    evidence = json.loads(gzip.decompress((results / "controls.json.gz").read_bytes()))
+    decision = json.loads((results / "acceptance.json").read_bytes())
+    assert digest(evidence) == decision.pop("evidence_sha256")
+    assert len(evidence["layouts"]) == 3 * controls.DRAWS
+    decision.pop("sensitivity")
+    actual = acceptance.compare(evidence["pairs"], decision["checks"])
+    assert decision == actual
+    assert decision["pairs"] == 2176
+    assert decision["release"]["passed"]

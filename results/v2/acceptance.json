@@ -1,0 +1,581 @@
+{
+  "protocol": {
+    "version": "2.0",
+    "weights": {
+      "space": {
+        "spatial": 15,
+        "causal": 15,
+        "locality": 10,
+        "invariance": 10
+      },
+      "field": {
+        "correlation": 12.5,
+        "spectrum": 12.5
+      },
+      "interference": {
+        "interference": 25
+      }
+    },
+    "budgets": {
+      "screening": {
+        "events": 1024,
+        "histories": 6,
+        "depth": 6,
+        "states": 256,
+        "interval": 128,
+        "origins": 16
+      },
+      "refinement": {
+        "events": 16384,
+        "histories": 12,
+        "depth": 10,
+        "states": 4096,
+        "interval": 128,
+        "origins": 32
+      },
+      "validation": {
+        "events": 131072,
+        "histories": 32,
+        "depth": 18,
+        "states": 32768,
+        "interval": 128,
+        "origins": 64
+      }
+    },
+    "groups": [
+      "loops",
+      "perturbed",
+      "mesh",
+      "large_mesh"
+    ],
+    "scales": [
+      32,
+      64,
+      128
+    ],
+    "coverage": 0.75,
+    "bootstrap": {
+      "draws": 2048,
+      "required": 0.9
+    },
+    "dimension_tolerance": 0.5,
+    "independent_repeats": 3,
+    "calibration": "42f936512ebc5d7dec5f35965b5962c8315d620164430e733438d33d5fde0fe3",
+    "fingerprint": "69bfb6350c9744fd33e3890c3563848fb74ff954c4a59cd7771c1487e6129424"
+  },
+  "seed": 914370621,
+  "draws": 64,
+  "pairs": 2176,
+  "bootstrap": 4096,
+  "tie": 1e-10,
+  "thresholds": {
+    "improvement": 5.0,
+    "max_family_loss": 2.0
+  },
+  "families": {
+    "space": {
+      "v1": 71.94010416666667,
+      "v2": 97.00520833333329,
+      "improvement": 25.065104166666615,
+      "interval": [
+        24.739583333333332,
+        25.455729166666668
+      ]
+    },
+    "field": {
+      "v1": 96.87499999999996,
+      "v2": 98.52430555555554,
+      "improvement": 1.6493055555555856,
+      "interval": [
+        0.6076388888888883,
+        2.7777777777777777
+      ]
+    },
+    "interference": {
+      "v1": 85.78125,
+      "v2": 100.0,
+      "improvement": 14.21875,
+      "interval": [
+        12.96875,
+        15.46875
+      ]
+    }
+  },
+  "panels": {
+    "spatial": {
+      "v1": 100.0,
+      "v2": 100.0,
+      "improvement": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "contrasts": {
+        "ring": {
+          "v1": 100.0,
+          "v2": 100.0,
+          "improvement": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "plane": {
+          "v1": 100.0,
+          "v2": 100.0,
+          "improvement": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "slab": {
+          "v1": 100.0,
+          "v2": 100.0,
+          "improvement": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "causal": {
+      "v1": 87.76041666666663,
+      "v2": 88.02083333333329,
+      "improvement": 0.2604166666666572,
+      "interval": [
+        -1.0416666666666674,
+        1.8229166666666665
+      ],
+      "contrasts": {
+        "flat_2d": {
+          "v1": 100.0,
+          "v2": 100.0,
+          "improvement": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "flat_3d": {
+          "v1": 95.3125,
+          "v2": 96.875,
+          "improvement": 1.5625,
+          "interval": [
+            0.0,
+            4.6875
+          ]
+        },
+        "flat_5d": {
+          "v1": 93.75,
+          "v2": 95.3125,
+          "improvement": 1.5625,
+          "interval": [
+            0.0,
+            4.6875
+          ]
+        },
+        "flat_6d": {
+          "v1": 100.0,
+          "v2": 100.0,
+          "improvement": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "chain": {
+          "v1": 100.0,
+          "v2": 100.0,
+          "improvement": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "parallel_chains": {
+          "v1": 37.5,
+          "v2": 35.9375,
+          "improvement": -1.5625,
+          "interval": [
+            -7.8125,
+            4.6875
+          ]
+        }
+      }
+    },
+    "locality": {
+      "v1": 50.0,
+      "v2": 100.0,
+      "improvement": 50.0,
+      "interval": [
+        50.0,
+        50.0
+      ],
+      "contrasts": {
+        "jump": {
+          "v1": 50.0,
+          "v2": 100.0,
+          "improvement": 50.0,
+          "interval": [
+            50.0,
+            50.0
+          ]
+        }
+      }
+    },
+    "invariance": {
+      "v1": 50.0,
+      "v2": 100.0,
+      "improvement": 50.0,
+      "interval": [
+        50.0,
+        50.0
+      ],
+      "contrasts": {
+        "late_fork": {
+          "v1": 50.0,
+          "v2": 100.0,
+          "improvement": 50.0,
+          "interval": [
+            50.0,
+            50.0
+          ]
+        }
+      }
+    },
+    "field_32": {
+      "v1": 94.79166666666666,
+      "v2": 96.35416666666666,
+      "improvement": 1.5625,
+      "interval": [
+        -1.822916666666666,
+        4.947916666666667
+      ],
+      "contrasts": {
+        "flat_2d": {
+          "v1": 100.0,
+          "v2": 96.875,
+          "improvement": -3.125,
+          "interval": [
+            -7.8125,
+            0.0
+          ]
+        },
+        "flat_3d": {
+          "v1": 96.875,
+          "v2": 90.625,
+          "improvement": -6.25,
+          "interval": [
+            -14.0625,
+            1.5625
+          ]
+        },
+        "flat_5d": {
+          "v1": 78.125,
+          "v2": 90.625,
+          "improvement": 12.5,
+          "interval": [
+            3.125,
+            21.875
+          ]
+        },
+        "flat_6d": {
+          "v1": 93.75,
+          "v2": 100.0,
+          "improvement": 6.25,
+          "interval": [
+            1.5625,
+            12.5
+          ]
+        },
+        "chain": {
+          "v1": 100.0,
+          "v2": 100.0,
+          "improvement": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "parallel_chains": {
+          "v1": 100.0,
+          "v2": 100.0,
+          "improvement": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "field_64": {
+      "v1": 97.65625,
+      "v2": 99.73958333333334,
+      "improvement": 2.083333333333343,
+      "interval": [
+        0.5208333333333335,
+        3.906250000000001
+      ],
+      "contrasts": {
+        "flat_2d": {
+          "v1": 98.4375,
+          "v2": 100.0,
+          "improvement": 1.5625,
+          "interval": [
+            0.0,
+            4.6875
+          ]
+        },
+        "flat_3d": {
+          "v1": 100.0,
+          "v2": 98.4375,
+          "improvement": -1.5625,
+          "interval": [
+            -4.6875,
+            0.0
+          ]
+        },
+        "flat_5d": {
+          "v1": 89.0625,
+          "v2": 100.0,
+          "improvement": 10.9375,
+          "interval": [
+            4.6875,
+            18.75
+          ]
+        },
+        "flat_6d": {
+          "v1": 98.4375,
+          "v2": 100.0,
+          "improvement": 1.5625,
+          "interval": [
+            0.0,
+            4.6875
+          ]
+        },
+        "chain": {
+          "v1": 100.0,
+          "v2": 100.0,
+          "improvement": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "parallel_chains": {
+          "v1": 100.0,
+          "v2": 100.0,
+          "improvement": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "field_128": {
+      "v1": 98.17708333333334,
+      "v2": 99.47916666666666,
+      "improvement": 1.3020833333333144,
+      "interval": [
+        -0.26041666666666674,
+        3.125
+      ],
+      "contrasts": {
+        "flat_2d": {
+          "v1": 96.875,
+          "v2": 100.0,
+          "improvement": 3.125,
+          "interval": [
+            0.0,
+            7.8125
+          ]
+        },
+        "flat_3d": {
+          "v1": 96.875,
+          "v2": 96.875,
+          "improvement": 0.0,
+          "interval": [
+            -6.25,
+            6.25
+          ]
+        },
+        "flat_5d": {
+          "v1": 96.875,
+          "v2": 100.0,
+          "improvement": 3.125,
+          "interval": [
+            0.0,
+            7.8125
+          ]
+        },
+        "flat_6d": {
+          "v1": 100.0,
+          "v2": 100.0,
+          "improvement": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "chain": {
+          "v1": 98.4375,
+          "v2": 100.0,
+          "improvement": 1.5625,
+          "interval": [
+            0.0,
+            4.6875
+          ]
+        },
+        "parallel_chains": {
+          "v1": 100.0,
+          "v2": 100.0,
+          "improvement": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "transfer": {
+      "v1": 85.78125,
+      "v2": 100.0,
+      "improvement": 14.21875,
+      "interval": [
+        12.96875,
+        15.46875
+      ],
+      "contrasts": {
+        "disjoint": {
+          "v1": 100.0,
+          "v2": 100.0,
+          "improvement": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "parallel_loss": {
+          "v1": 100.0,
+          "v2": 100.0,
+          "improvement": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "degree_only": {
+          "v1": 78.90625,
+          "v2": 100.0,
+          "improvement": 21.09375,
+          "interval": [
+            14.84375,
+            27.34375
+          ]
+        },
+        "duplicate": {
+          "v1": 100.0,
+          "v2": 100.0,
+          "improvement": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "late_loss": {
+          "v1": 50.0,
+          "v2": 100.0,
+          "improvement": 50.0,
+          "interval": [
+            50.0,
+            50.0
+          ]
+        }
+      }
+    }
+  },
+  "average": {
+    "v1": 84.8654513888889,
+    "v2": 98.50983796296302,
+    "improvement": 13.644386574074119,
+    "interval": [
+      13.144350405092588,
+      14.145869502314813
+    ]
+  },
+  "checks": {
+    "two_rewrite_mixers": true,
+    "both_laws_required": true,
+    "exact_step_five": true,
+    "equivalent_encoding": true,
+    "no_verification_on_missing_data": true,
+    "backend_parity": true,
+    "whole_layer_controls": true
+  },
+  "release": {
+    "passed": true,
+    "tests": {
+      "improvement": true,
+      "confidence": true,
+      "no_regression": true,
+      "deterministic": true
+    }
+  },
+  "sensitivity": {
+    "32": {
+      "flat": {
+        "v1": 54.98226709385162,
+        "v2": 75.5450456735259,
+        "resolved": 58
+      },
+      "balanced": {
+        "v1": 25.92106284672088,
+        "v2": 64.18394333192627,
+        "resolved": 64
+      },
+      "serial": {
+        "v1": 23.020513357957782,
+        "v2": 62.224696313444355,
+        "resolved": 64
+      }
+    },
+    "64": {
+      "flat": {
+        "v1": 49.00008946605776,
+        "v2": 78.17308926404785,
+        "resolved": 64
+      },
+      "balanced": {
+        "v1": 16.602104010522652,
+        "v2": 36.03833600617706,
+        "resolved": 64
+      },
+      "serial": {
+        "v1": 17.733244758092432,
+        "v2": 29.28709203011024,
+        "resolved": 64
+      }
+    },
+    "128": {
+      "flat": {
+        "v1": 49.92713915821628,
+        "v2": 76.30982229907312,
+        "resolved": 64
+      },
+      "balanced": {
+        "v1": 13.696706778926174,
+        "v2": 13.791294627817969,
+        "resolved": 64
+      },
+      "serial": {
+        "v1": 16.605797489171778,
+        "v2": 10.017204979064608,
+        "resolved": 64
+      }
+    }
+  },
+  "evidence_sha256": "1f33422af6b3294cbcc7ddeba5da16431c724592e6e77cd971a09de83f14dbd3"
+}
