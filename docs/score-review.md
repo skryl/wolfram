@@ -438,6 +438,21 @@ and require confirmation at 128 or more. Keep smaller-sample results
 available as diagnostics. Validate any new threshold on independent
 orders and reference calibrations before applying it to the ranking.
 
+### Can a simpler measurement do as well?
+
+In a [comparison of 4,096 pairs](matched-orders.md#results-on-4096-matched-pairs),
+we matched a flat 4D diamond and a random order on both event count and
+Myrheim–Meyer dimension. At 128 events, the field score favored the flat
+diamond in 90.5% of pairs. Just counting the events between related pairs
+favored it in all 1,024. Correlation and spectrum separately matched that
+performance. Entropy favored the flat sample in only 33.9% of cases.
+
+At 16 events the flat group won every comparison in which both groups
+qualified, but 21 of the 32 flat groups failed the coverage gate.
+Every random group qualified. Screen for measurement support before
+choosing a score cutoff. Check the added value of each field test over
+the much cheaper interval counts on new controls.
+
 ## Multiway interference
 
 The [multiway engine](../wolfram_explorer/multiway.py) enumerates whole

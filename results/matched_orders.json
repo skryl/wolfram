@@ -1,0 +1,587 @@
+{
+  "protocol": {
+    "version": "1.0",
+    "weights": {
+      "space": {
+        "spatial": 12,
+        "causal": 10,
+        "invariance": 8,
+        "homogeneity": 6,
+        "locality": 5,
+        "curvature": 4,
+        "stability": 5
+      },
+      "field": {
+        "correlation": 12,
+        "spectrum": 6,
+        "entropy": 4,
+        "cutoff": 3
+      },
+      "interference": {
+        "norm": 7,
+        "interference": 7,
+        "complementary": 5,
+        "inner_product": 4,
+        "phase_stability": 2
+      }
+    },
+    "budgets": {
+      "screening": {
+        "events": 1024,
+        "histories": 3,
+        "depth": 5,
+        "states": 256,
+        "interval": 64,
+        "origins": 16
+      },
+      "refinement": {
+        "events": 16384,
+        "histories": 12,
+        "depth": 9,
+        "states": 4096,
+        "interval": 256,
+        "origins": 64
+      },
+      "validation": {
+        "events": 131072,
+        "histories": 32,
+        "depth": 14,
+        "states": 32768,
+        "interval": 512,
+        "origins": 256
+      }
+    }
+  },
+  "pairsPerSize": 1024,
+  "seed": 91763241,
+  "resamples": 2048,
+  "tieTolerance": 1e-12,
+  "results": [
+    {
+      "events": 16,
+      "pairedOrdersSha256": "148c81e64d0786a34f9c03afefb01d2263416f32b93f73d19db4b0fe50be4b6f",
+      "pairsRequiringFill": 0,
+      "countsReference": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "status": {
+        "flat": {
+          "ok": 472,
+          "insufficient_subregion": 549,
+          "no_links": 3
+        },
+        "random": {
+          "ok": 809,
+          "insufficient_subregion": 212,
+          "no_links": 3
+        }
+      },
+      "flatWins": {
+        "correlation": {
+          "pairs": 1024,
+          "mean": 0.81494140625,
+          "interval": [
+            0.79541015625,
+            0.83447265625
+          ],
+          "wins": 741,
+          "ties": 187,
+          "losses": 96,
+          "onlyFlat": 0,
+          "onlyRandom": 0
+        },
+        "spectrum": {
+          "pairs": 1024,
+          "mean": 0.6748046875,
+          "interval": [
+            0.646484375,
+            0.70352783203125
+          ],
+          "wins": 673,
+          "ties": 36,
+          "losses": 315,
+          "onlyFlat": 0,
+          "onlyRandom": 0
+        },
+        "entropy": {
+          "pairs": 444,
+          "mean": 0.5,
+          "interval": [
+            0.45495495495495497,
+            0.543918918918919
+          ],
+          "wins": 216,
+          "ties": 12,
+          "losses": 216,
+          "onlyFlat": 31,
+          "onlyRandom": 368
+        },
+        "cutoff": {
+          "pairs": 444,
+          "mean": 0.5,
+          "interval": [
+            0.4966216216216216,
+            0.5033783783783784
+          ],
+          "wins": 1,
+          "ties": 442,
+          "losses": 1,
+          "onlyFlat": 31,
+          "onlyRandom": 368
+        },
+        "family": {
+          "pairs": 444,
+          "mean": 0.8648648648648649,
+          "interval": [
+            0.8333333333333334,
+            0.8952702702702703
+          ],
+          "wins": 381,
+          "ties": 6,
+          "losses": 57,
+          "onlyFlat": 31,
+          "onlyRandom": 368
+        },
+        "counts": {
+          "pairs": 1024,
+          "mean": 0.81884765625,
+          "interval": [
+            0.80029296875,
+            0.83740234375
+          ],
+          "wins": 717,
+          "ties": 243,
+          "losses": 64,
+          "onlyFlat": 0,
+          "onlyRandom": 0
+        }
+      },
+      "gainOverCounts": {
+        "correlation": {
+          "pairs": 1024,
+          "mean": -0.00390625,
+          "interval": [
+            -0.01318359375,
+            0.0048828125
+          ]
+        },
+        "family": {
+          "pairs": 444,
+          "mean": 0.009009009009009009,
+          "interval": [
+            -0.021396396396396396,
+            0.04054054054054054
+          ]
+        }
+      },
+      "groupedFamily": {
+        "pairs": 11,
+        "mean": 1.0,
+        "interval": [
+          1.0,
+          1.0
+        ],
+        "wins": 11,
+        "ties": 0,
+        "losses": 0,
+        "onlyFlat": 0,
+        "onlyRandom": 21
+      }
+    },
+    {
+      "events": 32,
+      "pairedOrdersSha256": "6706fa7f11d8540e289b7a6685d5288deec9f9136451e51bc6b2e46ff711b30f",
+      "pairsRequiringFill": 0,
+      "countsReference": [
+        0.9125,
+        0.07977272727272727,
+        0.0,
+        0.0
+      ],
+      "status": {
+        "flat": {
+          "ok": 954,
+          "insufficient_subregion": 70
+        },
+        "random": {
+          "ok": 1021,
+          "insufficient_subregion": 3
+        }
+      },
+      "flatWins": {
+        "correlation": {
+          "pairs": 1024,
+          "mean": 0.9814453125,
+          "interval": [
+            0.97265625,
+            0.98876953125
+          ],
+          "wins": 1004,
+          "ties": 2,
+          "losses": 18,
+          "onlyFlat": 0,
+          "onlyRandom": 0
+        },
+        "spectrum": {
+          "pairs": 1024,
+          "mean": 0.95947265625,
+          "interval": [
+            0.947265625,
+            0.970703125
+          ],
+          "wins": 982,
+          "ties": 1,
+          "losses": 41,
+          "onlyFlat": 0,
+          "onlyRandom": 0
+        },
+        "entropy": {
+          "pairs": 953,
+          "mean": 0.6075550891920252,
+          "interval": [
+            0.577124868835257,
+            0.6379853095487933
+          ],
+          "wins": 579,
+          "ties": 0,
+          "losses": 374,
+          "onlyFlat": 1,
+          "onlyRandom": 68
+        },
+        "cutoff": {
+          "pairs": 953,
+          "mean": 0.4438614900314795,
+          "interval": [
+            0.43074501573976914,
+            0.4564533053515215
+          ],
+          "wins": 40,
+          "ties": 766,
+          "losses": 147,
+          "onlyFlat": 1,
+          "onlyRandom": 68
+        },
+        "family": {
+          "pairs": 953,
+          "mean": 0.9517313746065058,
+          "interval": [
+            0.938090241343127,
+            0.9643231899265478
+          ],
+          "wins": 907,
+          "ties": 0,
+          "losses": 46,
+          "onlyFlat": 1,
+          "onlyRandom": 68
+        },
+        "counts": {
+          "pairs": 1024,
+          "mean": 0.98046875,
+          "interval": [
+            0.9716796875,
+            0.98779296875
+          ],
+          "wins": 1002,
+          "ties": 4,
+          "losses": 18,
+          "onlyFlat": 0,
+          "onlyRandom": 0
+        }
+      },
+      "gainOverCounts": {
+        "correlation": {
+          "pairs": 1024,
+          "mean": 0.0009765625,
+          "interval": [
+            -0.00537109375,
+            0.00732421875
+          ]
+        },
+        "family": {
+          "pairs": 953,
+          "mean": -0.03882476390346275,
+          "interval": [
+            -0.05141657922350472,
+            -0.02570828961175236
+          ]
+        }
+      },
+      "groupedFamily": {
+        "pairs": 32,
+        "mean": 1.0,
+        "interval": [
+          1.0,
+          1.0
+        ],
+        "wins": 32,
+        "ties": 0,
+        "losses": 0,
+        "onlyFlat": 0,
+        "onlyRandom": 0
+      }
+    },
+    {
+      "events": 64,
+      "pairedOrdersSha256": "564b561351ba240796c2ed4b43cffe536935283879214b12b8c4006c20f01a55",
+      "pairsRequiringFill": 0,
+      "countsReference": [
+        0.7437507772665091,
+        0.13620100829403153,
+        0.0789515691345018,
+        0.039208782767339884
+      ],
+      "status": {
+        "flat": {
+          "ok": 1024
+        },
+        "random": {
+          "ok": 1024
+        }
+      },
+      "flatWins": {
+        "correlation": {
+          "pairs": 1024,
+          "mean": 1.0,
+          "interval": [
+            1.0,
+            1.0
+          ],
+          "wins": 1024,
+          "ties": 0,
+          "losses": 0,
+          "onlyFlat": 0,
+          "onlyRandom": 0
+        },
+        "spectrum": {
+          "pairs": 1024,
+          "mean": 1.0,
+          "interval": [
+            1.0,
+            1.0
+          ],
+          "wins": 1024,
+          "ties": 0,
+          "losses": 0,
+          "onlyFlat": 0,
+          "onlyRandom": 0
+        },
+        "entropy": {
+          "pairs": 1024,
+          "mean": 0.412109375,
+          "interval": [
+            0.3810302734375,
+            0.4423828125
+          ],
+          "wins": 422,
+          "ties": 0,
+          "losses": 602,
+          "onlyFlat": 0,
+          "onlyRandom": 0
+        },
+        "cutoff": {
+          "pairs": 1024,
+          "mean": 0.3623046875,
+          "interval": [
+            0.333984375,
+            0.38956298828125
+          ],
+          "wins": 351,
+          "ties": 40,
+          "losses": 633,
+          "onlyFlat": 0,
+          "onlyRandom": 0
+        },
+        "family": {
+          "pairs": 1024,
+          "mean": 0.9658203125,
+          "interval": [
+            0.9541015625,
+            0.9765625
+          ],
+          "wins": 989,
+          "ties": 0,
+          "losses": 35,
+          "onlyFlat": 0,
+          "onlyRandom": 0
+        },
+        "counts": {
+          "pairs": 1024,
+          "mean": 0.9970703125,
+          "interval": [
+            0.9931640625,
+            1.0
+          ],
+          "wins": 1021,
+          "ties": 0,
+          "losses": 3,
+          "onlyFlat": 0,
+          "onlyRandom": 0
+        }
+      },
+      "gainOverCounts": {
+        "correlation": {
+          "pairs": 1024,
+          "mean": 0.0029296875,
+          "interval": [
+            0.0,
+            0.0068359375
+          ]
+        },
+        "family": {
+          "pairs": 1024,
+          "mean": -0.03125,
+          "interval": [
+            -0.043774414062499996,
+            -0.01953125
+          ]
+        }
+      },
+      "groupedFamily": {
+        "pairs": 32,
+        "mean": 1.0,
+        "interval": [
+          1.0,
+          1.0
+        ],
+        "wins": 32,
+        "ties": 0,
+        "losses": 0,
+        "onlyFlat": 0,
+        "onlyRandom": 0
+      }
+    },
+    {
+      "events": 128,
+      "pairedOrdersSha256": "488d4254b6bd8ad573b341af1ea089edd0c361f7b6ef8834a2b5d5433689204f",
+      "pairsRequiringFill": 0,
+      "countsReference": [
+        0.6541589049221046,
+        0.14793952894159268,
+        0.11131942872236057,
+        0.08536851351674354
+      ],
+      "status": {
+        "flat": {
+          "ok": 1024
+        },
+        "random": {
+          "ok": 1024
+        }
+      },
+      "flatWins": {
+        "correlation": {
+          "pairs": 1024,
+          "mean": 1.0,
+          "interval": [
+            1.0,
+            1.0
+          ],
+          "wins": 1024,
+          "ties": 0,
+          "losses": 0,
+          "onlyFlat": 0,
+          "onlyRandom": 0
+        },
+        "spectrum": {
+          "pairs": 1024,
+          "mean": 1.0,
+          "interval": [
+            1.0,
+            1.0
+          ],
+          "wins": 1024,
+          "ties": 0,
+          "losses": 0,
+          "onlyFlat": 0,
+          "onlyRandom": 0
+        },
+        "entropy": {
+          "pairs": 1024,
+          "mean": 0.3388671875,
+          "interval": [
+            0.3095703125,
+            0.369140625
+          ],
+          "wins": 347,
+          "ties": 0,
+          "losses": 677,
+          "onlyFlat": 0,
+          "onlyRandom": 0
+        },
+        "cutoff": {
+          "pairs": 1024,
+          "mean": 0.53466796875,
+          "interval": [
+            0.50390625,
+            0.56591796875
+          ],
+          "wins": 544,
+          "ties": 7,
+          "losses": 473,
+          "onlyFlat": 0,
+          "onlyRandom": 0
+        },
+        "family": {
+          "pairs": 1024,
+          "mean": 0.9052734375,
+          "interval": [
+            0.8868896484375,
+            0.921875
+          ],
+          "wins": 927,
+          "ties": 0,
+          "losses": 97,
+          "onlyFlat": 0,
+          "onlyRandom": 0
+        },
+        "counts": {
+          "pairs": 1024,
+          "mean": 1.0,
+          "interval": [
+            1.0,
+            1.0
+          ],
+          "wins": 1024,
+          "ties": 0,
+          "losses": 0,
+          "onlyFlat": 0,
+          "onlyRandom": 0
+        }
+      },
+      "gainOverCounts": {
+        "correlation": {
+          "pairs": 1024,
+          "mean": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "family": {
+          "pairs": 1024,
+          "mean": -0.0947265625,
+          "interval": [
+            -0.1142578125,
+            -0.0771484375
+          ]
+        }
+      },
+      "groupedFamily": {
+        "pairs": 32,
+        "mean": 1.0,
+        "interval": [
+          1.0,
+          1.0
+        ],
+        "wins": 32,
+        "ties": 0,
+        "losses": 0,
+        "onlyFlat": 0,
+        "onlyRandom": 0
+      }
+    }
+  ]
+}

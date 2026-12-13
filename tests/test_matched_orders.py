@@ -84,3 +84,42 @@ def test_matched_benchmark_replays_exactly():
     assert row["flatWins"]["counts"]["pairs"] == 32
     assert row["groupedFamily"]["pairs"] <= 1
     assert all(sum(hist.values()) == 32 for hist in row["status"].values())
+
+
+def test_published_counts_and_paired_comparisons():
+    import json
+    from pathlib import Path
+
+    doc = json.loads(Path("results/matched_orders.json").read_bytes())
+    assert doc["pairsPerSize"] == control.PAIRS == 1024
+    assert doc["seed"] == control.SEED
+    assert doc["resamples"] == control.RESAMPLES
+    assert doc["tieTolerance"] == control.TIE
+    results = doc["results"]
+    assert [s["events"] for s in results] == list(control.SIZES)
+    assert [s["flatWins"]["family"]["pairs"] for s in results] == [444, 953, 1024, 1024]
+    for s in results:
+        assert s["pairsRequiringFill"] == 0
+        assert len(bytes.fromhex(s["pairedOrdersSha256"])) == 32
+        assert all(sum(k.values()) == control.PAIRS for k in s["status"].values())
+        for name, r in s["flatWins"].items():
+            assert r["pairs"] == r["wins"] + r["losses"] + r["ties"]
+            assert r["mean"] == (r["wins"] + 0.5 * r["ties"]) / r["pairs"]
+            assert r["interval"][0] <= r["mean"] <= r["interval"][1]
+            if name in ("family", "entropy", "cutoff"):
+                for side, available in [("flat", "onlyFlat"), ("random", "onlyRandom")]:
+                    assert r["pairs"] + r[available] == control.PAIRS - s["status"][
+                        side
+                    ].get("insufficient_subregion", 0)
+            else:
+                assert r["pairs"] == control.PAIRS
+        for name, inc in s["gainOverCounts"].items():
+            row = s["flatWins"][name]
+            assert row["pairs"] == inc["pairs"]
+            if row["pairs"] == control.PAIRS:
+                assert inc["mean"] == pytest.approx(
+                    row["mean"] - s["flatWins"]["counts"]["mean"]
+                )
+        g = s["groupedFamily"]
+        assert g["wins"] == g["pairs"] == (11 if s["events"] == 16 else 32)
+        assert g["pairs"] + g["onlyRandom"] == control.PAIRS // control.BATCH

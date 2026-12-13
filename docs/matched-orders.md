@@ -20,3 +20,53 @@ The experiment controls only the number of events and related pairs. It does not
 ## Reproduce
 
 Run `python -m scripts.matched_orders --output matched_orders.json` from the repository root. The output contains the SHA-256 digest of the sequence of paired orders at each size. A 32-pair smoke test with a different seed checks determinism.
+
+## Results on 4,096 matched pairs
+
+The [design and code](https://github.com/skryl/wolfram/commit/df46490)
+preceded the full run. All 4,096 pairs matched the event count and
+ordering fraction exactly. None needed the final fill procedure.
+The [data](../results/matched_orders.json) include per-component counts
+and paired uncertainty intervals.
+
+**The field family discriminates well, but the simple counts often do
+better.** The table restricts both methods to pairs that received a field
+score on both sides. Each percentage is the share favoring the flat
+diamond, with half credit for ties. The final column gives the field
+advantage in percentage points with a paired bootstrap interval.
+
+| Events | Usable pairs / 1,024 | Field | Interval counts | Field advantage (95% interval) |
+|---:|---:|---:|---:|---:|
+| 16 | 444 | 86.5% | 85.6% | +0.9 (−2.1 to +4.1) |
+| 32 | 953 | 95.2% | 99.1% | −3.9 (−5.1 to −2.6) |
+| 64 | 1,024 | 96.6% | 99.7% | −3.1 (−4.4 to −2.0) |
+| 128 | 1,024 | 90.5% | 100% | −9.5 (−11.4 to −7.7) |
+
+The four credits behave differently. At 128 events, correlation and
+spectrum each favored the flat diamond in every pair. Entropy favored it
+only 33.9% of the time. Cutoff stability gave 53.5% with ties split.
+At 16 events the cutoff values tied on 442 of 444 scored pairs. Even
+perfect separation from this random construction does not imply that a
+test can distinguish [four dimensions from five](field.md#can-the-field-benchmark-distinguish-dimensions).
+The control also cannot establish that all of the information in a
+two-point function is reproduced by four counts.
+
+**Eligibility strongly favors the controls at 16 events.** In the 1,024
+diamonds there were 549 failures to measure subregion entropy, versus
+212 for the random orders. Three pairs had no links. The v1 code scores
+both sides of those pairs zero, so each is a tie. The remaining 441
+jointly scored pairs supported all four measurements on both sides.
+
+After grouping into 32 batches of 32, **only 11 flat batches qualified
+at 16 events, compared with all 32 random batches**. The flat batch won
+each time both qualified. A rule selected on completion alone would
+prefer the control in 21 batches. At each larger size all 32 pairs
+of batches qualified and favored the flat side. In these unanimous
+samples the empirical percentile interval collapses to a point. This
+does not imply certainty about future batches.
+
+For a revised protocol, report the coverage and the conditional win rate
+together. Keep interval counts as a simple baseline. Test whether adding
+a field observable improves predictions over that baseline on held-out
+orders with similar interval counts. The 16-event coverage effect makes
+small-sample claims particularly fragile.
