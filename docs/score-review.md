@@ -539,6 +539,31 @@ python -m scripts.mixing_rules --reference
 python -m scripts.check_isometry --results results --through 62 --output isometry62.json
 ```
 
+### Are these nine examples an artifact of promotion?
+
+Three named rules with the same short-term quantum behavior failed
+refinement and would normally stop there. We [tested them separately](../results/launch_control.json)
+using all three budgets. The screening and refinement scores matched the
+campaign ledger exactly. The extra validation attempts stay outside the
+ranking. They supported locality in only 6, 8 and 11 of 32 histories,
+below the minimum of 16. All scored 100 for interference to display
+precision. Each preserved every input through depth 14 under both tested
+phase laws. The first failure was at step 15 for `c18d8c6187` and step
+16 for `4a59f68778` and `cad27e7a62`. These examples show how a
+selection gate limits the kinds of rules seen in the complete ledger.
+The extra budget still left them unrankable.
+
+The [round 63 census](../results/isometry.json) extends the same
+calculation to 1,385 complete validations. Of 171 perfect interference
+scores, 167 first failed the all-input norm check at step 5. The other
+four belong to the nine examples above. All four round 63 frontier
+arrivals fail at step 5, even though the original state has unit norm
+there. The [transfer profiles](../results/transfer_check.json) give
+minimum and maximum squared norms of 0 and 2 for unit inputs.
+
+Reproduce the three unranked controls with
+`python -m scripts.launch_control --output /tmp/launch_control.json`.
+
 ### A positive rewrite control
 
 A [constructed rule `2ce6e30c3c`](../results/mixing_control.json) outside

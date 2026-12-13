@@ -1,32 +1,32 @@
 {
   "version": "1.0",
-  "throughGeneration": 62,
+  "throughGeneration": 63,
   "depth": 14,
   "allComplete": {
-    "total": 1357,
+    "total": 1385,
     "outcomes": {
       "norm": 134,
-      "overlap": 1198,
+      "overlap": 1226,
       "preserved": 25
     },
     "firstFailure": {
       "2": 46,
       "3": 63,
       "4": 751,
-      "5": 389,
+      "5": 417,
       "6": 51,
       "7": 29,
       "8": 3
     }
   },
   "perfect": {
-    "total": 165,
+    "total": 171,
     "outcomes": {
-      "overlap": 161,
+      "overlap": 167,
       "preserved": 4
     },
     "firstFailure": {
-      "5": 161
+      "5": 167
     }
   },
   "preservedWithVisibility": 9,
@@ -371,6 +371,25 @@
       "channels": [
         1,
         1
+      ]
+    },
+    {
+      "id": "0472bcb840fc6e15ebfcd9ecebc8caefd7faa67e46d07c1c521a8cc651d76000",
+      "interference": 99.99999999999993,
+      "overall": 56.787173144412876,
+      "step": 5,
+      "kind": "overlap",
+      "columns": [
+        0,
+        4
+      ],
+      "numerator": [
+        0,
+        -2
+      ],
+      "channels": [
+        2,
+        2
       ]
     },
     {
@@ -921,6 +940,25 @@
       ],
       "channels": [
         3,
+        2
+      ]
+    },
+    {
+      "id": "09db31e80f593b16d2902af586a9f8b08043601149ee5c3363ea27897506a882",
+      "interference": 92.07239454538235,
+      "overall": 56.46295798814274,
+      "step": 5,
+      "kind": "overlap",
+      "columns": [
+        0,
+        4
+      ],
+      "numerator": [
+        0,
+        -2
+      ],
+      "channels": [
+        2,
         2
       ]
     },
@@ -1953,6 +1991,25 @@
       "channels": [
         2,
         3
+      ]
+    },
+    {
+      "id": "153a178957b1ad15383dc63894c3be5f7e35106f6bb5c523cdfba89c457e3a96",
+      "interference": 95.3859268995624,
+      "overall": 56.0033624363551,
+      "step": 5,
+      "kind": "overlap",
+      "columns": [
+        0,
+        4
+      ],
+      "numerator": [
+        0,
+        -2
+      ],
+      "channels": [
+        2,
+        2
       ]
     },
     {
@@ -4043,6 +4100,25 @@
       ]
     },
     {
+      "id": "27dc01870441cc44e977daca5371f6f421121a7e76b433849040f607f3f333ac",
+      "interference": 95.3859268995624,
+      "overall": 56.424351251631215,
+      "step": 5,
+      "kind": "overlap",
+      "columns": [
+        0,
+        4
+      ],
+      "numerator": [
+        0,
+        -2
+      ],
+      "channels": [
+        2,
+        2
+      ]
+    },
+    {
       "id": "27dd7d1780598506ee271f3e4e0337052a2d66e3fb4ca2640e393ec83bf58b81",
       "interference": 79.13591087002831,
       "overall": 44.26630893935442,
@@ -5138,6 +5214,25 @@
       ]
     },
     {
+      "id": "35a3e12ed0c37515caee9b9b010c0ca0cb1ab777633bf14942694ec2ed4f454c",
+      "interference": 99.99999999999991,
+      "overall": 51.61640037705192,
+      "step": 5,
+      "kind": "overlap",
+      "columns": [
+        0,
+        4
+      ],
+      "numerator": [
+        2,
+        0
+      ],
+      "channels": [
+        2,
+        2
+      ]
+    },
+    {
       "id": "35decf968d65174996d1a01a4ba7b7eca34024b8db974b612c9f37d7d8a16798",
       "interference": 44.50316011835862,
       "overall": 40.91407280738428,
@@ -5857,6 +5952,25 @@
       "channels": [
         2,
         3
+      ]
+    },
+    {
+      "id": "3c2d4deb7fbcc13e2cf5048199a02a209e2909533965b59d5fe9a355a5a5f3ac",
+      "interference": 92.14104922598162,
+      "overall": 55.932943169071976,
+      "step": 5,
+      "kind": "overlap",
+      "columns": [
+        0,
+        4
+      ],
+      "numerator": [
+        0,
+        -2
+      ],
+      "channels": [
+        2,
+        2
       ]
     },
     {
@@ -6981,6 +7095,25 @@
       ]
     },
     {
+      "id": "46fe0136880071eef1176445c1ea9fd598309cf017ac47bc78189c920640a6e1",
+      "interference": 91.99999999999994,
+      "overall": 52.20864078224526,
+      "step": 5,
+      "kind": "overlap",
+      "columns": [
+        0,
+        4
+      ],
+      "numerator": [
+        2,
+        0
+      ],
+      "channels": [
+        2,
+        2
+      ]
+    },
+    {
       "id": "470baa23ae8433e4a0e00924d00481585600099a156cdd06dbcfe3becca85c12",
       "interference": 23.286501468154206,
       "overall": 27.370541912535955,
@@ -7940,6 +8073,25 @@
       ],
       "channels": [
         3,
+        2
+      ]
+    },
+    {
+      "id": "4f67ba690d593393ce0b350e66217f7981d6c49d7fd7607abd56d2fe5848210f",
+      "interference": 91.99999999999993,
+      "overall": 46.42222112265036,
+      "step": 5,
+      "kind": "overlap",
+      "columns": [
+        0,
+        4
+      ],
+      "numerator": [
+        2,
+        0
+      ],
+      "channels": [
+        2,
         2
       ]
     },
@@ -9618,6 +9770,25 @@
       "channels": [
         2,
         3
+      ]
+    },
+    {
+      "id": "5d143f906cd4ca9735617a005db4d45a7dab8f3813c1f62167f8d526b08ca2a6",
+      "interference": 92.14104922598162,
+      "overall": 54.5152118612455,
+      "step": 5,
+      "kind": "overlap",
+      "columns": [
+        0,
+        4
+      ],
+      "numerator": [
+        0,
+        -2
+      ],
+      "channels": [
+        2,
+        2
       ]
     },
     {
@@ -11959,6 +12130,25 @@
       ]
     },
     {
+      "id": "765c7dcf4a88dfc2583e89a24425c6e68ff51132bb795a28c32f5e3e402eca58",
+      "interference": 91.99999999999993,
+      "overall": 43.85264832166808,
+      "step": 5,
+      "kind": "overlap",
+      "columns": [
+        0,
+        4
+      ],
+      "numerator": [
+        2,
+        0
+      ],
+      "channels": [
+        2,
+        2
+      ]
+    },
+    {
       "id": "766e99b2ccf053b832b8b7a60fa28232a68754c8ccade86fb267a1f7ca53f06f",
       "interference": 44.50316011835861,
       "overall": 40.18809224985798,
@@ -12864,6 +13054,25 @@
       ]
     },
     {
+      "id": "7e90767f13ffad734040b8ec5287a252cffaea65bbebf82d90399cbee9654909",
+      "interference": 92.11832410411172,
+      "overall": 53.71560566283354,
+      "step": 5,
+      "kind": "overlap",
+      "columns": [
+        0,
+        4
+      ],
+      "numerator": [
+        0,
+        -2
+      ],
+      "channels": [
+        2,
+        2
+      ]
+    },
+    {
       "id": "7ea86812364ac044c9eb5bebb8c28e93f2d98c08e9aee79fcddc8c858fa11f17",
       "interference": 21.14786647465605,
       "overall": 26.02104640947716,
@@ -13089,6 +13298,25 @@
       "channels": [
         2,
         3
+      ]
+    },
+    {
+      "id": "8099994dac18346a200f0b685582edb43d32a863772afabe764d888bec33cfba",
+      "interference": 91.99999999999993,
+      "overall": 52.08831379159013,
+      "step": 5,
+      "kind": "overlap",
+      "columns": [
+        0,
+        4
+      ],
+      "numerator": [
+        2,
+        0
+      ],
+      "channels": [
+        2,
+        2
       ]
     },
     {
@@ -13719,6 +13947,25 @@
       ]
     },
     {
+      "id": "85c28261498794d24198d8663b6c871e8c6c2ceba27dc1afe6b534091e5b6702",
+      "interference": 99.99999999999991,
+      "overall": 52.214106327992134,
+      "step": 5,
+      "kind": "overlap",
+      "columns": [
+        0,
+        4
+      ],
+      "numerator": [
+        2,
+        0
+      ],
+      "channels": [
+        2,
+        2
+      ]
+    },
+    {
       "id": "85c61e3d72a2f4ce6378773a7162928a5422a6dc41f9697d2002e0d285965e8b",
       "interference": 44.50316011835861,
       "overall": 38.14888380026346,
@@ -14000,6 +14247,25 @@
       ],
       "channels": [
         3,
+        2
+      ]
+    },
+    {
+      "id": "889201610731e0c1e71df9927f3d7100d59ca6e7efa5ab9243bd377e3e36d7bb",
+      "interference": 91.99999999999993,
+      "overall": 46.71662710437275,
+      "step": 5,
+      "kind": "overlap",
+      "columns": [
+        0,
+        4
+      ],
+      "numerator": [
+        2,
+        0
+      ],
+      "channels": [
+        2,
         2
       ]
     },
@@ -15028,6 +15294,25 @@
       ]
     },
     {
+      "id": "9088718b5b6e5c86a5a8771aaa25bd2daffcc72928d9c06d406fb8c447307181",
+      "interference": 97.33333333333324,
+      "overall": 57.66392028718975,
+      "step": 5,
+      "kind": "overlap",
+      "columns": [
+        0,
+        4
+      ],
+      "numerator": [
+        0,
+        -2
+      ],
+      "channels": [
+        2,
+        2
+      ]
+    },
+    {
       "id": "90a72d291b3ae809e8fc725c07afa245c96f5d682249322dd9dd97e63cd4edcb",
       "interference": 45.97853043001,
       "overall": 40.4459803179806,
@@ -15880,6 +16165,25 @@
       ],
       "channels": [
         3,
+        2
+      ]
+    },
+    {
+      "id": "988e10e5c39b17d07b80f944e16f36f3b92f0945ed30bfd06297799c5d7b1d99",
+      "interference": 91.99999999999993,
+      "overall": 50.433184934807514,
+      "step": 5,
+      "kind": "overlap",
+      "columns": [
+        0,
+        4
+      ],
+      "numerator": [
+        2,
+        0
+      ],
+      "channels": [
+        2,
         2
       ]
     },
@@ -17355,6 +17659,25 @@
       ]
     },
     {
+      "id": "a4954a02765d2c2c553ff0dd528b3c7e8ba6283555c71ef6e3005bacd878b755",
+      "interference": 95.3859268995624,
+      "overall": 56.11750154381192,
+      "step": 5,
+      "kind": "overlap",
+      "columns": [
+        0,
+        4
+      ],
+      "numerator": [
+        0,
+        -2
+      ],
+      "channels": [
+        2,
+        2
+      ]
+    },
+    {
       "id": "a4ea982c147aeab948d7411e6c9b52e749efb340e058c3e43cb35491fd1f422b",
       "interference": 99.99999999999993,
       "overall": 34.167423834402356,
@@ -18047,6 +18370,25 @@
       ]
     },
     {
+      "id": "abf97ed911651769dc7a7b8978f20d5e8218149c19c55b12d9c534d8c63f8d1d",
+      "interference": 97.33333333333327,
+      "overall": 57.88413622302431,
+      "step": 5,
+      "kind": "overlap",
+      "columns": [
+        0,
+        4
+      ],
+      "numerator": [
+        0,
+        -2
+      ],
+      "channels": [
+        2,
+        2
+      ]
+    },
+    {
       "id": "ac27e45102dab76f16624f453b515ac9c342ea09b2f27f9959215c5894a464cc",
       "interference": 45.97853043000999,
       "overall": 40.63322719211191,
@@ -18062,6 +18404,25 @@
       ],
       "channels": [
         3,
+        2
+      ]
+    },
+    {
+      "id": "ac972badd35a8a12b79ec43fc681232296a76d8f5d9f492b05cf6c14428b94b3",
+      "interference": 99.99999999999994,
+      "overall": 52.8243955670268,
+      "step": 5,
+      "kind": "overlap",
+      "columns": [
+        0,
+        4
+      ],
+      "numerator": [
+        2,
+        0
+      ],
+      "channels": [
+        2,
         2
       ]
     },
@@ -18394,6 +18755,25 @@
       "numerator": [
         2,
         0
+      ],
+      "channels": [
+        2,
+        2
+      ]
+    },
+    {
+      "id": "b0df8dcd676762d1fea97e512095b14c110de4d1476d6dcfdfc8379d7b658461",
+      "interference": 92.07239454538235,
+      "overall": 54.776307672195024,
+      "step": 5,
+      "kind": "overlap",
+      "columns": [
+        0,
+        4
+      ],
+      "numerator": [
+        0,
+        -2
       ],
       "channels": [
         2,
@@ -21886,6 +22266,25 @@
       ]
     },
     {
+      "id": "d23c51823979cbc43e087390a4208f041af008a85fdba3648b9e8e1e6f195782",
+      "interference": 99.99999999999994,
+      "overall": 57.29557119911213,
+      "step": 5,
+      "kind": "overlap",
+      "columns": [
+        0,
+        4
+      ],
+      "numerator": [
+        0,
+        -2
+      ],
+      "channels": [
+        2,
+        2
+      ]
+    },
+    {
       "id": "d25076886f3d269ceae917afcb9a77b9c176a0a4f5046d1412ba0ab48669b549",
       "interference": 45.97853043001,
       "overall": 41.288544220969534,
@@ -22533,6 +22932,25 @@
       ]
     },
     {
+      "id": "da7ad36f56b3f8207a0b184b4e64feca34d5ad1e181a63dd6149f732b153fa21",
+      "interference": 92.03474313687266,
+      "overall": 56.22164230945284,
+      "step": 5,
+      "kind": "overlap",
+      "columns": [
+        0,
+        4
+      ],
+      "numerator": [
+        0,
+        -2
+      ],
+      "channels": [
+        2,
+        2
+      ]
+    },
+    {
       "id": "da9da3b603457f52b96b13a652fd8743c57d91c41523f3e9de994d54a7cff268",
       "interference": 44.50316011835861,
       "overall": 40.318477422959056,
@@ -22609,6 +23027,25 @@
       ]
     },
     {
+      "id": "daf8343a022d06cd7bf20eef19bc53c4f85a4934b6288a1160926ef1a6ec9faf",
+      "interference": 92.03474313687266,
+      "overall": 55.91741606455307,
+      "step": 5,
+      "kind": "overlap",
+      "columns": [
+        0,
+        4
+      ],
+      "numerator": [
+        0,
+        -2
+      ],
+      "channels": [
+        2,
+        2
+      ]
+    },
+    {
       "id": "dafaffaa223626f7132be637329732022f67a240b973b1490bbd7ea4f8472110",
       "interference": 48.50285491311195,
       "overall": 40.90966626209395,
@@ -22624,6 +23061,25 @@
       ],
       "channels": [
         3,
+        2
+      ]
+    },
+    {
+      "id": "db2c0e7faae0ba5f5e5a741d7a4a3d00f449d2da75d1033e098f12688fda88fd",
+      "interference": 92.07239454538235,
+      "overall": 56.60923681632757,
+      "step": 5,
+      "kind": "overlap",
+      "columns": [
+        0,
+        4
+      ],
+      "numerator": [
+        0,
+        -2
+      ],
+      "channels": [
+        2,
         2
       ]
     },
@@ -23787,6 +24243,25 @@
       ]
     },
     {
+      "id": "e7998278f82e48f18090c8ae61a33a9cee8a61793d98780b24ae4efa16532059",
+      "interference": 92.14104922598162,
+      "overall": 55.7970335467811,
+      "step": 5,
+      "kind": "overlap",
+      "columns": [
+        0,
+        4
+      ],
+      "numerator": [
+        0,
+        -2
+      ],
+      "channels": [
+        2,
+        2
+      ]
+    },
+    {
       "id": "e7edc742fd0ebb866430f63133e30f681b466e954bc753ed4762ba2dc8a4e11f",
       "interference": 44.50316011835861,
       "overall": 40.9151663739458,
@@ -24369,6 +24844,25 @@
       ]
     },
     {
+      "id": "eee03ce92e33d5a68928745c8daa702ee70d11a05a2a26e5617216a59960849f",
+      "interference": 91.99999999999993,
+      "overall": 49.00021504412467,
+      "step": 5,
+      "kind": "overlap",
+      "columns": [
+        0,
+        4
+      ],
+      "numerator": [
+        2,
+        0
+      ],
+      "channels": [
+        2,
+        2
+      ]
+    },
+    {
       "id": "ef1a1ed9cac9f9151836ee14f0f489261f9ce8a1dffab3029c34ebadf6a0ac52",
       "interference": 24.64751304697807,
       "overall": 28.19655760863126,
@@ -24457,6 +24951,25 @@
       "numerator": [
         2,
         0
+      ],
+      "channels": [
+        2,
+        2
+      ]
+    },
+    {
+      "id": "f01bc52d44319c035f39fca885cec7b8fd320be72e8d1e94761ccaecad96cccd",
+      "interference": 95.99999999999993,
+      "overall": 56.149180570522866,
+      "step": 5,
+      "kind": "overlap",
+      "columns": [
+        0,
+        4
+      ],
+      "numerator": [
+        0,
+        -2
       ],
       "channels": [
         2,
@@ -25354,6 +25867,25 @@
       "channels": [
         2,
         3
+      ]
+    },
+    {
+      "id": "f9f73a756cd6786fbc58ac97eed6e47bf95ad424466b49dc03b5c5cb26202155",
+      "interference": 99.99999999999993,
+      "overall": 57.61759051103631,
+      "step": 5,
+      "kind": "overlap",
+      "columns": [
+        0,
+        4
+      ],
+      "numerator": [
+        0,
+        -2
+      ],
+      "channels": [
+        2,
+        2
       ]
     },
     {
