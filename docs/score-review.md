@@ -354,6 +354,43 @@ weight. These are algebraic controls on the scoring function. The
 tests whole rewrite histories. A result that hits a cap at a deeper layer
 is unknown there.
 
+### Can a passive label change the interference result?
+
+Yes. We changed a single repeated label in four 32-place rules, using
+the same substitution in each. The first output edge contains both labels
+at other positions. The edited position binds a different unused variable
+in each input, so it imposes no equality test and never supplies a value
+to a product. It does affect the number of occurrences of each label.
+Each row compares a published validation with its unranked control.
+
+| Validated rule | Control | Original interference | Control interference |
+| --- | --- | ---: | ---: |
+| `aaf252cf3b` | `452aaf8049` | 100.00 | 92.03 |
+| `2e262fba30` | `c83797032b` | 92.07 | 95.39 |
+| `9088718b5b` | `318b180b37` | 97.33 | 92.53 |
+| `abf97ed911` | `6eed3b6021` | 97.33 | 92.53 |
+
+The [paired measurements](../results/phase_control.json) include four
+schedules of 4,096 events per pair. With common seeds, every event had
+the same consumed and produced edge IDs, parents and generation. Every
+edge had the same set of vertices. At depth 14 the entire channel graphs
+are isomorphic when colored by layer and the default phase, including
+parallel channels. The degree-colored graphs differ. The primary four
+credits and the zero-phase control agree, but the alternate degree phase
+changes the stability credit. In the first pair the degree-law norm
+credit falls from 1 to 0.0331. Each pair has just one tested arm pair.
+
+This tests dependence on a modeling assumption. Ordered edge entries
+carry multiplicity, so the two rewrite rules really are distinct. The
+comparison holds the observed causal history, spatial incidence and
+default transfer law fixed. A claim of physical significance for the
+difference would require a physical motivation for the degree law.
+Report each phase law separately, and reserve additional independently
+specified perturbations for evaluation. Recompute with
+`python -m scripts.phase_control` or add
+`--reference --output /tmp/reference-phases.json` for the Python
+canonicalizer.
+
 ### A 100 on interference can hide complete loss of a state
 
 Of the 14 examples in the [depth study](multiway.md#how-sensitive-is-the-diagnostic-to-depth)
