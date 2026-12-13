@@ -183,6 +183,26 @@ def long_estimate(rule):
     return _estimate(rule, spatial=True)
 
 
+def phase_estimate(rule):
+    """Use the fifth interference credit in the independent selection pilot.
+
+    Test the depth-14 graph at the standard cap. This is a forecast only.
+    Pair sampling uses the pilot seed, never a validation or repeat seed.
+    """
+    from . import multiway
+
+    estimate = long_estimate(rule)
+    if estimate is None:
+        return None
+    budget = STAGES["validation"]
+    graph = multiway.expand(rule, rule.initial(), budget.depth, budget.states)
+    if graph.truncated:
+        return None
+    metrics, _ = multiway._measure(graph, 203131)
+    q = score(metrics)["interference"]
+    return (*estimate[:2], round(q, 7), *estimate[3:])
+
+
 def _recommend(archive, candidates, predictions, n):
     front = pareto.front(archive.rows["validation"].values())
     base = pareto.hypervolume(front)

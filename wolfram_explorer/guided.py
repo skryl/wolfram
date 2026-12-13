@@ -22,6 +22,7 @@ from . import (
     crosslinks,
     cycles,
     echoes,
+    exchanges,
     feedback,
     horizon,
     junctions,
@@ -91,6 +92,7 @@ POLICIES = {
     "returns": returns.sample,
     "crosslinks": crosslinks.sample,
     "witnesses": witnesses.sample,
+    "exchanges": exchanges.sample,
 }
 
 
@@ -158,7 +160,7 @@ def cohort(archive, n, seed, workers, policy):
         "launches",
     ):
         donors = recirculation.parents
-    elif policy in ("mesh_paths", "crosslinks", "returns"):
+    elif policy in ("mesh_paths", "crosslinks", "returns", "exchanges"):
         donors = mesh_paths.parents
     elif policy == "witnesses":
         donors = witnesses.parents
@@ -218,6 +220,7 @@ def cohort(archive, n, seed, workers, policy):
                     "returns",
                     "crosslinks",
                     "witnesses",
+                    "exchanges",
                 )
                 else 384,
             ),
@@ -234,7 +237,7 @@ def cohort(archive, n, seed, workers, policy):
     return list(selected.values())
 
 
-def _forecast(row, prediction, deep):
+def _forecast(row, prediction, deep, *, support_target=22):
     """Return a proxy in benchmark units. No pilot sets a measured score."""
     observed = row["scores"]
     s = observed["space"]
@@ -250,9 +253,10 @@ def _forecast(row, prediction, deep):
         if geometry:
             # Prefer trajectories where locality can be measured reliably.
             # 22 eligible origins give roughly 50% coverage for 64 draws
-            # from the 2,048-event pilot window.
+            # from the 2,048-event pilot window. Later cohorts use 32
+            # (about 64% coverage) to reduce the risk of partial repeats.
             space, origins = geometry
-            s = (0.4 * s + 0.6 * space) * (0.9 + 0.1 * min(origins / 22, 1))
+            s = (0.4 * s + 0.6 * space) * (0.9 + 0.1 * min(origins / support_target, 1))
         f = 0.85 * expected + 0.15 * f
     else:
         events, width, q, _, _ = prediction
@@ -358,14 +362,20 @@ def select(archive, stage, n, workers, policy=None):
         "returns",
         "crosslinks",
         "witnesses",
+        "exchanges",
     ):
         forecast = horizon.long_estimate
+    support_target = 22
+    if deep and policy in ("exchanges",):
+        forecast = horizon.phase_estimate
+        support_target = 32
     with ProcessPoolExecutor(workers, initializer=_init_history_worker) as pool:
         predictions = pool.map(
             forecast, (r["rule"] for r in candidates), chunksize=3 if deep else 8
         )
         measured = [
-            _forecast(r, p, deep) for r, p in zip(candidates, predictions, strict=True)
+            _forecast(r, p, deep, support_target=support_target)
+            for r, p in zip(candidates, predictions, strict=True)
         ]
     viable = [p for p in measured if p is not None]
     front = pareto.front(archive.rows[stage].values())

@@ -39,6 +39,23 @@ Each new round reserves half its screens for mutations of validated performers a
 
 Round 22 explores independent chains of copies across the positions of a hyperedge. The measured-parent stream alters slots outside the equality tests more often, with a smaller chance of changing those tests' inputs. Depth-10 and depth-14 forecasts guide allocation. For incomplete screens the selection estimate counts unmeasured components as zero. The persisted measurements keep the missing values. Seeds for the final repeatability check are 104729, 130363 and 155921. They have no role in proposal selection.
 
+### Selection checks from round 67
+
+The `exchanges` cohort tests changes to which products carry a binding.
+Half the proposals alter contacts on waiting edges of two-input leaders.
+The other half puts different memories on two paths fed by a three-input
+match. The screening and validation protocol is unchanged.
+
+For this cohort the independent long forecast uses all five interference
+credits, including the [alternate phase check](score-review.md#can-a-passive-label-change-the-interference-result).
+Earlier forecasts use four. The new forecast gives full weight to the
+predicted spacetime score at 32 usable propagation origins per 2,048-event
+sample, up from 22. This changes the approximate probability of at least
+one usable origin in 64 draws from 50% to 64%. The small selection penalty
+varies linearly up to 10% at zero support. A pilot is one trajectory, so
+even a high predicted score can fail independent validation. The ranked
+tests, repeat seeds and combined-score weights have stayed fixed.
+
 ## Measured gains in the first ten batches
 
 The 50,000 new proposals increased coverage at all three stages. At validation, the primary objective, the increase was **0.73303 percentage points** or **33.98% relative to baseline**. The best combined score rose by 3.05 points using unrounded values.

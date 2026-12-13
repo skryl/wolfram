@@ -50,6 +50,7 @@ LEADER = Rule(
         "returns",
         "crosslinks",
         "witnesses",
+        "exchanges",
     ],
 )
 def test_balanced_rules_are_deterministic_across_worker_counts(policy):
@@ -672,3 +673,49 @@ def test_witnesses_keep_the_third_input_and_four_distinct_signals():
             assert lineage == ([p.id] if parents else [])
             assert len(rule.lhs) == 3 and len(rule.rhs) == 12
             assert connected(rule.lhs + rule.rhs)
+
+
+def test_exchanges_modify_contacts_and_memory():
+    from wolfram_explorer import exchanges, orbits
+    from wolfram_explorer.rules import connected
+
+    p = orbits.mesh()
+    args = 43997, [(p, ())], 32
+    proposed = exchanges.sample(args)
+    assert proposed == exchanges.sample(args) and len(proposed) > 1
+    for (q, stream, op, parents), _ in proposed:
+        assert q != p
+        assert q.lhs == p.lhs and stream == "leaders" and parents == [p.id]
+        assert op == "exchange.wait" and connected(q.lhs + q.rhs)
+        assert {v for e in p.rhs for v in e} == {v for e in q.rhs for v in e}
+    novel = exchanges.sample((43997, (), 64))
+    assert len(novel) > 1
+    assert all(
+        len(q.lhs) == 3 and stream == "new" and not parents
+        for (q, stream, op, parents), _ in novel
+    )
+
+
+def test_exchanges_forecast_includes_the_fifth_credit(monkeypatch):
+    import json
+    from pathlib import Path
+
+    from wolfram_explorer import horizon
+
+    (path,) = Path("results/promising").glob("abf97ed911*.json")
+    row = json.loads(path.read_bytes())
+    p = Rule(row["lhs"], row["rhs"])
+    # Use the real phase computation and avoid simulating a 131,072-event pilot.
+    example = (295, 60, 92.0, 28.0, 16, 63.0, 22)
+    monkeypatch.setattr(horizon, "long_estimate", lambda p: example)
+    forecast = horizon.phase_estimate(p)
+    assert forecast[2] == pytest.approx(row["scores"]["interference"])
+    assert forecast[:2] + forecast[3:] == example[:2] + example[3:]
+    old = _forecast(dict(row, rule=p), example, True)
+    new = _forecast(dict(row, rule=p), forecast, True, support_target=32)
+    assert new["scores"]["space"] < old["scores"]["space"]
+    assert new["scores"]["interference"] > old["scores"]["interference"]
+    assert new["scores"]["field"] == old["scores"]["field"]
+    # A missing long pilot cannot enter the validation queue.
+    monkeypatch.setattr(horizon, "long_estimate", lambda p: None)
+    assert horizon.phase_estimate(p) is None
