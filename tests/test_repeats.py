@@ -77,18 +77,27 @@ def test_all_seeds_required():
     assert repeats._summary(runs) is None
 
 
-def test_round58_repeats_include_the_partial_runs():
+@pytest.mark.parametrize(
+    "generation,winner,median,complete,failures,low",
+    [
+        (58, 0, 56.890604, 6, 8, 8),
+        (63, 4, 57.313519, 9, 4, 6),
+    ],
+)
+def test_repeats_include_the_partial_runs(
+    generation, winner, median, complete, failures, low
+):
     from scripts.schedule_sweep import shortlist
     from wolfram_explorer import Rule
     from wolfram_explorer.evaluation import score
 
-    report = shortlist(RESULTS.parent / "review58" / "repeatability.json")
-    assert report["throughGeneration"] == 58
+    report = shortlist(RESULTS.parent / f"review{generation}" / "repeatability.json")
+    assert report["throughGeneration"] == generation
     rows = report["rows"]
     assert len(rows) == 11
-    assert rows[0]["id"] == report["highestMedian"]
-    assert rows[0]["summary"]["overall"]["median"] == pytest.approx(56.890604)
-    assert sum(r["summary"] is not None for r in rows) == 6
+    assert rows[winner]["id"] == report["highestMedian"]
+    assert rows[winner]["summary"]["overall"]["median"] == pytest.approx(median)
+    assert sum(r["summary"] is not None for r in rows) == complete
     partial = below = above = 0
     for row in rows:
         assert Rule(row["lhs"], row["rhs"]).id == row["id"]
@@ -106,4 +115,4 @@ def test_round58_repeats_include_the_partial_runs():
                 assert trial["status"] == "complete"
                 below += trial["scores"]["overall"] < official["lower"]
                 above += trial["scores"]["overall"] > official["upper"]
-    assert (partial, below, above) == (8, 8, 0)
+    assert (partial, below, above) == (failures, low, 0)

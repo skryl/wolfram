@@ -701,6 +701,29 @@ selection. Use the repeat results, including the failures, to compare
 reproducibility. Reserve further fresh seeds and new families for a blind
 evaluation after any changes.
 
+### Does the round 63 record survive a rerun?
+
+In the [round 63 shortlist](../results/review63/repeatability.json)
+29 of 33 additional runs completed. The three reruns of the original
+leader `abf97ed911` all fell below the 16-history locality requirement,
+with 10, 15 and 14 observable histories. A fourth partial result was
+for `db2c0e7faa`. Six completed reruns fell below the original conditional
+interval and none exceeded its upper endpoint.
+
+| Rule | Original | Seed 104729 | Seed 130363 | Seed 155921 | Three-run median |
+|---|---:|---:|---:|---:|---:|
+| [`abf97ed911`](https://skryl.github.io/wolfram/#/explore/abf97ed911) | 57.88 | partial | partial | partial | unavailable |
+| [`9088718b5b`](https://skryl.github.io/wolfram/#/explore/9088718b5b) | 57.66 | 57.21 | 57.01 | 57.82 | 57.21 |
+| [`f9f73a756c`](https://skryl.github.io/wolfram/#/explore/f9f73a756c) | 57.62 | 57.08 | 57.22 | 57.52 | 57.22 |
+| [`d23c518239`](https://skryl.github.io/wolfram/#/explore/d23c518239) | 57.30 | 57.31 | 57.37 | 57.29 | **57.31** |
+
+`d23c518239` had the highest median among the nine rules with all three
+repeats complete. Its last repeat reached the minimum of 16 exactly.
+These are [post-selection checks](../results/seed_checks.json) on related
+rules. The seeds recur across rounds and the scores share a finite field
+test. A gap of a tenth of a point is too small to resolve with three
+repeats.
+
 ## Which weights actually change the ranking?
 
 The [sensitivity check](../results/sensitivity59.json) holds the 1,305
