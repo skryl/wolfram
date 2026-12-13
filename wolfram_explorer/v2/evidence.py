@@ -36,7 +36,10 @@ def unpack_order(n, data):
     """Recover a strict causal order from row-major big-endian bits."""
     if n not in CAUSAL_SIZES or len(data) != n * n // 4:
         raise ValueError("Wrong causal order size")
-    matrix = np.unpackbits(np.frombuffer(bytes.fromhex(data), dtype=np.uint8))
+    raw = bytes.fromhex(data)
+    if raw.hex() != data:
+        raise ValueError("Noncanonical causal order encoding")
+    matrix = np.unpackbits(np.frombuffer(raw, dtype=np.uint8))
     order = matrix.view(bool).reshape(n, n)
     if np.triu(order).any():
         raise ValueError("Order must be strictly lower triangular")
@@ -63,6 +66,13 @@ def _region(region, replay):
         sizes_with_geometry = ({16} if support else set()) | sizes
         if set(orders) != set(map(str, sizes_with_geometry)):
             return False
+    # Even when a larger order supplies the causal estimates, validate the
+    # smaller geometry-only sample. Decode each saved size exactly once.
+    decoded = (
+        {int(k): unpack_order(int(k), data) for k, data in orders.items()}
+        if replay
+        else {}
+    )
     if not support:
         if sizes:
             return False
@@ -78,7 +88,7 @@ def _region(region, replay):
             and _same(support["midpoint"], corrected(name, 1, raw[1], 4))
         ):
             return False
-        if replay and not _same(raw, field.dimensions(unpack_order(n, orders[str(n)]))):
+        if replay and not _same(raw, field.dimensions(decoded[n])):
             return False
     for n in SIZES:
         item = region["scales"][str(n)]
@@ -87,7 +97,7 @@ def _region(region, replay):
                 return False
             continue
         if replay:
-            expected = field.measure(unpack_order(n, orders[str(n)]))
+            expected = field.measure(decoded[n])
             for k, value in expected.items():
                 if k == "moments" and k not in item:
                     continue

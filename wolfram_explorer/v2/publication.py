@@ -31,6 +31,7 @@ EVIDENCE = {
     "validation": "validation_results.json.gz",
     "independent": "repeats.json.gz",
 }
+FROZEN = ("manifest", "selection")
 
 
 def read(path):
@@ -43,11 +44,23 @@ def acceptance_record(folder):
     controls = read(folder / "controls.json.gz")
     aggregate = acceptance.compare(controls["pairs"], decision["checks"])
     if (
-        aggregate != {k: decision[k] for k in aggregate}
+        decision["protocol"] != config()
+        or aggregate != {k: decision[k] for k in aggregate}
         or digest(controls) != decision["evidence_sha256"]
     ):
         raise ValueError("Acceptance evidence does not reproduce the release decision")
     return decision
+
+
+def check_inputs(folder, report):
+    """Check the inputs committed before validation, including portable copies."""
+    for key in FROZEN:
+        path = folder / f"{key}.json"
+        if not path.is_file() or read(path) != report[key]:
+            raise ValueError(f"Missing or changed frozen {key}")
+    reference = folder / "reference.json"
+    if reference.exists() and digest(read(reference)) != config()["calibration"]:
+        raise ValueError("Wrong bundled calibration")
 
 
 def ranked(rows):
@@ -202,6 +215,7 @@ def compare(roster, screens, validations, repeats, groups, manifest, decision):
         raise ValueError("Inconsistent roster or protocol")
     if (
         len(screens) != len(roster)
+        or screens_by_id.keys() != old.keys()
         or select(roster, _values(screens), manifest["per_group"]) != groups
     ):
         raise ValueError("Selection does not match the screening roster")
@@ -326,6 +340,9 @@ def publish(source, work, output):
         "discovery": result["validation"]["discovery"],
     }:
         raise ValueError("Comparison does not match completion ledger")
+    for key in FROZEN:
+        campaign._freeze(output / f"{key}.json", result[key])
+    check_inputs(output, result)
     for kind, rows in data.items():
         campaign.write(output / EVIDENCE[kind], rows)
     campaign.write(output / "comparison.json", result)
@@ -336,6 +353,7 @@ def verify(folder, *, source=None, replay=True):
     """Recreate the report directly from public files without the SQL ledgers."""
     folder = Path(folder)
     report = read(folder / "comparison.json")
+    check_inputs(folder, report)
     manifest = report["manifest"]
     if manifest["through"] != CUTOFF or manifest["per_group"] != PER_GROUP:
         raise ValueError("Wrong cohort or cutoff")

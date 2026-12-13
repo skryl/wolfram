@@ -243,13 +243,14 @@ def test_shards_and_resumed_selection_do_not_mix_protocols(tmp_path):
         assert len(ledger.rows("refinement")) == 1
     with pytest.raises(ValueError, match="Protocol mismatch"):
         Search(path, protocol="v1")
-    with Search(tmp_path / "old.sqlite", protocol="v1") as old:
-        with pytest.raises(ValueError, match="Protocol mismatch"):
-            old.merge(path)
-    with Search(path, protocol="v2") as s:
-        with s.db:
-            c = s.meta()["config"]
-            c["calibration"] = "wrong"
-            s.db.execute("UPDATE campaigns SET config=?", (json.dumps(c),))
+    with (
+        Search(tmp_path / "old.sqlite", protocol="v1") as old,
+        pytest.raises(ValueError, match="Protocol mismatch"),
+    ):
+        old.merge(path)
+    with Search(path, protocol="v2") as s, s.db:
+        c = s.meta()["config"]
+        c["calibration"] = "wrong"
+        s.db.execute("UPDATE campaigns SET config=?", (json.dumps(c),))
     with pytest.raises(ValueError, match="Protocol mismatch"):
         Search(path, protocol="v2")

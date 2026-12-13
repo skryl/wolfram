@@ -164,6 +164,46 @@ def test_recreate_published_study_without_a_database(tmp_path, monkeypatch):
     assert len(report["comparisons"]) == 5
     assert report["validation"]["verified"] == 0
     assert report["acceptance"]["passed"]
+    import csv
+    import gzip
+    from zipfile import ZipFile
+
+    from scripts import v2_pages
+
+    site = tmp_path / "site"
+    site.mkdir()
+    (site / "index.bin").write_bytes(gzip.compress(b'{"rows":[],"columns":[]}'))
+    index = v2_pages.build(output, site)
+    assert v2_pages.build(output, site, check=True) == index
+    assert len(index["rules"]) == 9 and all(
+        r["measurementOnly"] for r in index["rules"]
+    )
+    assert all(r["complexity"] is None and r["proofBonus"] == 0 for r in index["rules"])
+    leader = report["validation"]["best"]
+    shard = site / "v2" / index["version"] / (leader[:2] + ".bin")
+    item = json.loads(gzip.decompress(shard.read_bytes()))[leader]
+    assert len(item["independent"]) == 3
+    assert isinstance(item["validation"]["details"]["seed"], str)
+    with ZipFile(site / "v2" / "evidence.zip") as z:
+        c = list(csv.DictReader(z.read("measurements.csv").decode().splitlines()))
+        assert len(c) == 9 + 5 + 15
+        assert sum(bool(r["independent_median"]) for r in c) == 5
+        z.extractall(tmp_path / "unpacked")
+    assert publication.verify(tmp_path / "unpacked") == report
+    for filename, message in (
+        ("manifest.json", "frozen manifest"),
+        ("selection.json", "frozen selection"),
+        ("reference.json", "bundled calibration"),
+    ):
+        path = tmp_path / "unpacked" / filename
+        original = path.read_bytes()
+        path.write_bytes(b"{}")
+        with pytest.raises(ValueError, match=message):
+            publication.verify(tmp_path / "unpacked")
+        path.write_bytes(original)
+    shard.write_bytes(b"stale")
+    with pytest.raises(ValueError, match="stale"):
+        v2_pages.build(output, site, check=True)
     report["validation"]["verified"] = 1
     campaign.write(output / "comparison.json", report)
     with pytest.raises(ValueError, match="does not reproduce"):

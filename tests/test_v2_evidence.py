@@ -51,6 +51,8 @@ def test_order_requires_a_transitive_closure():
         return np.packbits(chain).tobytes().hex()
 
     np.testing.assert_array_equal(unpack_order(32, pack()), chain)
+    with pytest.raises(ValueError, match="Noncanonical"):
+        unpack_order(32, pack().upper())
     with pytest.raises(ValueError):
         unpack_order(64, pack())
     chain[2, 0] = False
