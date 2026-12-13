@@ -14,9 +14,9 @@ constexpr int max_arity = 32;
 using Tuple = std::array<Atom, max_arity>;
 using State = std::vector<Tuple>;
 using Ampl = std::complex<double>;
-// A pilot reaches at most 211 vertex labels and 142 edge occurrences.
+// A pilot reaches at most 211 vertex labels and 184 edge occurrences.
 // Occurrence indices must stay distinct even past the first 64 edges.
-constexpr int max_arms = 8, max_vertices = 212, max_outputs = 12, max_fresh = 15;
+constexpr int max_arms = 8, max_vertices = 212, max_outputs = 15, max_fresh = 15;
 using Occurrences = std::bitset<2 + 14 * (max_outputs - 2)>;
 static_assert(1 + 14 * max_fresh < max_vertices && max_vertices <= UINT8_MAX);
 using Wave = std::array<Ampl, max_arms + 1>;
@@ -126,7 +126,7 @@ struct Model {
     Model(const Graph &left, const Graph &right) {
         nin = int(left.size());
         if ((nin != 2 && nin != 3) || right.size() <= left.size() || right.size() > max_outputs)
-            throw std::invalid_argument("Use 2 or 3 inputs and strictly more outputs (up to 12)");
+            throw std::invalid_argument("Use 2 or 3 inputs and strictly more outputs (up to 15)");
         arity = int(left.front().size());
         if (arity < 2 || arity > max_arity)
             throw std::invalid_argument("Unsupported pilot arity");

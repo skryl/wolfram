@@ -61,6 +61,18 @@ varies linearly up to 10% at zero support. A pilot is one trajectory, so
 even a high predicted score can fail independent validation. The ranked
 tests, repeat seeds and combined-score weights have stayed fixed.
 
+### Larger products
+
+The native proposal scouts and the browser accept up to 15 output
+edges per event. At depth 14, a two-input, 15-output proposal can leave
+184 edge occurrences, so the multiway scout tracks occurrence indices
+across three 64-bit words. Tests compare the 12- and 15-output cases
+against the full multiway evaluator for two and three inputs. At the
+validation budget of 131,072 events a 15-output rule produces 1,966,080
+edges. This fits the existing two-million-edge guard with the standard
+starts. The event count, memory guards, and the 16 scored tests stay
+fixed. Higher event budgets can exhaust the guard.
+
 ## Measured gains in the first ten batches
 
 The 50,000 new proposals increased coverage at all three stages. At validation, the primary objective, the increase was **0.73303 percentage points** or **33.98% relative to baseline**. The best combined score rose by 3.05 points using unrounded values.

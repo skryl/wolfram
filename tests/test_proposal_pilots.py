@@ -112,12 +112,13 @@ def test_branch_censoring(channels, matches, states, expected):
 
 
 @pytest.mark.parametrize("inputs", [2, 3])
-def test_branch_probe_tracks_more_than_64_occurrences(inputs):
-    # Late matches consume the most recent equal triples. Ten new edges
+@pytest.mark.parametrize("outputs", [12, 15])
+def test_branch_probe_tracks_more_than_64_occurrences(inputs, outputs):
+    # Late matches consume the most recent equal triples. Nine or more new edges
     # per step push both matched and unmatched indices past the first word.
     rule = Rule(
         [[1, 1, 2], [3, 1, 1], [1, 4, 1]][:inputs],
-        [[5, 5, 5]] * inputs + [[1, 6, 5]] * (12 - inputs),
+        [[5, 5, 5]] * inputs + [[1, 6, 5]] * (outputs - inputs),
     )
     assert _native.scout(rule.lhs, rule.rhs, 421, True, 32)[:2] == [32, 32]
     reference, data = multiway.evaluate(rule, rule.initial(), 14, 32768, 133)
@@ -140,7 +141,7 @@ def test_pilot_bounds():
             branch(LEADER, depth)
     for lhs, rhs in [
         ([], []),
-        ([[1, 2]] * 2, [[1, 2]] * 13),
+        ([[1, 2]] * 2, [[1, 2]] * 16),
         ([[1], [1]], [[1], [2], [2]]),
         ([[1] * 33] * 2, [[1] * 33] * 3),
         ([[1, 2]] * 2, [[1, 2]] * 2),
@@ -151,6 +152,8 @@ def test_pilot_bounds():
             _native.branch_pilot(lhs, rhs, 5, 1024, 30720)
     with pytest.raises(ValueError):
         _native.scout([[1, 2]] * 2, [[1, 2]] * 3, 0, True, 0)
+    with pytest.raises(ValueError):
+        _native.scout([[1, 2]] * 2, [[1, 2]] * 16, 0, True, 32)
 
 
 @pytest.mark.parametrize("a", [2, 3, 4, 5, 6, 7, 8, 9, 12, 16, 17, 24, 25, 32])

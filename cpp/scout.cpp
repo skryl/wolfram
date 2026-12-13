@@ -98,7 +98,7 @@ void volume(const PackedRows &edges, Stats &out) {
 }
 
 Stats scout(Graph left, Graph right, unsigned seed, bool random, int generations) {
-    if (left.size() < 2 || left.size() > 4 || right.size() > 12 || generations < 1 ||
+    if (left.size() < 2 || left.size() > 4 || right.size() > 15 || generations < 1 ||
         generations > 512)
         throw std::invalid_argument("Unsupported scout budget or edge count");
     for (const auto *side : {&left, &right})
