@@ -11831,6 +11831,794 @@
       }
     },
     {
+      "id": "43c2901ca10d1154e3a65f70b5806680b300f054a4ddad64ffd9edc3e967d7d0",
+      "validationInterference": 99.99999999999994,
+      "interference": 99.99999999999994,
+      "pairs": 1,
+      "completeDepth": 14,
+      "firstFailure": 5,
+      "profiles": {
+        "-1": [
+          {
+            "depth": 1,
+            "inputs": 1,
+            "outputs": 1,
+            "minSquaredNorm": 1.0,
+            "maxSquaredNorm": 1.0,
+            "defect": 0.0,
+            "rootNorm": 1.0
+          },
+          {
+            "depth": 2,
+            "inputs": 1,
+            "outputs": 2,
+            "minSquaredNorm": 0.9999999999999997,
+            "maxSquaredNorm": 0.9999999999999997,
+            "defect": 3.3306690738754696e-16,
+            "rootNorm": 0.9999999999999996
+          },
+          {
+            "depth": 3,
+            "inputs": 2,
+            "outputs": 4,
+            "minSquaredNorm": 0.9999999999999998,
+            "maxSquaredNorm": 0.9999999999999998,
+            "defect": 2.220446049250313e-16,
+            "rootNorm": 0.9999999999999993
+          },
+          {
+            "depth": 4,
+            "inputs": 4,
+            "outputs": 8,
+            "minSquaredNorm": 0.9999999999999997,
+            "maxSquaredNorm": 0.9999999999999999,
+            "defect": 3.3306690738754696e-16,
+            "rootNorm": 0.9999999999999991
+          },
+          {
+            "depth": 5,
+            "inputs": 8,
+            "outputs": 8,
+            "minSquaredNorm": 0.0,
+            "maxSquaredNorm": 2.0,
+            "defect": 1.0,
+            "rootNorm": 1.098017140329559
+          },
+          {
+            "depth": 6,
+            "inputs": 8,
+            "outputs": 8,
+            "minSquaredNorm": 0.0,
+            "maxSquaredNorm": 2.0000000000000004,
+            "defect": 1.0000000000000004,
+            "rootNorm": 1.1085661860614984
+          },
+          {
+            "depth": 7,
+            "inputs": 8,
+            "outputs": 8,
+            "minSquaredNorm": 0.0,
+            "maxSquaredNorm": 1.9999999999999998,
+            "defect": 1.0,
+            "rootNorm": 1.119216580271314
+          },
+          {
+            "depth": 8,
+            "inputs": 8,
+            "outputs": 8,
+            "minSquaredNorm": 0.0,
+            "maxSquaredNorm": 2.0000000000000004,
+            "defect": 1.0000000000000004,
+            "rootNorm": 1.121304422638971
+          },
+          {
+            "depth": 9,
+            "inputs": 8,
+            "outputs": 8,
+            "minSquaredNorm": 0.0,
+            "maxSquaredNorm": 2.0,
+            "defect": 1.0,
+            "rootNorm": 1.1237583051199647
+          },
+          {
+            "depth": 10,
+            "inputs": 8,
+            "outputs": 8,
+            "minSquaredNorm": 0.0,
+            "maxSquaredNorm": 1.9999999999999996,
+            "defect": 1.0,
+            "rootNorm": 1.22980928889183
+          },
+          {
+            "depth": 11,
+            "inputs": 8,
+            "outputs": 8,
+            "minSquaredNorm": 0.0,
+            "maxSquaredNorm": 2.0,
+            "defect": 1.0,
+            "rootNorm": 1.261945128093533
+          },
+          {
+            "depth": 12,
+            "inputs": 8,
+            "outputs": 8,
+            "minSquaredNorm": 0.0,
+            "maxSquaredNorm": 1.9999999999999998,
+            "defect": 1.0,
+            "rootNorm": 1.2946159966451445
+          },
+          {
+            "depth": 13,
+            "inputs": 8,
+            "outputs": 8,
+            "minSquaredNorm": 0.0,
+            "maxSquaredNorm": 1.9999999999999998,
+            "defect": 1.0,
+            "rootNorm": 1.3012837369913788
+          },
+          {
+            "depth": 14,
+            "inputs": 8,
+            "outputs": 16,
+            "minSquaredNorm": 0.3333333333333333,
+            "maxSquaredNorm": 1.6666666666666672,
+            "defect": 0.6666666666666672,
+            "rootNorm": 1.30665425459094
+          }
+        ],
+        "0": [
+          {
+            "depth": 1,
+            "inputs": 1,
+            "outputs": 1,
+            "minSquaredNorm": 1.0,
+            "maxSquaredNorm": 1.0,
+            "defect": 0.0,
+            "rootNorm": 1.0
+          },
+          {
+            "depth": 2,
+            "inputs": 1,
+            "outputs": 2,
+            "minSquaredNorm": 0.9999999999999998,
+            "maxSquaredNorm": 0.9999999999999998,
+            "defect": 2.220446049250313e-16,
+            "rootNorm": 0.9999999999999998
+          },
+          {
+            "depth": 3,
+            "inputs": 2,
+            "outputs": 4,
+            "minSquaredNorm": 0.9999999999999998,
+            "maxSquaredNorm": 0.9999999999999998,
+            "defect": 2.220446049250313e-16,
+            "rootNorm": 0.9999999999999996
+          },
+          {
+            "depth": 4,
+            "inputs": 4,
+            "outputs": 8,
+            "minSquaredNorm": 0.9999999999999998,
+            "maxSquaredNorm": 0.9999999999999998,
+            "defect": 2.220446049250313e-16,
+            "rootNorm": 0.9999999999999996
+          },
+          {
+            "depth": 5,
+            "inputs": 8,
+            "outputs": 8,
+            "minSquaredNorm": 0.0,
+            "maxSquaredNorm": 1.9999999999999996,
+            "defect": 1.0,
+            "rootNorm": 0.9999999999999993
+          },
+          {
+            "depth": 6,
+            "inputs": 8,
+            "outputs": 8,
+            "minSquaredNorm": 0.0,
+            "maxSquaredNorm": 1.9999999999999996,
+            "defect": 1.0,
+            "rootNorm": 0.9999999999999992
+          },
+          {
+            "depth": 7,
+            "inputs": 8,
+            "outputs": 8,
+            "minSquaredNorm": 0.0,
+            "maxSquaredNorm": 1.9999999999999996,
+            "defect": 1.0,
+            "rootNorm": 0.9999999999999991
+          },
+          {
+            "depth": 8,
+            "inputs": 8,
+            "outputs": 8,
+            "minSquaredNorm": 0.0,
+            "maxSquaredNorm": 1.9999999999999996,
+            "defect": 1.0,
+            "rootNorm": 0.9999999999999989
+          },
+          {
+            "depth": 9,
+            "inputs": 8,
+            "outputs": 8,
+            "minSquaredNorm": 0.0,
+            "maxSquaredNorm": 1.9999999999999996,
+            "defect": 1.0,
+            "rootNorm": 0.9999999999999987
+          },
+          {
+            "depth": 10,
+            "inputs": 8,
+            "outputs": 8,
+            "minSquaredNorm": 0.0,
+            "maxSquaredNorm": 1.9999999999999996,
+            "defect": 1.0,
+            "rootNorm": 0.9999999999999986
+          },
+          {
+            "depth": 11,
+            "inputs": 8,
+            "outputs": 8,
+            "minSquaredNorm": 0.0,
+            "maxSquaredNorm": 1.9999999999999996,
+            "defect": 1.0,
+            "rootNorm": 0.9999999999999984
+          },
+          {
+            "depth": 12,
+            "inputs": 8,
+            "outputs": 8,
+            "minSquaredNorm": 0.0,
+            "maxSquaredNorm": 1.9999999999999996,
+            "defect": 1.0,
+            "rootNorm": 0.9999999999999982
+          },
+          {
+            "depth": 13,
+            "inputs": 8,
+            "outputs": 8,
+            "minSquaredNorm": 0.0,
+            "maxSquaredNorm": 1.9999999999999996,
+            "defect": 1.0,
+            "rootNorm": 0.999999999999998
+          },
+          {
+            "depth": 14,
+            "inputs": 8,
+            "outputs": 16,
+            "minSquaredNorm": 0.3333333333333333,
+            "maxSquaredNorm": 1.666666666666667,
+            "defect": 0.666666666666667,
+            "rootNorm": 0.9999999999999982
+          }
+        ],
+        "1": [
+          {
+            "depth": 1,
+            "inputs": 1,
+            "outputs": 1,
+            "minSquaredNorm": 1.0,
+            "maxSquaredNorm": 1.0,
+            "defect": 0.0,
+            "rootNorm": 1.0
+          },
+          {
+            "depth": 2,
+            "inputs": 1,
+            "outputs": 2,
+            "minSquaredNorm": 0.9999999999999997,
+            "maxSquaredNorm": 0.9999999999999997,
+            "defect": 3.3306690738754696e-16,
+            "rootNorm": 0.9999999999999996
+          },
+          {
+            "depth": 3,
+            "inputs": 2,
+            "outputs": 4,
+            "minSquaredNorm": 0.9999999999999998,
+            "maxSquaredNorm": 0.9999999999999998,
+            "defect": 2.220446049250313e-16,
+            "rootNorm": 0.9999999999999993
+          },
+          {
+            "depth": 4,
+            "inputs": 4,
+            "outputs": 8,
+            "minSquaredNorm": 0.9999999999999997,
+            "maxSquaredNorm": 0.9999999999999999,
+            "defect": 3.3306690738754696e-16,
+            "rootNorm": 0.9999999999999991
+          },
+          {
+            "depth": 5,
+            "inputs": 8,
+            "outputs": 8,
+            "minSquaredNorm": 0.0,
+            "maxSquaredNorm": 2.0,
+            "defect": 1.0,
+            "rootNorm": 0.9019828596704387
+          },
+          {
+            "depth": 6,
+            "inputs": 8,
+            "outputs": 8,
+            "minSquaredNorm": 0.0,
+            "maxSquaredNorm": 2.0000000000000004,
+            "defect": 1.0000000000000004,
+            "rootNorm": 0.9106485335352685
+          },
+          {
+            "depth": 7,
+            "inputs": 8,
+            "outputs": 8,
+            "minSquaredNorm": 0.0,
+            "maxSquaredNorm": 1.9999999999999998,
+            "defect": 1.0,
+            "rootNorm": 0.919397461646813
+          },
+          {
+            "depth": 8,
+            "inputs": 8,
+            "outputs": 8,
+            "minSquaredNorm": 0.0,
+            "maxSquaredNorm": 2.0000000000000004,
+            "defect": 1.0000000000000004,
+            "rootNorm": 0.9176823718179277
+          },
+          {
+            "depth": 9,
+            "inputs": 8,
+            "outputs": 8,
+            "minSquaredNorm": 0.0,
+            "maxSquaredNorm": 2.0,
+            "defect": 1.0,
+            "rootNorm": 0.9163326267512227
+          },
+          {
+            "depth": 10,
+            "inputs": 8,
+            "outputs": 8,
+            "minSquaredNorm": 0.0,
+            "maxSquaredNorm": 1.9999999999999996,
+            "defect": 1.0,
+            "rootNorm": 0.8298815305832659
+          },
+          {
+            "depth": 11,
+            "inputs": 8,
+            "outputs": 8,
+            "minSquaredNorm": 0.0,
+            "maxSquaredNorm": 2.0,
+            "defect": 1.0,
+            "rootNorm": 0.8545145377750755
+          },
+          {
+            "depth": 12,
+            "inputs": 8,
+            "outputs": 8,
+            "minSquaredNorm": 0.0,
+            "maxSquaredNorm": 1.9999999999999998,
+            "defect": 1.0,
+            "rootNorm": 0.879506376640713
+          },
+          {
+            "depth": 13,
+            "inputs": 8,
+            "outputs": 8,
+            "minSquaredNorm": 0.0,
+            "maxSquaredNorm": 1.9999999999999998,
+            "defect": 1.0,
+            "rootNorm": 0.874726912556849
+          },
+          {
+            "depth": 14,
+            "inputs": 8,
+            "outputs": 16,
+            "minSquaredNorm": 0.3333333333333333,
+            "maxSquaredNorm": 1.6666666666666672,
+            "defect": 0.6666666666666672,
+            "rootNorm": 0.8725064924323587
+          }
+        ]
+      }
+    },
+    {
+      "id": "5704190808f9febf2ec5e6e9727ef1645ad7e4c0fdd87e99f051e921510db730",
+      "validationInterference": 99.99999999999994,
+      "interference": 99.99999999999994,
+      "pairs": 1,
+      "completeDepth": 14,
+      "firstFailure": 5,
+      "profiles": {
+        "-1": [
+          {
+            "depth": 1,
+            "inputs": 1,
+            "outputs": 1,
+            "minSquaredNorm": 1.0,
+            "maxSquaredNorm": 1.0,
+            "defect": 0.0,
+            "rootNorm": 1.0
+          },
+          {
+            "depth": 2,
+            "inputs": 1,
+            "outputs": 2,
+            "minSquaredNorm": 0.9999999999999997,
+            "maxSquaredNorm": 0.9999999999999997,
+            "defect": 3.3306690738754696e-16,
+            "rootNorm": 0.9999999999999996
+          },
+          {
+            "depth": 3,
+            "inputs": 2,
+            "outputs": 4,
+            "minSquaredNorm": 0.9999999999999998,
+            "maxSquaredNorm": 0.9999999999999998,
+            "defect": 2.220446049250313e-16,
+            "rootNorm": 0.9999999999999993
+          },
+          {
+            "depth": 4,
+            "inputs": 4,
+            "outputs": 8,
+            "minSquaredNorm": 0.9999999999999997,
+            "maxSquaredNorm": 0.9999999999999999,
+            "defect": 3.3306690738754696e-16,
+            "rootNorm": 0.9999999999999991
+          },
+          {
+            "depth": 5,
+            "inputs": 8,
+            "outputs": 8,
+            "minSquaredNorm": 0.0,
+            "maxSquaredNorm": 2.0,
+            "defect": 1.0,
+            "rootNorm": 1.098017140329559
+          },
+          {
+            "depth": 6,
+            "inputs": 8,
+            "outputs": 8,
+            "minSquaredNorm": 0.0,
+            "maxSquaredNorm": 2.0000000000000004,
+            "defect": 1.0000000000000004,
+            "rootNorm": 1.1085661860614984
+          },
+          {
+            "depth": 7,
+            "inputs": 8,
+            "outputs": 8,
+            "minSquaredNorm": 0.0,
+            "maxSquaredNorm": 1.9999999999999998,
+            "defect": 1.0,
+            "rootNorm": 1.119216580271314
+          },
+          {
+            "depth": 8,
+            "inputs": 8,
+            "outputs": 8,
+            "minSquaredNorm": 0.0,
+            "maxSquaredNorm": 2.0000000000000004,
+            "defect": 1.0000000000000004,
+            "rootNorm": 1.121304422638971
+          },
+          {
+            "depth": 9,
+            "inputs": 8,
+            "outputs": 8,
+            "minSquaredNorm": 0.0,
+            "maxSquaredNorm": 2.0,
+            "defect": 1.0,
+            "rootNorm": 1.1237583051199647
+          },
+          {
+            "depth": 10,
+            "inputs": 8,
+            "outputs": 8,
+            "minSquaredNorm": 0.0,
+            "maxSquaredNorm": 1.9999999999999996,
+            "defect": 1.0,
+            "rootNorm": 1.22980928889183
+          },
+          {
+            "depth": 11,
+            "inputs": 8,
+            "outputs": 8,
+            "minSquaredNorm": 0.0,
+            "maxSquaredNorm": 2.0,
+            "defect": 1.0,
+            "rootNorm": 1.261945128093533
+          },
+          {
+            "depth": 12,
+            "inputs": 8,
+            "outputs": 8,
+            "minSquaredNorm": 0.0,
+            "maxSquaredNorm": 1.9999999999999998,
+            "defect": 1.0,
+            "rootNorm": 1.2946159966451445
+          },
+          {
+            "depth": 13,
+            "inputs": 8,
+            "outputs": 8,
+            "minSquaredNorm": 0.0,
+            "maxSquaredNorm": 1.9999999999999998,
+            "defect": 1.0,
+            "rootNorm": 1.3012837369913788
+          },
+          {
+            "depth": 14,
+            "inputs": 8,
+            "outputs": 16,
+            "minSquaredNorm": 0.3333333333333332,
+            "maxSquaredNorm": 1.6666666666666683,
+            "defect": 0.6666666666666683,
+            "rootNorm": 1.3066542545909403
+          }
+        ],
+        "0": [
+          {
+            "depth": 1,
+            "inputs": 1,
+            "outputs": 1,
+            "minSquaredNorm": 1.0,
+            "maxSquaredNorm": 1.0,
+            "defect": 0.0,
+            "rootNorm": 1.0
+          },
+          {
+            "depth": 2,
+            "inputs": 1,
+            "outputs": 2,
+            "minSquaredNorm": 0.9999999999999998,
+            "maxSquaredNorm": 0.9999999999999998,
+            "defect": 2.220446049250313e-16,
+            "rootNorm": 0.9999999999999998
+          },
+          {
+            "depth": 3,
+            "inputs": 2,
+            "outputs": 4,
+            "minSquaredNorm": 0.9999999999999998,
+            "maxSquaredNorm": 0.9999999999999998,
+            "defect": 2.220446049250313e-16,
+            "rootNorm": 0.9999999999999996
+          },
+          {
+            "depth": 4,
+            "inputs": 4,
+            "outputs": 8,
+            "minSquaredNorm": 0.9999999999999998,
+            "maxSquaredNorm": 0.9999999999999998,
+            "defect": 2.220446049250313e-16,
+            "rootNorm": 0.9999999999999996
+          },
+          {
+            "depth": 5,
+            "inputs": 8,
+            "outputs": 8,
+            "minSquaredNorm": 0.0,
+            "maxSquaredNorm": 1.9999999999999996,
+            "defect": 1.0,
+            "rootNorm": 0.9999999999999993
+          },
+          {
+            "depth": 6,
+            "inputs": 8,
+            "outputs": 8,
+            "minSquaredNorm": 0.0,
+            "maxSquaredNorm": 1.9999999999999996,
+            "defect": 1.0,
+            "rootNorm": 0.9999999999999992
+          },
+          {
+            "depth": 7,
+            "inputs": 8,
+            "outputs": 8,
+            "minSquaredNorm": 0.0,
+            "maxSquaredNorm": 1.9999999999999996,
+            "defect": 1.0,
+            "rootNorm": 0.9999999999999991
+          },
+          {
+            "depth": 8,
+            "inputs": 8,
+            "outputs": 8,
+            "minSquaredNorm": 0.0,
+            "maxSquaredNorm": 1.9999999999999996,
+            "defect": 1.0,
+            "rootNorm": 0.9999999999999989
+          },
+          {
+            "depth": 9,
+            "inputs": 8,
+            "outputs": 8,
+            "minSquaredNorm": 0.0,
+            "maxSquaredNorm": 1.9999999999999996,
+            "defect": 1.0,
+            "rootNorm": 0.9999999999999987
+          },
+          {
+            "depth": 10,
+            "inputs": 8,
+            "outputs": 8,
+            "minSquaredNorm": 0.0,
+            "maxSquaredNorm": 1.9999999999999996,
+            "defect": 1.0,
+            "rootNorm": 0.9999999999999986
+          },
+          {
+            "depth": 11,
+            "inputs": 8,
+            "outputs": 8,
+            "minSquaredNorm": 0.0,
+            "maxSquaredNorm": 1.9999999999999996,
+            "defect": 1.0,
+            "rootNorm": 0.9999999999999984
+          },
+          {
+            "depth": 12,
+            "inputs": 8,
+            "outputs": 8,
+            "minSquaredNorm": 0.0,
+            "maxSquaredNorm": 1.9999999999999996,
+            "defect": 1.0,
+            "rootNorm": 0.9999999999999982
+          },
+          {
+            "depth": 13,
+            "inputs": 8,
+            "outputs": 8,
+            "minSquaredNorm": 0.0,
+            "maxSquaredNorm": 1.9999999999999996,
+            "defect": 1.0,
+            "rootNorm": 0.999999999999998
+          },
+          {
+            "depth": 14,
+            "inputs": 8,
+            "outputs": 16,
+            "minSquaredNorm": 0.3333333333333333,
+            "maxSquaredNorm": 1.666666666666667,
+            "defect": 0.666666666666667,
+            "rootNorm": 0.9999999999999982
+          }
+        ],
+        "1": [
+          {
+            "depth": 1,
+            "inputs": 1,
+            "outputs": 1,
+            "minSquaredNorm": 1.0,
+            "maxSquaredNorm": 1.0,
+            "defect": 0.0,
+            "rootNorm": 1.0
+          },
+          {
+            "depth": 2,
+            "inputs": 1,
+            "outputs": 2,
+            "minSquaredNorm": 0.9999999999999997,
+            "maxSquaredNorm": 0.9999999999999997,
+            "defect": 3.3306690738754696e-16,
+            "rootNorm": 0.9999999999999996
+          },
+          {
+            "depth": 3,
+            "inputs": 2,
+            "outputs": 4,
+            "minSquaredNorm": 0.9999999999999998,
+            "maxSquaredNorm": 0.9999999999999998,
+            "defect": 2.220446049250313e-16,
+            "rootNorm": 0.9999999999999993
+          },
+          {
+            "depth": 4,
+            "inputs": 4,
+            "outputs": 8,
+            "minSquaredNorm": 0.9999999999999997,
+            "maxSquaredNorm": 0.9999999999999999,
+            "defect": 3.3306690738754696e-16,
+            "rootNorm": 0.9999999999999991
+          },
+          {
+            "depth": 5,
+            "inputs": 8,
+            "outputs": 8,
+            "minSquaredNorm": 0.0,
+            "maxSquaredNorm": 2.0,
+            "defect": 1.0,
+            "rootNorm": 0.9019828596704387
+          },
+          {
+            "depth": 6,
+            "inputs": 8,
+            "outputs": 8,
+            "minSquaredNorm": 0.0,
+            "maxSquaredNorm": 2.0000000000000004,
+            "defect": 1.0000000000000004,
+            "rootNorm": 0.9106485335352685
+          },
+          {
+            "depth": 7,
+            "inputs": 8,
+            "outputs": 8,
+            "minSquaredNorm": 0.0,
+            "maxSquaredNorm": 1.9999999999999998,
+            "defect": 1.0,
+            "rootNorm": 0.919397461646813
+          },
+          {
+            "depth": 8,
+            "inputs": 8,
+            "outputs": 8,
+            "minSquaredNorm": 0.0,
+            "maxSquaredNorm": 2.0000000000000004,
+            "defect": 1.0000000000000004,
+            "rootNorm": 0.9176823718179277
+          },
+          {
+            "depth": 9,
+            "inputs": 8,
+            "outputs": 8,
+            "minSquaredNorm": 0.0,
+            "maxSquaredNorm": 2.0,
+            "defect": 1.0,
+            "rootNorm": 0.9163326267512227
+          },
+          {
+            "depth": 10,
+            "inputs": 8,
+            "outputs": 8,
+            "minSquaredNorm": 0.0,
+            "maxSquaredNorm": 1.9999999999999996,
+            "defect": 1.0,
+            "rootNorm": 0.8298815305832659
+          },
+          {
+            "depth": 11,
+            "inputs": 8,
+            "outputs": 8,
+            "minSquaredNorm": 0.0,
+            "maxSquaredNorm": 2.0,
+            "defect": 1.0,
+            "rootNorm": 0.8545145377750755
+          },
+          {
+            "depth": 12,
+            "inputs": 8,
+            "outputs": 8,
+            "minSquaredNorm": 0.0,
+            "maxSquaredNorm": 1.9999999999999998,
+            "defect": 1.0,
+            "rootNorm": 0.879506376640713
+          },
+          {
+            "depth": 13,
+            "inputs": 8,
+            "outputs": 8,
+            "minSquaredNorm": 0.0,
+            "maxSquaredNorm": 1.9999999999999998,
+            "defect": 1.0,
+            "rootNorm": 0.874726912556849
+          },
+          {
+            "depth": 14,
+            "inputs": 8,
+            "outputs": 16,
+            "minSquaredNorm": 0.3333333333333332,
+            "maxSquaredNorm": 1.6666666666666683,
+            "defect": 0.6666666666666683,
+            "rootNorm": 0.8725064924323587
+          }
+        ]
+      }
+    },
+    {
       "id": "db823b51b272900f921b130a3e274c7d9ea0bbfe86fd50647b414749ced733a4",
       "validationInterference": 89.79512718065648,
       "interference": 89.79512718065648,
