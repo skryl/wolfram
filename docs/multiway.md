@@ -80,6 +80,10 @@ supported a locality measurement.
 | `4068c18195` | 100.00 | 100.00 | 100.00 | 89.80 | 75.59 | 65.85* | 64.02* |
 | `17de0e142f` | 100.00 | 100.00 | 100.00 | 89.80 | 75.59 | 65.85* | 64.02* |
 | `f0c6c2c807` | 100.00 | 100.00 | 100.00 | 89.80 | 75.59 | 65.85* | 64.02* |
+| `92bf4f9d4e` | 100.00 | 100.00 | 100.00 | 90.72 | 77.37 | 66.48* | 64.03* |
+| `9c693d91ee` | 100.00 | 100.00 | 100.00 | 90.72 | 77.37 | 66.48* | 64.03* |
+| `a47cec0aa0` | 100.00 | 100.00 | 100.00 | 89.80 | 75.59 | 65.85* | 64.02* |
+| `cc501316d8` | 100.00 | 100.00 | 100.00 | 100.00 | 90.72 | 77.37 | 66.48* |
 | `db823b51b2` | 100.00 | 100.00 | 89.80 | 75.59 | 65.85* | 64.02* | 64.00* |
 
 All entries use the loop input and a fixed validation detector seed per
@@ -110,6 +114,14 @@ reaches 8.47 and the two norm-sensitive terms earn only 0.0573 out of
 100 each at depth 18. Both scores depend on a single reconverging pair.
 The subsequent round 54 record `f0c6c2c807` follows the same depth curve.
 
+Round 55 shows how a shift of just one layer can affect the ranking.
+The onset of norm drift is one step later for `cc501316d8` than for
+`9c693d91ee`. The former reaches 100 at depth 15, with squared root
+norm 1.00. By depth 18 the root norm squared is 3.67 and its score
+is 66.48. The [full-layer check](score-review.md#a-100-on-interference-can-hide-complete-loss-of-a-state)
+already detects a state with zero output at step 5 in both examples,
+assuming orthogonal graph states and the specified transfer law.
+
 For the round 49 combined-score leader `db823b51b2`, extending the test
 from depth 14 to 18 lowered interference from 89.80 to 64.00. The raw
 root norm reached 20.30 at depth 18 and the norm credit was below
@@ -123,5 +135,5 @@ physical experiment.
 
 ```bash
 python scripts/depth_sweep.py --output depth.json
-python scripts/depth_sweep.py 990185f048 2e4dbcbfbc a7a3700cc8 3c1ca7fe8e 659332a28c 43a31dd005 5b1590f2ab 4068c18195 17de0e142f f0c6c2c807 db823b51b2 --max-channels 3000000 --max-states 6000 --output extended_depth.json
+python scripts/depth_sweep.py 990185f048 2e4dbcbfbc a7a3700cc8 3c1ca7fe8e 659332a28c 43a31dd005 5b1590f2ab 4068c18195 17de0e142f f0c6c2c807 92bf4f9d4e 9c693d91ee a47cec0aa0 cc501316d8 db823b51b2 --max-channels 3000000 --max-states 6000 --output extended_depth.json
 ```

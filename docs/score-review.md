@@ -165,6 +165,14 @@ allows the number of outputs to grow.
   every such superposition is preparable from the default seed, or exclude
   models with a different inner product or additional states.
 
+A further four round 55 examples (`92bf4f9d4e`, `9c693d91ee`,
+`a47cec0aa0` and `cc501316d8`) each score 100 for one pair at depth 14.
+All four reproduce the same step 5 failure. All preserve the original
+root norm to within 0.000000000001 through validation. The last rule
+even retains 100 at depth 15, before falling to 66.48 at depth 18.
+These related rules increase the number of observed examples without
+adding four independent tests of the hypothesis.
+
 **Recommendation.** Publish the worst layer error and first failure
 alongside the two-arm result. For protocols that posit this orthogonal
 state space, require an isometry check at every measured step before
