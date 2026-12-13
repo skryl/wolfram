@@ -22,7 +22,14 @@ zero to one. The populations were selected adaptively. Frequencies describe
 the search, with no claim of prevalence in rule space. A control that
 exposes a weakness in one test may fail other tests.
 
-## Which measurements most affect the current leader?
+**The two quantum diagnostics need stronger controls.** The field score
+can change by 22 points just by doubling the length of a chain.
+[An exact check of all 1,171 complete validations](#can-a-perfect-pair-score-preserve-every-input)
+finds that every one of the 26 rules with a perfect interference score
+loses a possible state by step 5. None of the 16 rules preserving all
+states through depth 14 shows detectable interference in the tested arms.
+
+## Which measurements most affect the round 53 leader?
 
 [Rule `4068c18195`](https://skryl.github.io/wolfram/#/explore/4068c18195)
 scores 53.55 overall. The table gives the change in that score if one
@@ -171,8 +178,8 @@ All four reproduce the same step 5 failure. All preserve the original
 root norm to within 0.000000000001 through validation. The last rule
 even retains 100 at depth 15, before falling to 66.48 at depth 18.
 These related rules increase the number of observed examples without
-adding four independent tests of the hypothesis. Two later round 56
-records, `4142128a6c` and `473d783d6e`, also fail at step 5, each
+adding four independent tests of the hypothesis. Three later round 56
+records, `4142128a6c`, `473d783d6e` and `edcd8c3216`, also fail at step 5, each
 dropping from 100 at depth 14 to 64.02 at depth 18.
 
 **Recommendation.** Publish the worst layer error and first failure
@@ -190,6 +197,104 @@ available and compares the root prediction from explicit matrices with
 the ordinary propagator. It stops on incomplete expansion or layers larger
 than 1,024 rows or columns. These are related, adaptively chosen examples.
 They do not estimate the frequency of this failure in rule space.
+
+## Can a perfect pair score preserve every input?
+
+We checked all **1,171 complete validations through round 53** using
+the same loops, matched occurrences and default phases. The
+[exact test](../scripts/check_isometry.py) looks for the first step
+where the full map fails to preserve inner products. The
+[per-rule results](../results/isometry.json) contain the column indices
+and integer arithmetic for each failure. These are necessary
+conditions for the specified orthogonal-state model. An isometry on
+a finite layer alone cannot establish reversible quantum dynamics.
+
+| First result in the layer sequence | Rules |
+|---|---:|
+| A column has squared norm different from one | 134 |
+| Two columns have nonzero inner product | 1,021 |
+| No failure through depth 14 | 16 |
+
+The first two categories report one witness. More failures can coexist
+at that step. The latest first failure was at step 8. All 26 scores
+within $10^{-10}$ of 100 have a particularly simple obstruction.
+At step 5 two different unit input columns have the same output.
+Their normalized sum has squared output norm 2. Their normalized
+difference has zero output. All 26 use one tested pair.
+
+Of the 16 rules that pass, eight have no distinct pair to test. The other
+eight have no shared outcome between the tested arms. Their interference
+family scores are 28 and 44, respectively. Their best **combined** score
+is 8.21. The current search has selected for some favorable endpoint
+statistics, often in closely related rules. The results leave open the
+existence of other rules that preserve all columns and mix the arms.
+
+### A positive rewrite control
+
+A [constructed rule `2ce6e30c3c`](../results/mixing_control.json) outside
+the ranked search both mixes the arms and preserves every input norm
+at every step we checked through depth 48. The layers have one, one,
+then two states, with two states at every subsequent tested step.
+In the stored order its third and fourth transfer matrices are
+
+$$
+T_3=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix},
+\quad T_4=\frac1{\sqrt2}\begin{pmatrix}-1&-i\\-i&-1\end{pmatrix}.
+$$
+
+This gives us a **positive control** for a stronger benchmark. Both
+the native and reference implementations give unit visibility for one
+pair and 92/100 on interference at depths 14 and 48. The alternative
+degree phase fails the stability test. The finite check uses the default
+phase and initial loops. It establishes neither indefinite norm
+preservation nor agreement with an experiment. This report evaluates
+only the multiway component.
+
+A second [balanced rule `c326a571ab`](../results/balanced_control.json)
+scores **100/100 on interference** at both depths. The full map preserves
+norms under **both** the default and the degree phase through step 48.
+Removing phases first breaks orthogonality at step 3. Even that broken
+control retains perfect visibility because both arms feed the same
+outcomes. Its complementary transfer drops to zero. This is a concrete
+example of why visibility needs the other checks. The 100 applies to
+one family and one starting state. It is not a combined physics score.
+
+```bash
+python -m scripts.mixing_control --output mixing.json
+python -m scripts.mixing_control --balanced --output balanced.json
+```
+
+### How to verify a failure exactly
+
+Each outgoing event contributes a power of $i$ divided by the square
+root of its source's channel count. For source $j$ with $n_j$ channels,
+first sum those powers separately at each target, giving a vector $z_j$
+of Gaussian integers. A stopped input has its own orthogonal unit
+output. For the other inputs the tested residual is
+
+$$
+(T^\dagger T-I)_{jk}
+=\frac{z_j^\dagger z_k-\delta_{jk}n_j}{\sqrt{n_j n_k}}.
+$$
+
+The denominator is positive. The real and imaginary parts of the
+numerator are integers, so detecting a nonzero residual requires no
+rounding threshold or dense matrix. For every perfect example,
+`numerator` is `[2,0]`, `channels` is `[2,2]` and the two column numbers
+differ. Thus the normalized inner product is exactly 1. The test
+stops at the first failure and skips no untested earlier layer.
+
+To reproduce, use the local ledgers or a downloaded
+[validation archive](https://skryl.github.io/wolfram/data/physics.zip)
+covering round 53 or later. The archive reader checks the protocol,
+rule hashes and counts. Use `--reference` for Python matching and
+incidence canonicalization. The reference and optimized implementations
+share the same phase hypothesis.
+
+```bash
+python -m scripts.check_isometry --results results --through 53 --output check.json
+python -m scripts.check_isometry --archive physics.zip --through 53 --reference --output reference.json
+```
 
 ## How much uncertainty does the interval omit?
 

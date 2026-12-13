@@ -86,6 +86,7 @@ supported a locality measurement.
 | `cc501316d8` | 100.00 | 100.00 | 100.00 | 100.00 | 90.72 | 77.37 | 66.48* |
 | `4142128a6c` | 100.00 | 100.00 | 100.00 | 89.80 | 75.59 | 65.85* | 64.02* |
 | `473d783d6e` | 100.00 | 100.00 | 100.00 | 89.80 | 75.59 | 65.85* | 64.02* |
+| `edcd8c3216` | 100.00 | 100.00 | 100.00 | 89.80 | 75.59 | 65.85* | 64.02* |
 | `db823b51b2` | 100.00 | 100.00 | 89.80 | 75.59 | 65.85* | 64.02* | 64.00* |
 
 All entries use the loop input and a fixed validation detector seed per
@@ -124,9 +125,9 @@ is 66.48. The [full-layer check](score-review.md#a-100-on-interference-can-hide-
 already detects a state with zero output at step 5 in both examples,
 assuming orthogonal graph states and the specified transfer law.
 
-The round 56 records `4142128a6c` and `473d783d6e` both follow
+The round 56 records `4142128a6c`, `473d783d6e` and `edcd8c3216` follow
 `a47cec0aa0` at the displayed precision, falling from 100 at depth
-14 to 64.02 at depth 18. Both fail the full-layer check at step 5.
+14 to 64.02 at depth 18. All three fail the full-layer check at step 5.
 
 For the round 49 combined-score leader `db823b51b2`, extending the test
 from depth 14 to 18 lowered interference from 89.80 to 64.00. The raw
@@ -141,5 +142,5 @@ physical experiment.
 
 ```bash
 python scripts/depth_sweep.py --output depth.json
-python scripts/depth_sweep.py 990185f048 2e4dbcbfbc a7a3700cc8 3c1ca7fe8e 659332a28c 43a31dd005 5b1590f2ab 4068c18195 17de0e142f f0c6c2c807 92bf4f9d4e 9c693d91ee a47cec0aa0 cc501316d8 4142128a6c 473d783d6e db823b51b2 --max-channels 3000000 --max-states 6000 --output extended_depth.json
+python scripts/depth_sweep.py 990185f048 2e4dbcbfbc a7a3700cc8 3c1ca7fe8e 659332a28c 43a31dd005 5b1590f2ab 4068c18195 17de0e142f f0c6c2c807 92bf4f9d4e 9c693d91ee a47cec0aa0 cc501316d8 4142128a6c 473d783d6e edcd8c3216 db823b51b2 --max-channels 3000000 --max-states 6000 --output extended_depth.json
 ```
