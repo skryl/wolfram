@@ -1,0 +1,55 @@
+{
+  "id": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+  "features": {
+    "avx512": true,
+    "compiled_simd": true,
+    "native_build": false,
+    "auto": "avx512"
+  },
+  "scores": {
+    "field": 28.20443446157559,
+    "interference": 99.99999999999993,
+    "overall": 57.417355373247226,
+    "space": 62.07656429123986
+  },
+  "verified": "All validation fields except elapsed seconds",
+  "before": "3fbf410",
+  "after": "99de5ed",
+  "trials": [
+    {
+      "version": "3fbf410",
+      "cpuSeconds": 69.97377917799999,
+      "extensionSHA256": "8d3a656dfbd0864cf910ff6dd2ba328aff50673f685062f90d7fca9098319f63"
+    },
+    {
+      "version": "99de5ed",
+      "cpuSeconds": 61.513217163,
+      "extensionSHA256": "0baaf698129b5cdd363c24e02e225bf8148e404eb1ff55f57bcf2d8bd0c3f623"
+    },
+    {
+      "version": "99de5ed",
+      "cpuSeconds": 59.675733971,
+      "extensionSHA256": "0baaf698129b5cdd363c24e02e225bf8148e404eb1ff55f57bcf2d8bd0c3f623"
+    },
+    {
+      "version": "3fbf410",
+      "cpuSeconds": 69.128888437,
+      "extensionSHA256": "8d3a656dfbd0864cf910ff6dd2ba328aff50673f685062f90d7fca9098319f63"
+    },
+    {
+      "version": "3fbf410",
+      "cpuSeconds": 69.67896542899999,
+      "extensionSHA256": "8d3a656dfbd0864cf910ff6dd2ba328aff50673f685062f90d7fca9098319f63"
+    },
+    {
+      "version": "99de5ed",
+      "cpuSeconds": 58.644034556,
+      "extensionSHA256": "0baaf698129b5cdd363c24e02e225bf8148e404eb1ff55f57bcf2d8bd0c3f623"
+    }
+  ],
+  "medianSeconds": {
+    "3fbf410": 69.67896542899999,
+    "99de5ed": 59.675733971
+  },
+  "speedup": 1.1676264503568763
+}

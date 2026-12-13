@@ -642,3 +642,26 @@ benchmark with both binaries, use this driver on the extension from
 python -m scripts.benchmark_neighborhood --rules aaf252cf3b 44efe7de27 2e262fba30 5d231ab50c --repeats 3 --output timings.json
 python -m scripts.verify_cpu --checkpoints aaf252cf3b 44efe7de27 2e262fba30 29d55a120e 0118e31ca0 --workers 1 --output validation.json
 ```
+
+For rule `aaf252cf3b`, the [full validation comparison](../results/packed_validation.json)
+includes all 32 histories, field calculations, multiway expansion and final
+aggregation. Each of six runs used a fresh process, a single worker and one
+BLAS thread. We timed the evaluation with `time.process_time()`, excluding
+interpreter startup and verification. Each result matched the published
+record field for field except elapsed seconds.
+
+| Extension | CPU seconds in run order within version | Median |
+|---|---|---:|
+| Before packing | 69.97, 69.13, 69.68 | 69.68 |
+| With packing | 61.51, 59.68, 58.64 | 59.68 |
+
+The paired execution order was old/new, new/old, old/new. The median ratio
+was **1.17×**, or 14.4% less CPU time for this particular validation. Other
+jobs were running on the same machine. This one-rule comparison cannot
+predict the effect on smaller graphs, other signatures or wall time for a
+parallel campaign. Rebuild each extension and run this command once per
+entry in the execution order, saving each output separately.
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m scripts.benchmark_neighborhood --rules aaf252cf3b --repeats 1 --full --output full.json
+```
