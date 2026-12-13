@@ -34,6 +34,15 @@ The diagonal argument uses mathlib's `Code.fixed_point₂`. For any proposed com
 
 For rule `1773b431`, put n copies of `[2,0]` before `[[0,2],[0,0],[0,1]]`. At the first generation containing `[1,0]`, count `[2,0]`. The [successor theorem](Examples.lean) proves the result is n + 1 for **all** natural n. Inputs 0 and 2 take two generations. Every other input takes one. For n ≥ 3 three data tokens match the three driver edges, producing four output tokens and the signal. The other n − 3 tokens are untouched. This computes one function and leaves universal simulation open.
 
+### A separate result on field measurements
+
+The [v2 field proof](FieldSupport.lean) is a separate result about
+causal ordering. For [seven selected rules](../docs/v2-coverage.md),
+every pair of events from the two-loop start is causally comparable.
+Run `python -m scripts.verify_v2_field_proofs --verify` from the repository
+root after the Lean setup. This proof concerns measurement coverage.
+It has no effect on the universality inventory or complexity scores.
+
 ## Reproduce
 
 From the repository root, use the [editable Python installation](../README.md#install), Git and [elan](https://github.com/leanprover/elan). The toolchain and mathlib dependency are pinned to 4.36.0. Reading the existing results requires only the Python package.

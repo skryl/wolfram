@@ -8,6 +8,8 @@ The [finalist comparison](docs/v2-comparison.md) covers all 2,140 previous v1 va
 
 On [2,176 held-out control comparisons](docs/v2-controls.md), v2 ranked the positive above its matched alternative 98.51% of the time by equal-family average, up from 84.87% for v1. Ties count half. This measures discrimination on specific synthetic examples. It gives no probability that a rule describes our universe. A separate [whole-history check](docs/v2-sampling.md) found that field sampling can fail even on flat spacetime.
 
+In a [separate field follow-up](docs/v2-coverage.md), six of seven rules omitted from the deep comparison provided usable field measurements at both larger scales. A [Lean proof](formal/FieldSupport.lean) shows why all seven still fail on the required loop-only start at every depth.
+
 Search **179,164 released rules** plus live discoveries, play spatial hypergraphs and causal histories, and filter by [visual complexity](docs/complexity.md) and physics. Open **Diagnostics** to inspect a score, compare two rules, or replay a particular starting graph and schedule. The complexity ranking favors persistent local patterns that move or interact.
 
 ### Historical physics v1

@@ -1,0 +1,45 @@
+{
+  "theorem": "Causal order is total for every finite trace from the loop start",
+  "lean": "4.36.0",
+  "protocol": "69bfb6350c9744fd33e3890c3563848fb74ff954c4a59cd7771c1487e6129424",
+  "rules": [
+    "0edabeab725922d7628df1280e03b99e8305d7548789da54a6053271b3a9ad93",
+    "741ed3ca286edf3448685536be5df0e31594b56191a6f629899351b3d94602cb",
+    "7dc3eb2946f5b8a4ab3871c58b27109db6df99d81bc5d52cc6dc88baac2e2d91",
+    "9a9e9f5397127f520314ce597e4dcc3b5a6dd775da60cf69954c583572fb8d22",
+    "a0abbc7d1ddc3ebd29b6f15b5b40d1f3500ff1eafc1420a0825020ee29d15731",
+    "ce83b60e0025dfa1b8830af6e013b7935155c89c47def04d027ca5e6caf77de8",
+    "d2200a17979d7dcfd90ba044a0231226d8d7fa5b9a3cd30b600b789575925a9e"
+  ],
+  "source": "8888f34b5c110d782d7a84f292e1fee829c8ebe799933fd8f9e99df6bb70c8d6",
+  "base": "488ef69cc398bee0fa3a34aa985fc4d80373cc956fe00282772f5427705bba43",
+  "obligations": "cf9b17cb5a2519c68c290c50d10d2a580e390de75c13e7ce24c5f565f9aa2ce9",
+  "evidence": "5a0a3e63b02cf916e59f10a0b41be8969fb9692f6a68afffed69232ae342d322",
+  "axiom_audit": [
+    "'rule_0edabeab725922d7628df1280e03b99e8305d7548789da54a6053271b3a9ad93' depends on axioms: [propext,",
+    " Classical.choice,",
+    " Quot.sound]",
+    "'rule_741ed3ca286edf3448685536be5df0e31594b56191a6f629899351b3d94602cb' depends on axioms: [propext,",
+    " Classical.choice,",
+    " Quot.sound]",
+    "'rule_7dc3eb2946f5b8a4ab3871c58b27109db6df99d81bc5d52cc6dc88baac2e2d91' depends on axioms: [propext,",
+    " Classical.choice,",
+    " Quot.sound]",
+    "'rule_9a9e9f5397127f520314ce597e4dcc3b5a6dd775da60cf69954c583572fb8d22' depends on axioms: [propext,",
+    " Classical.choice,",
+    " Quot.sound]",
+    "'rule_a0abbc7d1ddc3ebd29b6f15b5b40d1f3500ff1eafc1420a0825020ee29d15731' depends on axioms: [propext,",
+    " Classical.choice,",
+    " Quot.sound]",
+    "'rule_ce83b60e0025dfa1b8830af6e013b7935155c89c47def04d027ca5e6caf77de8' depends on axioms: [propext,",
+    " Classical.choice,",
+    " Quot.sound]",
+    "'rule_d2200a17979d7dcfd90ba044a0231226d8d7fa5b9a3cd30b600b789575925a9e' depends on axioms: [propext,",
+    " Classical.choice,",
+    " Quot.sound]"
+  ],
+  "finite_check": {
+    "validation_histories": 80,
+    "packed_orders": 960
+  }
+}

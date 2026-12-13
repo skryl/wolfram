@@ -142,6 +142,14 @@ The [whole-history study](v2-sampling.md) separately measures this
 limitation on flat controls. A [prospective follow-up](v2-observer.md)
 tested another way to choose the interval endpoints.
 
+All seven screens with at least one supported field pair fell outside
+the original selection. A [separate validation of those seven](v2-coverage.md)
+found six rules with support at both larger field sizes, including one
+with 12 of 16 supported pairs on each of four validation runs. All
+seven fail the loop-only start by a [Lean proof](../formal/FieldSupport.lean).
+The zero coverage in the table therefore reflects the selected cohort
+as well as the measurement procedure. No new score entered this comparison.
+
 ## Reproduction
 
 An [independent transfer replay](../results/v2/transfer_replay.json)
