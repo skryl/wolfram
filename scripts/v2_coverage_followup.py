@@ -222,6 +222,39 @@ def report(selected, high, runs):
     }
 
 
+def checkpoints(runs, high, folder, *, verify):
+    """Verify each field discovery exactly as it was recorded before replication."""
+    paths = set()
+    for run in runs:
+        for item in (run, *run["details"].get("independent", [])):
+            d = dict(item["details"])
+            d.pop("replication", None)
+            d.pop("independent", None)
+            raw = dict(item, details=d, verified=None)
+            stats = summary(raw)
+            if not stats["both"] and stats["scores"]["overall"] <= high:
+                continue
+            value = {
+                "experiment": "Exploratory v2 field coverage",
+                "protocol": d["fingerprint"],
+                "observation": digest(raw),
+                "lhs": item["lhs"],
+                "rhs": item["rhs"],
+                **stats,
+            }
+            path = folder / f"{item['id']}-{stats['seed']}.json"
+            paths.add(path)
+            if verify or path.exists():
+                if not path.is_file() or digest(publication.read(path)) != digest(
+                    value
+                ):
+                    raise ValueError(f"Changed field checkpoint {path.name}")
+            else:
+                campaign.write(path, value)
+    if set(folder.glob("*.json")) != paths:
+        raise ValueError("Unexpected field checkpoint")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, default=Path("results/v2"))
@@ -236,7 +269,8 @@ def main():
         selected, high = cohort(args.source)
         raw, data = args.output / RAW, args.output / SUMMARY
         if args.verify:
-            result = report(selected, high, publication.read(raw))
+            runs = publication.read(raw)
+            result = report(selected, high, runs)
             if digest(result) != digest(publication.read(data)):
                 raise ValueError("Cannot reproduce summary")
         else:
@@ -244,6 +278,7 @@ def main():
             result = report(selected, high, runs)
             campaign.write(raw, runs)
             campaign.write(data, result)
+        checkpoints(runs, high, args.output / "field_probes", verify=args.verify)
         print(
             "Supported at both sizes",
             result["supported_rules"],

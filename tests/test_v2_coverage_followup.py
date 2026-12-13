@@ -56,6 +56,13 @@ def test_rerun_includes_every_scheduled_seed_and_checks_cache(tmp_path):
     assert report["scheduled_histories_including_screens"] == 6 + 4 * 32
     assert report["supported_rules"] == 0
     assert len(report["independent"]) == 3
+    destination = tmp_path / "probes"
+    follow.checkpoints(runs, -1, destination, verify=False)
+    follow.checkpoints(runs, -1, destination, verify=True)
+    assert len(list(destination.glob("*.json"))) == 4
+    next(destination.glob("*.json")).write_text("{}")
+    with pytest.raises(ValueError, match="Changed field checkpoint"):
+        follow.checkpoints(runs, -1, destination, verify=True)
     with pytest.raises(ValueError, match="reordered"):
         follow.report(screens, -1, [])
     invalid = deepcopy(runs)

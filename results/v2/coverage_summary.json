@@ -1,0 +1,954 @@
+{
+  "fingerprint": "69bfb6350c9744fd33e3890c3563848fb74ff954c4a59cd7771c1487e6129424",
+  "source": "8da4a1cb476bdb90e9826eda592a71d8409e01cceb19ea9d0f15d64af41428e5",
+  "evidence": "5a0a3e63b02cf916e59f10a0b41be8969fb9692f6a68afffed69232ae342d322",
+  "registered_maximum": 27.950417233344453,
+  "scheduled_histories_including_screens": 362,
+  "supported_rules": 6,
+  "screening": [
+    {
+      "id": "0edabeab725922d7628df1280e03b99e8305d7548789da54a6053271b3a9ad93",
+      "seed": 0,
+      "status": "partial",
+      "events": 6144,
+      "scores": {
+        "field": 6.728957590830887,
+        "interference": 25.0,
+        "overall": 21.71638207227017,
+        "space": 27.568285349124896
+      },
+      "verified": null,
+      "both": 0,
+      "groups": {
+        "loops": {
+          "pairs": 1,
+          "32": 0,
+          "64": 0,
+          "128": 0,
+          "both": 0
+        },
+        "perturbed": {
+          "pairs": 1,
+          "32": 0,
+          "64": 0,
+          "128": 0,
+          "both": 0
+        },
+        "mesh": {
+          "pairs": 1,
+          "32": 0,
+          "64": 1,
+          "128": 0,
+          "both": 0
+        }
+      },
+      "joint": 0.0,
+      "provisional": false,
+      "laws": {
+        "degree": {
+          "status": "weak_response",
+          "score": 25.0,
+          "failure": null
+        },
+        "repeats": {
+          "status": "weak_response",
+          "score": 25.0,
+          "failure": null
+        }
+      }
+    },
+    {
+      "id": "741ed3ca286edf3448685536be5df0e31594b56191a6f629899351b3d94602cb",
+      "seed": 0,
+      "status": "partial",
+      "events": 6144,
+      "scores": {
+        "field": 13.654302039006318,
+        "interference": 12.5,
+        "overall": 18.773611055404807,
+        "space": 24.470071091306455
+      },
+      "verified": null,
+      "both": 1,
+      "groups": {
+        "loops": {
+          "pairs": 1,
+          "32": 0,
+          "64": 0,
+          "128": 0,
+          "both": 0
+        },
+        "perturbed": {
+          "pairs": 1,
+          "32": 1,
+          "64": 1,
+          "128": 1,
+          "both": 1
+        },
+        "mesh": {
+          "pairs": 1,
+          "32": 1,
+          "64": 0,
+          "128": 0,
+          "both": 0
+        }
+      },
+      "joint": 0.3333333333333333,
+      "provisional": false,
+      "laws": {
+        "degree": {
+          "status": "non_isometric",
+          "score": 12.5,
+          "failure": 4
+        },
+        "repeats": {
+          "status": "non_isometric",
+          "score": 12.5,
+          "failure": 4
+        }
+      }
+    },
+    {
+      "id": "7dc3eb2946f5b8a4ab3871c58b27109db6df99d81bc5d52cc6dc88baac2e2d91",
+      "seed": 0,
+      "status": "partial",
+      "events": 6144,
+      "scores": {
+        "field": 12.99013577667892,
+        "interference": 12.5,
+        "overall": 15.204758527441575,
+        "space": 17.66444916654369
+      },
+      "verified": null,
+      "both": 0,
+      "groups": {
+        "loops": {
+          "pairs": 1,
+          "32": 0,
+          "64": 0,
+          "128": 0,
+          "both": 0
+        },
+        "perturbed": {
+          "pairs": 1,
+          "32": 0,
+          "64": 0,
+          "128": 0,
+          "both": 0
+        },
+        "mesh": {
+          "pairs": 1,
+          "32": 1,
+          "64": 1,
+          "128": 0,
+          "both": 0
+        }
+      },
+      "joint": 0.0,
+      "provisional": false,
+      "laws": {
+        "degree": {
+          "status": "non_isometric",
+          "score": 12.5,
+          "failure": 4
+        },
+        "repeats": {
+          "status": "non_isometric",
+          "score": 12.5,
+          "failure": 4
+        }
+      }
+    },
+    {
+      "id": "9a9e9f5397127f520314ce597e4dcc3b5a6dd775da60cf69954c583572fb8d22",
+      "seed": 0,
+      "status": "partial",
+      "events": 6144,
+      "scores": {
+        "field": 10.736191342957675,
+        "interference": 12.5,
+        "overall": 15.02878258715965,
+        "space": 18.439469502840463
+      },
+      "verified": null,
+      "both": 0,
+      "groups": {
+        "loops": {
+          "pairs": 1,
+          "32": 0,
+          "64": 0,
+          "128": 0,
+          "both": 0
+        },
+        "perturbed": {
+          "pairs": 1,
+          "32": 0,
+          "64": 0,
+          "128": 0,
+          "both": 0
+        },
+        "mesh": {
+          "pairs": 1,
+          "32": 1,
+          "64": 1,
+          "128": 0,
+          "both": 0
+        }
+      },
+      "joint": 0.0,
+      "provisional": false,
+      "laws": {
+        "degree": {
+          "status": "non_isometric",
+          "score": 12.5,
+          "failure": 4
+        },
+        "repeats": {
+          "status": "non_isometric",
+          "score": 12.5,
+          "failure": 4
+        }
+      }
+    },
+    {
+      "id": "a0abbc7d1ddc3ebd29b6f15b5b40d1f3500ff1eafc1420a0825020ee29d15731",
+      "seed": 0,
+      "status": "partial",
+      "events": 6144,
+      "scores": {
+        "field": 10.77017755015317,
+        "interference": 12.5,
+        "overall": 12.4934037109712,
+        "space": 13.351718646865816
+      },
+      "verified": null,
+      "both": 0,
+      "groups": {
+        "loops": {
+          "pairs": 1,
+          "32": 0,
+          "64": 0,
+          "128": 0,
+          "both": 0
+        },
+        "perturbed": {
+          "pairs": 1,
+          "32": 0,
+          "64": 0,
+          "128": 0,
+          "both": 0
+        },
+        "mesh": {
+          "pairs": 1,
+          "32": 1,
+          "64": 1,
+          "128": 0,
+          "both": 0
+        }
+      },
+      "joint": 0.0,
+      "provisional": false,
+      "laws": {
+        "degree": {
+          "status": "non_isometric",
+          "score": 12.5,
+          "failure": 4
+        },
+        "repeats": {
+          "status": "non_isometric",
+          "score": 12.5,
+          "failure": 4
+        }
+      }
+    },
+    {
+      "id": "ce83b60e0025dfa1b8830af6e013b7935155c89c47def04d027ca5e6caf77de8",
+      "seed": 0,
+      "status": "partial",
+      "events": 6144,
+      "scores": {
+        "field": 11.898535583733926,
+        "interference": 12.5,
+        "overall": 14.640019939555849,
+        "space": 17.080772087244736
+      },
+      "verified": null,
+      "both": 0,
+      "groups": {
+        "loops": {
+          "pairs": 1,
+          "32": 0,
+          "64": 0,
+          "128": 0,
+          "both": 0
+        },
+        "perturbed": {
+          "pairs": 1,
+          "32": 0,
+          "64": 0,
+          "128": 0,
+          "both": 0
+        },
+        "mesh": {
+          "pairs": 1,
+          "32": 1,
+          "64": 0,
+          "128": 0,
+          "both": 0
+        }
+      },
+      "joint": 0.0,
+      "provisional": false,
+      "laws": {
+        "degree": {
+          "status": "non_isometric",
+          "score": 12.5,
+          "failure": 4
+        },
+        "repeats": {
+          "status": "non_isometric",
+          "score": 12.5,
+          "failure": 4
+        }
+      }
+    },
+    {
+      "id": "d2200a17979d7dcfd90ba044a0231226d8d7fa5b9a3cd30b600b789575925a9e",
+      "seed": 0,
+      "status": "partial",
+      "events": 6144,
+      "scores": {
+        "field": 12.478327308611782,
+        "interference": 20.833333333333336,
+        "overall": 17.00538613969838,
+        "space": 17.3549419584242
+      },
+      "verified": null,
+      "both": 1,
+      "groups": {
+        "loops": {
+          "pairs": 1,
+          "32": 0,
+          "64": 0,
+          "128": 0,
+          "both": 0
+        },
+        "perturbed": {
+          "pairs": 1,
+          "32": 1,
+          "64": 1,
+          "128": 1,
+          "both": 1
+        },
+        "mesh": {
+          "pairs": 1,
+          "32": 1,
+          "64": 0,
+          "128": 0,
+          "both": 0
+        }
+      },
+      "joint": 0.3333333333333333,
+      "provisional": false,
+      "laws": {
+        "degree": {
+          "status": "non_isometric",
+          "score": 20.833333333333336,
+          "failure": 6
+        },
+        "repeats": {
+          "status": "non_isometric",
+          "score": 20.833333333333336,
+          "failure": 6
+        }
+      }
+    }
+  ],
+  "validation": [
+    {
+      "id": "0edabeab725922d7628df1280e03b99e8305d7548789da54a6053271b3a9ad93",
+      "seed": 0,
+      "status": "partial",
+      "events": 4194304,
+      "scores": {
+        "space": 31.702856491778036,
+        "field": 5.6016498294721035,
+        "interference": 25.0,
+        "overall": 23.501840703257045
+      },
+      "verified": null,
+      "both": 0,
+      "groups": {
+        "loops": {
+          "pairs": 4,
+          "32": 0,
+          "64": 0,
+          "128": 0,
+          "both": 0
+        },
+        "perturbed": {
+          "pairs": 4,
+          "32": 0,
+          "64": 0,
+          "128": 0,
+          "both": 0
+        },
+        "mesh": {
+          "pairs": 4,
+          "32": 0,
+          "64": 0,
+          "128": 0,
+          "both": 0
+        },
+        "large_mesh": {
+          "pairs": 4,
+          "32": 0,
+          "64": 0,
+          "128": 0,
+          "both": 0
+        }
+      },
+      "joint": 0.0,
+      "provisional": false,
+      "laws": {
+        "repeats": {
+          "status": "weak_response",
+          "score": 25.0,
+          "failure": null
+        },
+        "degree": {
+          "status": "weak_response",
+          "score": 25.0,
+          "failure": null
+        }
+      }
+    },
+    {
+      "id": "741ed3ca286edf3448685536be5df0e31594b56191a6f629899351b3d94602cb",
+      "seed": 0,
+      "status": "partial",
+      "events": 4194304,
+      "scores": {
+        "space": 17.545440573085,
+        "field": 13.262130723312758,
+        "interference": 4.166666666666666,
+        "overall": 13.129919634037355
+      },
+      "verified": null,
+      "both": 7,
+      "groups": {
+        "loops": {
+          "pairs": 4,
+          "32": 0,
+          "64": 0,
+          "128": 0,
+          "both": 0
+        },
+        "perturbed": {
+          "pairs": 4,
+          "32": 2,
+          "64": 2,
+          "128": 2,
+          "both": 2
+        },
+        "mesh": {
+          "pairs": 4,
+          "32": 4,
+          "64": 4,
+          "128": 4,
+          "both": 4
+        },
+        "large_mesh": {
+          "pairs": 4,
+          "32": 1,
+          "64": 1,
+          "128": 1,
+          "both": 1
+        }
+      },
+      "joint": 0.375,
+      "provisional": false,
+      "laws": {
+        "repeats": {
+          "status": "non_isometric",
+          "score": 4.166666666666666,
+          "failure": 4
+        },
+        "degree": {
+          "status": "non_isometric",
+          "score": 4.166666666666666,
+          "failure": 4
+        }
+      }
+    },
+    {
+      "id": "7dc3eb2946f5b8a4ab3871c58b27109db6df99d81bc5d52cc6dc88baac2e2d91",
+      "seed": 0,
+      "status": "partial",
+      "events": 4194304,
+      "scores": {
+        "space": 18.013011952682465,
+        "field": 14.094744691862996,
+        "interference": 4.166666666666666,
+        "overall": 13.571858815973647
+      },
+      "verified": null,
+      "both": 7,
+      "groups": {
+        "loops": {
+          "pairs": 4,
+          "32": 0,
+          "64": 0,
+          "128": 0,
+          "both": 0
+        },
+        "perturbed": {
+          "pairs": 4,
+          "32": 2,
+          "64": 2,
+          "128": 2,
+          "both": 2
+        },
+        "mesh": {
+          "pairs": 4,
+          "32": 1,
+          "64": 1,
+          "128": 1,
+          "both": 1
+        },
+        "large_mesh": {
+          "pairs": 4,
+          "32": 4,
+          "64": 4,
+          "128": 4,
+          "both": 4
+        }
+      },
+      "joint": 0.4375,
+      "provisional": false,
+      "laws": {
+        "repeats": {
+          "status": "non_isometric",
+          "score": 4.166666666666666,
+          "failure": 4
+        },
+        "degree": {
+          "status": "non_isometric",
+          "score": 4.166666666666666,
+          "failure": 4
+        }
+      }
+    },
+    {
+      "id": "9a9e9f5397127f520314ce597e4dcc3b5a6dd775da60cf69954c583572fb8d22",
+      "seed": 0,
+      "status": "partial",
+      "events": 4194304,
+      "scores": {
+        "space": 17.24169322316357,
+        "field": 14.998681845947875,
+        "interference": 4.166666666666666,
+        "overall": 13.41218373973542
+      },
+      "verified": null,
+      "both": 9,
+      "groups": {
+        "loops": {
+          "pairs": 4,
+          "32": 0,
+          "64": 0,
+          "128": 0,
+          "both": 0
+        },
+        "perturbed": {
+          "pairs": 4,
+          "32": 1,
+          "64": 1,
+          "128": 1,
+          "both": 1
+        },
+        "mesh": {
+          "pairs": 4,
+          "32": 4,
+          "64": 4,
+          "128": 4,
+          "both": 4
+        },
+        "large_mesh": {
+          "pairs": 4,
+          "32": 4,
+          "64": 4,
+          "128": 4,
+          "both": 4
+        }
+      },
+      "joint": 0.5625,
+      "provisional": false,
+      "laws": {
+        "repeats": {
+          "status": "non_isometric",
+          "score": 4.166666666666666,
+          "failure": 4
+        },
+        "degree": {
+          "status": "non_isometric",
+          "score": 4.166666666666666,
+          "failure": 4
+        }
+      }
+    },
+    {
+      "id": "a0abbc7d1ddc3ebd29b6f15b5b40d1f3500ff1eafc1420a0825020ee29d15731",
+      "seed": 0,
+      "status": "partial",
+      "events": 4194304,
+      "scores": {
+        "space": 17.54197221975834,
+        "field": 13.510273506980097,
+        "interference": 4.166666666666666,
+        "overall": 13.19022115329086
+      },
+      "verified": null,
+      "both": 7,
+      "groups": {
+        "loops": {
+          "pairs": 4,
+          "32": 0,
+          "64": 0,
+          "128": 0,
+          "both": 0
+        },
+        "perturbed": {
+          "pairs": 4,
+          "32": 2,
+          "64": 2,
+          "128": 2,
+          "both": 2
+        },
+        "mesh": {
+          "pairs": 4,
+          "32": 2,
+          "64": 2,
+          "128": 2,
+          "both": 2
+        },
+        "large_mesh": {
+          "pairs": 4,
+          "32": 3,
+          "64": 3,
+          "128": 3,
+          "both": 3
+        }
+      },
+      "joint": 0.25,
+      "provisional": false,
+      "laws": {
+        "repeats": {
+          "status": "non_isometric",
+          "score": 4.166666666666666,
+          "failure": 4
+        },
+        "degree": {
+          "status": "non_isometric",
+          "score": 4.166666666666666,
+          "failure": 4
+        }
+      }
+    },
+    {
+      "id": "ce83b60e0025dfa1b8830af6e013b7935155c89c47def04d027ca5e6caf77de8",
+      "seed": 0,
+      "status": "partial",
+      "events": 4194304,
+      "scores": {
+        "space": 16.777723483624392,
+        "field": 14.14391038537081,
+        "interference": 4.166666666666666,
+        "overall": 12.966506004821564
+      },
+      "verified": null,
+      "both": 6,
+      "groups": {
+        "loops": {
+          "pairs": 4,
+          "32": 0,
+          "64": 0,
+          "128": 0,
+          "both": 0
+        },
+        "perturbed": {
+          "pairs": 4,
+          "32": 1,
+          "64": 1,
+          "128": 1,
+          "both": 1
+        },
+        "mesh": {
+          "pairs": 4,
+          "32": 2,
+          "64": 2,
+          "128": 2,
+          "both": 2
+        },
+        "large_mesh": {
+          "pairs": 4,
+          "32": 3,
+          "64": 3,
+          "128": 3,
+          "both": 3
+        }
+      },
+      "joint": 0.375,
+      "provisional": false,
+      "laws": {
+        "repeats": {
+          "status": "non_isometric",
+          "score": 4.166666666666666,
+          "failure": 4
+        },
+        "degree": {
+          "status": "non_isometric",
+          "score": 4.166666666666666,
+          "failure": 4
+        }
+      }
+    },
+    {
+      "id": "d2200a17979d7dcfd90ba044a0231226d8d7fa5b9a3cd30b600b789575925a9e",
+      "seed": 0,
+      "status": "limited",
+      "events": 4194304,
+      "scores": {
+        "space": 16.58720388211224,
+        "field": 13.754774134675447,
+        "interference": 6.944444444444445,
+        "overall": 13.468406585836092
+      },
+      "verified": null,
+      "both": 12,
+      "groups": {
+        "loops": {
+          "pairs": 4,
+          "32": 0,
+          "64": 0,
+          "128": 0,
+          "both": 0
+        },
+        "perturbed": {
+          "pairs": 4,
+          "32": 4,
+          "64": 4,
+          "128": 4,
+          "both": 4
+        },
+        "mesh": {
+          "pairs": 4,
+          "32": 4,
+          "64": 4,
+          "128": 4,
+          "both": 4
+        },
+        "large_mesh": {
+          "pairs": 4,
+          "32": 4,
+          "64": 4,
+          "128": 4,
+          "both": 4
+        }
+      },
+      "joint": 0.75,
+      "provisional": false,
+      "laws": {
+        "repeats": {
+          "status": "non_isometric",
+          "score": 6.944444444444445,
+          "failure": 6
+        },
+        "degree": {
+          "status": "non_isometric",
+          "score": 6.944444444444445,
+          "failure": 6
+        }
+      }
+    }
+  ],
+  "targets": [
+    "d2200a17979d7dcfd90ba044a0231226d8d7fa5b9a3cd30b600b789575925a9e"
+  ],
+  "independent": [
+    {
+      "id": "d2200a17979d7dcfd90ba044a0231226d8d7fa5b9a3cd30b600b789575925a9e",
+      "seed": 4091700195,
+      "status": "limited",
+      "events": 4194304,
+      "scores": {
+        "space": 19.092915891403518,
+        "field": 13.853122449787197,
+        "interference": 6.944444444444445,
+        "overall": 14.74584966925967
+      },
+      "verified": null,
+      "both": 12,
+      "groups": {
+        "loops": {
+          "pairs": 4,
+          "32": 0,
+          "64": 0,
+          "128": 0,
+          "both": 0
+        },
+        "perturbed": {
+          "pairs": 4,
+          "32": 4,
+          "64": 4,
+          "128": 4,
+          "both": 4
+        },
+        "mesh": {
+          "pairs": 4,
+          "32": 4,
+          "64": 4,
+          "128": 4,
+          "both": 4
+        },
+        "large_mesh": {
+          "pairs": 4,
+          "32": 4,
+          "64": 4,
+          "128": 4,
+          "both": 4
+        }
+      },
+      "joint": 0.75,
+      "provisional": false,
+      "laws": {
+        "repeats": {
+          "status": "non_isometric",
+          "score": 6.944444444444445,
+          "failure": 6
+        },
+        "degree": {
+          "status": "non_isometric",
+          "score": 6.944444444444445,
+          "failure": 6
+        }
+      }
+    },
+    {
+      "id": "d2200a17979d7dcfd90ba044a0231226d8d7fa5b9a3cd30b600b789575925a9e",
+      "seed": 2340646641,
+      "status": "limited",
+      "events": 4194304,
+      "scores": {
+        "space": 18.802327133984047,
+        "field": 13.77076569055941,
+        "interference": 6.944444444444445,
+        "overall": 14.579966100742986
+      },
+      "verified": null,
+      "both": 12,
+      "groups": {
+        "loops": {
+          "pairs": 4,
+          "32": 0,
+          "64": 0,
+          "128": 0,
+          "both": 0
+        },
+        "perturbed": {
+          "pairs": 4,
+          "32": 4,
+          "64": 4,
+          "128": 4,
+          "both": 4
+        },
+        "mesh": {
+          "pairs": 4,
+          "32": 4,
+          "64": 4,
+          "128": 4,
+          "both": 4
+        },
+        "large_mesh": {
+          "pairs": 4,
+          "32": 4,
+          "64": 4,
+          "128": 4,
+          "both": 4
+        }
+      },
+      "joint": 0.75,
+      "provisional": false,
+      "laws": {
+        "repeats": {
+          "status": "non_isometric",
+          "score": 6.944444444444445,
+          "failure": 6
+        },
+        "degree": {
+          "status": "non_isometric",
+          "score": 6.944444444444445,
+          "failure": 6
+        }
+      }
+    },
+    {
+      "id": "d2200a17979d7dcfd90ba044a0231226d8d7fa5b9a3cd30b600b789575925a9e",
+      "seed": 2034418688,
+      "status": "limited",
+      "events": 4194304,
+      "scores": {
+        "space": 17.28344660075104,
+        "field": 13.756690072990395,
+        "interference": 6.944444444444445,
+        "overall": 13.81700692973423
+      },
+      "verified": null,
+      "both": 12,
+      "groups": {
+        "loops": {
+          "pairs": 4,
+          "32": 0,
+          "64": 0,
+          "128": 0,
+          "both": 0
+        },
+        "perturbed": {
+          "pairs": 4,
+          "32": 4,
+          "64": 4,
+          "128": 4,
+          "both": 4
+        },
+        "mesh": {
+          "pairs": 4,
+          "32": 4,
+          "64": 4,
+          "128": 4,
+          "both": 4
+        },
+        "large_mesh": {
+          "pairs": 4,
+          "32": 4,
+          "64": 4,
+          "128": 4,
+          "both": 4
+        }
+      },
+      "joint": 0.75,
+      "provisional": false,
+      "laws": {
+        "repeats": {
+          "status": "non_isometric",
+          "score": 6.944444444444445,
+          "failure": 6
+        },
+        "degree": {
+          "status": "non_isometric",
+          "score": 6.944444444444445,
+          "failure": 6
+        }
+      }
+    }
+  ]
+}
