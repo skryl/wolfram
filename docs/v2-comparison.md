@@ -139,7 +139,8 @@ Of 3,200 late regions, only one resolved all three pair classes at
 fully resolved region at any size. Spectra can still earn partial
 credit. An isolated spectrum does not demonstrate a stable field.
 The [whole-history study](v2-sampling.md) separately measures this
-limitation on flat controls.
+limitation on flat controls. A [prospective follow-up](v2-observer.md)
+tested another way to choose the interval endpoints.
 
 ## Reproduction
 

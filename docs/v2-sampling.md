@@ -4,6 +4,8 @@
 At validation depth it found enough 64-event observations for 16 of 16
 pairs, but enough 128-event observations for 0 of 16. An unresolved
 field score gives limited information about the underlying dynamics.
+An [independent follow-up](v2-observer.md) tests a change in how the
+observer chooses interval endpoints.
 
 The [registered release test](v2-controls.md) supplied the field estimator
 with orders of a given size. This separate experiment asks what happens
