@@ -71,6 +71,45 @@ static bool same_prefix(const PackedRows& a, const PackedRows& b, size_t n) {
     return true;
 }
 
+// Return -1 for a proved mismatch, +1 for a verified bijection, 0 for
+// ambiguity. A common topological coloring gives a fast necessary test
+// for large histories. No hash or color equality ever certifies a match.
+static int compare_cones(const PackedRows& a, const PackedRows& b, size_t n) {
+    if (n > std::min(a.size(), b.size())) throw std::invalid_argument("Unknown boundary");
+    std::unordered_map<Edge, int, Hash> keys;
+    Edge colors(n), mapping(n), key, used;
+    std::vector<Edge> members;
+    auto signature = [&](const PackedRows& rows, size_t i) {
+        key.clear();
+        for (int p : rows[i]) key.push_back(colors[p]);
+        std::sort(key.begin(), key.end());
+    };
+    for (size_t i = 0; i < n; ++i) {
+        signature(a, i);
+        auto [it, added] = keys.emplace(key, int(keys.size()));
+        if (added) members.emplace_back();
+        colors[i] = it->second;
+        members[colors[i]].push_back(int(i));
+    }
+    used.resize(members.size());
+    for (size_t i = 0; i < n; ++i) {
+        signature(b, i);
+        auto found = keys.find(key);
+        if (found == keys.end()) return -1;
+        int c = colors[i] = found->second;
+        if (size_t(used[c]) >= members[c].size()) return -1;
+        mapping[i] = members[c][used[c]++];
+    }
+    for (size_t i = 0; i < n; ++i) {
+        key.clear();
+        for (int p : b[i]) key.push_back(mapping[p]);
+        std::sort(key.begin(), key.end());
+        auto row = a[mapping[i]];
+        if (!std::equal(key.begin(), key.end(), row.begin(), row.end())) return 0;
+    }
+    return 1;
+}
+
 // Immutable storage is owned by the History object passed as array.base.
 // Mixed arities cannot be represented by a rectangular NumPy view.
 static py::object edge_array(py::object self) {
@@ -153,6 +192,7 @@ PYBIND11_MODULE(_native, m) {
     py::class_<PackedRows>(m, "_ParentRows")
         .def("__len__", &PackedRows::size)
         .def("same_prefix", &same_prefix, py::call_guard<py::gil_scoped_release>())
+        .def("compare_cones", &compare_cones, py::call_guard<py::gil_scoped_release>())
         .def("__getitem__", [](const PackedRows& rows, py::ssize_t i) {
             const auto n = static_cast<py::ssize_t>(rows.size());
             if (i < 0) i += n;
