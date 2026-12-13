@@ -59,9 +59,10 @@
     "best": 32.68763316000783
   },
   "leader": "7d9b6a7ce0ea76e9c52e348fa882b0865453a4e9d75066f8736e30ff2aff8006",
-  "coverage": 0.1826989308255473,
+  "coverage": 0.1851597373631877,
   "frontier": [
     "0118e31ca012295ea2adc4eecc389e922f8396f6564588a36612436c0b80d0f2",
+    "29d55a120ead87172631bd87b2464a38bd3239a204ad0771d6eb66f2ce9fa17a",
     "2a2a875b041cc5c22aece2c1ac7b880e1a70ed04ab5f08518896d0f4a2f77e6a",
     "2e3cafd47089ca5f218be9ef262fa14278f6877e280a2e155213c4670db7ca19",
     "30bb8570b5ce30bdd618b3da32c5586e29ff2711d72a395e3defabdde4b03b09",
@@ -1686,6 +1687,19 @@
       "upper": 56.70645828778761,
       "coverage": 0.1826989308255473,
       "gain": 0.0011484816322524516,
+      "best": false
+    },
+    {
+      "generation": 58,
+      "id": "29d55a120ead87172631bd87b2464a38bd3239a204ad0771d6eb66f2ce9fa17a",
+      "field": 28.20443446157559,
+      "interference": 92.24549982812613,
+      "overall": 56.10178668154073,
+      "space": 61.70524668249491,
+      "lower": 55.660451326423164,
+      "upper": 56.54338688815377,
+      "coverage": 0.1851597373631877,
+      "gain": 0.0024608065376403865,
       "best": false
     }
   ]
