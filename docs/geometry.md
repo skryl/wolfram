@@ -137,6 +137,59 @@ local updates, long jumps and mixtures before using it to rank rules.
 python -m scripts.locality_control --output locality_control.json
 ```
 
+### Causal controls with known spacetime dimension
+
+We passed [320 independent flat causal diamonds](../results/causal_specificity.json)
+through the actual endpoint sampler. Each dimension had 32 diamonds at
+the screening window of 1,024 events and 32 at the validation window
+of 2,048. Each order was tested twice, first with only cover edges
+(the Hasse diagram), then with every reachable pair as a direct edge.
+The graphs share exactly the same ordering and midpoint results. These
+controls test the sampler within a window. They do not test the choice
+of window in a longer evolution.
+
+| True spacetime dimension | Median direct estimate | Median sampled estimate | Median causal credit out of 100 | Measurable diamonds | Median sampled intervals |
+|---|---:|---:|---:|---:|---:|
+| 2 | 2.00 | 2.00 | 1.39 | 32/32 | 64 |
+| 3 | 3.00 | 3.01 | 29.74 | 32/32 | 64 |
+| 4 | 3.98 | 4.04 | 99.46 | 32/32 | 64 |
+| 5 | 5.02 | 5.10 | 44.22 | 32/32 | 48.5 |
+| 6 | 6.01 | 6.37 | 28.43 | 30/32 | 5.5 |
+
+The table reports the 2,048-event experiments. The direct estimate uses
+the ordering fraction over the entire diamond. Sampled estimates and
+scores omit missing values. The 1,024-event experiment had weaker
+support. For instance, only six 6D diamonds yielded a dimension estimate
+and their median was 12.88. Publish support and interval counts with
+the estimate, especially at screening.
+
+**The separate propagation test could not be measured even on the 4D
+positive controls.** No origin in any of the 320 cover graphs supported
+twelve nonempty shells of shortest dependency distance. We checked all
+491,520 possible origins, using both the native traversal and independent
+Python bitsets. The closure graphs have at most one nonempty shell by
+construction. The order-based dimension term still earns credit when
+the cone term is absent.
+
+In the 32 validation-size 4D diamonds, 25,105 of 65,536 origins reached
+three shells, 1,060 reached four, seven reached five and none reached
+six. Yet 34 origins had a path of length at least twelve. Path length
+and shortest distance measure different things. Merely sampling more
+origins cannot resolve the issue on these graphs.
+
+Uniform flat causal diamonds allow more immediate predecessors per event
+than most of the rules explored. They also supply no spatial graph. This
+comparison isolates a necessary input to the locality score. It does
+not tell us that a rule generating a different event graph must lack
+local propagation. For future work calibrate time and propagation on a
+joint spatial and causal model, with event degrees and window sizes
+matched to the candidates. Require negative controls with nonlocal
+transmission as well as positive controls.
+
+```bash
+python -m scripts.causal_specificity --output causal_specificity.json
+```
+
 ## Controls and interpretation
 
 The deterministic control suite fits periodic hypercubic lattices in one to

@@ -83,6 +83,14 @@ off-site signals moved one site, 30 sites, or a mean of 17.16 sites
 per tick. Every version scored 100 on locality. The signal counts are
 identical at each tick. The test does not know which sites received them.
 
+The [causal sampler recovered a median dimension of 4.04](geometry.md#causal-controls-with-known-spacetime-dimension)
+on 32 flat 4D diamonds of 2,048 events, with median causal credit 99.46.
+Yet none of 65,536 possible origins supported the twelve shells required
+for locality, even when only irreducible causal links were present.
+The test cannot distinguish local from nonlocal motion on those samples.
+The positive dimension result and the missing propagation result need
+separate interpretation.
+
 ## Free massless scalar field
 
 The [field implementation](../wolfram_explorer/field.py) assumes a
