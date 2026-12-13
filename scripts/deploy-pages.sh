@@ -2,6 +2,9 @@
 # Deploy a fully built static catalog without changing the current branch.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+# Compare the entire compressed v2 index, each lazy shard and its downloadable
+# archive. The v1 rules and proof inventory are checked separately below.
+python3 -m scripts.v2_pages --data web/dist/data --check
 build=$(python3 - <<'PY'
 import csv, gzip, io, json, re, sys, zipfile
 from pathlib import Path
@@ -117,7 +120,7 @@ trap 'git worktree remove --force "$temp"' EXIT
 git -C "$temp" rm -qr --ignore-unmatch -- index.html mark.svg assets data engine proofs
 cp -R web/dist/{index.html,mark.svg,assets,engine,proofs} "$temp/"
 mkdir -p "$temp/data"
-cp -R "web/dist/data/$version" web/dist/data/index.bin "$temp/data/"
+cp -R web/dist/data/v2 "web/dist/data/$version" web/dist/data/index.bin "$temp/data/"
 for item in live.json repeatability.json field_samples.json transfer_check.json depth.json extended_depth.json evidence.json isometry.json score_horizons.json seed_checks.json phase_control.json front_census.json; do
   if [[ -f web/dist/data/$item ]]; then cp "web/dist/data/$item" "$temp/data/"; fi
 done

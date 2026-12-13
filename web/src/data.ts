@@ -1,4 +1,5 @@
 import type { Rule, Detail, Graph, Seed } from './types'
+import { validStudy, type Study } from './v2'
 
 import { fetchUpdates, validUpdates, repositoryUpdates, mergeRules, type Updates } from './live'
 
@@ -6,7 +7,7 @@ let updates: Updates | null = null
 let releaseSize = 0
 let initialRefresh = true
 const base = import.meta.env.BASE_URL + 'data/'
-async function read<T>(file: string): Promise<T> {
+export async function read<T>(file: string): Promise<T> {
   const r = await fetch(base + file + '.bin')
   if (!r.ok || !r.body) throw new Error('Missing catalog shard ' + file)
   return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).json()
@@ -21,6 +22,13 @@ type Index = {
   frontierHash?: string
 }
 let manifest: Index
+let comparison: Study | undefined
+export async function loadStudy() {
+  const data = await read<Study>('v2/index')
+  if (!validStudy(data)) throw new Error('Inconsistent physics comparison')
+  comparison = data
+  return data
+}
 export async function loadRules(): Promise<Rule[]> {
   const bundled = fetchUpdates(base + 'live.json', 4500)
   manifest = await read<Index>('index')
@@ -86,7 +94,7 @@ export async function loadFrontier(signal: AbortSignal): Promise<unknown> {
 }
 export function initialState(rule: Rule, seed: Seed): Graph {
   const key = rule.lhs.length + '-' + rule.lhs[0].length
-  return (manifest.initial[key] ?? updates?.initial[key])![seed]
+  return (manifest?.initial[key] ?? updates?.initial[key] ?? comparison?.initial[key])![seed]
 }
 export function featured(rules: Rule[]): Rule {
   return rules.find((r) => r.id === manifest.featured) ?? rules[0]

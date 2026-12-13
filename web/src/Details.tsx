@@ -4,6 +4,8 @@ import { ArrowRight, Download, Pin, PinOff, Play, X } from 'lucide-react'
 import FormalProof from './FormalProof'
 import { checkedTransfer, type Reports } from './transfer'
 import PhysicsTests from './PhysicsTests'
+import V2Detail from './V2Detail'
+import { useStudy } from './Study'
 import { ProofBadge } from './ProofBadge'
 import type { Complexity, Detail, DetailsProps, Panel, Physics, Rule, Stage } from './types'
 import { loadDetail } from './data'
@@ -288,7 +290,7 @@ const axisText = (value: number) =>
     : number(value, Math.abs(value) < 10 ? 2 : 0)
 let pendingTransfers: Promise<Reports | null> | undefined
 function transferData() {
-  return pendingTransfers ??= Promise.all(
+  return (pendingTransfers ??= Promise.all(
     ['transfer_check', 'depth', 'extended_depth'].map(async (name) => {
       try {
         const response = await fetch(import.meta.env.BASE_URL + 'data/' + name + '.json')
@@ -297,40 +299,53 @@ function transferData() {
         return null
       }
     }),
-  ).then((data) => data[0] && data[1] ? data as Reports : null)
+  ).then((data) => (data[0] && data[1] ? (data as Reports) : null)))
 }
 
-function TransferChecks({ samples, physics }: { samples: Sample[], physics: (Physics | undefined)[] }) {
+function TransferChecks({ samples, physics }: { samples: Sample[]; physics: (Physics | undefined)[] }) {
   const [data, setData] = useState<Reports | null>(null)
   useEffect(() => {
     let stale = false
-    transferData().then((tables) => { if (!stale) setData(tables) })
-    return () => { stale = true }
+    transferData().then((tables) => {
+      if (!stale) setData(tables)
+    })
+    return () => {
+      stale = true
+    }
   }, [])
   const rows = samples.map(({ rule }, i) => checkedTransfer(data, rule.id, physics[i]))
   if (!rows.some(Boolean)) return null
   const curves = (select: (r: NonNullable<(typeof rows)[number]>) => number[]) =>
-    rows.flatMap((row, i) => row ? [{ data: select(row), label: ruleLabel(samples[i].rule), alt: i === 1 }] : [])
+    rows.flatMap((row, i) =>
+      row ? [{ data: select(row), label: ruleLabel(samples[i].rule), alt: i === 1 }] : [],
+    )
   return (
     <details className="dash-collapsible dash-transfer">
       <summary>Interference at other depths</summary>
       <p>
-        The ranking uses depth 14. These additional checks track the score at other depths
-        and test whether each step preserves the norm of every superposition of reachable states.
-        They assume distinct states are orthogonal. Neither check changes the ranking.
+        The ranking uses depth 14. These additional checks track the score at other depths and test whether
+        each step preserves the norm of every superposition of reachable states. They assume distinct states
+        are orthogonal. Neither check changes the ranking.
       </p>
       {rows.map((row, i) => (
         <p key={samples[i].rule.id}>
           <b>{ruleLabel(samples[i].rule)}</b>{' '}
-          {!row ? 'No separate check available.' : (
+          {!row ? (
+            'No separate check available.'
+          ) : (
             <>
-              scored {number(row.scores[9], 2)} at depth 14 and {number(row.scores.at(-1), 2)} at
-              depth {row.scores.length + 4}.{' '}
+              scored {number(row.scores[9], 2)} at depth 14 and {number(row.scores.at(-1), 2)} at depth{' '}
+              {row.scores.length + 4}.{' '}
               {row.failure ? (
-                <>The first failure is at step {row.failure.depth}. For unit inputs, squared output norms range
-                  from {number(row.failure.minSquaredNorm, 2)} to {number(row.failure.maxSquaredNorm, 2)}.
-                  The original starting state gives {number(row.failure.rootNorm, 2)} there.</>
-              ) : 'Every checked layer passed within numerical tolerance.'}
+                <>
+                  The first failure is at step {row.failure.depth}. For unit inputs, squared output norms
+                  range from {number(row.failure.minSquaredNorm, 2)} to{' '}
+                  {number(row.failure.maxSquaredNorm, 2)}. The original starting state gives{' '}
+                  {number(row.failure.rootNorm, 2)} there.
+                </>
+              ) : (
+                'Every checked layer passed within numerical tolerance.'
+              )}
             </>
           )}
         </p>
@@ -340,20 +355,29 @@ function TransferChecks({ samples, physics }: { samples: Sample[], physics: (Phy
           title="Interference score by depth"
           series={curves((row) => row.scores)}
           labels={(i) => String(i + 5)}
-          caption={'A missing depth means the computation hit a limit.' +
-            (rows.some((r) => r?.extended) ? ' A higher match budget completed some later depths.' : '')}
+          caption={
+            'A missing depth means the computation hit a limit.' +
+            (rows.some((r) => r?.extended) ? ' A higher match budget completed some later depths.' : '')
+          }
         />
         <Chart
           title="Worst norm error by step"
-          series={curves((row) => row.layers.map((l) => l.defect < 1e-10 ? 0 : l.defect))}
+          series={curves((row) => row.layers.map((l) => (l.defect < 1e-10 ? 0 : l.defect)))}
           caption="Largest change in squared norm over all unit inputs. Zero means the step preserves probability weight within tolerance."
         />
       </div>
       <p>
-        <a href="https://github.com/skryl/wolfram/blob/main/docs/score-review.md#a-100-on-interference-can-hide-complete-loss-of-a-state"
-          target="_blank" rel="noreferrer">How the whole-layer check works</a>
+        <a
+          href="https://github.com/skryl/wolfram/blob/main/docs/score-review.md#a-100-on-interference-can-hide-complete-loss-of-a-state"
+          target="_blank"
+          rel="noreferrer"
+        >
+          How the whole-layer check works
+        </a>
         {' · '}
-        <a href={import.meta.env.BASE_URL + 'data/transfer_check.json'} download>Layer data</a>
+        <a href={import.meta.env.BASE_URL + 'data/transfer_check.json'} download>
+          Layer data
+        </a>
       </p>
     </details>
   )
@@ -611,7 +635,7 @@ function Breakdown({
         </section>
         <section>
           <div className="dash-row">
-            <h3>Physics</h3>
+            <h3>Physics v1</h3>
             {physicsControl}
           </div>
           <div className="dash-pair">
@@ -726,11 +750,13 @@ export default function Details({
   initialPanel = 'measurements',
 }: DetailsProps) {
   const dialog = useRef<HTMLDialogElement>(null)
-  const [panel, setPanel] = useState<Panel>(initialPanel)
+  const { study, catalogReady, view } = useStudy()
+  const [panel, setPanel] = useState<Panel>(rule.measurementOnly ? 'v2' : initialPanel)
   const [pin, setPin] = useState(readPin)
   const pinned = pin ? rules.find((r) => r.id === pin) : undefined
-  const first = useSample(rule),
-    second = useSample(pinned?.id === rule.id ? undefined : pinned)
+  const legacy = panel === 'measurements' && catalogReady && !rule.measurementOnly
+  const first = useSample(legacy ? rule : undefined),
+    second = useSample(!legacy || pinned?.measurementOnly || pinned?.id === rule.id ? undefined : pinned)
   const samples = [first.data, second.data].filter((s): s is Sample => !!s)
   useEffect(() => {
     const node = dialog.current!
@@ -770,7 +796,14 @@ export default function Details({
             className="dash-btn dash-active"
             onClick={() => {
               onClose()
-              onSelect(rules.find((r) => r.id === rule.id) ?? rule)
+              onSelect(
+                rules.find((r) => r.id === rule.id) ?? rule,
+                panel === 'v2'
+                  ? view === 'screening' || !study?.rows[rule.id]?.validation
+                    ? 'screening'
+                    : 'validation'
+                  : 'v1',
+              )
             }}
           >
             <Play size={14} />
@@ -786,12 +819,15 @@ export default function Details({
           <p className="dash-notice">Pinned for comparison. Close diagnostics and inspect another rule.</p>
         )}
         <div className="dash-tabs" aria-label="Diagnostic view">
-          {(['measurements', 'proof'] as Panel[]).map((key) => (
+          {(
+            [...(study ? ['v2'] : []), ...(rule.measurementOnly ? [] : ['measurements', 'proof'])] as Panel[]
+          ).map((key) => (
             <button key={key} aria-pressed={panel === key} onClick={() => setPanel(key)}>
-              {key === 'proof' ? 'Formal Proof' : 'Measurements'}
+              {key === 'proof' ? 'Formal Proof' : key === 'v2' ? 'Physics V2' : 'V1 & complexity'}
             </button>
           ))}
         </div>
+        {panel === 'v2' && <V2Detail rule={rule} pinned={pinned} />}
         {panel === 'proof' && (
           <FormalProof rule={rule} comparison={pinned?.id !== rule.id ? pinned : undefined} />
         )}

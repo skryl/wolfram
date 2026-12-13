@@ -1,3 +1,6 @@
+import { useStudy } from './Study'
+import V2Controls from './V2Controls'
+import './v2.css'
 import { ArrowUpRight, ExternalLink } from 'lucide-react'
 import { ProofStats } from './ProofBadge'
 import { proofCounts, kindNames, sourceRepo } from './proof'
@@ -7,15 +10,26 @@ import './diagnostics.css'
 
 const repo = 'https://github.com/skryl/wolfram/blob/main/docs/'
 const readings = [
+  ['Physics v2', 'Discovery, field scales, exact interference and verification', repo + 'protocol-v2.md'],
+  ['Held-out controls', 'Paired tests and limits of the evidence', repo + 'v2-controls.md'],
+  [
+    'V1 and v2 comparison',
+    'Previous finalists, deep tests and independent repeats',
+    repo + 'v2-comparison.md',
+  ],
   ['Formal model', 'Lean source, assumptions and verification', sourceRepo],
   ['Computation search', 'Counter programs, encodings and test results', repo + 'discovery.md'],
   ['Dashboard guide', 'Controls, example rules and reproducibility', repo + 'dashboard.md'],
   ['Research review', 'A guide to the benchmark assumptions and sources', repo + 'research.md'],
   ['Complexity protocol', 'Scoring, seed graphs and long runs', repo + 'complexity.md'],
   ['Behavior controls', 'Reference systems for structural comparisons', repo + 'controls.md'],
-  ['Physics test review', 'Controls, weaknesses and improvements for all 16 tests', repo + 'score-review.md'],
-  ['Experimental protocol', 'Observation schedules, budgets and scoring weights', repo + 'protocol.md'],
-  ['Physics search', 'Selection, hypervolume and per-stage results', repo + 'frontier.md'],
+  [
+    'Physics v1 test review',
+    'Controls, weaknesses and improvements for all 16 tests',
+    repo + 'score-review.md',
+  ],
+  ['Experimental protocol v1', 'Observation schedules, budgets and scoring weights', repo + 'protocol.md'],
+  ['Physics search v1', 'Selection, hypervolume and per-stage results', repo + 'frontier.md'],
   ['Run summary', 'Reference and extended campaigns', repo + 'results.md'],
   [
     'Wolfram Physics Project',
@@ -48,6 +62,7 @@ const weights: [string, number][] = [
   ['Perturbation response', 10],
 ]
 export default function Research({ rules, onDetails, onSelect }: PageProps) {
+  const { study } = useStudy()
   const counts = proofCounts(rules)
   const examples = (['fixed', 'decreasing', 'renewal', 'simulation'] as ProofKind[]).map((kind) =>
     rules.find((r) => r.proofKind === kind),
@@ -72,7 +87,7 @@ export default function Research({ rules, onDetails, onSelect }: PageProps) {
         {[
           [count(rules.length), 'Catalog rules'],
           [count(ranked.length), 'Complexity scores'],
-          [count(physics.length), 'Physics scores'],
+          [count(physics.length), 'V1 physics scores'],
         ].map(([x, name]) => (
           <div key={name}>
             <strong>{x}</strong>
@@ -80,6 +95,32 @@ export default function Research({ rules, onDetails, onSelect }: PageProps) {
           </div>
         ))}
       </div>
+      {study && (
+        <div className="v2">
+          <section>
+            <div className="dash-eyebrow">Physics v2</div>
+            <h2>Discovery and verification</h2>
+            <p>
+              We screened all {count(study.report.screening.count)} previous v1 finalists through round{' '}
+              {study.report.manifest.through}. Of those, {study.report.validation.count} received deeper
+              tests. Discovery awards up to 50 points for spacetime, 25 for a free scalar field and 25 for the
+              weaker of two quantum phase laws. Missing measurements earn zero. Visual complexity and proof
+              status are separate.
+            </p>
+            <p>
+              Verification requires consistent dimensions, schedule agreement and local propagation, field
+              evidence at multiple scales and both probability preservation and interference under each phase
+              law. A qualifying rule must survive three independent repeats.
+            </p>
+            <div className="v2-links">
+              <a href="#/leaderboards/v2">Discovery</a>
+              <a href="#/leaderboards/verified">Verified</a>
+              <a href={repo + 'protocol-v2.md'}>V2 protocol</a>
+            </div>
+          </section>
+          <V2Controls study={study} />
+        </div>
+      )}
       <section>
         <div className="dash-eyebrow">01 / Dynamics</div>
         <h2>What changes at each step?</h2>
@@ -154,7 +195,7 @@ export default function Research({ rules, onDetails, onSelect }: PageProps) {
         )}
       </section>
       <section>
-        <div className="dash-eyebrow">03 / Physics</div>
+        <div className="dash-eyebrow">03 / Original physics tests · V1</div>
         <h2>Test the approximation</h2>
         <p>
           Scores measure agreement with finite mathematical reference systems. They do not estimate the
@@ -188,8 +229,8 @@ export default function Research({ rules, onDetails, onSelect }: PageProps) {
         </div>
         <p>
           The combined score uses a weighted geometric mean. Short histories, incomplete multiway expansion
-          and missing measurements can prevent a complete score. The physics leaderboard ranks complete scores
-          by the lower end of a 95% bootstrap interval. The Pareto frontier compares point estimates.
+          and missing measurements can prevent a complete score. The v1 physics leaderboard ranks complete
+          scores by the lower end of a 95% bootstrap interval. The Pareto frontier compares point estimates.
           Comparisons within one stage control for the observation budget.
         </p>
         <p>
@@ -199,14 +240,18 @@ export default function Research({ rules, onDetails, onSelect }: PageProps) {
         </p>
         <h3>What can a perfect score miss?</h3>
         <p>
-          Through round 53, 26 of 1,171 complete validations earned 100 on interference. In all 26,
-          two different inputs gave identical outputs at step 5. Their difference vanished even though
-          the chosen starting state retained its norm. A separate control rule preserved every input
-          through 48 steps while scoring 100 on the same family.
+          Through round 53, 26 of 1,171 complete validations earned 100 on interference. In all 26, two
+          different inputs gave identical outputs at step 5. Their difference vanished even though the chosen
+          starting state retained its norm. A separate control rule preserved every input through 48 steps
+          while scoring 100 on the same family.
         </p>
         <p>
-          <a href={repo + 'score-review.md#can-a-perfect-pair-score-preserve-every-input'}
-            className="dash-link" target="_blank" rel="noreferrer">
+          <a
+            href={repo + 'score-review.md#can-a-perfect-pair-score-preserve-every-input'}
+            className="dash-link"
+            target="_blank"
+            rel="noreferrer"
+          >
             Read the full audit and controls <ArrowUpRight size={16} />
           </a>
         </p>

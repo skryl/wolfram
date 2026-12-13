@@ -30,6 +30,7 @@ import { firstSignal, successorSeed, successorId, SuccessorBar } from './Success
 import { simulate } from './engine'
 import { initialState } from './data'
 import { download } from './diagnostics'
+import { useStudy } from './Study'
 import { ProofBadge } from './ProofBadge'
 import { statusNames } from './proof'
 import type { Panel, Color, History, Mode, Order, Rule, SceneHandle, Seed } from './types'
@@ -101,6 +102,8 @@ export default function Player({
   pausedByUI,
   unknownRule,
 }: Props) {
+  const { study, view: protocol } = useStudy()
+  const result = protocol === 'v1' ? undefined : study?.rows[rule.id]?.[protocol]
   const [view, setView] = useState<Mode>(params.get('view') === 'causal' ? 'causal' : 'spatial')
   const mode = params.get('color') as Color
   const [color, setColor] = useState<Color>(Object.keys(colors).includes(mode) ? mode : 'age')
@@ -118,7 +121,9 @@ export default function Player({
     limits.includes(Number(params.get('limit'))) ? Number(params.get('limit')) : 4096,
   )
   const [pointLimit, setPointLimit] = useState(() => initialPointLimit(params))
-  const [automatic, setAutomatic] = useState(() => defaultPointLimit(false, matchMedia('(pointer: coarse)').matches))
+  const [automatic, setAutomatic] = useState(() =>
+    defaultPointLimit(false, matchMedia('(pointer: coarse)').matches),
+  )
   const [byGeneration, setByGeneration] = useState(false)
   const [rotate, setRotate] = useState(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   const [speed, setSpeed] = useState(1)
@@ -143,7 +148,7 @@ export default function Player({
       seed: demo === null ? rng : 0,
       maxEvents: demo === null ? budget : 512,
     }),
-    [rule, order, seed, rng, budget, demo],
+    [rule.id, order, seed, rng, budget, demo],
   )
   const autoPlay = useRef(discover || !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   const initialEvent = useRef<number>(integer(params.get('event'), -1))
@@ -293,6 +298,7 @@ export default function Player({
           },
     )
     args.set('points', String(pointLimit))
+    args.set('physics', protocol)
     const url = location.href.split('#')[0] + '#/explore/' + rule.id + '?' + args
     try {
       await navigator.clipboard.writeText(url)
@@ -318,6 +324,20 @@ export default function Player({
             <h1>
               Rule <span>{rule.registry || rule.id.slice(0, 8)}</span>
             </h1>
+            {result && (
+              <button
+                className={'ui-physics-pill' + (result.verified != null ? ' ok' : '')}
+                aria-label={'V2 ' + protocol + ' diagnostics'}
+                onClick={() => {
+                  if (full) setScreen()
+                  onDetails('v2')
+                }}
+              >
+                <span>V2 {protocol === 'screening' ? 'screen' : 'discovery'}</span>{' '}
+                <b>{result.scores.overall.toFixed(2)}</b>
+                <em>{result.verified != null ? 'Verified' : 'Unverified'}</em>
+              </button>
+            )}
             <span className="ui-signature">{rule.signature}</span>
             <button
               className="ui-open-proof"
@@ -476,9 +496,21 @@ export default function Player({
           <span title={'Complexity · ' + rule.complexityStage}>
             Complexity <b>{rule.complexity?.toFixed(1) ?? '—'}</b>
           </span>
-          <span title={'Physics · ' + rule.physicsStage + ' · ' + rule.status}>
-            Physics <b>{rule.physics?.toFixed(1) ?? '—'}</b>
-          </span>
+          {protocol === 'v1' ? (
+            <span title={'V1 · ' + rule.physicsStage + ' · ' + rule.status}>
+              Physics v1 <b>{rule.physics?.toFixed(1) ?? '—'}</b>
+            </span>
+          ) : (
+            <button
+              className="ui-hud-v2"
+              onClick={() => {
+                if (full) setScreen()
+                onDetails('v2')
+              }}
+            >
+              V2 {protocol} <b>{result?.scores.overall.toFixed(2) ?? 'Untested'}</b>
+            </button>
+          )}
         </div>
         <div className="ui-hud" title={statusTitle}>
           <span className={live ? 'ui-live' : ''}>
@@ -698,7 +730,9 @@ export default function Player({
                     <option value={1}>Generation</option>
                   </select>
                 </label>
-                <p>The point limit changes the view. Run settings restart playback. Catalog scores stay fixed.</p>
+                <p>
+                  The point limit changes the view. Run settings restart playback. Catalog scores stay fixed.
+                </p>
                 <button
                   className="ui-apply"
                   onClick={() => {

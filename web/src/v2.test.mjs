@@ -1,0 +1,143 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { existsSync, readFileSync } from 'node:fs'
+import { gunzipSync } from 'node:zlib'
+import { board, mergeStudy, rank, validStudy, validEvidence } from './v2.ts'
+
+const ids = ['a'.repeat(64), 'b'.repeat(64), 'c'.repeat(64)]
+function study() {
+  const rules = ids.map((id, i) => ({ id, lhs: [[1, 2]], rhs: [], seed: 'loops', complexity: 10 * (i + 1) }))
+  const summary = (n) => ({
+    status: 'limited',
+    scores: { space: n, field: n, interference: n, overall: n },
+    verified: null,
+    pareto: false,
+    joint: 0,
+    worst_group: 0,
+    both: false,
+    median: null,
+    lower: null,
+    laws: { degree: { score: n, status: 'inconclusive' }, repeats: { score: n, status: 'pass' } },
+  })
+  const rows = Object.fromEntries(
+    ids.map((id, i) => [id, { screening: summary(3 - i), v1: { scores: { overall: i === 1 ? null : i } } }]),
+  )
+  rows[ids[0]].validation = summary(1)
+  rows[ids[2]].validation = summary(2)
+  const stats = { verified: 0, pareto: [] }
+  return {
+    format: 1,
+    version: '0'.repeat(16),
+    rules,
+    rows,
+    initial: { '1-2': { loops: [[1, 1]] } },
+    controls: {
+      protocol: { fingerprint: 'a', budgets: { validation: { histories: 2 }, screening: { histories: 2 } } },
+      release: { passed: true, tests: { a: true } },
+    },
+    report: {
+      acceptance: { passed: true, default: 'v2' },
+      manifest: { count: 3, fingerprint: 'a' },
+      screening: { ...stats, count: 3, best: ids[0], discovery: 3 },
+      validation: { ...stats, count: 2, best: ids[2], discovery: 2 },
+    },
+  }
+}
+test('discovery ranks partial and limited outcomes independently at each stage', () => {
+  const data = study()
+  assert.ok(validStudy(data))
+  const first = rank(board(data, 'screening'), 'overall')
+  const deep = rank(board(data, 'validation'), 'overall')
+  assert.equal(first[0].rule.id, ids[0])
+  assert.deepEqual(
+    deep.map((r) => r.rule.id),
+    [ids[2], ids[0]],
+  )
+  assert.equal(rank(first, 'v1').at(-1).rule.id, ids[1])
+  assert.equal(rank(first, 'v1', true).at(-1).rule.id, ids[1])
+  assert.equal(rank(first, 'complexity')[0].rule.id, ids[2])
+  assert.equal(board(data, 'validation', true).length, 0)
+  assert.equal(board(data, 'screening', true).length, 0)
+})
+test('mismatched versions, invented verified values and one-law credit fail closed', () => {
+  for (const change of [
+    (d) => {
+      d.report.acceptance.default = 'v1'
+    },
+    (d) => {
+      d.report.manifest.fingerprint = 'old'
+    },
+    (d) => {
+      d.rows[ids[0]].screening.laws.degree.score = 1
+    },
+    (d) => {
+      d.rows[ids[2]].validation.scores.overall = 95
+    },
+    (d) => {
+      d.rows[ids[2]].validation.verified = 2
+      d.report.validation.verified = 1
+    },
+    (d) => {
+      d.report.screening.count++
+    },
+    (d) => {
+      d.report.validation.pareto = [ids[0]]
+    },
+    (d) => {
+      d.rules[2].id = d.rules[0].id
+    },
+  ]) {
+    const d = study()
+    change(d)
+    assert.equal(validStudy(d), false)
+  }
+})
+test('catalog merge preserves original playback and proof objects', () => {
+  const d = study(),
+    original = { ...d.rules[0], universality: 'excluded' }
+  const merged = mergeStudy([original], d)
+  assert.equal(merged[0], original)
+  assert.equal(merged.length, 3)
+  assert.equal(merged, mergeStudy(merged, d))
+  assert.equal(d.rules[0].universality, undefined)
+})
+test('comparison detail cannot be borrowed from another rule or stage', () => {
+  const d = study(),
+    id = ids[1],
+    screening = d.rows[id].screening
+  const row = {
+    ...screening,
+    id,
+    stage: 'screening',
+    details: { fingerprint: 'a', campaign_seed: 0, pairs: [{}], multiway: { laws: screening.laws } },
+  }
+  assert.equal(validEvidence(d, id, { screening: row }), true)
+  assert.equal(validEvidence(d, id, { screening: { ...row, id: ids[2] } }), false)
+  assert.equal(validEvidence(d, id, { screening: row, validation: row }), false)
+  assert.equal(validEvidence(d, id, { screening: row, independent: [row] }), false)
+})
+
+const root = new URL('../public/data/v2/', import.meta.url)
+const file = (name) => new URL(name, root)
+const read = (name) => JSON.parse(gunzipSync(readFileSync(file(name))))
+test(
+  'every built diagnostic shard matches the catalog and repeat roster',
+  { skip: !existsSync(file('index.bin')) },
+  () => {
+    const d = read('index.bin')
+    assert.equal(validStudy(d), true)
+    const shards = new Set(d.rules.map((r) => r.id.slice(0, 2)))
+    const all = new Set()
+    for (const key of shards) {
+      const data = read(d.version + '/' + key + '.bin')
+      for (const [id, item] of Object.entries(data)) {
+        assert.equal(id.slice(0, 2), key)
+        assert.equal(validEvidence(d, id, item), true, id)
+        assert.equal(typeof item.screening.details.seed, 'string')
+        all.add(id)
+      }
+    }
+    assert.equal(all.size, d.rules.length)
+    assert.equal(board(d, 'validation', true).length, d.report.validation.verified)
+  },
+)

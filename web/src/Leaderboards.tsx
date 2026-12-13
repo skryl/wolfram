@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowUpRight, ChartNoAxesColumn, ChevronLeft, ChevronRight, Download, Play } from 'lucide-react'
+import { useStudy } from './Study'
 import { ProofBadge, ProofFilter, ProofStats } from './ProofBadge'
 import { compareCases, kindNames, proofCounts, statusNames } from './proof'
 import type { PageProps, Rule, Stage, Universality } from './types'
@@ -17,13 +18,19 @@ import {
 import Tradeoffs from './diagnosticsPlot'
 import './diagnostics.css'
 
+const V2Board = lazy(() => import('./V2Board'))
 const PhysicsFrontier = lazy(() => import('./PhysicsFrontier'))
 
 const tabs = {
+  v2: ['Discovery · V2', 'All v2 measurements, including incomplete results.'],
+  verified: ['Verified · V2', 'Original and repeat validations that passed every condition.'],
   complexity: ['Complexity', 'Structured activity, recurring patterns and local interactions.'],
-  physics: ['Physics', 'The default ranking uses the lower end of the conditional 95% bootstrap interval.'],
+  physics: [
+    'Physics · V1',
+    'The default ranking uses the lower end of the conditional 95% bootstrap interval.',
+  ],
   discoveries: [
-    'Discoveries',
+    'Discoveries · V1',
     'These rules reached the validation frontier during the ongoing search. Earlier discoveries stay listed when stronger rules overtake them.',
   ],
   universality: [
@@ -36,10 +43,10 @@ const tabs = {
   ],
   length: ['Longevity', 'Rules ordered by observed rewrite events. A run may have reached its budget.'],
   pareto: [
-    'Pareto frontier',
+    'Pareto frontier · V1',
     'Trade-offs between complexity and the physics point estimate. Only rules with both scores enter the comparison.',
   ],
-  frontier: ['Physics Pareto', 'Compare the three physics benchmarks.'],
+  frontier: ['Physics Pareto · V1', 'Compare the three physics benchmarks.'],
 }
 type Tab = keyof typeof tabs
 const limit = 20
@@ -80,7 +87,7 @@ function Header({ tab, children }: { tab: Tab; children?: React.ReactNode }) {
         </div>
         {children}
       </div>
-      <div className="dash-tabs" ref={nav}>
+      <div className="dash-tabs v2-tabs" ref={nav}>
         {(Object.keys(tabs) as Tab[]).map((k) => (
           <button
             type="button"
@@ -88,7 +95,7 @@ function Header({ tab, children }: { tab: Tab; children?: React.ReactNode }) {
             aria-label={tabs[k][0]}
             aria-pressed={tab === k}
             onClick={() => {
-              location.hash = k === 'complexity' ? '#/leaderboards' : '#/leaderboards/' + k
+              location.hash = '#/leaderboards/' + k
             }}
           >
             {tabs[k][0]}
@@ -100,6 +107,21 @@ function Header({ tab, children }: { tab: Tab; children?: React.ReactNode }) {
 }
 
 export default function Leaderboards({ section, ...props }: PageProps & { section: string }) {
+  const { study, view } = useStudy()
+  if (!section || section === 'v2' || section === 'verified') {
+    const tab = section === 'verified' ? 'verified' : 'v2'
+    const start = view === 'screening' ? 'screening' : 'validation'
+    if (!section && study?.report.acceptance.default === 'v1')
+      return <Rankings {...props} section="physics" />
+    return (
+      <div className="dash-page">
+        <Header tab={tab} />
+        <Suspense fallback={<div className="dash-message">Loading v2…</div>}>
+          <V2Board key={tab} {...props} verified={tab === 'verified'} stage={start} />
+        </Suspense>
+      </div>
+    )
+  }
   if (section === 'frontier')
     return (
       <div className="dash-page">
@@ -119,7 +141,7 @@ export default function Leaderboards({ section, ...props }: PageProps & { sectio
 }
 
 function Rankings({ rules, onSelect, onDetails, section }: PageProps & { section: string }) {
-  const tab: Tab = Object.hasOwn(tabs, section) ? (section as Tab) : 'complexity'
+  const tab = (Object.hasOwn(tabs, section) ? section : 'complexity') as Exclude<Tab, 'v2' | 'verified'>
   const discoveries = tab === 'discoveries'
   const [order, setOrder] = useState(discoveries ? 'point' : 'lower')
   const [stage, setStage] = useState<Stage | ''>('')
@@ -188,7 +210,7 @@ function Rankings({ rules, onSelect, onDetails, section }: PageProps & { section
   const play = (r: Rule) => onSelect(rules.find((rule) => rule.id === r.id) ?? r)
   const showProof = (r: Rule) => (onDetails ? onDetails(r, 'proof') : play(r))
   const inspect = tab === 'universality' ? showProof : (onDetails ?? play)
-  const cells: Record<string, (r: Rule) => React.ReactNode> = {
+  const cells = {
     'Formal status': (r) => (
       <button
         aria-label={statusNames[r.universality] + ' · Formal Proof for ' + ruleLabel(r)}
@@ -226,18 +248,19 @@ function Rankings({ rules, onSelect, onDetails, section }: PageProps & { section
     Events: (r) => (
       <span className="dash-mono">{stage && r.complexityStage !== stage ? '—' : count(r.longevity)}</span>
     ),
-  }
-  const columns =
+  } satisfies Record<string, (r: Rule) => React.ReactNode>
+  const columns: (keyof typeof cells)[] =
     tab === 'universality'
       ? ['Formal status', 'Method', 'Behavioral', 'Proof bonus', 'Complexity']
       : discoveries
         ? [
-            ...(order === 'recent' ? ['Round'] : []),
-            ...(order === 'lower' ? ['Lower bound', 'Physics'] : ['Physics', 'Lower bound']),
+            ...(order === 'recent' ? (['Round'] as const) : []),
+            order === 'lower' ? 'Lower bound' : 'Physics',
+            order === 'lower' ? 'Physics' : 'Lower bound',
             'Spacetime',
             'Field',
             'Interference',
-            ...(order === 'recent' ? [] : ['Round']),
+            ...(order === 'recent' ? [] : (['Round'] as const)),
           ]
         : tab === 'physics'
           ? order === 'lower'
@@ -378,7 +401,7 @@ function Rankings({ rules, onSelect, onDetails, section }: PageProps & { section
                 <th>Rule</th>
                 {columns.map((column, i) => (
                   <th key={column}>
-                    {column}
+                    {column === 'Physics' ? 'Physics v1' : column}
                     {i === 0 && tab !== 'universality' ? ' ↓' : ''}
                   </th>
                 ))}

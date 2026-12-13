@@ -873,3 +873,7 @@ select.dash-btn {
 @media (max-width: 480px) {
   .origin-choices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* Keep the version switch and both frontier links visible at full width. */
+.dash-page .dash-tabs.v2-tabs { gap: clamp(14px,1.4vw,21px); }
+.dash-tabs.v2-tabs button { font-size:13px; }

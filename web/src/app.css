@@ -1385,3 +1385,66 @@ input:focus-visible {
 @media (max-width: 440px) {
   .ui-player .ui-title-row .ui-signature { display: none; }
 }
+
+/* V2 is computed on a bounded comparison roster. Keep stage selection
+   beside the catalog and visibly distinguish a discovery from verification. */
+.ui-protocol {
+  display: grid;
+  grid-template-columns: 1.22fr 1fr .87fr;
+  background: #0a131b;
+  border: 1px solid #24323f;
+  border-radius: 8px;
+  margin-top: 13px;
+  padding: 3px;
+  gap: 2px;
+}
+.ui-protocol button {
+  font-size: 11.5px;
+  font-weight: 550;
+  padding: 7px 0;
+  border-radius: 5px;
+  color: #9db0bf;
+  white-space: nowrap;
+}
+.ui-protocol button[aria-pressed=true] {color:#85f6e7;background:#193537;box-shadow:inset 0 0 0 1px #235054}
+.ui-protocol button:hover {color:#ecfffd;}
+.ui-protocol-error {margin:8px 0 0;color:var(--amber);font-size:12px}
+.v2-catalog-note {font-size:12px;line-height:20px; margin:9px 1px 0}
+.v2-catalog-note a {color:#8de6d5;text-decoration:none}
+.v2-catalog-note a:hover {text-decoration:underline;}
+.v2-catalog-note span {color:var(--amber);font-size:11px}
+.ui-physics-pill {
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11px;color:#abbfce; padding:4px 8px;
+  white-space:nowrap;border:1px solid #324656;
+  margin:0 3px 0 8px;background:#111f29;border-radius:6px;
+}
+.ui-physics-pill b {color:#cbfff9;font:500 12px var(--mono)}
+.ui-physics-pill em {font-style:normal;border-left:1px solid #354b5b; padding-left:6px;color:#efbc79}
+.ui-physics-pill.ok em {color:var(--cyan)}
+.ui-physics-pill:hover {background:#173141; border-color:#577884}
+.ui-hud-v2:hover,.ui-hud-v2:hover b {color:var(--cyan)}
+@media(max-width:1290px) {
+  .ui-physics-pill + .ui-signature {display:none}
+}
+@media(max-width:1120px) and (min-width:821px), (min-width:611px) and (max-width:736px) {
+  .ui-physics-pill span {font-size:0}
+  .ui-physics-pill span::after {content:'V2';font-size:11px}
+  .ui-physics-pill {margin-left:2px;padding:4px 5px;gap:4px}
+}
+@media(max-width:960px) and (min-width:821px), (max-width:610px) {
+  .ui-identity .ui-title-row:has(.ui-physics-pill){flex-wrap:wrap;row-gap:2px;}
+  .ui-title-row .ui-physics-pill {
+    order:9;flex-basis:100%;width:max-content;gap:6px;
+    margin:0;padding:0 0 2px;background:none;border:none;
+  }
+  .ui-title-row .ui-physics-pill span {font-size:11px}
+  .ui-title-row .ui-physics-pill span::after {content:none;}
+}
+@media(max-width:610px){
+  .ui-physics-pill + .ui-signature{display:none}
+}
+@media(max-height:480px) and (orientation:landscape) {
+  .ui-identity .ui-title-row .ui-physics-pill {flex-basis:auto;margin-left:6px;}
+}
+.v2-catalog-note a {display:inline-flex;align-items:center;gap:4px;}

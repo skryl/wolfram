@@ -1,7 +1,9 @@
 import { useState, useEffect, useCallback, lazy, Suspense, useMemo } from 'react'
 import { ArrowUpRight, BookOpen, Compass, LoaderCircle, Trophy, PanelLeft } from 'lucide-react'
 import type { Panel, Rule } from './types'
-import { loadRules, featured, refreshRules } from './data'
+import { loadRules, loadStudy, featured, refreshRules } from './data'
+import { mergeStudy, type Study, type View } from './v2'
+import { PhysicsStudy } from './Study'
 import { Tool } from './uiHelpers'
 import { mergeRules } from './live'
 import Catalog, { type CatalogResults } from './uiCatalog'
@@ -96,6 +98,11 @@ function route() {
   }
 }
 
+function viewFrom(params: URLSearchParams) {
+  const value = params.get('physics')
+  if (value === 'v1' || value === 'screening' || value === 'validation') return value
+}
+
 const waiting = (
   <div className="ui-waiting" role="status">
     <LoaderCircle className="ui-spin" size={19} /> Loading explorer…
@@ -111,10 +118,17 @@ function readSaved(): Set<string> {
 }
 
 export default function App() {
-  const [rules, setRules] = useState<Rule[]>([])
+  const [archive, setArchive] = useState<Rule[]>([])
+  const [study, setStudy] = useState<Study>()
+  const [view, changeView] = useState<View>(viewFrom(route().params) ?? 'validation')
+  const [catalogError, setCatalogError] = useState(false)
+  const rules = useMemo(
+    () => (archive.length ? mergeStudy(archive, study) : (study?.rules ?? [])),
+    [archive, study],
+  )
   const [error, setError] = useState(false)
   const [checked, setChecked] = useState(false)
-  const ready = rules.length > 0
+  const ready = archive.length > 0
   const [nav, setNav] = useState(route)
   const [selected, setSelected] = useState<Rule>()
   const [modal, setModal] = useState<{ rule: Rule; panel: Panel }>()
@@ -124,17 +138,32 @@ export default function App() {
   const [results, setResults] = useState<CatalogResults>({ pool: [], visible: [] })
   useEffect(() => {
     let mounted = true
-    loadRules()
-      .then((items) => {
-        if (!mounted) return
-        if (!items.length) {
-          setError(true)
-          return
-        }
-        setRules(items)
-        setSelected(featured(items))
-      })
-      .catch(() => mounted && setError(true))
+    // The small comparison index has everything the player needs. Its
+    // first frame and v2 rankings never wait for the historical catalog.
+    const full = loadRules().catch(() => undefined)
+    void (async () => {
+      const data = await loadStudy().catch(() => undefined)
+      if (!mounted) return
+      if (data) {
+        setStudy(data)
+        const start = data.report.validation.count ? 'validation' : 'screening'
+        const key = data.report[start].best
+        const active = data.rules.find((r) => r.id === key)
+        setSelected(active)
+        if (data.report.acceptance.default !== 'v2') changeView('v1')
+        else if (!viewFrom(route().params)) changeView(start)
+      } else changeView('v1')
+      const items = await full
+      if (!mounted) return
+      if (!items?.length) {
+        setCatalogError(true)
+        setChecked(true)
+        setError(!data)
+        return
+      }
+      setArchive(items)
+      if (!data) setSelected(featured(items))
+    })()
     return () => {
       mounted = false
     }
@@ -148,7 +177,7 @@ export default function App() {
       inFlight = true
       try {
         const feed = await refreshRules()
-        if (mounted && feed) setRules((current) => mergeRules(current, feed))
+        if (mounted && feed) setArchive((current) => mergeRules(current, feed))
       } finally {
         inFlight = false
         if (mounted) setChecked(true)
@@ -166,13 +195,16 @@ export default function App() {
   const byId = useMemo(() => new Map(rules.map((r) => [r.id, r])), [rules])
   useEffect(() => {
     const change = () => {
-      setNav(route())
+      const next = route()
+      const mode = viewFrom(next.params)
+      if (mode && study) changeView(mode)
+      setNav(next)
       setModal(undefined)
       setCatalogOpen(false)
     }
     window.addEventListener('hashchange', change)
     return () => window.removeEventListener('hashchange', change)
-  }, [])
+  }, [study])
   const closeCatalog = useCallback(() => setCatalogOpen(false), [])
   useEffect(() => {
     const compact = window.matchMedia('(max-width:820px)')
@@ -197,7 +229,7 @@ export default function App() {
     const refresh = async () => {
       if (document.visibilityState === 'hidden') return
       const feed = await refreshRules(true)
-      if (current && feed) setRules((rows) => mergeRules(rows, feed))
+      if (current && feed) setArchive((rows) => mergeRules(rows, feed))
     }
     const timers = [3000, 14500, 35000].map((delay) => window.setTimeout(refresh, delay))
     return () => {
@@ -205,16 +237,21 @@ export default function App() {
       timers.forEach((timer) => window.clearTimeout(timer))
     }
   }, [retryId])
-  const active = requested ?? selected
+  const active = requested ?? (selected && byId.get(selected.id)) ?? selected
   useEffect(() => {
     if (requested) setSelected(requested)
   }, [requested])
-  const pick = useCallback((r: Rule) => {
-    setModal(undefined)
-    setCatalogOpen(false)
-    const url = '#/explore/' + r.id
-    if (location.hash !== url) location.hash = url
-  }, [])
+  const pick = useCallback(
+    (r: Rule, mode?: View) => {
+      const chosen = mode ?? (nav.page === 'explore' ? view : 'v1')
+      changeView(chosen)
+      setModal(undefined)
+      setCatalogOpen(false)
+      const url = '#/explore/' + r.id + '?physics=' + chosen
+      if (location.hash !== url) location.hash = url
+    },
+    [view, nav.page],
+  )
   const favorite = useCallback((id: string) => {
     setSaved((prev) => {
       const next = new Set(prev)
@@ -239,76 +276,94 @@ export default function App() {
     pick(candidates[Math.floor(Math.random() * candidates.length)])
   }, [results, pick, active])
   const showDetails = (rule: Rule, panel: Panel = 'measurements') => setModal({ rule, panel })
-  const pages = { rules, onSelect: pick, onDetails: showDetails }
+  const pages = { rules: archive, onSelect: pick, onDetails: showDetails }
+  const context = useMemo(
+    () => ({ study, view, changeView, catalogReady: ready, catalogError }),
+    [study, view, ready, catalogError],
+  )
+  const legacy =
+    nav.page === 'research' || (nav.page === 'leaderboards' && !['', 'v2', 'verified'].includes(nav.id))
   return (
-    <div className="ui-shell">
-      <Header page={nav.page} open={() => setCatalogOpen(true)} />
-      <main className="ui-body">
-        {error ? (
-          <div className="ui-waiting" role="alert">
-            Catalog unavailable. <button onClick={() => location.reload()}>Retry</button>
-          </div>
-        ) : !active || (missing && !checked) ? (
-          waiting
-        ) : missing ? (
-          <div className="ui-waiting ui-missing" role="status">
-            <span>
-              The catalog could not match <code>{nav.id.slice(0, 12)}</code>.
-            </span>
-            {location.hostname === 'skryl.github.io' && (
-              <span>New discoveries may take a moment. This page checks again automatically.</span>
-            )}
-            <a href="#/leaderboards/discoveries">View discoveries</a>
-            <button onClick={() => location.reload()}>Retry</button>
-          </div>
-        ) : (
-          <>
-            <div
-              hidden={nav.page !== 'explore'}
-              className={'ui-explore' + (catalogOpen ? ' ui-catalog-open' : '')}
-            >
-              <Catalog
-                rules={rules}
-                active={active}
-                saved={saved}
-                onSelect={pick}
-                onResults={setResults}
-                onClose={closeCatalog}
-                open={catalogOpen}
-                onRandom={randomRule}
-              />
-              {nav.page === 'explore' && (
-                <Player
-                  key={active.id + '?' + nav.params.toString()}
-                  rule={active}
-                  params={nav.params}
-                  onDetails={(panel) => showDetails(active, panel)}
-                  isSaved={saved.has(active.id)}
-                  onFavorite={() => favorite(active.id)}
-                  discover={discover}
-                  onDiscover={setDiscover}
-                  onNext={randomRule}
-                  pausedByUI={!!modal || catalogOpen}
-                  randomAvailable={results.visible.some((r) => r !== active)}
-                  unknownRule={!!nav.id && !requested}
-                />
-              )}
+    <PhysicsStudy.Provider value={context}>
+      <div className="ui-shell">
+        <Header page={nav.page} open={() => setCatalogOpen(true)} />
+        <main className="ui-body">
+          {error ? (
+            <div className="ui-waiting" role="alert">
+              Catalog unavailable. <button onClick={() => location.reload()}>Retry</button>
             </div>
-            <Suspense fallback={waiting}>
-              {nav.page === 'leaderboards' && <Leaderboards {...pages} section={nav.id} />}
-              {nav.page === 'research' && <Research {...pages} />}
-              {modal && (
-                <Details
-                  {...pages}
-                  rule={modal.rule}
-                  initialPanel={modal.panel}
-                  onClose={() => setModal(undefined)}
-                />
+          ) : legacy && catalogError ? (
+            <div className="ui-waiting" role="alert">
+              The historical catalog is unavailable. <a href="#/leaderboards/v2">Open v2</a>
+            </div>
+          ) : !active || (legacy && !ready) || (missing && !checked) ? (
+            waiting
+          ) : missing ? (
+            <div className="ui-waiting ui-missing" role="status">
+              <span>
+                The catalog could not match <code>{nav.id.slice(0, 12)}</code>.
+              </span>
+              {location.hostname === 'skryl.github.io' && (
+                <span>New discoveries may take a moment. This page checks again automatically.</span>
               )}
-            </Suspense>
-          </>
-        )}
-      </main>
-    </div>
+              <a href="#/leaderboards/discoveries">View discoveries</a>
+              <button onClick={() => location.reload()}>Retry</button>
+            </div>
+          ) : (
+            <>
+              <div
+                hidden={nav.page !== 'explore'}
+                className={'ui-explore' + (catalogOpen ? ' ui-catalog-open' : '')}
+              >
+                <Catalog
+                  rules={rules}
+                  active={active}
+                  saved={saved}
+                  onSelect={pick}
+                  onResults={setResults}
+                  onClose={closeCatalog}
+                  open={catalogOpen}
+                  onRandom={randomRule}
+                />
+                {nav.page === 'explore' && (
+                  <Player
+                    key={active.id + '?' + nav.params.toString()}
+                    rule={active}
+                    params={nav.params}
+                    onDetails={(panel) =>
+                      showDetails(
+                        active,
+                        panel ?? (view !== 'v1' && study?.rows[active.id] ? 'v2' : 'measurements'),
+                      )
+                    }
+                    isSaved={saved.has(active.id)}
+                    onFavorite={() => favorite(active.id)}
+                    discover={discover}
+                    onDiscover={setDiscover}
+                    onNext={randomRule}
+                    pausedByUI={!!modal || catalogOpen}
+                    randomAvailable={results.visible.some((r) => r.id !== active.id)}
+                    unknownRule={!!nav.id && !requested}
+                  />
+                )}
+              </div>
+              <Suspense fallback={waiting}>
+                {nav.page === 'leaderboards' && <Leaderboards {...pages} section={nav.id} />}
+                {nav.page === 'research' && <Research {...pages} />}
+                {modal && (
+                  <Details
+                    {...pages}
+                    rules={rules}
+                    rule={byId.get(modal.rule.id) ?? modal.rule}
+                    initialPanel={modal.panel}
+                    onClose={() => setModal(undefined)}
+                  />
+                )}
+              </Suspense>
+            </>
+          )}
+        </main>
+      </div>
+    </PhysicsStudy.Provider>
   )
 }

@@ -1,6 +1,7 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import {
   ArrowDown,
+  ArrowUpRight,
   ArrowUp,
   Bookmark,
   Check,
@@ -15,6 +16,8 @@ import { Popover, Tool, expression, num } from './uiHelpers'
 import { ProofBadge, ProofFilter } from './ProofBadge'
 import { statusNames } from './proof'
 import type { Rule, Graph, Universality } from './types'
+import { useStudy } from './Study'
+import type { View } from './v2'
 
 type OrderKey = 'id' | 'complexity' | 'physics' | 'longevity' | 'growth' | 'space' | 'field' | 'interference'
 export type CatalogResults = { pool: Rule[]; visible: Rule[] }
@@ -95,6 +98,8 @@ export default function Catalog({
   onClose,
   onRandom,
 }: CatalogProps) {
+  const { study, view, changeView, catalogReady, catalogError } = useStudy()
+  const v2 = study && view !== 'v1' ? study : undefined
   const [recent, setRecent] = useState(false)
   const discoveries = useMemo(() => rules.filter((r) => r.discovery), [rules])
   const leader = useMemo(
@@ -118,7 +123,7 @@ export default function Catalog({
   const [proof, setProof] = useState<Universality | ''>('')
   const [minC, setMinC] = useState(0)
   const [minP, setMinP] = useState(0)
-  const [sort, setSort] = useState<OrderKey>('complexity')
+  const [sort, setSort] = useState<OrderKey>(view === 'v1' ? 'complexity' : 'physics')
   const [desc, setDesc] = useState(true)
   const [page, setPage] = useState(0)
   const [size, setSize] = useState(10)
@@ -154,25 +159,42 @@ export default function Catalog({
     )
   }, [rules, needsText])
   const requiredBookmarks = bookmarks ? saved : null
-  const filtered = useMemo(
-    () =>
-      sortRules(
-        rules.filter(
-          (r, i) =>
-            (!recent || !!r.discovery) &&
-            (!term || (haystack ? haystack[i] : r.id).includes(term)) &&
-            (!requiredBookmarks || requiredBookmarks.has(r.id)) &&
-            (!sig || sig === r.signature) &&
-            (!tag || r.tags.includes(tag)) &&
-            (!proof || r.universality === proof) &&
-            (!minC || (r.complexity ?? -1) >= minC) &&
-            (!minP || (r.physics ?? -1) >= minP),
-        ),
-        sort,
-        desc,
-      ),
-    [rules, recent, term, haystack, requiredBookmarks, sig, tag, proof, minC, minP, sort, desc],
-  )
+  const filtered = useMemo(() => {
+    const found: Rule[] = []
+    for (let i = 0; i < rules.length; i++) {
+      const r = rules[i]
+      if (
+        (term && !(haystack ? haystack[i] : r.id).includes(term)) ||
+        (requiredBookmarks && !requiredBookmarks.has(r.id)) ||
+        (sig && sig !== r.signature) ||
+        (tag && !r.tags.includes(tag)) ||
+        (proof && r.universality !== proof) ||
+        (minC && (r.complexity ?? -1) < minC)
+      )
+        continue
+      if (view === 'v1' || !study) {
+        if (r.measurementOnly || (recent && !r.discovery) || (minP && (r.physics ?? -1) < minP)) continue
+        found.push(r)
+      } else {
+        const test = study.rows[r.id]?.[view]
+        // A direct lookup or saved-rule search can reach the entire catalog.
+        // Show a dash instead of substituting a score from another stage.
+        if (!test && !term && !requiredBookmarks) continue
+        if (minP && (test?.scores.overall ?? -1) < minP) continue
+        found.push({
+          ...r,
+          physics: test?.scores.overall ?? null,
+          physicsStage: view,
+          lower: test?.lower ?? null,
+          space: test?.scores.space ?? null,
+          field: test?.scores.field ?? null,
+          interference: test?.scores.interference ?? null,
+          status: test?.status ?? 'untested',
+        })
+      }
+    }
+    return sortRules(found, sort, desc)
+  }, [rules, recent, term, haystack, requiredBookmarks, sig, tag, proof, minC, minP, sort, desc, study, view])
   useEffect(() => {
     if (submitted === undefined || term !== submitted) return
     setSubmitted(undefined)
@@ -188,7 +210,7 @@ export default function Catalog({
   useEffect(() => setPage(0), [term, bookmarks, sig, tag, proof, minC, minP, sort, desc])
   useEffect(() => {
     const ro = new ResizeObserver(([e]) => {
-      if (e.contentRect.height > 0) setSize(Math.max(3, Math.floor(e.contentRect.height / 50)))
+      if (e.contentRect.height > 0) setSize(Math.max(1, Math.floor(e.contentRect.height / 50)))
     })
     ro.observe(body.current!)
     return () => ro.disconnect()
@@ -224,7 +246,14 @@ export default function Catalog({
     setMinC(0)
     setMinP(0)
     setQuery('')
-    setSort('complexity')
+    setSort(view === 'v1' ? 'complexity' : 'physics')
+    setDesc(true)
+  }
+  function mode(key: View) {
+    setPage(0)
+    setRecent(false)
+    changeView(key)
+    setSort(key === 'v1' ? 'complexity' : 'physics')
     setDesc(true)
   }
   function change(key: OrderKey) {
@@ -248,7 +277,7 @@ export default function Catalog({
             <Tool
               label="Random interesting rule"
               onClick={onRandom}
-              disabled={!filtered.some((r) => r !== active)}
+              disabled={!filtered.some((r) => r.id !== active.id)}
             >
               <Shuffle size={17} />
             </Tool>
@@ -256,7 +285,36 @@ export default function Catalog({
               <X size={18} />
             </Tool>
           </div>
-          {leader && (
+          {study ? (
+            <div className="ui-protocol" aria-label="Catalog scores">
+              <button
+                aria-pressed={view === 'validation'}
+                onClick={() => mode('validation')}
+                disabled={!study.report.validation.count}
+              >
+                V2 validation
+              </button>
+              <button aria-pressed={view === 'screening'} onClick={() => mode('screening')}>
+                V2 screens
+              </button>
+              <button aria-pressed={view === 'v1'} onClick={() => mode('v1')} disabled={!catalogReady}>
+                {catalogReady ? 'All · V1' : catalogError ? 'V1 offline' : 'Loading V1'}
+              </button>
+            </div>
+          ) : (
+            <p className="ui-protocol-error">V2 unavailable · showing V1</p>
+          )}
+          {v2 && view !== 'v1' && (
+            <div className="ui-updates v2-catalog-note">
+              <a href="#/leaderboards/v2">
+                Discovery ranking <ArrowUpRight size={13} />
+              </a>
+              <span>
+                {v2.report[view].verified ? num(v2.report[view].verified) + ' verified' : 'Unverified'}
+              </span>
+            </div>
+          )}
+          {!v2 && leader && (
             <div className="ui-updates">
               <button
                 type="button"
@@ -293,7 +351,8 @@ export default function Catalog({
                 placeholder="Search ID or expression"
                 aria-label="Search ID or expression"
                 onKeyDown={(e) => {
-                  if (e.key === 'Enter' && !e.nativeEvent.isComposing) setSubmitted(clean(e.currentTarget.value))
+                  if (e.key === 'Enter' && !e.nativeEvent.isComposing)
+                    setSubmitted(clean(e.currentTarget.value))
                 }}
               />
               {query ? (
@@ -349,7 +408,8 @@ export default function Catalog({
                     />
                   </label>
                   <label>
-                    Minimum physics <span className="ui-value">{minP || 'Any'}</span>
+                    {v2 ? 'Minimum discovery' : 'Minimum physics'}{' '}
+                    <span className="ui-value">{minP || 'Any'}</span>
                     <input
                       type="range"
                       min="0"
@@ -386,7 +446,13 @@ export default function Catalog({
         <div className="ui-cols ui-catalog-cols">
           {(['id', 'complexity', third] as OrderKey[]).map((key) => (
             <button key={key} className={key === sort ? 'active' : ''} onClick={() => change(key)}>
-              {key === 'interference' ? 'Interf.' : key === 'field' ? 'Field' : columnNames[key]}
+              {key === 'physics' && v2
+                ? 'V2 score'
+                : key === 'interference'
+                  ? 'Interf.'
+                  : key === 'field'
+                    ? 'Field'
+                    : columnNames[key]}
               {key === sort && (desc ? <ArrowDown size={13} /> : <ArrowUp size={13} />)}
             </button>
           ))}
@@ -435,7 +501,13 @@ export default function Catalog({
                     {r.complexity?.toFixed(1) ?? '—'}
                   </span>
                   <span
-                    title={r[third] === null ? 'Score unavailable. See Diagnostics for coverage.' : undefined}
+                    title={
+                      r[third] === null && v2
+                        ? 'No measurement at this stage'
+                        : r[third] === null
+                          ? 'Score unavailable. See Diagnostics for coverage.'
+                          : undefined
+                    }
                   >
                     {r[third] === null
                       ? '—'

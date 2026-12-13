@@ -48,6 +48,7 @@ export type ProofResult = {
   proofAttempt?: string | null
 }
 export type Rule = ProofResult & {
+  measurementOnly?: boolean
   discovery?: number
   stages?: Partial<Record<Stage, Partial<Rule>>> | null
   id: string
@@ -119,10 +120,10 @@ export type Detail = {
     seed: number
   }
 }
-export type Panel = 'measurements' | 'proof'
+export type Panel = 'measurements' | 'proof' | 'v2'
 export type PageProps = {
   onDetails?: (rule: Rule, panel?: Panel) => void
   rules: Rule[]
-  onSelect: (rule: Rule) => void
+  onSelect: (rule: Rule, version?: import('./v2').View) => void
 }
 export type DetailsProps = PageProps & { rule: Rule; initialPanel?: Panel; onClose: () => void }

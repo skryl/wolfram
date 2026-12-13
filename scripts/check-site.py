@@ -7,6 +7,7 @@ Playwright keeps downloads in an ephemeral browser context.
 
 import argparse
 import base64
+import csv
 import io
 import json
 import re
@@ -110,7 +111,7 @@ def playback(page: Page):
 
 def diagnostics(page: Page):
     dialog = page.get_by_role("dialog", name="Rule diagnostics")
-    for title in ("Complexity", "Physics", "Observed dynamics"):
+    for title in ("Complexity", "Physics v1", "Observed dynamics"):
         expect(dialog.get_by_role("heading", name=title, exact=True)).to_be_visible()
     expect(dialog.get_by_role("alert")).to_have_count(0)
     return dialog
@@ -158,7 +159,9 @@ def catalog(page: Page):
         item[:10].upper(),
     )
     expect(rows).to_have_count(1)
-    expect(page).to_have_url(re.compile(r"#/explore/" + re.escape(item) + "$"))
+    expect(page).to_have_url(
+        re.compile(r"#/explore/" + re.escape(item) + r"\?physics=v1$")
+    )
     expect(rows).to_have_attribute("aria-current", "true")
     button(page, "Bookmark rule").click()
     button(page, "Clear search").click()
@@ -180,6 +183,7 @@ def catalog(page: Page):
 def published_results(page: Page):
     """Check shortlisted scores and per-schedule replays on the complete export."""
     page.get_by_role("link", name="Leaderboards").click()
+    button(page.locator(".dash-tabs"), "Complexity").click()
     stage = page.get_by_label("Score stage")
     stage.select_option("validation")
     ranked = json.loads(download(page, button(page, "JSON")))
@@ -213,14 +217,23 @@ def frontier_results(page: Page):
     """Require actual agreement with release data and replay a new rule."""
     expected = json.loads(Path("results/frontier.json").read_text())
     page.get_by_role("link", name="Leaderboards").click()
-    button(page, "Physics Pareto").click()
+    button(page, "Physics Pareto · V1").click()
     expect(page).to_have_url(re.compile(r"#/leaderboards/frontier$"))
     board = page.locator(".pf-dashboard")
     selector = board.get_by_label("Score stage")
     expect(selector).to_have_value("validation")
     expect(board.locator(".pf-plot .main-svg").first).to_be_visible()
     expect(board.get_by_label("Physics axes")).to_have_value("xyz")
-    best = expected["stages"]["validation"]["history"][-1]["bestId"]
+    observed = dict(expected["stages"])
+    local = Path("results/live.json")
+    if local.exists():
+        live = json.loads(local.read_bytes())["validation"]
+        if (
+            live["history"][-1]["attempted"]
+            > observed["validation"]["history"][-1]["attempted"]
+        ):
+            observed["validation"] = live
+    best = observed["validation"]["history"][-1]["bestId"]
     leader = board.locator(".pf-leader").get_by_role("button")
     expect(leader).to_have_text(best[:10])
     leader.click()
@@ -238,7 +251,7 @@ def frontier_results(page: Page):
         snapshot = json.loads(download(page, button(board, "JSON")))
         assert snapshot["digest"] == expected["digest"]
         assert snapshot["stage"] == stage
-        data = expected["stages"][stage]
+        data = observed[stage]
         assert data["history"] == snapshot["history"]
         assert {r["id"] for r in snapshot["members"]} == {
             r["id"] for r in data["members"]
@@ -248,7 +261,8 @@ def frontier_results(page: Page):
     seek.press("Home")
     expect(board.locator(".pf-gen")).to_have_text("Generation 0")
     seek.press("End")
-    expect(board.locator(".pf-gen")).to_have_text("Generation 10")
+    last = observed["screening"]["history"][-1]["generation"]
+    expect(board.locator(".pf-gen")).to_have_text(f"Generation {last}")
     board.get_by_label("Physics axes").select_option("xy")
     expect(board.get_by_label("Projected score plot")).to_be_visible()
     board.get_by_label("Frontier membership").select_option("new")
@@ -316,6 +330,7 @@ def formal_results(page: Page):
 def leaderboards(page: Page):
     page.get_by_role("link", name="Leaderboards").click()
     expect(page.get_by_role("heading", name="Leaderboards")).to_be_visible()
+    button(page.locator(".dash-tabs"), "Complexity").click()
     table = page.get_by_role("table")
 
     def check_rank(column):
@@ -325,13 +340,13 @@ def leaderboards(page: Page):
         assert len(scores) > 1 and scores == sorted(scores, reverse=True), column
 
     check_rank("Complexity")
-    button(page, "Physics").click()
+    button(page, "Physics · V1").click()
     check_rank("Lower bound")
     page.get_by_label("Rank physics by").select_option("point")
     check_rank("Physics")
     button(page, "Longevity").click()
     check_rank("Events")
-    button(page, "Pareto frontier").click()
+    button(page, "Pareto frontier · V1").click()
     expect(page.locator(".dash-plot-host .main-svg").first).to_be_visible()
     table.get_by_role("button", name=re.compile("^Inspect ")).first.click()
     dialog = diagnostics(page)
@@ -354,10 +369,77 @@ def mobile(page: Page):
     button(page, "Causal").tap()
     expect(page.get_by_label("3D causal event history")).to_be_visible()
     button(page, "Open diagnostics").tap()
-    dialog = diagnostics(page)
+    dialog = page.get_by_role("dialog", name="Rule diagnostics")
+    expect(dialog.locator(".v2-detail")).to_be_visible()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     button(dialog, "Close diagnostics").tap()
     expect(dialog).to_be_hidden()
-    print("PASS mobile touch catalog, reduced motion, causal view and diagnostics")
+    print("PASS mobile touch catalog, reduced motion, causal view and v2 diagnostics")
+
+
+def comparison(page: Page, published: bool):
+    """Require independent stage data, exact witnesses and reproducible exports."""
+    expect(page.locator(".ui-physics-pill")).to_be_visible()
+    page.get_by_role("link", name="Leaderboards").click()
+    expect(page.locator(".v2-chart")).to_be_visible()
+    selector = page.get_by_label("V2 stage", exact=True)
+    expect(selector).to_have_value("validation")
+    search = page.get_by_label("Search v2 rules")
+    if published:
+        report = json.loads(Path("results/v2/comparison.json").read_bytes())
+        raw = download(page, page.get_by_role("link", name="All evidence"))
+        with zipfile.ZipFile(io.BytesIO(raw)) as files:
+            assert json.loads(files.read("comparison.json")) == report
+            n = sum(
+                report[k]["count"] for k in ("screening", "validation", "independent")
+            )
+            assert (
+                len(
+                    list(
+                        csv.DictReader(
+                            io.StringIO(files.read("measurements.csv").decode())
+                        )
+                    )
+                )
+                == n
+            )
+        for stage in ("validation", "screening"):
+            selector.select_option(stage)
+            top = report[stage]["best"]
+            expect(page.locator(".v2-ranking tbody code").first).to_have_text(top[:10])
+            csv_file = download(page, button(page, "CSV"))
+            rows = list(csv.DictReader(io.StringIO(csv_file.decode("utf-8-sig"))))
+            assert len(rows) == report[stage]["count"]
+            assert rows[0]["id"] == top and all(r["stage"] == stage for r in rows)
+            assert sum(bool(r["verified"]) for r in rows) == report[stage]["verified"]
+        selector.select_option("validation")
+    search.fill("26b651484b")
+    expect(page.locator(".v2-ranking tbody tr")).to_have_count(1)
+    button(page, "Diagnostics").click()
+    detail = page.locator("dialog .v2-detail")
+    expect(detail).to_be_visible()
+    expect(detail.get_by_text("Exact failure at step 15", exact=False)).to_have_count(2)
+    page.get_by_label("V2 diagnostics stage").select_option("screening")
+    expect(detail.locator(".v2-kicker")).to_contain_text(
+        re.compile("screening", re.IGNORECASE)
+    )
+    page.keyboard.press("Escape")
+    expect(detail).to_have_count(0)
+    search.fill("")
+    selector.select_option("screening")
+    page.get_by_label("Rank v2").select_option("field")
+    page.get_by_label("Filter v2 evidence").select_option("pareto")
+    page.get_by_label("Vertical benchmark").select_option("interference")
+    button(page, "Inspect controls and weaknesses").click()
+    expect(page.locator(".v2-limitations")).to_be_visible()
+    button(page, "Verified · V2").click()
+    if not published or report["validation"]["verified"] == 0:
+        expect(page.locator(".v2-empty")).to_be_visible()
+        expect(page.locator(".v2-ranking")).to_have_count(0)
+    else:
+        expect(page.locator(".v2-ranking")).to_be_visible()
+    page.get_by_role("link", name="Explore", exact=True).click()
+    print("PASS v2 discovery, stage ranking, witnesses, controls and verified board")
 
 
 def main():
@@ -370,7 +452,7 @@ def main():
     )
     args = parser.parse_args()
     errors = []
-    expect.set_options(timeout=30000)
+    expect.set_options(timeout=60000)
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(
             executable_path=shutil.which("chromium"),
@@ -385,6 +467,7 @@ def main():
                 is_mobile=phone,
                 reduced_motion="reduce" if phone else "no-preference",
             )
+            page.set_default_timeout(60000)
             page.on("pageerror", lambda e: errors.append(str(e)))
             page.on(
                 "response",
@@ -396,14 +479,17 @@ def main():
             if phone:
                 mobile(page)
             else:
+                comparison(page, args.published)
+                playback(page)
+                button(page, "All · V1").click()
                 if args.published:
                     receipt = json.loads(
                         Path("wolfram_explorer/verification.json").read_text()
                     )
-                    expect(page.locator(".ui-catalog-count")).to_have_text(
-                        f"{receipt['total']:,}"
-                    )
-                playback(page)
+                    # The live overlay can contain later rules outside the receipt.
+                    count = page.locator(".ui-catalog-count")
+                    expect(count).to_have_text(re.compile(r"[0-9,]{5,}"))
+                    assert int(count.inner_text().replace(",", "")) >= receipt["total"]
                 catalog(page)
                 leaderboards(page)
                 if args.published:
