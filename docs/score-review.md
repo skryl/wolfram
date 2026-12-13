@@ -230,6 +230,32 @@ covers ten rules at 16 event budgets. In seven rules, including
 alone. Even at 262,144 simulated events the samples contain at most 32
 events. The three other rules retain only 16 in 1,533 of 1,536 cases.
 
+### How does the size change affect all sixteen tests together?
+
+We [replayed the full protocol](../results/score_horizons.json) on
+`aaf252cf3b`, holding its 32 schedules, validation probes and interference
+calculation fixed. The combined result is available only when the entire
+protocol completes.
+
+| Requested events per history | Spacetime | Field | Interference | Combined |
+|---:|---:|---:|---:|---:|
+| 98,304 | 61.78 | 28.20 | 100.00 | 57.28 |
+| 131,072 (ranked) | 62.08 | 28.20 | 100.00 | 57.42 |
+| 147,456 | 62.42 | 28.20 | 100.00 | 57.57 |
+| 163,840 | 62.58 | 11.02 | 100.00 | 45.58 |
+| 196,608 | — | — | — | Storage limit |
+
+At 163,840 events, 25 histories retained 32 field events. The rest
+retained 16. The independent prefix calculation using higher storage
+ceilings agreed exactly at every completed horizon. The discontinuity is a
+property of the experiment. It provides no evidence of a physical phase
+transition. A larger budget extends each schedule. The sampled causal tip
+and final graph can depend on that budget.
+
+```bash
+python -m scripts.score_horizons aaf252cf3b --output paired.json
+```
+
 ### Does the benchmark favor four dimensions?
 
 We tested [3,200 independent causal diamonds of known dimension](field.md#can-the-field-benchmark-distinguish-dimensions).
@@ -372,7 +398,7 @@ existence of other rules that preserve all columns and mix the arms.
 
 ### The same failure persists through round 61
 
-The [expanded check](../results/isometry.json) includes 1,341 complete
+The [round 61 check](../results/review61/isometry.json) includes 1,341 complete
 validations. All 1,171 earlier records matched exactly. The 170 additional
 rules each failed the full-layer test. In total, 134 first failed a norm
 check, 1,191 had overlapping outputs and 16 preserved inner products.
@@ -389,6 +415,37 @@ physical interpretation of a rewrite rule.
 
 ```bash
 python -m scripts.check_isometry --results results --through 61 --output isometry61.json
+```
+
+### Round 62 gives a counterexample to the earlier pattern
+
+The search now includes a family where the second path opens late. Of
+**1,357 complete validations through round 62**, 25 preserved every input
+through step 14. Nine also had measurable interference. Four of the nine
+scored within $10^{-10}$ of 100 for the interference family. The other
+161 such perfect scores still lost an input direction at step 5.
+
+All [nine new examples](../results/mixing_rules) tested one pair of arms
+with visibility 1. Extending the exact calculation by just two steps
+exposed a nonzero overlap for every rule, four at step 15 and five at
+step 16. The alternative degree-based phase law failed at the same steps.
+Both the optimized and Python implementations reproduced these witnesses.
+For example, [`9bdf3c66de`](https://skryl.github.io/wolfram/#/explore/9bdf3c66de)
+earned 100 for interference and 34.84 overall. Two orthogonal columns at
+step 16 have an output inner product of magnitude $1/4$ under the default phases.
+Its field score is 8.74. These are valuable controls for distinguishing
+a finite pass from general probability conservation.
+
+Open [Physics Pareto](https://skryl.github.io/wolfram/#/leaderboards/frontier)
+and expand **Probability preservation and interference** to play the rules.
+The [exact inventory](../results/isometry.json) is updated as the search
+expands. To verify its positive cases from their saved expressions with
+the independent Python matcher, run the first command. The second command
+regenerates the round 62 inventory from the full campaign ledgers.
+
+```bash
+python -m scripts.mixing_rules --reference
+python -m scripts.check_isometry --results results --through 62 --output isometry62.json
 ```
 
 ### A positive rewrite control

@@ -202,7 +202,7 @@ def test_frozen_inventory_matches_validation_review_and_full_layer_matrices():
     assert frozen["preservedWithVisibility"] == 0
     assert validation["leader"]["id"] in index
     current = json.loads((root / "isometry.json").read_bytes())
-    assert current["throughGeneration"] >= 61
+    assert current["throughGeneration"] >= 62
     assert current["depth"] == frozen["depth"]
     assert current["version"] == frozen["version"]
     full = {r["id"]: r for r in current["results"]}
@@ -211,16 +211,19 @@ def test_frozen_inventory_matches_validation_review_and_full_layer_matrices():
     assert current["perfect"]["total"] == sum(
         r["interference"] >= 100 - 1e-10 for r in full.values()
     )
-    if current["throughGeneration"] == 61:
-        perfect_now = [r for r in full.values() if r["interference"] >= 100 - 1e-10]
-        assert len(full) == 1341
-        assert len(perfect_now) == 155
-        assert current["preservedWithVisibility"] == 0
-        assert sum(r["numerator"] == [2, 0] for r in perfect_now) == 152
-        assert sum(r["numerator"] == [0, -2] for r in perfect_now) == 3
-        for item in perfect_now:
-            assert item["step"] == 5 and item["kind"] == "overlap"
-            assert item["channels"] == [2, 2]
+    review61 = json.loads((root / "review61/isometry.json").read_bytes())
+    assert review61["throughGeneration"] == 61
+    earlier = {r["id"]: r for r in review61["results"]}
+    assert all(full[k] == v for k, v in earlier.items())
+    perfect_now = [r for r in earlier.values() if r["interference"] >= 100 - 1e-10]
+    assert len(earlier) == 1341
+    assert len(perfect_now) == 155
+    assert review61["preservedWithVisibility"] == 0
+    assert sum(r["numerator"] == [2, 0] for r in perfect_now) == 152
+    assert sum(r["numerator"] == [0, -2] for r in perfect_now) == 3
+    for item in perfect_now:
+        assert item["step"] == 5 and item["kind"] == "overlap"
+        assert item["channels"] == [2, 2]
     for row in matrix["results"]:
         r = full.get(row["id"])
         if r is None:

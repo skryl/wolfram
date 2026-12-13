@@ -84,6 +84,30 @@ def combined_leaders(rows, release, indexed):
     return extra
 
 
+def mixing_candidates(rows, release, used, output):
+    """Keep the separate full-layer controls playable between releases."""
+    added = {}
+    for path in sorted((output / "mixing_rules").glob("*.json")):
+        key = path.stem
+        r = rows.get(key)
+        if not r or r["generation"] <= release or key in used:
+            continue
+        item = json.loads(path.read_bytes())
+        record = item["validation"]
+        if (
+            item["version"] != "1.0"
+            or record["id"] != key
+            or record["status"] != "complete"
+            or record["stage"] != "validation"
+            or record["scores"] != r["scores"]
+            or item["isometry"] != {"step": 14, "kind": "preserved"}
+            or not 1e-10 < item["mixing"]["visibility"] <= 1.0 + 1e-10
+        ):
+            raise ValueError("Inconsistent full-layer candidate")
+        added[key] = {"generation": r["generation"], "overall": r["scores"]["overall"]}
+    return added
+
+
 def build(root, output, *, through=None):
     discovery = json.loads((output / "discoveries.json").read_text())
     released = json.loads((output / "frontier.json").read_text())
@@ -91,7 +115,11 @@ def build(root, output, *, through=None):
     indexed = {r["id"]: r for r in discovery["discoveries"] if r["generation"] > last}
     path = output / "live.json"
     saved = json.loads(path.read_bytes()) if path.exists() else {}
-    previous = {**saved.get("combined", {}), **saved.get("items", {})}
+    previous = {
+        **saved.get("mixing", {}),
+        **saved.get("combined", {}),
+        **saved.get("items", {}),
+    }
     closed = through is not None
     if not indexed and not closed:
         path.write_text('{"version":1,"items":{}}\n')
@@ -176,10 +204,12 @@ def build(root, output, *, through=None):
         ):
             raise ValueError("Mismatched validation checkpoint")
         extra = combined_leaders(rows, last, indexed)
+        controls = mixing_candidates(rows, last, indexed.keys() | extra.keys(), output)
         items = {}
         combined = {}
+        mixing = {}
         initial = {}
-        for key, d in {**indexed, **extra}.items():
+        for key, d in {**indexed, **extra, **controls}.items():
             view = previous.get(key) or _view(key, sources, archive)
             # Older cached feeds predate per-test observation counts. Refresh
             # the physics details without repeating unrelated complexity trials.
@@ -200,7 +230,10 @@ def build(root, output, *, through=None):
                 items[key] = view
             else:
                 r.pop("discovery", None)
-                combined[key] = view
+                if key in controls:
+                    mixing[key] = view
+                else:
+                    combined[key] = view
             m, a = len(r["lhs"]), len(r["lhs"][0])
             initial[f"{m}-{a}"] = complexity.states(m, a)
         report = {
@@ -213,6 +246,7 @@ def build(root, output, *, through=None):
             },
             "items": items,
             "combined": combined,
+            "mixing": mixing,
         }
         tmp = path.with_suffix(".tmp")
         tmp.write_text(
@@ -224,6 +258,8 @@ def build(root, output, *, through=None):
             "discoveries",
             len(combined),
             "additional combined leaders",
+            len(mixing),
+            "additional interference controls",
             through,
             history[-1]["best"],
             history[-1]["hypervolume"],

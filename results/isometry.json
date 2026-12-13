@@ -1,34 +1,35 @@
 {
   "version": "1.0",
-  "throughGeneration": 61,
+  "throughGeneration": 62,
   "depth": 14,
   "allComplete": {
-    "total": 1341,
+    "total": 1357,
     "outcomes": {
       "norm": 134,
-      "overlap": 1191,
-      "preserved": 16
+      "overlap": 1198,
+      "preserved": 25
     },
     "firstFailure": {
       "2": 46,
       "3": 63,
       "4": 751,
-      "5": 382,
+      "5": 389,
       "6": 51,
       "7": 29,
       "8": 3
     }
   },
   "perfect": {
-    "total": 155,
+    "total": 165,
     "outcomes": {
-      "overlap": 155
+      "overlap": 161,
+      "preserved": 4
     },
     "firstFailure": {
-      "5": 155
+      "5": 161
     }
   },
-  "preservedWithVisibility": 0,
+  "preservedWithVisibility": 9,
   "results": [
     {
       "id": "0036d13769e480ca78ad277ca7a7999d25be15054763350081a62a72bffbb053",
@@ -806,6 +807,25 @@
       ],
       "channels": [
         3,
+        2
+      ]
+    },
+    {
+      "id": "08d8693e0612f73f9c4f26f47c2a31fa2e6c6fdc41d7dbf67be8c7c23403f064",
+      "interference": 94.6666666666666,
+      "overall": 30.85629043736702,
+      "step": 5,
+      "kind": "overlap",
+      "columns": [
+        0,
+        4
+      ],
+      "numerator": [
+        2,
+        0
+      ],
+      "channels": [
+        2,
         2
       ]
     },
@@ -3000,6 +3020,52 @@
       ]
     },
     {
+      "id": "1ff9ee2d730aedfc831a9616e7a6450b6c9e18c63d5741bb35c9b82065ca33c1",
+      "interference": 97.33333333333329,
+      "overall": 34.52000283611487,
+      "step": 14,
+      "kind": "preserved",
+      "mixing": {
+        "pairs": 1,
+        "reconverging": 1,
+        "visibility": 1.0
+      },
+      "extension": {
+        "repeats": {
+          "step": 15,
+          "kind": "overlap",
+          "columns": [
+            0,
+            2
+          ],
+          "numerator": [
+            1,
+            0
+          ],
+          "channels": [
+            4,
+            4
+          ]
+        },
+        "degree": {
+          "step": 15,
+          "kind": "overlap",
+          "columns": [
+            0,
+            2
+          ],
+          "numerator": [
+            0,
+            1
+          ],
+          "channels": [
+            4,
+            4
+          ]
+        }
+      }
+    },
+    {
       "id": "2049318c98a2d9a077ca0b0c7efd109f8631c2f34cdb31e84833587f799a448d",
       "interference": 29.639098967795288,
       "overall": 37.696986168483036,
@@ -3798,6 +3864,52 @@
       ]
     },
     {
+      "id": "26b651484b668cef0314f8e984cedb483207348e2db3632c12e128d6d9c50fd5",
+      "interference": 97.33333333333329,
+      "overall": 34.434700510946776,
+      "step": 14,
+      "kind": "preserved",
+      "mixing": {
+        "pairs": 1,
+        "reconverging": 1,
+        "visibility": 1.0
+      },
+      "extension": {
+        "repeats": {
+          "step": 15,
+          "kind": "overlap",
+          "columns": [
+            0,
+            2
+          ],
+          "numerator": [
+            1,
+            0
+          ],
+          "channels": [
+            4,
+            4
+          ]
+        },
+        "degree": {
+          "step": 15,
+          "kind": "overlap",
+          "columns": [
+            0,
+            2
+          ],
+          "numerator": [
+            0,
+            -1
+          ],
+          "channels": [
+            4,
+            4
+          ]
+        }
+      }
+    },
+    {
       "id": "26bb1ff52b7698eeef3ac416a9e625b4bd030370ab83e8a6da6c4269d7a9d1c3",
       "interference": 27.29995627044035,
       "overall": 32.831013251241764,
@@ -4098,6 +4210,25 @@
       ],
       "channels": [
         3,
+        2
+      ]
+    },
+    {
+      "id": "2b4568355044696e0a052ab2e28200027b863c8ccd3e4d197e08d223e540a64d",
+      "interference": 99.99999999999994,
+      "overall": 31.783055580558454,
+      "step": 5,
+      "kind": "overlap",
+      "columns": [
+        0,
+        4
+      ],
+      "numerator": [
+        2,
+        0
+      ],
+      "channels": [
+        2,
         2
       ]
     },
@@ -5251,6 +5382,25 @@
       "channels": [
         3,
         3
+      ]
+    },
+    {
+      "id": "37f463aa8440b466178dc2b9d708471ac2746b115d202a36ecc96fa4127c022b",
+      "interference": 99.99999999999994,
+      "overall": 55.70348036129297,
+      "step": 5,
+      "kind": "overlap",
+      "columns": [
+        0,
+        4
+      ],
+      "numerator": [
+        2,
+        0
+      ],
+      "channels": [
+        2,
+        2
       ]
     },
     {
@@ -7344,6 +7494,52 @@
       ]
     },
     {
+      "id": "4ba5a7e4fc6c8cce01aec7bbb98cc20bb8f1dcbe4e4e525c6b1012f6603fea82",
+      "interference": 91.99999999999994,
+      "overall": 33.68097233836433,
+      "step": 14,
+      "kind": "preserved",
+      "mixing": {
+        "pairs": 1,
+        "reconverging": 1,
+        "visibility": 1.0
+      },
+      "extension": {
+        "repeats": {
+          "step": 16,
+          "kind": "overlap",
+          "columns": [
+            1,
+            2
+          ],
+          "numerator": [
+            1,
+            0
+          ],
+          "channels": [
+            4,
+            4
+          ]
+        },
+        "degree": {
+          "step": 16,
+          "kind": "overlap",
+          "columns": [
+            1,
+            2
+          ],
+          "numerator": [
+            -1,
+            0
+          ],
+          "channels": [
+            4,
+            4
+          ]
+        }
+      }
+    },
+    {
       "id": "4ba713154e57e24a7ce447b54097b826835439a14535ba6876029e59c01abd02",
       "interference": 48.50285491311197,
       "overall": 39.66249581834351,
@@ -7435,6 +7631,25 @@
       "id": "4c6bbdcf3980379f480a01b6c49ca554b2bf39e85fc90e6a99eef327fff51c65",
       "interference": 89.79512718065648,
       "overall": 50.61324447927833,
+      "step": 5,
+      "kind": "overlap",
+      "columns": [
+        0,
+        4
+      ],
+      "numerator": [
+        2,
+        0
+      ],
+      "channels": [
+        2,
+        2
+      ]
+    },
+    {
+      "id": "4c85a6d8aa921ab991ee86f3e64eba81bb8c57fbf1030ada55b187e232b4efe8",
+      "interference": 99.99999999999994,
+      "overall": 55.6676984102476,
       "step": 5,
       "kind": "overlap",
       "columns": [
@@ -7839,6 +8054,25 @@
       ],
       "channels": [
         3,
+        2
+      ]
+    },
+    {
+      "id": "4ffb887de06ac073bcd44239e68cc96a043c462024e9e9bb799e8ef73a915316",
+      "interference": 99.99999999999994,
+      "overall": 55.28073276136172,
+      "step": 5,
+      "kind": "overlap",
+      "columns": [
+        0,
+        4
+      ],
+      "numerator": [
+        2,
+        0
+      ],
+      "channels": [
+        2,
         2
       ]
     },
@@ -11584,6 +11818,25 @@
       ]
     },
     {
+      "id": "755dac26f3650a48c5a85ae05d918035e36229adc923a6877d59634a995a8901",
+      "interference": 99.99999999999994,
+      "overall": 31.325303289514455,
+      "step": 5,
+      "kind": "overlap",
+      "columns": [
+        0,
+        4
+      ],
+      "numerator": [
+        2,
+        0
+      ],
+      "channels": [
+        2,
+        2
+      ]
+    },
+    {
       "id": "755fa8b0d25750cc76e6819543aacbba3746801e31bd55dee3761511757e5a34",
       "interference": 36.115645789348264,
       "overall": 36.98210714158972,
@@ -11639,6 +11892,52 @@
         2,
         2
       ]
+    },
+    {
+      "id": "75cc9b11c299cebb2cbd1316495a5caa92df09435c834a0c9b11af2035681c6d",
+      "interference": 91.99999999999994,
+      "overall": 33.39209659071393,
+      "step": 14,
+      "kind": "preserved",
+      "mixing": {
+        "pairs": 1,
+        "reconverging": 1,
+        "visibility": 1.0
+      },
+      "extension": {
+        "repeats": {
+          "step": 16,
+          "kind": "overlap",
+          "columns": [
+            0,
+            2
+          ],
+          "numerator": [
+            1,
+            0
+          ],
+          "channels": [
+            4,
+            4
+          ]
+        },
+        "degree": {
+          "step": 16,
+          "kind": "overlap",
+          "columns": [
+            0,
+            2
+          ],
+          "numerator": [
+            -1,
+            0
+          ],
+          "channels": [
+            4,
+            4
+          ]
+        }
+      }
     },
     {
       "id": "7637a8d34aeba0d60d28c53e4502aa2d26fce2f33ab111821aa2a4d790a1d73b",
@@ -15204,6 +15503,52 @@
       ]
     },
     {
+      "id": "95885fcb18dfdc6ae5eedcb2b3c26dfb3d9c6127a100713fb75ed633a6e8025c",
+      "interference": 94.6666666666666,
+      "overall": 34.24213934105186,
+      "step": 14,
+      "kind": "preserved",
+      "mixing": {
+        "pairs": 1,
+        "reconverging": 1,
+        "visibility": 1.0
+      },
+      "extension": {
+        "repeats": {
+          "step": 15,
+          "kind": "overlap",
+          "columns": [
+            0,
+            2
+          ],
+          "numerator": [
+            1,
+            0
+          ],
+          "channels": [
+            4,
+            4
+          ]
+        },
+        "degree": {
+          "step": 15,
+          "kind": "overlap",
+          "columns": [
+            0,
+            2
+          ],
+          "numerator": [
+            0,
+            -1
+          ],
+          "channels": [
+            4,
+            4
+          ]
+        }
+      }
+    },
+    {
       "id": "95a14caa486a9f1bc49197b2f32b67e3eee829261007f9a430707e87d793cc9f",
       "interference": 35.7445071671851,
       "overall": 27.016972380623844,
@@ -15898,6 +16243,52 @@
         2,
         2
       ]
+    },
+    {
+      "id": "9bdf3c66dee9dc7155261094775e77874ba2a35f265aac6629aceeb882b27844",
+      "interference": 99.99999999999993,
+      "overall": 34.83530687690234,
+      "step": 14,
+      "kind": "preserved",
+      "mixing": {
+        "pairs": 1,
+        "reconverging": 1,
+        "visibility": 1.0
+      },
+      "extension": {
+        "repeats": {
+          "step": 16,
+          "kind": "overlap",
+          "columns": [
+            1,
+            2
+          ],
+          "numerator": [
+            0,
+            -1
+          ],
+          "channels": [
+            4,
+            4
+          ]
+        },
+        "degree": {
+          "step": 16,
+          "kind": "overlap",
+          "columns": [
+            1,
+            2
+          ],
+          "numerator": [
+            -1,
+            0
+          ],
+          "channels": [
+            4,
+            4
+          ]
+        }
+      }
     },
     {
       "id": "9c32eb55280170a6d96a5413f8300f9fca15410b49a36a27a619ed1091698941",
@@ -16962,6 +17353,52 @@
         2,
         2
       ]
+    },
+    {
+      "id": "a4ea982c147aeab948d7411e6c9b52e749efb340e058c3e43cb35491fd1f422b",
+      "interference": 99.99999999999993,
+      "overall": 34.167423834402356,
+      "step": 14,
+      "kind": "preserved",
+      "mixing": {
+        "pairs": 1,
+        "reconverging": 1,
+        "visibility": 1.0
+      },
+      "extension": {
+        "repeats": {
+          "step": 16,
+          "kind": "overlap",
+          "columns": [
+            0,
+            2
+          ],
+          "numerator": [
+            1,
+            0
+          ],
+          "channels": [
+            4,
+            4
+          ]
+        },
+        "degree": {
+          "step": 16,
+          "kind": "overlap",
+          "columns": [
+            0,
+            2
+          ],
+          "numerator": [
+            0,
+            1
+          ],
+          "channels": [
+            4,
+            4
+          ]
+        }
+      }
     },
     {
       "id": "a4f19a49c86302fb17accebe7957d6f7e0be7b5d36aa11347ac418ce37a9da4a",
@@ -19351,6 +19788,52 @@
       ]
     },
     {
+      "id": "be6625e824193cf2479f19bbd5cd211dc3f486656dc1d049cbfbf5f940086824",
+      "interference": 99.99999999999993,
+      "overall": 34.36634237922799,
+      "step": 14,
+      "kind": "preserved",
+      "mixing": {
+        "pairs": 1,
+        "reconverging": 1,
+        "visibility": 1.0
+      },
+      "extension": {
+        "repeats": {
+          "step": 16,
+          "kind": "overlap",
+          "columns": [
+            1,
+            2
+          ],
+          "numerator": [
+            0,
+            -1
+          ],
+          "channels": [
+            4,
+            4
+          ]
+        },
+        "degree": {
+          "step": 16,
+          "kind": "overlap",
+          "columns": [
+            1,
+            2
+          ],
+          "numerator": [
+            1,
+            0
+          ],
+          "channels": [
+            4,
+            4
+          ]
+        }
+      }
+    },
+    {
       "id": "becdc85507f64a0e71076fe3b2a965a0b8795cfcb4f9a33d3bc458b23c06d40f",
       "interference": 79.13591087002828,
       "overall": 43.175901696601876,
@@ -21527,6 +22010,52 @@
         2,
         2
       ]
+    },
+    {
+      "id": "d42d4f1073c9b89f666bc4ec5212947da3f914d5e575efe62fbe8e06577e91b7",
+      "interference": 99.99999999999994,
+      "overall": 34.49070104309799,
+      "step": 14,
+      "kind": "preserved",
+      "mixing": {
+        "pairs": 1,
+        "reconverging": 1,
+        "visibility": 1.0
+      },
+      "extension": {
+        "repeats": {
+          "step": 15,
+          "kind": "overlap",
+          "columns": [
+            1,
+            2
+          ],
+          "numerator": [
+            -1,
+            0
+          ],
+          "channels": [
+            4,
+            4
+          ]
+        },
+        "degree": {
+          "step": 15,
+          "kind": "overlap",
+          "columns": [
+            1,
+            2
+          ],
+          "numerator": [
+            0,
+            -1
+          ],
+          "channels": [
+            4,
+            4
+          ]
+        }
+      }
     },
     {
       "id": "d4980a04fc6baa0f1edb4ca9943b4530c132d194e72eac40a0a636fe9c502850",
@@ -24920,6 +25449,25 @@
       "channels": [
         2,
         3
+      ]
+    },
+    {
+      "id": "fae16e782d03de4b6c39ba48df2ba1f953fd8a5d9cbfd35580844b35e5f98da9",
+      "interference": 99.99999999999994,
+      "overall": 55.347727881771085,
+      "step": 5,
+      "kind": "overlap",
+      "columns": [
+        0,
+        4
+      ],
+      "numerator": [
+        2,
+        0
+      ],
+      "channels": [
+        2,
+        2
       ]
     },
     {

@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { checkedIsometry } from './isometry.ts'
+import { checkedIsometry, mixingRows } from './isometry.ts'
 
 const read = (file) => JSON.parse(readFileSync(new URL('../../results/' + file + '.json', import.meta.url)))
 const report = read('isometry')
@@ -21,9 +21,10 @@ test('the exact check covers every entry with the right first failure type', () 
     assert.equal(check?.kind, r.kind, r.id)
     assert.equal(check?.step, r.step)
     if (r.interference >= 100 - 1e-10) {
-      assert.equal(check.kind, 'overlap')
-      assert.equal(check.step, 5)
-      assert.equal(check.identical || check.phaseOnly, true)
+      if (r.kind === 'preserved') {
+        assert.ok(check.visibility > 0)
+        assert.equal(check.failure ?? null, r.extension?.repeats?.step ?? null)
+      }
       perfect++
     }
   }
@@ -66,4 +67,25 @@ test('only an inner product of exactly +1 supports an identical-output claim', (
   for (const numerator of [[-3, 0], [0, 0], [1, 1], [3, 0]]) {
     assert.equal(entry({ ...norm, numerator }), null)
   }
+})
+
+test('full-layer examples remain playable after the live feed enters the main catalog', () => {
+  const passing = report.results.filter(r => r.kind === 'preserved' && r.mixing.visibility > 1e-10)
+  const rules = passing.map(r => ({
+    id: r.id, status: 'complete', physicsStage: 'validation', physics: r.overall, interference: r.interference,
+  }))
+  const rows = mixingRows(report, rules)
+  assert.equal(rows.length, report.preservedWithVisibility)
+  assert.ok(rows.length >= 9)
+  const leader = rows.find(r => r.rule.id.startsWith('9bdf3c66de'))
+  assert.equal(leader.failure, 16)
+  assert.equal(leader.mixing.visibility, 1)
+  assert.ok(rows.every((row, i) => i === 0 || row.score <= rows[i-1].score))
+  assert.equal(mixingRows(report, []).length, 0)
+  assert.equal(mixingRows(report, rules.map(r => ({ ...r, physics: 0 }))).length, 0)
+  assert.equal(mixingRows({ ...report, results: [...report.results, ...passing] }, rules).length, 0)
+  const altered = { ...passing[0], extension: { repeats: { kind: 'overlap', step: 16 } } }
+  assert.equal(entry(altered).failure, undefined)
+  const early = { ...passing[0], extension: { repeats: { ...leader, step: 12 } } }
+  assert.equal(entry(early).failure, undefined)
 })

@@ -169,6 +169,24 @@ def mixing(rule, expected, *, reference=False):
     }
 
 
+def extension(rule, *, reference=False):
+    """Probe past the scored cut for rules passing both criteria at depth 14."""
+    graph = multiway.expand(rule, rule.initial(), 17, 8192, reference=reference)
+    findings = {}
+    for law in ("repeats", "degree"):
+        for i in range(len(graph.layers) - 1):
+            error = witness(graph, i, law=law)
+            if error:
+                findings[law] = {"step": i + 1, **error}
+                break
+        else:
+            findings[law] = {
+                "truncated": graph.truncated,
+                "lastStep": len(graph.layers) - 1,
+            }
+    return findings
+
+
 def analyze(jobs, through, *, progress=False, reference=False):
     rows = []
     jobs = sorted(jobs, key=lambda pair: pair[0].id)
@@ -180,6 +198,11 @@ def analyze(jobs, through, *, progress=False, reference=False):
         result = inspect(rule, reference=reference)
         if result["kind"] == "preserved":
             result["mixing"] = mixing(rule, interference, reference=reference)
+            if (
+                result["step"] == BUDGET.depth
+                and result["mixing"]["visibility"] > 1e-10
+            ):
+                result["extension"] = extension(rule, reference=reference)
         rows.append(
             {"id": rule.id, "interference": interference, "overall": overall, **result}
         )

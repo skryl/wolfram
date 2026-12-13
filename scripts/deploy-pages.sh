@@ -13,7 +13,7 @@ dist = Path("web/dist")
 for item in ("index.html", "engine/engine.wasm", "engine/engine.mjs", "data/index.bin"):
     if not (dist/item).is_file():
         raise SystemExit(f"Missing {item}. Build the dashboard first.")
-for name in ("repeatability.json", "field_samples.json", "transfer_check.json", "depth.json", "extended_depth.json", "evidence.json", "isometry.json"):
+for name in ("repeatability.json", "field_samples.json", "transfer_check.json", "depth.json", "extended_depth.json", "evidence.json", "isometry.json", "score_horizons.json"):
     source = Path("results")/name
     target = dist/"data"/name
     if source.exists() and (not target.exists() or target.read_bytes()!=source.read_bytes()):
@@ -118,7 +118,7 @@ git -C "$temp" rm -qr --ignore-unmatch -- index.html mark.svg assets data engine
 cp -R web/dist/{index.html,mark.svg,assets,engine,proofs} "$temp/"
 mkdir -p "$temp/data"
 cp -R "web/dist/data/$version" web/dist/data/index.bin "$temp/data/"
-for item in live.json repeatability.json field_samples.json transfer_check.json depth.json extended_depth.json evidence.json isometry.json; do
+for item in live.json repeatability.json field_samples.json transfer_check.json depth.json extended_depth.json evidence.json isometry.json score_horizons.json; do
   if [[ -f web/dist/data/$item ]]; then cp "web/dist/data/$item" "$temp/data/"; fi
 done
 if [[ $expanded == 1 ]]; then cp web/dist/data/{frontier.json,physics.zip} "$temp/data/"; fi

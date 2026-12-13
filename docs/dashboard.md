@@ -12,6 +12,13 @@ In Explore, click **New discoveries** at the top of the rule catalog or the adja
 
 The site bundles the checked feed at build time. On GitHub Pages it reads the [repository feed](../results/live.json) through the GitHub contents API on arrival and when a shared ID is missing. The raw CDN provides a fallback, a refresh every 90 seconds while visible and an update on return to the tab. GitHub caching can add a delay. An unavailable or incompatible feed leaves the bundled snapshot usable. Live entries include full physics diagnostics, behavioral screening and an unverified proof status until the next Lean audit. The release ZIP and stage-wide screening and refinement plots cover the last full release. The live validation chart includes experiments through the indicated checkpoint.
 
+Open [Physics Pareto](https://skryl.github.io/wolfram/#/leaderboards/frontier)
+at **Validation** and expand **Probability preservation and interference**.
+The table shows the first failure found after step 14 for the rules that
+also showed interference. Click the ID to see all 16 tests or the play
+button for the 3D simulation. This supplementary table has no effect on
+the ranking. These rules remain playable between releases.
+
 ## Compare physics results
 
 Open [Physics Pareto](https://skryl.github.io/wolfram/#/leaderboards/frontier) to compare the three physics scores at the same budget. Start with validation. Look for changes in the occupied fraction of the score cube, then inspect the best combined score separately. A larger number of points alone says little about the improvement.
@@ -126,3 +133,12 @@ python scripts/check-site.py --published --url http://localhost:4173/wolfram/
 ```
 
 To publish a verified build, run `./scripts/deploy-pages.sh` with write access to the repository. It checks every shard, uses a temporary detached worktree and pushes only the built files to the existing `gh-pages` branch. GitHub Pages serves its root. The main branch contains the source and result summaries.
+
+
+## Check sensitivity to the event budget
+
+For [`aaf252cf3b`](https://skryl.github.io/wolfram/#/explore/aaf252cf3b),
+open **Diagnostics** and expand **Physics component scores**. The paired
+runs use the same schedules at different event limits. The highlighted
+row is the ranked validation. Missing totals indicate incomplete runs.
+The download includes the individual component credits and sample sizes.

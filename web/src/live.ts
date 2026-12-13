@@ -10,6 +10,7 @@ export type Updates = {
   initial: Record<string, Record<Seed, Graph>>
   items: Batch
   combined?: Batch
+  mixing?: Batch
 }
 
 export function validUpdates(data: Updates | null, release: number): data is Updates {
@@ -24,6 +25,8 @@ export function validUpdates(data: Updates | null, release: number): data is Upd
     Array.isArray(data.items) ||
     (data.combined !== undefined &&
       (!data.combined || typeof data.combined !== 'object' || Array.isArray(data.combined))) ||
+    (data.mixing !== undefined &&
+      (!data.mixing || typeof data.mixing !== 'object' || Array.isArray(data.mixing))) ||
     !data.initial ||
     !latest ||
     !Number.isInteger(latest.attempted) ||
@@ -58,12 +61,18 @@ export function validUpdates(data: Updates | null, release: number): data is Upd
       entry.detail.physics.at(-1)?.scores?.overall === r.physics
     )
   })
-  return valid(data.items, true) && valid(data.combined ?? {}, false)
+  return valid(data.items, true) && valid(data.combined ?? {}, false) &&
+    valid(data.mixing ?? {}, false) &&
+    Object.keys(data.mixing ?? {}).every(id => !Object.hasOwn(data.combined ?? {}, id))
 }
 
 export function mergeRules(rules: Rule[], updates: Updates): Rule[] {
   // Keep existing references to avoid restarting playback during a refresh.
-  const pending = new Map([...Object.entries(updates.items), ...Object.entries(updates.combined ?? {})])
+  const pending = new Map([
+    ...Object.entries(updates.items),
+    ...Object.entries(updates.combined ?? {}),
+    ...Object.entries(updates.mixing ?? {}),
+  ])
   for (const rule of rules) pending.delete(rule.id)
   return pending.size ? [...rules, ...Array.from(pending.values(), (item) => item.rule)] : rules
 }

@@ -30,3 +30,34 @@ def test_reference_candidates_rank_before_the_live_round():
         point("b", 34, 81),
     ]
     assert set(combined_leaders({x["id"]: x for x in rows}, 32, {})) == {"b"}
+
+
+def test_mixing_entries_are_separate_and_checked_against_the_campaign(tmp_path):
+    import json
+
+    import pytest
+
+    from scripts.live_physics import mixing_candidates
+
+    root = tmp_path / "mixing_rules"
+    root.mkdir()
+    p = point(3, 62, 35)
+    sample = {
+        "version": "1.0",
+        "validation": {**p, "stage": "validation", "status": "complete"},
+        "isometry": {"step": 14, "kind": "preserved"},
+        "mixing": {"visibility": 1},
+    }
+    path = root / "3.json"
+    path.write_text(json.dumps(sample))
+    rows = {"3": p}
+    assert mixing_candidates(rows, 61, set(), tmp_path) == {
+        "3": {"generation": 62, "overall": 35}
+    }
+    assert not mixing_candidates(rows, 62, set(), tmp_path)
+    assert not mixing_candidates(rows, 61, {"3"}, tmp_path)
+    assert not mixing_candidates({}, 61, set(), tmp_path)
+    sample["mixing"]["visibility"] = 0
+    path.write_text(json.dumps(sample))
+    with pytest.raises(ValueError, match="Inconsistent"):
+        mixing_candidates(rows, 61, set(), tmp_path)

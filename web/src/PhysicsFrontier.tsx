@@ -28,6 +28,7 @@ import type { PageProps, Rule, Stage } from './types'
 import { loadFrontier } from './data'
 import FrontierPlot from './FrontierPlot'
 import Repeatability from './SeedChecks'
+import MixingChecks from './MixingChecks'
 import FrontierHistory, { GenerationTable } from './FrontierHistory'
 import './frontier.css'
 
@@ -428,6 +429,7 @@ function Dashboard({ report, rules, onDetails, onSelect }: PageProps & { report:
             <FrontierHistory history={data.history} />
           </div>
           {missing && <p role="status">Rule {missing.slice(0, 10)} is unavailable in this catalog.</p>}
+          {stage === 'validation' && <MixingChecks {...{ rules, onDetails, onSelect }} />}
           {stage === 'validation' && <Repeatability {...{ rules, onDetails, onSelect }} />}
           <GenerationTable history={data.history} withNewRulesOnly={data.withNewRulesOnly} />
           <Members

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { HorizonCheck } from './HorizonCheck'
 import { checkedIsometry, type IsometryReport } from './isometry'
 import type { Physics } from './types'
 import { measurement } from './frontier'
@@ -109,7 +110,10 @@ export default function PhysicsTests({ physics, names, ids }: Props) {
         </section>
       ))}
       {opened && physics.some((p) => p?.stage === 'validation' && p.status === 'complete') &&
-        <WholeLayerCheck ids={ids} names={names} physics={physics} />}
+        <>
+          <HorizonCheck ids={ids} names={names} physics={physics} />
+          <WholeLayerCheck ids={ids} names={names} physics={physics} />
+        </>}
       <p>
         These finite tests describe specific models and sample sizes. A high score
         can coexist with chain-like causal intervals or a loss of interference

@@ -79,3 +79,16 @@ test('show combined leaders without counting them as frontier arrivals', () => {
   assert.equal(validUpdates({ ...feed, combined: { [key]: { ...leader, rule: { ...leader.rule, discovery: 11 } } } }, 2), false)
   assert.equal(validUpdates({ ...feed, combined: { [id]: { ...leader, rule: { ...leader.rule, id } } } }, 2), false)
 })
+
+test('probability-preserving examples use the live catalog without duplicating other lists', () => {
+  const key = 'c'.repeat(64)
+  const item = { ...entry, rule: { ...rule, id: key } }
+  delete item.rule.discovery
+  const audit = { ...feed, mixing: { [key]: item } }
+  assert.equal(validUpdates(audit, 2), true)
+  assert.equal(mergeRules([], audit)[1], item.rule)
+  assert.equal(validUpdates({ ...audit, mixing: null }, 2), false)
+  assert.equal(validUpdates({ ...audit, mixing: [] }, 2), false)
+  assert.equal(validUpdates({ ...audit, mixing: { [id]: entry } }, 2), false)
+  assert.equal(validUpdates({ ...audit, combined: audit.mixing }, 2), false)
+})
