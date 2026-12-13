@@ -101,6 +101,59 @@ zero-radius front earns zero. Comparing event counts with vertex counts is
 a modeling assumption. This test cannot establish a universal speed limit
 or Lorentz symmetry.
 
+### How often does locality sampling miss all usable events?
+
+The round 53 finalists and incumbent had **1,408 histories** across
+11 rules, four seeds and 32 histories per run. All used the early fallback
+of 2,048 events. The [origin counts](../results/propagation_sampling.json)
+come from replaying each prefix and checking every event for a shortest
+directed path of at least twelve steps. All histories contained eligible
+origins, with a median of 22 and a range of 10 to 34. The ranked procedure
+sampled 64 origins per history. In **647 histories it found none**, and in
+523 it found exactly one. All 761 histories with at least one such origin
+produced a locality score. The other 647 had a missing value.
+
+For a fixed sample of n events with k eligible origins, the probability
+that a uniform draw of r distinct origins finds at least one is
+
+    1 − choose(n − k, r) / choose(n, r).
+
+Hold the causal windows fixed. For each of the 44 runs, convolve the 32
+independent Bernoulli distributions using these hit probabilities. The
+table counts histories expected to have at least one usable origin,
+and runs expected to have at least 16 such histories. These are model
+expectations for fresh independent draws. The original 44 runs include
+the seeds used for selection.
+
+| Origins sampled | Expected histories with support out of 1,408 | Expected runs with support in at least half the histories out of 44 |
+| ---: | ---: | ---: |
+| 64 | 715.72 | 26.59 |
+| 128 | 1,070.60 | 43.97 |
+| 256 | 1,330.37 | 44.00 |
+| 2,048 | 1,408 | 44 |
+
+The observed counts at 64 were 761 and 32. The calculation holds the
+histories fixed and only changes the origin sample. Other requirements
+still apply, such as fitting shell volumes inside the spatial curve.
+Increasing the sample can change the mean shell volumes. These counts
+therefore do not predict how many rules would pass the other tests.
+
+For a future protocol, check all origins in this bounded window. Report
+the fraction supporting propagation and an explicit missing result for
+a window with no eligible origins. In two timings on five rules, median
+CPU time per call to the existing native shell routine was 0.11–0.21 ms
+for 2,048 origins, compared with 0.006–0.009 ms for 64. Each measurement
+used 320 alternating pairs after constructing the causal closure. Times
+exclude generating the history and building the closure. This only removes
+randomness in choosing origins. Replacing the early fallback and measuring
+actual spatial displacement remain separate tasks.
+
+```sh
+python -m scripts.propagation_sampling --folder results
+python -m scripts.propagation_sampling --benchmark
+python -m pytest -q tests/test_propagation_sampling.py
+```
+
 ### A local and a nonlocal system can both score 100
 
 Consider a [synthetic control](../results/locality_control.json) on a ring

@@ -207,6 +207,13 @@ python -m scripts.schedule_sweep --checkpoints results/promising --through 58 --
 
 ### Propagation and spatial position
 
+[Exhaustive origin checks](geometry.md#how-often-does-locality-sampling-miss-all-usable-events)
+found usable origins in all 1,408 round 53 finalist histories. The scored
+64-event draw missed all of them in 647 histories and found only one in
+523 more. Checking all 2,048 origins in these causal windows takes about
+0.2 ms per history once the closure is built. In a new protocol I would
+use all origins and report coverage alongside the result.
+
 **The locality proxy can give full credit to long jumps.**
 In [three controls on the same ring](geometry.md#a-local-and-a-nonlocal-system-can-both-score-100),
 off-site signals moved one site, 30 sites, or a mean of 17.16 sites
