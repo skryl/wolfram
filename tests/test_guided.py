@@ -53,6 +53,7 @@ LEADER = Rule(
         "exchanges",
         "spokes",
         "extra_routes",
+        "offsets",
     ],
 )
 def test_balanced_rules_are_deterministic_across_worker_counts(policy):
@@ -792,3 +793,70 @@ def test_extra_routes_exercise_wider_active_products():
                     )
                     == 4 + len(r.rhs) - 12
                 )
+
+
+def test_offsets_add_different_lags_and_inherited_contacts():
+    from wolfram_explorer import confluences, offsets, orbits
+    from wolfram_explorer.rules import connected
+
+    assert confluences.make(13).id.startswith("cc501316d8")
+    assert offsets.make(13, lag=2).id.startswith("f1aacc8641")
+    assert offsets.make(13, lag=1).id.startswith("a1574c90d2")
+    assert (
+        len(
+            {
+                offsets.make(route=k)
+                for k in ("both", "one", "start", "previous", "prior")
+            }
+        )
+        == 5
+    )
+    for change in ({"lag": 3}, {"source": 2}, {"route": "bad"}):
+        with pytest.raises(ValueError, match="return"):
+            offsets.make(**change)
+
+    parent = orbits.mesh()
+    for pool in (((parent, ()),), ()):
+        args = 825418, pool, 60
+        rows = offsets.sample(args)
+        assert len(rows) > 4 and rows == offsets.sample(args)
+        assert len({p for (p, *_), _ in rows}) == len(rows)
+        for (p, source, name, lineage), _ in rows:
+            assert len(p.lhs) == (2 if pool else 3)
+            assert source == ("leaders" if pool else "new")
+            assert lineage == ([parent.id] if pool else [])
+            assert name.startswith("offset.")
+            assert p != parent and connected(p.lhs + p.rhs)
+            assert len(p.rhs) == 12 and 26 <= len(p.lhs[0]) <= 32
+
+
+def test_offset_forecast_averages_field_draws_on_one_trajectory(monkeypatch):
+    from wolfram_explorer import horizon, offsets
+
+    p = offsets.make()
+    calls = []
+    events = []
+    real = horizon._metric_history
+
+    def history(rule, state, seed, count):
+        events.append(count)
+        return real(rule, state, seed, 2048)
+
+    def probe(parents, maximum, seed):
+        calls.append(seed)
+        return (seed - 203131) * 10.0, 16 if seed == 203131 else 32
+
+    monkeypatch.setattr(horizon, "_metric_history", history)
+    monkeypatch.setattr(horizon, "_field_probe", probe)
+    monkeypatch.setattr(horizon, "_with_phases", lambda p, v: v)
+    assert horizon.resampled_estimate(p)[3:5] == (35.0, 16)
+    assert calls == list(range(203131, 203139)) and events == [131072]
+    calls.clear()
+    assert horizon.long_estimate(p)[3:5] == (0.0, 16)
+    assert calls == [203131]
+    monkeypatch.setattr(
+        horizon,
+        "_field_probe",
+        lambda parents, maximum, seed: None if seed == 203136 else (25.0, 16),
+    )
+    assert horizon.resampled_estimate(p) is None

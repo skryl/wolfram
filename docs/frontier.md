@@ -80,6 +80,22 @@ edges. This fits the existing two-million-edge guard with the standard
 starts. The event count, memory guards, and the 16 scored tests stay
 fixed. Higher event budgets can exhaust the guard.
 
+### Merging paths of different lengths
+
+Round 70 (`offsets`) puts one or two earlier assignments on a return
+path. This allows a later event to combine outputs with a different
+number of predecessors on each side. A second stream reassigns contacts
+on validated rules, including labels inherited from the previous match.
+
+A single field sample in the pilot can jump between calibration sizes as
+the endpoint varies. For validation **selection** the search now averages
+eight field probes on the same independent 131,072-event trajectory,
+using seeds 203131 through 203138. All include the final event as one
+candidate endpoint. These are correlated draws, so the pilot still
+counts as one trajectory. The first size stays in the forecast record.
+The official validation continues to use 32 histories, each with its
+original endpoint selection, and the same version 1.0 scores.
+
 ## Measured gains in the first ten batches
 
 The 50,000 new proposals increased coverage at all three stages. At validation, the primary objective, the increase was **0.73303 percentage points** or **33.98% relative to baseline**. The best combined score rose by 3.05 points using unrounded values.

@@ -16,6 +16,11 @@ from .rules import Rule, connected
 
 def make(delay=12, *, contact=("b4",), retain=(), ties=(), split=(3, 2), clear=False):
     """Activate sibling mergers with a delayed trigger and a circulating witness."""
+    return Rule(*_assemble(delay, contact, retain, ties, split, clear))
+
+
+def _assemble(delay, contact, retain, ties, split, clear):
+    """Assemble named rows before canonicalization renumbers labels."""
     n = 2 * delay + 4
     if not 10 <= delay <= 14:
         raise ValueError("Use 10 to 14 steps of delay")
@@ -76,7 +81,7 @@ def make(delay=12, *, contact=("b4",), retain=(), ties=(), split=(3, 2), clear=F
         rows[row][site] = labels[label]
     for row, label in ties:
         rows[row][-2] = labels[label]
-    return Rule([a, b, g], rows)
+    return [a, b, g], rows
 
 
 def examples():

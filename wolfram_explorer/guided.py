@@ -31,6 +31,7 @@ from . import (
     launches,
     markers,
     mesh_paths,
+    offsets,
     orbits,
     paired_clocks,
     pareto,
@@ -97,6 +98,7 @@ POLICIES = {
     "exchanges": exchanges.sample,
     "spokes": spokes.sample,
     "extra_routes": extra_routes.sample,
+    "offsets": offsets.sample,
 }
 
 
@@ -171,6 +173,7 @@ def cohort(archive, n, seed, workers, policy):
         "exchanges",
         "spokes",
         "extra_routes",
+        "offsets",
     ):
         donors = mesh_paths.parents
     elif policy == "witnesses":
@@ -234,6 +237,7 @@ def cohort(archive, n, seed, workers, policy):
                     "exchanges",
                     "spokes",
                     "extra_routes",
+                    "offsets",
                 )
                 else 384,
             ),
@@ -378,12 +382,15 @@ def select(archive, stage, n, workers, policy=None):
         "exchanges",
         "spokes",
         "extra_routes",
+        "offsets",
     ):
         forecast = horizon.long_estimate
     support_target = 22
-    if deep and policy in ("exchanges", "spokes", "extra_routes"):
+    if deep and policy in ("exchanges", "spokes", "extra_routes", "offsets"):
         forecast = horizon.phase_estimate
         support_target = 32
+    if deep and policy == "offsets":
+        forecast = horizon.resampled_estimate
     with ProcessPoolExecutor(workers, initializer=_init_history_worker) as pool:
         predictions = pool.map(
             forecast, (r["rule"] for r in candidates), chunksize=3 if deep else 8

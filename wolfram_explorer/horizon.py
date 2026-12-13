@@ -137,7 +137,20 @@ def cohort(archive, n, seed, workers=4):
     )
 
 
-def _estimate(rule, *, spatial=False):
+def _field_probe(parents, maximum, seed):
+    """The same field protocol on one pilot history and one endpoint draw."""
+    chosen = field.interval(parents, maximum, np.random.default_rng(seed))
+    if chosen is None:
+        return None
+    size = len(chosen[0])
+    if size > 128:
+        # Keep the historic cap on speculative eigenproblems.
+        return 1.0, size
+    vals, _ = field.evaluate(parents, maximum, seed)
+    return score(vals, fill=0)["field"], size
+
+
+def _estimate(rule, *, spatial=False, draws=1):
     """Estimate deep-budget behavior independently of the official random stream."""
     code, events, _, width, _, norm, vis, bal, inner = branch(rule)
     if code:
@@ -149,17 +162,20 @@ def _estimate(rule, *, spatial=False):
     if sim.status != "limit":
         return None
     parents = sim.parent_rows
-    chosen = field.interval(parents, b.interval, np.random.default_rng(seed))
-    if chosen is None:
+    primary = _field_probe(parents, b.interval, seed)
+    if primary is None:
         return None
-    size = len(chosen[0])
-    if size <= 128:
-        vals, _ = field.evaluate(parents, b.interval, seed)
-        field_proxy = score(vals, fill=0)["field"]
-    else:
-        # Price long, thin intervals conservatively, without fitting a
-        # large eigenproblem for every speculative proposal.
-        field_proxy = 1.0
+    field_proxy, size = primary
+    if draws > 1:
+        # A single random upper endpoint can move an interval across a
+        # calibration boundary. Average repeated endpoint draws, retaining
+        # the primary sample size for the proposal's shape signature.
+        for j in range(1, draws):
+            extra = _field_probe(parents, b.interval, seed + j)
+            if extra is None:
+                return None
+            field_proxy += extra[0]
+        field_proxy /= draws
     transfer = int(events), int(width), round(q, 7), round(field_proxy, 5), size
     if not spatial:
         return transfer
@@ -189,9 +205,17 @@ def phase_estimate(rule):
     Test the depth-14 graph at the standard cap. This is a forecast only.
     Pair sampling uses the pilot seed, never a validation or repeat seed.
     """
+    return _with_phases(rule, long_estimate(rule))
+
+
+def resampled_estimate(rule):
+    """Eight field draws on the same simulation. Only for candidate selection."""
+    return _with_phases(rule, _estimate(rule, spatial=True, draws=8))
+
+
+def _with_phases(rule, estimate):
     from . import multiway
 
-    estimate = long_estimate(rule)
     if estimate is None:
         return None
     budget = STAGES["validation"]
