@@ -760,3 +760,42 @@ environments. Run the benchmark driver from the newer checkout.
 python -m scripts.benchmark_subsets --baseline ../old/bin/python --current ../new/bin/python --output projection.json
 python -m scripts.verify_cpu --checkpoints 4068c18195 aaf252cf3b de6dcadd4a 5704190808 707a31b209 --workers 1 --output replay.json
 ```
+
+## V2 throughput and exact replay
+
+The default path uses packed native histories, sparse snapshots at complete
+generation boundaries and the runtime-selected CPU implementation. It also
+keeps a packed representation of every sampled causal order for independent
+field and geometry checks. The reference path retains full histories and
+uses the independent Python probes. Both runs use one numerical library
+thread per worker.
+
+The [paired screening benchmark](../results/v2/benchmark_with_orders.json)
+alternated the two paths on five fixed rules. Over three passes, median
+process time for the five evaluations was 7.18 seconds for the reference
+and 1.02 seconds for automatic dispatch, a ratio of **7.05×**. Every
+returned observation matched after excluding elapsed time. The [earlier
+measurement](../results/v2/benchmark.json) predates retention of packed
+orders. The timings were taken under different loads. They cannot isolate
+the cost of that addition or predict a full validation speedup.
+
+The [larger comparison](../results/v2/dispatch.json) repeated every one of
+the 2,108 v1 finalists through round 71 at v2 screening depth, once with
+automatic CPU dispatch on an AVX-512 host and once with the scalar geometry
+backend. All 7,541 stored causal orders and every other observation,
+including missing measurements, witnesses and scores, were identical
+apart from timings. This is an equality test of the two native paths.
+Some graph sizes dispatch to the same routine in both modes.
+
+With the published v1 archive through at least round 71, use fresh
+directories for each backend.
+
+```bash
+python -m scripts.benchmark_v2 --rounds 3 --output timings.json
+for backend in auto scalar; do
+  wolfram-explorer compare-protocols --source physics.zip --through 71 \
+    --work "check-$backend" --workers 2 --backend "$backend" --limit 2108
+done
+python -m scripts.verify_v2 check-auto/comparison.sqlite check-scalar/comparison.sqlite \
+  --output dispatch.json
+```
