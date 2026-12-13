@@ -43,6 +43,7 @@ LEADER = Rule(
         "transits",
         "orbits",
         "sparse_contacts",
+        "split_paths",
     ],
 )
 def test_balanced_rules_are_deterministic_across_worker_counts(policy):
@@ -469,3 +470,27 @@ def test_optional_contacts_on_guards():
         assert branch(p)[4:] == pytest.approx([1.0] * 5)
     with pytest.raises(ValueError):
         sparse_contacts.layout(left=(3, 51))
+
+
+def test_split_paths_vary_witness_and_contacts_without_changing_defaults():
+    from wolfram_explorer import confluences, split_paths
+    from wolfram_explorer.expansion import branch
+    from wolfram_explorer.rules import connected
+
+    examples = split_paths.examples()
+    assert confluences.make(13).id.startswith("cc501316d8")
+    assert [r.id[:10] for r, _ in examples] == [
+        "18cd2ea253",
+        "979b37e3b0",
+        "44b1ed023e",
+        "405f851030",
+        "1eb0304900",
+    ]
+    for r, _ in examples:
+        assert len(r.lhs) == 3 and len(r.rhs) == 12
+        assert connected(r.lhs + r.rhs)
+        code, channels, states, _, norm, *credits = branch(r)
+        assert (code, channels, states) == (0, 183, 104)
+        assert (norm, *credits) == pytest.approx((1.0,) * 5)
+    with pytest.raises(ValueError):
+        split_paths.make(split=(3, 3))

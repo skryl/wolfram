@@ -14,7 +14,7 @@ from .expansion import _shape, branch
 from .rules import Rule, connected
 
 
-def make(delay=12, *, contact=("b4",), retain=(), ties=()):
+def make(delay=12, *, contact=("b4",), retain=(), ties=(), split=(3, 2), clear=False):
     """Activate sibling mergers with a delayed trigger and a circulating witness."""
     n = 2 * delay + 4
     if not 10 <= delay <= 14:
@@ -31,9 +31,17 @@ def make(delay=12, *, contact=("b4",), retain=(), ties=()):
     e[6:18:2] = [a[0], m, a[8], a[6], a[12], b[14]]
     r = [u, b[-1], p, u, m] + [p] * (n - 5)
     s = [u, p, p, p] + [t] * (n - 4)
-    s[-1], s[-3], s[-5] = x, y, z
     j = [a[4], t, p, a[4], v] + [p] * (n - 5)
-    j[-1], j[-3] = w, v
+    if clear:
+        s[5::2] = [p] * len(s[5::2])
+    # The default carries three pulse labels on s, and w and the delayed
+    # witness v on j. A four-label split omits the circulating copy of v.
+    if split not in ((1, 3), (2, 2), (3, 1), (2, 3), (3, 2)):
+        raise ValueError("Split four or five signals between two products")
+    carriers = iter((x, y, z, w, v))
+    for row, count in zip((s, j), split, strict=True):
+        for offset in range(count):
+            row[-1 - 2 * offset] = next(carriers)
 
     def gate(key, first):
         return [first, key, t, p, u, first] + [t] * (n - 6)
