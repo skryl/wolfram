@@ -32,7 +32,7 @@ template<class I> struct CSR {
 
 // One queue shared across sources. Epoch stamps avoid clearing all n visited
 // flags between origins, important on long paths and for small radii.
-template<class I>
+template<bool Prefetch = true, class I>
 std::size_t scalar_ball(CSR<I> g, Vertex root, int radius, Count* out,
                         std::uint8_t epoch, std::uint8_t* visited, Vertex* queue) {
     std::size_t head = 0, tail = 1;
@@ -44,7 +44,7 @@ std::size_t scalar_ball(CSR<I> g, Vertex root, int radius, Count* out,
 #if defined(__GNUC__) || defined(__clang__)
             // Random CSR rows often miss in cache on wide spatial shells.
             // Only read initialized entries of the current breadth-first layer.
-            if (head + 16 < end)
+            if (Prefetch && head + 16 < end)
                 __builtin_prefetch(g.neighbors + g.offsets[queue[head + 16]]);
 #endif
             const auto u = queue[head];
@@ -65,6 +65,50 @@ std::size_t scalar_ball(CSR<I> g, Vertex root, int radius, Count* out,
         }
     }
     return tail;
+}
+
+// Repeated scalar traversals of a large sparse projection pay for random
+// reads of CSR rows and visit stamps. Number the vertices in breadth-first
+// order within each component and pack a temporary CSR in that order. The
+// caller's graph and the indices used in random walks must stay unchanged.
+template<class I>
+void ordered_balls(CSR<I> g, const Count* starts, std::size_t first, int radius,
+                   Count* out, std::uint8_t* visited, Vertex* queue) {
+    constexpr Vertex unseen = std::numeric_limits<Vertex>::max();
+    std::vector<Vertex> labels(g.n, unseen);
+    std::unique_ptr<I[]> offsets(new I[g.n + 1]);
+    std::unique_ptr<I[]> neighbors(new I[g.offsets[g.n]]);
+    std::size_t head = 0, tail = 0;
+    I cursor = 0;
+    for (std::size_t start = 0; start < g.n; ++start) {
+        if (labels[start] != unseen) continue;
+        labels[start] = static_cast<Vertex>(tail);
+        queue[tail++] = static_cast<Vertex>(start);
+        for (; head < tail; ++head) {
+#if defined(__GNUC__) || defined(__clang__)
+            if (head + 16 < tail)
+                __builtin_prefetch(g.neighbors + g.offsets[queue[head + 16]]);
+#endif
+            const auto u = queue[head];
+            offsets[head] = cursor;
+            for (auto j = g.offsets[u]; j < g.offsets[u + 1]; ++j) {
+                const auto v = g.neighbors[j];
+                if (labels[v] == unseen) {
+                    labels[v] = static_cast<Vertex>(tail);
+                    queue[tail++] = static_cast<Vertex>(v);
+                }
+                neighbors[cursor++] = static_cast<I>(labels[v]);
+            }
+        }
+    }
+    offsets[g.n] = cursor;
+    CSR<I> ordered{offsets.get(), neighbors.get(), g.n};
+    // At least eight of 256 origins are already done. The remaining
+    // queries use distinct nonzero stamps and need no epoch wrap.
+    std::fill_n(visited, g.n, 0);
+    for (std::size_t i = first; i < 256; ++i)
+        scalar_ball<false>(ordered, labels[starts[i]], radius, out + i * radius,
+                           static_cast<std::uint8_t>(i), visited, queue);
 }
 
 #if WOLFRAM_X86_TARGETS
@@ -313,9 +357,25 @@ void compute(CSR<I> g, const Count* starts, std::size_t count, int radius, Count
     }
 #else
     (void)vector_enabled;
-    (void)automatic;
-    (void)symmetric;
 #endif
+    // The dense gather and vector kernels take precedence. Estimate how
+    // many rows the scalar searches will actually read from the balls one
+    // step before the last. The probe answers are part of the output.
+    constexpr std::size_t budget = 128u << 20;
+    if (automatic && symmetric && count == 256 && first < 8 && radius >= 12 &&
+        g.n >= 131072 && g.n <= (budget - sizeof(I)) / (sizeof(I) + sizeof(Vertex)) &&
+        static_cast<std::size_t>(g.offsets[g.n]) <=
+            (budget - sizeof(I) - g.n * (sizeof(I) + sizeof(Vertex))) / sizeof(I)) {
+        while (first < 8) one();
+        Count rows = 0;
+        for (std::size_t i = 1; i <= 8; ++i)
+            rows += out[i * radius - 2];
+        // Project at least four full passes over the graph.
+        if (8 * rows >= static_cast<Count>(g.n)) {
+            ordered_balls(g, starts, first, radius, out, visited.data(), queue.get());
+            return;
+        }
+    }
     while (first < count) one();
 }
 

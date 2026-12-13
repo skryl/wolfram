@@ -69,3 +69,25 @@ def test_equal_worker_comparison_validates_every_result():
     assert rewrite_rates(info, info)["serial"]["speedup"] == 1
     with pytest.raises(ValueError, match="same rule"):
         rewrite_rates(info, dict(info, workers=3))
+
+
+def test_checkpoint_replay_uses_canonical_seed_and_unambiguous_rule(tmp_path):
+    import json
+    from pathlib import Path
+
+    from scripts.verify_cpu import load_checkpoints
+
+    root = Path(__file__).resolve().parents[1] / "results"
+    ((task, expected),) = load_checkpoints(root, ["cc501316d8"])
+    rule, stage, seed, pool = task
+    assert rule.id == expected["id"]
+    assert (stage, seed, pool) == ("validation", 0, None)
+    assert "generation" not in expected and "seconds" not in expected["details"]
+    for ids in [["missing"], [""], [rule.id, rule.id[:10]]]:
+        with pytest.raises(ValueError):
+            load_checkpoints(root, ids)
+    folder = tmp_path / "promising"
+    folder.mkdir()
+    (folder / "bad.json").write_text(json.dumps(dict(expected, generation=55)))
+    with pytest.raises(ValueError, match="Invalid"):
+        load_checkpoints(tmp_path, ["bad"])

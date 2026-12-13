@@ -1,0 +1,33 @@
+{
+  "attempts": 5,
+  "statuses": {
+    "complete": 5
+  },
+  "pareto": [
+    "473d783d6e687b4afe21d5d68a2d92f152fec5ca94047b0da7f6d47a09ee56d9",
+    "5d231ab50cd985e2740e08d1804d6ffc48af3c23ff0b093a8e32442d3e902072",
+    "cc501316d894684df93fa302501bfe27a483e741764c5746d9a258c87694464a"
+  ],
+  "hypervolume_fraction": 0.17325506936134097,
+  "highest_overall": {
+    "id": "473d783d6e687b4afe21d5d68a2d92f152fec5ca94047b0da7f6d47a09ee56d9",
+    "score": 56.1311730745186
+  },
+  "results_sha256": "7199f0662f30063a0d905f39e4f7598f215c95ee5c867c72b0f2092a15f967c0",
+  "features": {
+    "avx512": true,
+    "compiled_simd": true,
+    "native_build": false,
+    "auto": "avx512"
+  },
+  "selection": {
+    "checkpoints": [
+      "2e4dbcbfbcf9eac1c731bfd56e523b08835c6d0834880c7c241cfb4fc4384f95",
+      "473d783d6e687b4afe21d5d68a2d92f152fec5ca94047b0da7f6d47a09ee56d9",
+      "5d231ab50cd985e2740e08d1804d6ffc48af3c23ff0b093a8e32442d3e902072",
+      "a47cec0aa00c2d1588e878b66724d0c6cf3db7f42d8bf9b41c5139bf16b4052a",
+      "cc501316d894684df93fa302501bfe27a483e741764c5746d9a258c87694464a"
+    ]
+  },
+  "comparison": "Exact full validation records excluding elapsed seconds"
+}

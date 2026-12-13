@@ -501,3 +501,41 @@ two-branch proposals and from 0.649 to 0.173 on the transit proposals.
 The results matched exactly. The four-position control took about 0.003
 seconds with either implementation. This optimization only affects
 complexity annotation, which is separate from physics scoring.
+
+### Sparse neighborhoods at validation depth
+
+On some large sparse graphs the 256 volume probes visit many of the
+same vertices in different orders. The automatic path now numbers
+vertices in breadth-first order within each component and packs a
+temporary copy of the adjacency rows in that order. This keeps nearby
+vertices close in memory. It leaves the original graph, random walk
+order, origins and output ordering unchanged.
+
+Dense and vector paths still have priority. Reordering applies only to
+symmetric projections of at least 131,072 vertices, 256 origins and a
+radius of at least 12. The first eight probes must predict at least four
+graph passes over all 256 probes. The additional arrays must fit in
+128 MiB. The scalar implementation remains directly selectable.
+
+| [Benchmark](../results/neighborhood_benchmark.json) | Single-worker CPU time |
+|---|---:|
+| Scalar traversal | 8.482 s |
+| Automatic path, including the temporary copy | 3.473 s |
+| Ratio of the summed per-graph medians | 2.44× |
+
+Each of four rules used two initial graphs with 131,072 events per run.
+The benchmark alternated implementation order over three repetitions.
+All 65,536 volume counts agreed. The individual speedups ranged from
+1.07× to 3.50× on this machine. These timings cover the neighborhood
+calculation only, excluding the simulator, projection and remaining tests.
+
+A [separate replay](../results/neighborhood_replay.json) recomputed five
+complete validation records saved before this change. All fields except
+elapsed time matched exactly, including the family scores, individual
+credits, uncertainty endpoints and history summaries. The frontier
+statistics in that file refer only to the five examples.
+
+```bash
+python scripts/benchmark_neighborhood.py --repeats 3 --output neighborhood.json
+python scripts/verify_cpu.py --checkpoints 473d783d6e cc501316d8 5d231ab50c a47cec0aa0 2e4dbcbfbc --workers 1 --output replay.json
+```

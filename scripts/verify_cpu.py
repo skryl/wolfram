@@ -1,4 +1,4 @@
-"""Replay all saved validation attempts in full mode against read-only ledgers."""
+"""Replay full validations against read-only ledgers or published checkpoints."""
 
 import argparse
 import hashlib
@@ -43,9 +43,35 @@ def load_jobs(root, name, *, through=None):
         return jobs
 
 
+def load_checkpoints(root, prefixes):
+    """Reproduce published seed-zero records without the full SQLite campaign."""
+    paths = list((root / "promising").glob("*.json"))
+    seen = set()
+    jobs = []
+    for prefix in prefixes:
+        matches = [p for p in paths if p.stem.startswith(prefix)]
+        if len(matches) != 1 or not prefix:
+            raise ValueError(f"Expected one checkpoint for {prefix!r}")
+        path = matches[0]
+        row = json.loads(path.read_bytes())
+        rule = Rule(row["lhs"], row["rhs"])
+        if (
+            rule.id != row["id"]
+            or rule.id != path.stem
+            or rule.id in seen
+            or row["stage"] != "validation"
+            or row["status"] != "complete"
+        ):
+            raise ValueError(f"Invalid or duplicate checkpoint for {prefix}")
+        seen.add(rule.id)
+        row.pop("generation")
+        jobs.append(((rule, "validation", 0, None), row))
+    return jobs
+
+
 def verify(expected, actual):
     for row in (expected, actual):
-        row["details"].pop("seconds")
+        row["details"].pop("seconds", None)
     if encoded(expected) != encoded(actual):
         keys = sorted(
             k
@@ -77,17 +103,28 @@ def main():
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--through", type=int, help="Last completed frontier generation")
     p.add_argument("--min-arity", type=int, default=1, help="Only replay wider rules")
+    p.add_argument(
+        "--checkpoints",
+        nargs="+",
+        metavar="ID",
+        help="Replay public results/promising files by ID prefix without SQLite",
+    )
     args = p.parse_args()
-    jobs = [
-        job
-        for name in ("reference", "frontier")
-        for job in load_jobs(args.results, name, through=args.through)
-        if len(job[0][0].lhs[0]) >= args.min_arity
-    ]
-    if not jobs:
-        p.error("No matching validation attempts")
-    # Start expensive rules early. Each job replays all histories serially.
-    jobs.sort(key=lambda job: -job[1]["details"]["seconds"])
+    if args.checkpoints:
+        if args.min_arity != 1 or args.through is not None:
+            p.error("Choose checkpoints or ledger filters")
+        jobs = load_checkpoints(args.results, args.checkpoints)
+    else:
+        jobs = [
+            job
+            for name in ("reference", "frontier")
+            for job in load_jobs(args.results, name, through=args.through)
+            if len(job[0][0].lhs[0]) >= args.min_arity
+        ]
+        if not jobs:
+            p.error("No matching validation attempts")
+        # Start expensive rules early. Each job replays all histories serially.
+        jobs.sort(key=lambda job: -job[1]["details"]["seconds"])
     rows = []
     with ProcessPoolExecutor(args.workers, initializer=_init_history_worker) as pool:
         pending = {pool.submit(_worker, task): old for task, old in jobs}
@@ -106,6 +143,8 @@ def main():
     result["features"] = cpu_features()
     if args.min_arity > 1 or args.through is not None:
         result["selection"] = {"through": args.through, "min_arity": args.min_arity}
+    if args.checkpoints:
+        result["selection"] = {"checkpoints": sorted(r["id"] for r in rows)}
     result["comparison"] = "Exact full validation records excluding elapsed seconds"
     args.output.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
 

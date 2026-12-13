@@ -127,3 +127,40 @@ def test_dense_symmetric_ball_counts_match_directed_kernel(dtype, count):
     auto = _native.ball_volumes(*inputs, assume_symmetric=True)
     np.testing.assert_array_equal(auto, pushed)
     assert auto[0, -1] == n - 128 and auto[-1, -1] == 65
+
+
+@pytest.mark.parametrize("dtype", [np.int32, np.int64])
+def test_sparse_ordered_ball_counts_preserve_all_origins_and_input(dtype):
+    # Scattered 64 x 64 tori form disconnected components. Each full ball
+    # spans about 1.7 percent of the graph. The first eight queries have
+    # enough work to select the temporary breadth-first numbering.
+    side = 64
+    count = 32
+    n = count * side**2
+    rng = np.random.default_rng(11113)
+    labels = rng.permutation(n + 3).astype(dtype)
+    blocks = labels[:n].reshape(count, side, side)
+    links = [
+        np.roll(blocks, shift, axis=axis).ravel()
+        for axis in (1, 2)
+        for shift in (-1, 1)
+    ]
+    # Include both a repeated neighbor and a loop. Three isolates remain.
+    order = np.argsort(labels[:n])
+    columns = np.stack([*links, links[1], labels[:n]], axis=1)[order].ravel()
+    ptr = np.r_[0, np.cumsum(np.bincount(labels[:n], minlength=n + 3) * 6)].astype(
+        dtype
+    )
+    roots = np.r_[labels[:8], labels[-3:], labels[::997], np.repeat(labels[0], 256)][
+        :256
+    ]
+    args = (ptr, columns, roots)
+    before = [arr.copy() for arr in args]
+    pushed = _native.ball_volumes(*args, 33, backend="scalar")
+    ordered = _native.ball_volumes(*args, 33, assume_symmetric=True)
+    np.testing.assert_array_equal(ordered, pushed)
+    np.testing.assert_array_equal(ordered[8:11], 1)
+    np.testing.assert_array_equal(ordered[-1], ordered[0])
+    assert ordered[-1, -2] == 2 * 32 * 33 - 1
+    for arr, copy in zip(args, before, strict=True):
+        np.testing.assert_array_equal(arr, copy)
