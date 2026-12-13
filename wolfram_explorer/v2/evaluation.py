@@ -101,6 +101,9 @@ def combine(primary, repeats):
     ok = original["verification"]["provisional"] and all(r["provisional"] for r in rows)
     primary.verified = _geometric(primary.scores) if ok else None
     scores = [r["scores"]["overall"] for r in rows]
+    # Keep raw checks even if the original passed and repeats were run
+    # automatically, so a verified score never rests on a summary alone.
+    original["independent"] = [item.as_dict() for item in repeats]
     original["replication"] = {
         "runs": rows,
         "verified": ok,

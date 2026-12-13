@@ -9,7 +9,8 @@ from collections import Counter
 from ..evaluation import clean
 from ..pareto import AXES, _layers
 from ..rules import Rule
-from .evaluation import _geometric, repeat_seeds
+from .evaluation import Result, _geometric, combine, repeat_seeds
+from .evidence import measurements, replication
 from .protocol import STAGES, VERSION, config, seed_for
 from .statistics import summarize
 
@@ -76,7 +77,7 @@ def leaderboard(
     return out
 
 
-def check_row(row, expected_seed):
+def check_row(row, expected_seed, *, replay=False):
     """Re-aggregate all retained schedule pairs and stratified bootstrap draws."""
     rule = Rule(row["lhs"], row["rhs"])
     d, stage = row["details"], row["stage"]
@@ -88,6 +89,7 @@ def check_row(row, expected_seed):
         or d["campaign_seed"] != expected_seed
         or d["seed"] != seed_for(expected_seed, d["representative"], stage)
         or len(d["pairs"]) * 2 != budget.histories
+        or not measurements(rule, row, replay)
     ):
         return False
     metrics, scores, lower, upper, verification = summarize(
@@ -104,25 +106,42 @@ def check_row(row, expected_seed):
         return False
     repeat = d.get("replication")
     if repeat:
-        if tuple(r["seed"] for r in repeat["runs"]) != repeat_seeds(expected_seed):
+        if stage != "validation" or not replication(
+            repeat, expected_seed, d["representative"], verification["provisional"]
+        ):
             return False
-        ok = verification["provisional"] and all(
-            r["provisional"] for r in repeat["runs"]
+        raw = d.get("independent", [])
+        seeds = repeat_seeds(expected_seed)
+        if len(raw) != len(seeds) or any(
+            "replication" in item["details"] or not check_row(item, seed, replay=replay)
+            for item, seed in zip(raw, seeds)
+        ):
+            return False
+        expected = combine(
+            Result(**dict(row, details=dict(d))), [Result(**item) for item in raw]
         )
-        if repeat["verified"] != ok:
+        if expected.details["replication"] != repeat:
             return False
+        ok = repeat["verified"]
     else:
+        if "independent" in d:
+            return False
         ok = False
     return row["verified"] == (_geometric(scores) if ok else None)
 
 
-def audit(ledger):
+def audit(ledger, *, replay=True):
     meta = ledger.meta()
     ledger._check(meta)
+    ledger._index()
     counts = Counter()
     failed = []
-    for stage, key, status, blob in ledger.db.execute(
-        "SELECT stage,id,status,result FROM jobs WHERE name=? ORDER BY stage,id",
+    for stage, key, status, blob, raw, *observed in ledger.db.execute(
+        """SELECT stage,id,j.status,j.result,j.rule,r.status,r.overall,r.space,r.field,
+                  r.interference,r.lower,r.upper,r.potential,v.verified
+           FROM jobs j LEFT JOIN ratings r USING(name,stage,id)
+           LEFT JOIN verification v USING(name,stage,id)
+           WHERE j.name=? ORDER BY stage,id""",
         (ledger.campaign,),
     ):
         counts[status] += 1
@@ -135,9 +154,27 @@ def audit(ledger):
                 and row["id"] == key
                 and row["status"] == status
                 and status != "error"
-                and check_row(row, meta["seed"])
+                and Rule(**json.loads(raw)).id == key
+                and observed
+                == [
+                    status,
+                    row["scores"]["overall"],
+                    *(row["scores"][k] for k in AXES),
+                    row["lower"],
+                    row["upper"],
+                    row["potential"],
+                    row["verified"],
+                ]
+                and check_row(row, meta["seed"], replay=replay)
             )
-        except (KeyError, IndexError, ValueError, TypeError, zlib.error):
+        except (
+            KeyError,
+            IndexError,
+            ValueError,
+            TypeError,
+            ArithmeticError,
+            zlib.error,
+        ):
             passed = False
         if not passed:
             failed.append([stage, key])
@@ -145,6 +182,7 @@ def audit(ledger):
         "protocol": VERSION,
         "fingerprint": config()["fingerprint"],
         "counts": dict(counts),
+        "recomputed_orders": replay,
         "passed": bool(counts) and not failed and not counts["pending"],
         "failures": failed,
     }

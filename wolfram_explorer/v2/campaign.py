@@ -98,6 +98,14 @@ def _retest(ledger, folder, targets, workers, limit, progress):
             # A passing original already ran its obligatory three seeds
             # during evaluation. Do not select a second set of repeats.
             if "replication" in primary.details:
+                for item in primary.details["independent"]:
+                    seed = item["details"]["campaign_seed"]
+                    path = folder / "independent" / f"{key}-{seed}.json.gz"
+                    if path.exists():
+                        if json.loads(gzip.decompress(path.read_bytes())) != item:
+                            raise ValueError("Changed independent result")
+                    else:
+                        write(path, item)
                 continue
             repeats = []
             for seed in repeat_seeds(primary.details["campaign_seed"]):

@@ -116,6 +116,13 @@ def observe(parents, end, seed, *, attempts, reference=False, detailed=False):
         rng = np.random.default_rng(seed_for(seed, "region", i))
         intervals, info = sample(parents, a, b, rng, attempts=attempts)
         region = dict(range=[a, b], **info, causal=None, scales={})
+        # Keep the exact thinned transitive orders used by both probes.
+        # Rows are time ordered. Packing preserves the full signed spectrum
+        # for independent recomputation without copying every eigenvector.
+        region["orders"] = {
+            str(n): np.packbits(pick.order).tobytes().hex()
+            for n, pick in intervals.items()
+        }
         if intervals:
             chosen = intervals[max(intervals)]
             region["causal"] = dict(
