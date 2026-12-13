@@ -236,6 +236,14 @@ the assumed field, spacetime dimension or vacuum.
 | Entropy | 4 | The restricted generalized eigenproblem measures a specific finite entropy density. Two subregions can be identical. In 64 independent flat 16-event trials, 29 selected the same region twice and only 39 yielded both subregion metrics. A 16-chain earns 87.51/100. | Require distinct, sufficiently large regions and retained modes. Compare entropy scaling over multiple volumes to controls, including chains and low-dimensional orders. |
 | Cutoff stability | 3 | Two cutoffs can retain exactly the same modes. At 16 events both the chain and the measurable flat controls get 100/100. In the campaign, 791 complete rules score within 0.000001 of full credit. | Record the modes removed by each cut. Test a range of cutoffs and report an uninformative result when none changes the effective rank. |
 
+[A link-count check](field.md#a-link-bound-on-the-spectrum-credit) finds
+a second, size-dependent effect. An exact match to all six reference
+quantiles at 512 events requires at least 3,302 links. At three inputs per
+rewrite an unthinned interval can have at most 1,527. Its spectrum credit
+cannot reach even 0.001/100. Thinning changes this calculation because
+discarding an intermediate event can create new links. Count the retained
+links and compare against controls with similar link density.
+
 ### A finite-size check
 
 All values here use fresh control seeds. Each flat score averages observable

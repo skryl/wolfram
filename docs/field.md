@@ -246,3 +246,84 @@ python -m scripts.field_specificity --output field_specificity.json
 python -m scripts.field_specificity --replicate --output field_replication.json
 python -m scripts.calibration_sensitivity --output calibration_sensitivity.json
 ```
+
+## A link bound on the spectrum credit
+
+There is an architectural constraint on one of the four field tests.
+On an **unthinned** open interval of 512 events, a rule that consumes
+three edges per event can earn at most **0.00046 out of 100** for the six
+spectral quantiles. At 16 events this argument excludes no degree class.
+Larger samples can make a bounded-degree rule's local structure much
+easier to distinguish from a flat 3+1 sprinkling. Whether that mismatch
+should count against a proposed microscopic model depends on which
+coarse graining is meant to recover a continuum field.
+
+| Retained events | Median links in the 24 reference orders | Links required for an exact match, at least | Upper bound on spectrum points for 2 inputs | For 3 inputs |
+| ---: | ---: | ---: | ---: | ---: |
+| 16 | 8.5 | 9 | — | — |
+| 32 | 38 | 36 | — | — |
+| 64 | 144.5 | 113 | — | — |
+| 128 | 524.5 | 371 | 5.14 | — |
+| 256 | 1,791 | 1,099 | 0.000060 | 3.20 |
+| 512 | 5,698.5 | 3,302 | 0.000000000084 | 0.00046 |
+
+Point bounds are rounded up. Dashes indicate no informative bound from
+these witnesses. The reference medians are taken separately at each
+quantile, so matching them does not require matching the median link count.
+These are necessary conditions on a **single interval**. They do not
+bound the whole field family or the overall score of a rule.
+
+### Why links constrain these quantiles
+
+Let L be the zero-one cover matrix of the retained causal order, with h
+links, and let H = i(L − Lᵀ). Each link contributes two to the trace of
+H². Eigenvalues come in opposite pairs, so the nonnegative upper half x
+of its ordered spectrum has squared norm h. For even n, the measured
+six-vector is aQx, with a = 1/(2π√6) and Q the linear interpolation
+matrix for the six v1 quantile positions. Write μ for the reference
+vector and s for the scalar scale.
+
+Take a six-vector z with positive inner product with μ. Choose u with
+each suffix sum at least the corresponding suffix sum of Qᵀz. Since x
+is a nonnegative sum of suffix indicators, zᵀQx ≤ uᵀx ≤ ‖u‖√h.
+Consequently an exact match requires h ≥ (zᵀμ / (a‖u‖))². More generally,
+
+    ‖μ − aQx‖ ≥ max(0, zᵀμ − a‖u‖√h) / ‖z‖ = d
+    spectrum credit ≤ exp(−d² / (12s²)).
+
+The cover graph has no undirected triangles. A triangle would have two
+vertices ordered via the third, contradicting the definition of a cover.
+In an unthinned open interval every intervening event lies in the
+interval, so each cover is an actual direct event dependency. With
+indegree bounded by m and n ≥ 2m, the first 2m vertices in topological
+order have at most m² links by Mantel's theorem. Each later vertex adds
+at most m, giving a total of at most m(n − m). Reversing time gives the
+same bound using the output count. With three inputs and 512 events,
+h ≤ 3 × 509 = 1,527.
+
+### Where the argument stops
+
+Thinning can introduce new covers. Consider two binary trees sharing a
+root, the first merging four leaves and the second branching to four.
+Keeping just the leaves turns a degree-two dependency network into a
+complete bipartite cover graph with 16 links. The unthinned degree-two
+bound for eight events is 12. The spectral inequality still applies if
+we count h **after** sampling. Record both interval sizes, the actual
+cover count, and rank. Compare controls with matched link counts alongside
+the fixed 4D reference before interpreting a high or low spectral credit.
+
+The [stored witnesses](../results/spectrum_control.json) use integer z.
+The optimizer suggests directions only. The check recomputes u, verifies
+each suffix inequality using fractions, and bounds the square root from
+above. This treats the archived binary64 reference and normalization as
+given, in exact arithmetic. The displayed exponential and numerical
+eigensolver have ordinary floating-point uncertainty. A second test
+reconstructs Q using quantiles of monotone step functions and checks the
+bounds by taking successive maximum slopes of reversed cumulative sums.
+
+```sh
+python -m scripts.spectrum_control --verify
+python -m pytest -q tests/test_spectrum_control.py
+# Regenerate the finite references and search for separating directions.
+python -m scripts.spectrum_control --output /tmp/spectrum.json
+```
