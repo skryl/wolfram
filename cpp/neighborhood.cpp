@@ -12,6 +12,7 @@
 #include <memory>
 #include <stdexcept>
 #include <string>
+#include <type_traits>
 #include <vector>
 
 #if WOLFRAM_X86_TARGETS
@@ -67,17 +68,121 @@ std::size_t scalar_ball(CSR<I> g, Vertex root, int radius, Count* out,
     return tail;
 }
 
+// Locally dense rows can share one 64-bit entry per block of neighbors.
+// The low 48 bits mark vertices in the block, the upper 16 identify it.
+// Combining entries with OR preserves this tag because every incoming word
+// in a given accumulator has the same destination block.
+namespace packed {
+using Word = std::uint64_t;
+constexpr unsigned width = 48;
+constexpr Word mask = (Word{1} << width) - 1;
+constexpr std::size_t limit = width * 65536;
+constexpr std::size_t blocks(std::size_t n) { return (n + width - 1) / width; }
+
+#if WOLFRAM_X86_TARGETS
+template<bool Sparse, class I>
+WOLFRAM_AVX512 int scatter(const I* offsets, const Word* neighbors,
+                           const Word* active, int count, Word* pending, Vertex* touched) {
+    int size = 0;
+    for (int j = 0; j < count; ++j) {
+        const auto entry = active[j];
+        const auto base = (entry >> width) * width;
+        for (auto bits = entry & mask; bits; bits &= bits - 1) {
+            const auto u = base + std::countr_zero(bits);
+            for (auto k = offsets[u]; k < offsets[u + 1]; ++k) {
+                const auto word = neighbors[k];
+                const auto b = word >> width;
+                if constexpr (Sparse) {
+                    // One spare slot allows a speculative write on repeats.
+                    touched[size] = static_cast<Vertex>(b);
+                    size += pending[b] == 0;
+                }
+                pending[b] |= word;
+            }
+        }
+    }
+    return size;
+}
+
+template<class I>
+WOLFRAM_AVX512 void traverse(const I* offsets, const Word* neighbors,
+                             const std::vector<Vertex>& labels, const Count* starts,
+                             std::size_t first, int radius, Count* out) {
+    const int n = static_cast<int>(blocks(labels.size()));
+    const int padded = (n + 7) & ~7;
+    std::vector<Word> seen(padded), pending(padded), active(padded);
+    std::vector<Vertex> touched(n + 1);
+    for (std::size_t i = first; i < 256; ++i) {
+        std::fill(seen.begin(), seen.end(), 0);
+        const auto x = labels[starts[i]];
+        seen[x / width] = Word{1} << (x % width);
+        active[0] = seen[x / width] | (Word{x / width} << width);
+        Count total = 1;
+        int count = 1;
+        auto* row = out + i * radius;
+        for (int d = 0; d < radius; ++d) {
+            // Finish the entire shell before changing the active blocks.
+            // Clear all pending words, even on the last step of a query.
+            if (count * 64 < n) {
+                int size = scatter<true>(offsets, neighbors, active.data(), count,
+                                         pending.data(), touched.data());
+                count = 0;
+                for (int j = 0; j < size; ++j) {
+                    const auto b = touched[j];
+                    const auto word = pending[b];
+                    const auto added = word & ~seen[b] & mask;
+                    pending[b] = 0;
+                    seen[b] |= word;
+                    total += std::popcount(added);
+                    active[count] = added | (word & ~mask);
+                    count += added != 0;
+                }
+            } else {
+                scatter<false>(offsets, neighbors, active.data(), count, pending.data(), nullptr);
+                count = 0;
+                const auto keep = _mm512_set1_epi64(mask);
+                const auto zero = _mm512_setzero_si512();
+                auto sum = zero;
+                for (int b = 0; b < padded; b += 8) {
+                    auto word = _mm512_loadu_si512(pending.data() + b);
+                    auto old = _mm512_loadu_si512(seen.data() + b);
+                    auto bits = _mm512_and_si512(_mm512_andnot_si512(old, word), keep);
+                    sum = _mm512_add_epi64(sum, _mm512_popcnt_epi64(bits));
+                    _mm512_storeu_si512(seen.data() + b, _mm512_or_si512(old, word));
+                    _mm512_storeu_si512(pending.data() + b, zero);
+                    auto live = _mm512_cmpneq_epi64_mask(bits, zero);
+                    auto item = _mm512_or_si512(bits, _mm512_andnot_si512(keep, word));
+                    _mm512_mask_compressstoreu_epi64(active.data() + count, live, item);
+                    count += std::popcount(live);
+                }
+                total += _mm512_reduce_add_epi64(sum);
+            }
+            row[d] = total;
+            if (!count || total == static_cast<Count>(labels.size())) {
+                std::fill(row + d + 1, row + radius, total);
+                break;
+            }
+        }
+    }
+}
+#endif
+}  // namespace packed
+
 // Repeated scalar traversals of a large sparse projection pay for random
 // reads of CSR rows and visit stamps. Number the vertices in breadth-first
 // order within each component and pack a temporary CSR in that order. The
 // caller's graph and the indices used in random walks must stay unchanged.
-template<class I>
-void ordered_balls(CSR<I> g, const Count* starts, std::size_t first, int radius,
+template<bool Pack = false, class I>
+bool ordered_balls(CSR<I> g, const Count* starts, std::size_t first, int radius,
                    Count* out, std::uint8_t* visited, Vertex* queue) {
     constexpr Vertex unseen = std::numeric_limits<Vertex>::max();
     std::vector<Vertex> labels(g.n, unseen);
     std::unique_ptr<I[]> offsets(new I[g.n + 1]);
-    std::unique_ptr<I[]> neighbors(new I[g.offsets[g.n]]);
+    using Entry = std::conditional_t<Pack, packed::Word, I>;
+    const I capacity = g.offsets[g.n] / (Pack ? 2 : 1);
+    std::unique_ptr<Entry[]> neighbors(new Entry[capacity]);
+    // One-based index of the most recently appended word in each block.
+    std::vector<I> last(Pack ? packed::blocks(g.n) : 0);
     std::size_t head = 0, tail = 0;
     I cursor = 0;
     for (std::size_t start = 0; start < g.n; ++start) {
@@ -97,18 +202,41 @@ void ordered_balls(CSR<I> g, const Count* starts, std::size_t first, int radius,
                     labels[v] = static_cast<Vertex>(tail);
                     queue[tail++] = static_cast<Vertex>(v);
                 }
-                neighbors[cursor++] = static_cast<I>(labels[v]);
+                if constexpr (Pack) {
+                    const auto label = labels[v];
+                    const auto block = label / packed::width;
+                    const auto bit = Entry{1} << (label % packed::width);
+                    auto& index = last[block];
+                    if (index <= offsets[head]) {
+                        if (cursor == capacity) return false;
+                        neighbors[cursor++] = (Entry{block} << packed::width) | bit;
+                        index = cursor;
+                    } else {
+                        neighbors[index - 1] |= bit;
+                    }
+                } else {
+                    neighbors[cursor++] = static_cast<I>(labels[v]);
+                }
             }
         }
     }
     offsets[g.n] = cursor;
-    CSR<I> ordered{offsets.get(), neighbors.get(), g.n};
-    // At least eight of 256 origins are already done. The remaining
-    // queries use distinct nonzero stamps and need no epoch wrap.
-    std::fill_n(visited, g.n, 0);
-    for (std::size_t i = first; i < 256; ++i)
-        scalar_ball<false>(ordered, labels[starts[i]], radius, out + i * radius,
-                           static_cast<std::uint8_t>(i), visited, queue);
+    if constexpr (Pack) {
+#if WOLFRAM_X86_TARGETS
+        packed::traverse(offsets.get(), neighbors.get(), labels, starts, first, radius, out);
+#else
+        static_assert(!Pack);
+#endif
+    } else {
+        CSR<I> ordered{offsets.get(), neighbors.get(), g.n};
+        // At least eight of 256 origins are already done. The remaining
+        // queries use distinct nonzero stamps and need no epoch wrap.
+        std::fill_n(visited, g.n, 0);
+        for (std::size_t i = first; i < 256; ++i)
+            scalar_ball<false>(ordered, labels[starts[i]], radius, out + i * radius,
+                               static_cast<std::uint8_t>(i), visited, queue);
+    }
+    return true;
 }
 
 #if WOLFRAM_X86_TARGETS
@@ -372,6 +500,20 @@ void compute(CSR<I> g, const Count* starts, std::size_t count, int radius, Count
             rows += out[i * radius - 2];
         // Project at least four full passes over the graph.
         if (8 * rows >= static_cast<Count>(g.n)) {
+#if WOLFRAM_X86_TARGETS
+            // Try block compression only when the probe predicts at least
+            // sixteen passes and rows are wide enough to share targets.
+            // Reserve one extra byte per vertex for block scratch space.
+            // A failed packing attempt writes no results and releases its
+            // storage before the ordinary ordered traversal is started.
+            if (2 * rows >= static_cast<Count>(g.n) && g.n <= packed::limit &&
+                g.offsets[g.n] >= static_cast<Count>(9 * g.n) &&
+                static_cast<std::size_t>(g.offsets[g.n]) <=
+                    (budget - sizeof(I) - g.n * (sizeof(I) + sizeof(Vertex) + 1)) / sizeof(Vertex) &&
+                wolfram_cpu::has_avx512() &&
+                ordered_balls<true>(g, starts, first, radius, out, visited.data(), queue.get()))
+                return;
+#endif
             ordered_balls(g, starts, first, radius, out, visited.data(), queue.get());
             return;
         }

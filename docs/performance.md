@@ -593,3 +593,52 @@ dispatch. A resumed run checks the stored checksum and compares the
 result with the requested ledger or checkpoint again. Omit the option
 to start an independent replay. A fresh replay is appropriate after
 changes to the system environment or numerical libraries.
+
+### Packed neighbors on large sparse graphs
+
+After breadth-first renumbering, nearby vertices frequently appear
+together in projections of wide hyperedges. A temporary adjacency row
+can store a 48-bit mask for each destination block and a 16-bit block
+index. Each origin has a separate traversal. A narrow shell tracks
+touched blocks explicitly. For larger shells, AVX-512 counts new
+vertices and compresses the active blocks for the next shell. Pending
+updates stay separate until the whole shell has been scanned.
+
+This path requires automatic dispatch, the existing sparse projection
+checks, AVX-512 with vector population count, at most 3,145,728 vertices,
+mean degree at least nine and a probe projecting at least 16 passes over
+the graph. The temporary copy and its block buffers must fit the same
+128 MiB budget. If the input cannot be compressed to at most one entry
+per two neighbors, the code releases the attempted copy and rebuilds
+the ordered scalar traversal. The forced scalar and directed paths are
+unchanged.
+
+| Eight graphs with 256 origins and 32 radii | Sum of median CPU seconds |
+|---|---:|
+| [Previous automatic dispatch](../results/packed_before.json) | 9.335 |
+| [Automatic dispatch with packing](../results/packed_after.json) | 7.647 |
+| Ratio | 1.22× |
+
+The measurements used two starting states per rule and 131,072 events.
+Each run included packing time and excluded graph generation. All 65,536
+counts matched the forced scalar method and the prior version exactly.
+The ratio of prior to new median time ranged from 0.94 to 1.38 across the
+eight cases. The first `5d231ab50c` graph was slower. These are three
+repetitions per graph on a shared CPU. Each binary alternated scalar and
+automatic dispatch internally. The previous binary ran first.
+
+An additional comparison exercised 21 graph sizes including partial blocks,
+isolated vertices and the highest possible block index using both 32-bit
+and 64-bit CSR arrays under address and undefined-behavior sanitizers.
+The packed and ordered traversals agreed in all 42 cases.
+
+Replaying [five full validation records](../results/incidence_replay.json)
+also reproduced their complete reports and the same digest as before
+packing. The comparison omits elapsed time only. To repeat the isolated
+benchmark with both binaries, use this driver on the extension from
+`3fbf410` and again after rebuilding with packing.
+
+```bash
+python -m scripts.benchmark_neighborhood --rules aaf252cf3b 44efe7de27 2e262fba30 5d231ab50c --repeats 3 --output timings.json
+python -m scripts.verify_cpu --checkpoints aaf252cf3b 44efe7de27 2e262fba30 29d55a120e 0118e31ca0 --workers 1 --output validation.json
+```

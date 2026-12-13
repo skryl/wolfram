@@ -164,3 +164,45 @@ def test_sparse_ordered_ball_counts_preserve_all_origins_and_input(dtype):
     assert ordered[-1, -2] == 2 * 32 * 33 - 1
     for arr, copy in zip(args, before, strict=True):
         np.testing.assert_array_equal(arr, copy)
+
+
+@pytest.mark.parametrize("dtype", [np.int32, np.int64])
+@pytest.mark.parametrize("scattered", [False, True])
+def test_large_partial_components_match_scalar_for_each_shell(dtype, scattered):
+    # The first eight queries reach more than 1/16 of the graph and stay
+    # inside one of eleven disjoint components. Each has 12 outgoing arcs.
+    # Nearby targets pack well. Random permutations exhaust the packing
+    # budget, exercising the ordinary ordered traversal after an abort.
+    side = 23
+    size = side**3
+    n = size * 11
+    rng = np.random.default_rng(11753)
+    perm = rng.permutation(n + 5).astype(dtype)
+    cells = perm[:n].reshape(11, side, side, side)
+    if scattered:
+        edges = []
+        for _ in range(6):
+            p = np.stack([rng.permutation(size) for _ in range(11)])
+            for indices in (p, p.argsort(axis=1)):
+                edges.append(
+                    np.take_along_axis(cells.reshape(11, size), indices, axis=1).ravel()
+                )
+    else:
+        edges = [
+            np.roll(cells, shift, axis=axis).ravel()
+            for axis in (1, 2, 3)
+            for shift in (-2, -1, 1, 2)
+        ]
+        edges += [edges[0], edges[3], perm[:n]]  # duplicates and self-loops
+    columns = np.stack(edges, axis=1)[perm[:n].argsort()].ravel()
+    offsets = np.r_[
+        0, np.cumsum(np.bincount(perm[:n], minlength=n + 5) * len(edges))
+    ].astype(dtype)
+    starts = np.r_[perm[:8], perm[-5:], rng.integers(n + 5, size=242), perm[0]]
+    args = (offsets, columns, starts, 21)
+    expected = _native.ball_volumes(*args, backend="scalar")
+    actual = _native.ball_volumes(*args, assume_symmetric=True)
+    np.testing.assert_array_equal(actual, expected)
+    np.testing.assert_array_equal(actual[8:13], 1)
+    np.testing.assert_array_equal(actual[-1], actual[0])
+    assert actual[-1, -1] == size

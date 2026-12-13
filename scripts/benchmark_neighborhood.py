@@ -52,15 +52,55 @@ def measure(rule, index, repeats):
     }
 
 
+def full_run(rules, repeats):
+    """Include all 32 histories and the multiway evaluation in the timing."""
+    if __package__:
+        from .verify_cpu import load_checkpoints, verify
+    else:
+        from verify_cpu import load_checkpoints, verify
+    from wolfram_explorer import Evaluator
+
+    results = []
+    for (rule, *_), expected in load_checkpoints(ROOT / "results", rules):
+        times = []
+        for _ in range(repeats):
+            before = time.process_time()
+            result = Evaluator("validation").evaluate(rule).as_dict()
+            times.append(time.process_time() - before)
+            verify(expected, result)
+        results.append(
+            {
+                "id": rule.id,
+                "scores": expected["scores"],
+                "cpuSeconds": times,
+                "median": statistics.median(times),
+            }
+        )
+        print(rule.id[:10], times, flush=True)
+    return {"features": cpu_features(), "results": results}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repeats", type=int, default=3)
+    parser.add_argument(
+        "--rules", nargs="+", default=RULES, help="Saved checkpoint prefixes"
+    )
+    parser.add_argument(
+        "--full",
+        action="store_true",
+        help="Time complete validations and verify each checkpoint",
+    )
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if args.repeats < 1:
         parser.error("Use a positive repeat count")
+    if args.full:
+        output = full_run(args.rules, args.repeats)
+        args.output.write_text(json.dumps(output, allow_nan=False, indent=2) + "\n")
+        return
     records = []
-    for key in RULES:
+    for key in args.rules:
         (path,) = (ROOT / "results/promising").glob(key + "*.json")
         data = json.loads(path.read_bytes())
         rule = Rule(data["lhs"], data["rhs"])
