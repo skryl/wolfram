@@ -1,0 +1,627 @@
+{
+  "version": "1.0",
+  "throughGeneration": 59,
+  "sourceSha256": "3b8e23f78a13cf5aebd663c9a7c5508202cf7e32e8626fbf4cd0002b91c87f64",
+  "originalLeader": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+  "originalScore": 57.417355373247226,
+  "complete": {
+    "count": 1305,
+    "distinctCredits": {
+      "spatial": 1271,
+      "causal": 1305,
+      "invariance": 200,
+      "homogeneity": 1287,
+      "locality": 1296,
+      "curvature": 1205,
+      "stability": 1286,
+      "correlation": 2,
+      "spectrum": 144,
+      "entropy": 158,
+      "cutoff": 165,
+      "norm": 9,
+      "interference": 262,
+      "complementary": 92,
+      "inner_product": 257,
+      "phase_stability": 32
+    },
+    "families": {
+      "space": {
+        "distinctVectors": 1305,
+        "spearman": {
+          "spatial / causal": -0.11424,
+          "spatial / invariance": 0.321475,
+          "spatial / homogeneity": -0.575089,
+          "spatial / locality": 0.410441,
+          "spatial / curvature": -0.473703,
+          "spatial / stability": -0.608138,
+          "causal / invariance": -0.134613,
+          "causal / homogeneity": 0.214546,
+          "causal / locality": -0.066541,
+          "causal / curvature": 0.0053,
+          "causal / stability": 0.276694,
+          "invariance / homogeneity": -0.222015,
+          "invariance / locality": 0.045838,
+          "invariance / curvature": -0.211474,
+          "invariance / stability": -0.266233,
+          "homogeneity / locality": -0.516375,
+          "homogeneity / curvature": 0.518972,
+          "homogeneity / stability": 0.686218,
+          "locality / curvature": -0.280187,
+          "locality / stability": -0.3812,
+          "curvature / stability": 0.407289
+        }
+      },
+      "field": {
+        "distinctVectors": 185,
+        "spearman": {
+          "correlation / spectrum": 0.105636,
+          "correlation / entropy": 0.04071,
+          "correlation / cutoff": 0.025331,
+          "spectrum / entropy": 0.972263,
+          "spectrum / cutoff": 0.969304,
+          "entropy / cutoff": 0.969614
+        }
+      },
+      "interference": {
+        "distinctVectors": 295,
+        "spearman": {
+          "norm / interference": 0.554906,
+          "norm / complementary": 0.680558,
+          "norm / inner_product": 0.70873,
+          "norm / phase_stability": 0.828057,
+          "interference / complementary": 0.567424,
+          "interference / inner_product": 0.37824,
+          "interference / phase_stability": 0.558396,
+          "complementary / inner_product": 0.912003,
+          "complementary / phase_stability": 0.646027,
+          "inner_product / phase_stability": 0.629254
+        }
+      }
+    }
+  },
+  "top100": {
+    "count": 100,
+    "distinctCredits": {
+      "spatial": 100,
+      "causal": 100,
+      "invariance": 6,
+      "homogeneity": 100,
+      "locality": 100,
+      "curvature": 100,
+      "stability": 100,
+      "correlation": 2,
+      "spectrum": 7,
+      "entropy": 7,
+      "cutoff": 1,
+      "norm": 2,
+      "interference": 1,
+      "complementary": 1,
+      "inner_product": 1,
+      "phase_stability": 13
+    },
+    "families": {
+      "space": {
+        "distinctVectors": 100,
+        "spearman": {
+          "spatial / causal": -0.042484,
+          "spatial / invariance": -0.003642,
+          "spatial / homogeneity": 0.048857,
+          "spatial / locality": -0.108491,
+          "spatial / curvature": 0.36318,
+          "spatial / stability": -0.072415,
+          "causal / invariance": -0.0637,
+          "causal / homogeneity": -0.254869,
+          "causal / locality": 0.156136,
+          "causal / curvature": -0.061986,
+          "causal / stability": 0.244416,
+          "invariance / homogeneity": 0.067104,
+          "invariance / locality": -0.128076,
+          "invariance / curvature": -0.027744,
+          "invariance / stability": 0.451472,
+          "homogeneity / locality": -0.509283,
+          "homogeneity / curvature": -0.244608,
+          "homogeneity / stability": -0.285845,
+          "locality / curvature": 0.348875,
+          "locality / stability": 0.171641,
+          "curvature / stability": 0.20252
+        }
+      },
+      "field": {
+        "distinctVectors": 7,
+        "spearman": {
+          "correlation / spectrum": 0.559083,
+          "correlation / entropy": 0.571106,
+          "spectrum / entropy": 0.999858
+        }
+      },
+      "interference": {
+        "distinctVectors": 13,
+        "spearman": {
+          "norm / phase_stability": 0.398911
+        }
+      }
+    }
+  },
+  "effects": [
+    {
+      "test": "spatial",
+      "factor": 0,
+      "originalLeaderScore": 53.203491309616574,
+      "winner": "c1fadafc4446569f38af178a26b2a00f06384cc492290a2d1ea5046e75ec3a02",
+      "winnerScore": 54.19650271789362,
+      "retainedTopTen": 2,
+      "changedPositions": 1245,
+      "rankCorrelation": 0.94670569
+    },
+    {
+      "test": "spatial",
+      "factor": 0.5,
+      "originalLeaderScore": 55.63689826058058,
+      "winner": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+      "winnerScore": 55.63689826058058,
+      "retainedTopTen": 8,
+      "changedPositions": 1204,
+      "rankCorrelation": 0.97727241
+    },
+    {
+      "test": "spatial",
+      "factor": 2,
+      "originalLeaderScore": 59.853589279758765,
+      "winner": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+      "winnerScore": 59.853589279758765,
+      "retainedTopTen": 9,
+      "changedPositions": 1226,
+      "rankCorrelation": 0.97107632
+    },
+    {
+      "test": "causal",
+      "factor": 0,
+      "originalLeaderScore": 63.5506709828896,
+      "winner": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+      "winnerScore": 63.5506709828896,
+      "retainedTopTen": 10,
+      "changedPositions": 1094,
+      "rankCorrelation": 0.98742684
+    },
+    {
+      "test": "causal",
+      "factor": 0.5,
+      "originalLeaderScore": 60.220441914861404,
+      "winner": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+      "winnerScore": 60.220441914861404,
+      "retainedTopTen": 10,
+      "changedPositions": 990,
+      "rankCorrelation": 0.99380157
+    },
+    {
+      "test": "causal",
+      "factor": 2,
+      "originalLeaderScore": 52.935142471826914,
+      "winner": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+      "winnerScore": 52.935142471826914,
+      "retainedTopTen": 9,
+      "changedPositions": 1118,
+      "rankCorrelation": 0.98773476
+    },
+    {
+      "test": "invariance",
+      "factor": 0,
+      "originalLeaderScore": 54.29557579028837,
+      "winner": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+      "winnerScore": 54.29557579028837,
+      "retainedTopTen": 7,
+      "changedPositions": 1267,
+      "rankCorrelation": 0.88865383
+    },
+    {
+      "test": "invariance",
+      "factor": 0.5,
+      "originalLeaderScore": 56.01378285546102,
+      "winner": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+      "winnerScore": 56.01378285546102,
+      "retainedTopTen": 9,
+      "changedPositions": 1239,
+      "rankCorrelation": 0.95964083
+    },
+    {
+      "test": "invariance",
+      "factor": 2,
+      "originalLeaderScore": 59.575924998827084,
+      "winner": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+      "winnerScore": 59.575924998827084,
+      "retainedTopTen": 10,
+      "changedPositions": 1254,
+      "rankCorrelation": 0.95268317
+    },
+    {
+      "test": "homogeneity",
+      "factor": 0,
+      "originalLeaderScore": 59.05178378479573,
+      "winner": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+      "winnerScore": 59.05178378479573,
+      "retainedTopTen": 9,
+      "changedPositions": 1258,
+      "rankCorrelation": 0.91103824
+    },
+    {
+      "test": "homogeneity",
+      "factor": 0.5,
+      "originalLeaderScore": 58.188122490415644,
+      "winner": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+      "winnerScore": 58.188122490415644,
+      "retainedTopTen": 10,
+      "changedPositions": 1203,
+      "rankCorrelation": 0.9590673
+    },
+    {
+      "test": "homogeneity",
+      "factor": 2,
+      "originalLeaderScore": 56.09976610698324,
+      "winner": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+      "winnerScore": 56.09976610698324,
+      "retainedTopTen": 8,
+      "changedPositions": 1257,
+      "rankCorrelation": 0.92937969
+    },
+    {
+      "test": "locality",
+      "factor": 0,
+      "originalLeaderScore": 57.61483491704326,
+      "winner": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+      "winnerScore": 57.61483491704326,
+      "retainedTopTen": 7,
+      "changedPositions": 1241,
+      "rankCorrelation": 0.95368686
+    },
+    {
+      "test": "locality",
+      "factor": 0.5,
+      "originalLeaderScore": 57.510982842749236,
+      "winner": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+      "winnerScore": 57.510982842749236,
+      "retainedTopTen": 9,
+      "changedPositions": 1200,
+      "rankCorrelation": 0.97660955
+    },
+    {
+      "test": "locality",
+      "factor": 2,
+      "originalLeaderScore": 57.25527457916546,
+      "winner": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+      "winnerScore": 57.25527457916546,
+      "retainedTopTen": 9,
+      "changedPositions": 1225,
+      "rankCorrelation": 0.95321675
+    },
+    {
+      "test": "curvature",
+      "factor": 0,
+      "originalLeaderScore": 57.95999426703955,
+      "winner": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+      "winnerScore": 57.95999426703955,
+      "retainedTopTen": 9,
+      "changedPositions": 1221,
+      "rankCorrelation": 0.93743036
+    },
+    {
+      "test": "curvature",
+      "factor": 0.5,
+      "originalLeaderScore": 57.67800688709529,
+      "winner": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+      "winnerScore": 57.67800688709529,
+      "retainedTopTen": 9,
+      "changedPositions": 1131,
+      "rankCorrelation": 0.97294032
+    },
+    {
+      "test": "curvature",
+      "factor": 2,
+      "originalLeaderScore": 56.951029447294125,
+      "winner": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+      "winnerScore": 56.951029447294125,
+      "retainedTopTen": 10,
+      "changedPositions": 1202,
+      "rankCorrelation": 0.96099946
+    },
+    {
+      "test": "stability",
+      "factor": 0,
+      "originalLeaderScore": 55.529564485289484,
+      "winner": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+      "winnerScore": 55.529564485289484,
+      "retainedTopTen": 9,
+      "changedPositions": 1231,
+      "rankCorrelation": 0.97287685
+    },
+    {
+      "test": "stability",
+      "factor": 0.5,
+      "originalLeaderScore": 56.53099744383883,
+      "winner": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+      "winnerScore": 56.53099744383883,
+      "retainedTopTen": 9,
+      "changedPositions": 1137,
+      "rankCorrelation": 0.98784054
+    },
+    {
+      "test": "stability",
+      "factor": 2,
+      "originalLeaderScore": 58.91693781296293,
+      "winner": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+      "winnerScore": 58.91693781296293,
+      "retainedTopTen": 10,
+      "changedPositions": 1189,
+      "rankCorrelation": 0.97778013
+    },
+    {
+      "test": "correlation",
+      "factor": 0,
+      "originalLeaderScore": 67.61489050921409,
+      "winner": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+      "winnerScore": 67.61489050921409,
+      "retainedTopTen": 10,
+      "changedPositions": 0,
+      "rankCorrelation": 1.0
+    },
+    {
+      "test": "correlation",
+      "factor": 0.5,
+      "originalLeaderScore": 61.49499733268461,
+      "winner": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+      "winnerScore": 61.49499733268461,
+      "retainedTopTen": 10,
+      "changedPositions": 0,
+      "rankCorrelation": 1.0
+    },
+    {
+      "test": "correlation",
+      "factor": 2,
+      "originalLeaderScore": 52.05683457913081,
+      "winner": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+      "winnerScore": 52.05683457913081,
+      "retainedTopTen": 10,
+      "changedPositions": 0,
+      "rankCorrelation": 1.0
+    },
+    {
+      "test": "spectrum",
+      "factor": 0,
+      "originalLeaderScore": 60.257599550990086,
+      "winner": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+      "winnerScore": 60.257599550990086,
+      "retainedTopTen": 10,
+      "changedPositions": 729,
+      "rankCorrelation": 0.99651647
+    },
+    {
+      "test": "spectrum",
+      "factor": 0.5,
+      "originalLeaderScore": 58.69461197383758,
+      "winner": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+      "winnerScore": 58.69461197383758,
+      "retainedTopTen": 10,
+      "changedPositions": 549,
+      "rankCorrelation": 0.99830289
+    },
+    {
+      "test": "spectrum",
+      "factor": 2,
+      "originalLeaderScore": 55.44362233768757,
+      "winner": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+      "winnerScore": 55.44362233768757,
+      "retainedTopTen": 10,
+      "changedPositions": 658,
+      "rankCorrelation": 0.99700538
+    },
+    {
+      "test": "entropy",
+      "factor": 0,
+      "originalLeaderScore": 50.522549952528806,
+      "winner": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+      "winnerScore": 50.522549952528806,
+      "retainedTopTen": 10,
+      "changedPositions": 858,
+      "rankCorrelation": 0.95678725
+    },
+    {
+      "test": "entropy",
+      "factor": 0.5,
+      "originalLeaderScore": 54.590694094613106,
+      "winner": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+      "winnerScore": 54.590694094613106,
+      "retainedTopTen": 10,
+      "changedPositions": 790,
+      "rankCorrelation": 0.98276097
+    },
+    {
+      "test": "entropy",
+      "factor": 2,
+      "originalLeaderScore": 61.19188341018706,
+      "winner": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+      "winnerScore": 61.19188341018706,
+      "retainedTopTen": 10,
+      "changedPositions": 940,
+      "rankCorrelation": 0.98491409
+    },
+    {
+      "test": "cutoff",
+      "factor": 0,
+      "originalLeaderScore": 51.61211280214269,
+      "winner": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+      "winnerScore": 51.61211280214269,
+      "retainedTopTen": 10,
+      "changedPositions": 1121,
+      "rankCorrelation": 0.96684061
+    },
+    {
+      "test": "cutoff",
+      "factor": 0.5,
+      "originalLeaderScore": 54.92774904127531,
+      "winner": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+      "winnerScore": 54.92774904127531,
+      "retainedTopTen": 10,
+      "changedPositions": 885,
+      "rankCorrelation": 0.98633148
+    },
+    {
+      "test": "cutoff",
+      "factor": 2,
+      "originalLeaderScore": 60.98567286988414,
+      "winner": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+      "winnerScore": 60.98567286988414,
+      "retainedTopTen": 10,
+      "changedPositions": 749,
+      "rankCorrelation": 0.98301718
+    },
+    {
+      "test": "norm",
+      "factor": 0,
+      "originalLeaderScore": 57.41735537324723,
+      "winner": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+      "winnerScore": 57.41735537324723,
+      "retainedTopTen": 9,
+      "changedPositions": 1146,
+      "rankCorrelation": 0.96214356
+    },
+    {
+      "test": "norm",
+      "factor": 0.5,
+      "originalLeaderScore": 57.41735537324723,
+      "winner": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+      "winnerScore": 57.41735537324723,
+      "retainedTopTen": 10,
+      "changedPositions": 1004,
+      "rankCorrelation": 0.9901676
+    },
+    {
+      "test": "norm",
+      "factor": 2,
+      "originalLeaderScore": 57.417355373247226,
+      "winner": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+      "winnerScore": 57.417355373247226,
+      "retainedTopTen": 9,
+      "changedPositions": 963,
+      "rankCorrelation": 0.98645371
+    },
+    {
+      "test": "interference",
+      "factor": 0,
+      "originalLeaderScore": 57.417355373247226,
+      "winner": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+      "winnerScore": 57.417355373247226,
+      "retainedTopTen": 9,
+      "changedPositions": 1250,
+      "rankCorrelation": 0.85180334
+    },
+    {
+      "test": "interference",
+      "factor": 0.5,
+      "originalLeaderScore": 57.417355373247226,
+      "winner": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+      "winnerScore": 57.417355373247226,
+      "retainedTopTen": 10,
+      "changedPositions": 1146,
+      "rankCorrelation": 0.95098606
+    },
+    {
+      "test": "interference",
+      "factor": 2,
+      "originalLeaderScore": 57.417355373247226,
+      "winner": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+      "winnerScore": 57.417355373247226,
+      "retainedTopTen": 9,
+      "changedPositions": 1210,
+      "rankCorrelation": 0.94208918
+    },
+    {
+      "test": "complementary",
+      "factor": 0,
+      "originalLeaderScore": 57.417355373247226,
+      "winner": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+      "winnerScore": 57.417355373247226,
+      "retainedTopTen": 10,
+      "changedPositions": 1139,
+      "rankCorrelation": 0.95780975
+    },
+    {
+      "test": "complementary",
+      "factor": 0.5,
+      "originalLeaderScore": 57.417355373247226,
+      "winner": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+      "winnerScore": 57.417355373247226,
+      "retainedTopTen": 10,
+      "changedPositions": 1040,
+      "rankCorrelation": 0.9839151
+    },
+    {
+      "test": "complementary",
+      "factor": 2,
+      "originalLeaderScore": 57.417355373247226,
+      "winner": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+      "winnerScore": 57.417355373247226,
+      "retainedTopTen": 9,
+      "changedPositions": 1099,
+      "rankCorrelation": 0.97746045
+    },
+    {
+      "test": "inner_product",
+      "factor": 0,
+      "originalLeaderScore": 57.417355373247226,
+      "winner": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+      "winnerScore": 57.417355373247226,
+      "retainedTopTen": 10,
+      "changedPositions": 1202,
+      "rankCorrelation": 0.94303995
+    },
+    {
+      "test": "inner_product",
+      "factor": 0.5,
+      "originalLeaderScore": 57.417355373247226,
+      "winner": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+      "winnerScore": 57.417355373247226,
+      "retainedTopTen": 10,
+      "changedPositions": 1086,
+      "rankCorrelation": 0.977035
+    },
+    {
+      "test": "inner_product",
+      "factor": 2,
+      "originalLeaderScore": 57.417355373247226,
+      "winner": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+      "winnerScore": 57.417355373247226,
+      "retainedTopTen": 10,
+      "changedPositions": 1152,
+      "rankCorrelation": 0.96754813
+    },
+    {
+      "test": "phase_stability",
+      "factor": 0,
+      "originalLeaderScore": 57.417355373247226,
+      "winner": "2e262fba30867b2ac8e643d35a8689623967bc6e1c8292351c54e59d0fa6cd29",
+      "winnerScore": 57.82543052213361,
+      "retainedTopTen": 8,
+      "changedPositions": 699,
+      "rankCorrelation": 0.99597584
+    },
+    {
+      "test": "phase_stability",
+      "factor": 0.5,
+      "originalLeaderScore": 57.417355373247226,
+      "winner": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+      "winnerScore": 57.417355373247226,
+      "retainedTopTen": 9,
+      "changedPositions": 541,
+      "rankCorrelation": 0.99794796
+    },
+    {
+      "test": "phase_stability",
+      "factor": 2,
+      "originalLeaderScore": 57.417355373247226,
+      "winner": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+      "winnerScore": 57.417355373247226,
+      "retainedTopTen": 8,
+      "changedPositions": 812,
+      "rankCorrelation": 0.99613097
+    }
+  ]
+}

@@ -500,6 +500,48 @@ selection. Use the repeat results, including the failures, to compare
 reproducibility. Reserve further fresh seeds and new families for a blind
 evaluation after any changes.
 
+## Which weights actually change the ranking?
+
+The [sensitivity check](../results/sensitivity59.json) holds the 1,305
+complete validations through round 59 fixed and changes one weight at
+a time. It normalizes the remaining weights within that family and retains
+the same combination of the three families. Halving or doubling any one
+weight in isolation left `aaf252cf3b` first in all 32 comparisons.
+Removing a test entirely gave more varied results.
+
+| Test omitted | Winner | Winner's new score | Original top ten retained |
+|---|---|---:|---:|
+| Spatial dimension | `c1fadafc44` | 54.20 | 2 |
+| Causal dimension | `aaf252cf3b` | 63.55 | 10 |
+| Field correlation | `aaf252cf3b` | 67.61 | 10 |
+| Field entropy | `aaf252cf3b` | 50.52 | 10 |
+| Phase stability | `2e262fba30` | 57.83 | 8 |
+
+Omitting field correlation raised the leader from 57.42 to 67.61 and
+**left all 1,305 rank positions unchanged** at nine decimal places.
+The near-zero credits mostly impose a common scale factor. Changing
+a weight cannot address why the observable is near zero.
+
+The leading 100 have just seven distinct vectors of four field credits
+rounded to six decimal places out of 100. The spectrum and entropy
+credits have Spearman rank correlation 0.99986 in that group and 0.97226
+among all complete rules. The cutoff, visibility, complementary response
+and inner-product tests are each constant to that precision in the top
+100. This may reflect the concentration of related rules and samples.
+It does not establish that the tests would be redundant for other causal
+orders. Validate each test's additional predictive power on independent
+families and controls before deciding on its weight.
+
+The [individual credits](../results/credits59.json) contain one row per
+complete rule, with fractions for the sixteen tests and points for the
+original lower endpoint and overall score. The script reproduces all
+original scores, then computes Kendall's tau-b for each change, maintaining
+the original order in ties. No new search or eligibility gate is applied.
+
+```bash
+python -m scripts.score_sensitivity --inputs results/credits59.json --output sensitivity.json
+```
+
 ## Is every frontier tradeoff meaningful?
 
 The [precision audit](../results/frontier_precision.json) compares the
