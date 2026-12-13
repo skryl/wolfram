@@ -4,6 +4,7 @@ import csv
 import json
 import pickle
 import sys
+from pathlib import Path
 
 import pytest
 
@@ -139,9 +140,23 @@ def test_resume_raw_and_repeated_jobs_across_worker_counts(monkeypatch, tmp_path
         run(workers=1)
 
 
+def test_frozen_roster_replays_without_large_archive(tmp_path):
+    folder = Path(__file__).resolve().parents[1] / "results" / "v2"
+    rows = roster.load(folder / "roster.json.gz")
+    manifest = json.loads((folder / "manifest.json").read_bytes())
+    assert len(rows) == manifest["count"] == 2140
+    assert roster.digest(rows) == manifest["roster"]
+    rows[0]["status"] = "changed"
+    edited = tmp_path / "roster.json.gz"
+    campaign.write(edited, rows)
+    with pytest.raises(ValueError, match="frozen v1"):
+        roster.load(edited)
+    with pytest.raises(ValueError, match="only to round"):
+        roster.load(edited, 71)
+
+
 def test_recreate_published_study_without_a_database(tmp_path, monkeypatch):
     import shutil
-    from pathlib import Path
 
     from wolfram_explorer.v2 import publication
 

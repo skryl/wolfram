@@ -45,7 +45,7 @@ def _options():
         "--source",
         type=Path,
         required=True,
-        help="Directory of v1 ledgers or public physics.zip",
+        help="Frozen roster.json.gz, v1 ledger directory or public physics.zip",
     )
     compare.add_argument("--work", type=Path, required=True)
     compare.add_argument("--through", type=int, default=72)

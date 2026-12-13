@@ -1,0 +1,33 @@
+{
+  "fingerprint": "69bfb6350c9744fd33e3890c3563848fb74ff954c4a59cd7771c1487e6129424",
+  "tolerance": 2e-12,
+  "checks": {
+    "screening": {
+      "runs": 2140,
+      "laws": 4280,
+      "preserved_steps": 14978,
+      "exact_witnesses": 4144,
+      "pair_horizon_tests": 4085,
+      "max_response_error": 3.3306690738754696e-16,
+      "input_sha256": "8da4a1cb476bdb90e9826eda592a71d8409e01cceb19ea9d0f15d64af41428e5"
+    },
+    "validation": {
+      "runs": 100,
+      "laws": 200,
+      "preserved_steps": 1115,
+      "exact_witnesses": 194,
+      "pair_horizon_tests": 86,
+      "max_response_error": 1.5543122344752192e-15,
+      "input_sha256": "38fd50f68f91887d51312e4e892f6f06f18a0da05acc458493a092804c14d5c0"
+    },
+    "independent": {
+      "runs": 30,
+      "laws": 60,
+      "preserved_steps": 912,
+      "exact_witnesses": 48,
+      "pair_horizon_tests": 196,
+      "max_response_error": 1.3322676295501878e-15,
+      "input_sha256": "b66f9d84de1b4c4b1102713480a45d4e6597d5c0477f5c66ec7d26bef656a105"
+    }
+  }
+}

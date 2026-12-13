@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import gzip
 import io
 import json
 import zlib
@@ -22,6 +23,8 @@ from ..rules import Rule
 from .protocol import digest
 
 CUTOFF = 72
+# Canonical JSON digest from the pre-validation manifest (commit 7e7147c).
+FROZEN_ROSTER = "32cd5f348f70aa018355bbe5f82002adbfeb6f0fa642486ba2ce95afc077cfe5"
 PER_GROUP = 20
 GROUPS = ("v1_leaders", "v1_pareto", "incomplete", "diverse", "v2_leaders")
 AXES = (*pareto.AXES, "overall")
@@ -132,8 +135,16 @@ def _archive(path, through):
 
 
 def load(source, through=CUTOFF):
-    """Accept a directory of v1 SQLite ledgers or the public physics.zip."""
+    """Accept v1 ledgers, the physics archive or the frozen finalist roster."""
     source = Path(source)
+    if source.name.endswith(".json.gz"):
+        if through != CUTOFF:
+            raise ValueError("The frozen roster applies only to round 72")
+        with gzip.open(source, "rb") as f:
+            data = json.load(f)
+        if digest(data) != FROZEN_ROSTER:
+            raise ValueError("Data do not match the frozen v1 validation roster")
+        return data
     rows = sorted(
         (_ledgers if source.is_dir() else _archive)(source, through),
         key=lambda r: r["id"],

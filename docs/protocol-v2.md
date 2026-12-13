@@ -409,19 +409,24 @@ calculations share the definition of isomorphism and the recorded
 preparations. This checks numerical and implementation consistency.
 The phase assumptions still need physical justification.
 
-To rerun
-simulations, supply the original v1 campaign directory or the
+To rerun the simulations from the unzipped files, use the compact
+[frozen v1 roster](../results/v2/roster.json.gz). The loader checks its
+canonical JSON digest against the [pre-validation manifest](../results/v2/manifest.json).
+The original v1 campaign directory and a full 72-round
 [physics archive](https://skryl.github.io/wolfram/data/physics.zip)
-covering all 72 rounds.
+are also supported as independent sources.
 
 ```sh
-wolfram-explorer compare-protocols --source physics.zip --work run-v2 --workers 4
+wolfram-explorer compare-protocols --source study/roster.json.gz --work run-v2 --workers 4
 wolfram-explorer report --campaign v2-comparison --database run-v2/comparison.sqlite --output comparison.html
-python -m scripts.publish_v2 --verify --source physics.zip
+python -m scripts.publish_v2 --verify --source study/roster.json.gz --output study
 ```
 
 The comparison resumes on the same work directory and rejects a changed
 roster or selection. Use `--limit` to bound new jobs and `--retry-errors`
 after correcting a failure. The [registration](v2-registration.md) fixes
 the sample, selection order and acceptance thresholds. The [control
-report](v2-controls.md) records the release decision.
+report](v2-controls.md) records the release decision. See the
+[finalist comparison](v2-comparison.md) for the results and the
+[whole-history check](v2-sampling.md) for an important limitation
+of the interval sampler on flat spacetime.

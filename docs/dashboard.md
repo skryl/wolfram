@@ -24,6 +24,10 @@ requires the original and three independent validations to meet every
 [verification criterion](protocol-v2.md#when-a-rule-qualifies). If the
 board is empty, it shows how many candidates met individual conditions.
 The [control comparison](v2-controls.md) tests the method separately.
+The [whole-history check](v2-sampling.md) explains why flat controls
+can have missing field observations. Use **Repeat median** to compare
+the ten independently retested leaders. The [finalist comparison](v2-comparison.md)
+gives their original ranks and all repeat ranges.
 
 Use **All evidence** for the unfiltered [ZIP](https://skryl.github.io/wolfram/data/v2/evidence.zip)
 including every repeat and the calibration. The [offline report](https://skryl.github.io/wolfram/data/v2/report.html)
