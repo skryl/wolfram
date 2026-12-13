@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { ArrowRight, Download, Pin, PinOff, Play, X } from 'lucide-react'
 import FormalProof from './FormalProof'
+import { checkedTransfer, type Reports } from './transfer'
 import PhysicsTests from './PhysicsTests'
 import { ProofBadge } from './ProofBadge'
 import type { Complexity, Detail, DetailsProps, Panel, Physics, Rule, Stage } from './types'
@@ -285,6 +286,79 @@ const axisText = (value: number) =>
   Math.abs(value) > 9999 || (value !== 0 && Math.abs(value) < 0.01)
     ? value.toExponential(1)
     : number(value, Math.abs(value) < 10 ? 2 : 0)
+let pendingTransfers: Promise<Reports | null> | undefined
+function transferData() {
+  return pendingTransfers ??= Promise.all(
+    ['transfer_check', 'depth', 'extended_depth'].map(async (name) => {
+      try {
+        const response = await fetch(import.meta.env.BASE_URL + 'data/' + name + '.json')
+        return response.ok ? await response.json() : null
+      } catch {
+        return null
+      }
+    }),
+  ).then((data) => data[0] && data[1] ? data as Reports : null)
+}
+
+function TransferChecks({ samples, physics }: { samples: Sample[], physics: (Physics | undefined)[] }) {
+  const [data, setData] = useState<Reports | null>(null)
+  useEffect(() => {
+    let stale = false
+    transferData().then((tables) => { if (!stale) setData(tables) })
+    return () => { stale = true }
+  }, [])
+  const rows = samples.map(({ rule }, i) => checkedTransfer(data, rule.id, physics[i]))
+  if (!rows.some(Boolean)) return null
+  const curves = (select: (r: NonNullable<(typeof rows)[number]>) => number[]) =>
+    rows.flatMap((row, i) => row ? [{ data: select(row), label: ruleLabel(samples[i].rule), alt: i === 1 }] : [])
+  return (
+    <details className="dash-collapsible dash-transfer">
+      <summary>Interference at other depths</summary>
+      <p>
+        The ranking uses depth 14. These additional checks track the score at other depths
+        and test whether each step preserves the norm of every superposition of reachable states.
+        They assume distinct states are orthogonal. Neither check changes the ranking.
+      </p>
+      {rows.map((row, i) => (
+        <p key={samples[i].rule.id}>
+          <b>{ruleLabel(samples[i].rule)}</b>{' '}
+          {!row ? 'No separate check available.' : (
+            <>
+              scored {number(row.scores[9], 2)} at depth 14 and {number(row.scores.at(-1), 2)} at
+              depth {row.scores.length + 4}.{' '}
+              {row.failure ? (
+                <>The first failure is at step {row.failure.depth}. For unit inputs, squared output norms range
+                  from {number(row.failure.minSquaredNorm, 2)} to {number(row.failure.maxSquaredNorm, 2)}.
+                  The original starting state gives {number(row.failure.rootNorm, 2)} there.</>
+              ) : 'Every checked layer passed within numerical tolerance.'}
+            </>
+          )}
+        </p>
+      ))}
+      <div className="dash-detail-grid">
+        <Chart
+          title="Interference score by depth"
+          series={curves((row) => row.scores)}
+          labels={(i) => String(i + 5)}
+          caption={'A missing depth means the computation hit a limit.' +
+            (rows.some((r) => r?.extended) ? ' A higher match budget completed some later depths.' : '')}
+        />
+        <Chart
+          title="Worst norm error by step"
+          series={curves((row) => row.layers.map((l) => l.defect < 1e-10 ? 0 : l.defect))}
+          caption="Largest change in squared norm over all unit inputs. Zero means the step preserves probability weight within tolerance."
+        />
+      </div>
+      <p>
+        <a href="https://github.com/skryl/wolfram/blob/main/docs/score-review.md#a-100-on-interference-can-hide-complete-loss-of-a-state"
+          target="_blank" rel="noreferrer">How the whole-layer check works</a>
+        {' · '}
+        <a href={import.meta.env.BASE_URL + 'data/transfer_check.json'} download>Layer data</a>
+      </p>
+    </details>
+  )
+}
+
 function Chart({ series, title, caption, labels = (i) => String(i + 1) }: ChartProps) {
   const [hover, setHover] = useState<number | null>(null)
   const present = series.filter((s) => s.data.length > 0 && s.data.every(Number.isFinite))
@@ -589,6 +663,7 @@ function Breakdown({
         </details>
       )}
       <PhysicsTests physics={physics} names={samples.map((s) => ruleLabel(s.rule))} />
+      {p?.stage === 'validation' && <TransferChecks samples={samples} physics={physics} />}
       <h3>Observed dynamics</h3>
       <p>
         First history at the selected physics stage. Hover or touch to read values. Dashed curves show

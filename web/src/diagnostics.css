@@ -784,7 +784,9 @@ select.dash-btn {
 .dash-tests .dash-metric > span:first-child { text-align: left; }
 .dash-tests .dash-test-score,
 .dash-tests .dash-test-head > span:not(:first-child) { text-align: right; }
-.dash-tests a { color: var(--cyan); }
+.dash-tests a, .dash-transfer a { color: var(--cyan); }
+.dash-transfer .dash-detail-grid { margin-top: 16px; }
+.dash-transfer .dash-reading { flex-wrap: wrap; }
 
 @media (max-width: 540px) {
   .dash-tests .dash-metric {
