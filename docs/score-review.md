@@ -265,12 +265,17 @@ example of why visibility needs the other checks. The 100 applies to
 one family and one starting state. The
 [uniform rule `177ceb4512`](../results/uniform_control.json)
 reproduces this result with two inputs and three outputs, each of
-arity ten. Neither control establishes a high combined physics score.
+arity ten. We also ran that rule through all 32 histories of the
+unmodified validation protocol separately from the ranked search. It
+scored **1.35 overall**, with spacetime 32.55, field 0.00003154 and
+interference 100. Its first sampled causal dimension is 1. Seven
+perturbed starts terminated before the event budget. A good result on
+the interference benchmark alone says very little about spacetime.
 
 ```bash
 python -m scripts.mixing_control --output mixing.json
 python -m scripts.mixing_control --balanced --output balanced.json
-python -m scripts.mixing_control --uniform --output uniform.json
+python -m scripts.mixing_control --uniform --validation --output uniform.json
 ```
 
 ### How to verify a failure exactly

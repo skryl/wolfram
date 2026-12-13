@@ -207,3 +207,21 @@ def test_frozen_inventory_matches_validation_review_and_full_layer_matrices():
             continue
         assert r["interference"] == pytest.approx(row["interference"])
         assert (None if r["kind"] == "preserved" else r["step"]) == row["firstFailure"]
+
+
+def test_uniform_control_validation_agrees_with_stored_family_scores():
+    import json
+    from pathlib import Path
+
+    from scripts.mixing_control import uniform
+    from wolfram_explorer.evaluation import score
+
+    path = Path(__file__).resolve().parents[1] / "results" / "uniform_control.json"
+    data = json.loads(path.read_bytes())
+    row = data["validation"]
+    assert data["id"] == row["id"] == uniform().id
+    assert row["stage"] == "validation" and row["status"] == "complete"
+    assert len(row["details"]["histories"]) == 32
+    assert row["scores"] == score(row["metrics"])
+    assert row["scores"]["interference"] == data["readings"][0]["interference"]
+    assert row["scores"]["overall"] == pytest.approx(1.35199879)

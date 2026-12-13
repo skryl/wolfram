@@ -1,7 +1,7 @@
 """A rewrite control with interference and layerwise norm preservation.
 
-This test uses the default loop input and phase law. It is separate from
-the scored search and has no spacetime or field score in this report.
+The layer test uses the default loop input and phase law. The optional
+validation runs the complete, unmodified protocol outside the search.
 """
 
 import argparse
@@ -110,6 +110,13 @@ def report(rule):
     }
 
 
+def validation(rule):
+    """Include bounded spacetime and field histories without ranking this rule."""
+    result = Evaluator("validation").evaluate(rule).as_dict()
+    result["details"].pop("seconds")
+    return clean(result)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, type=Path)
@@ -120,9 +127,17 @@ def main():
     control.add_argument(
         "--balanced", action="store_true", help="Test the degree-balanced rule"
     )
+    parser.add_argument(
+        "--validation",
+        action="store_true",
+        help="Also run the full seed-zero validation",
+    )
     args = parser.parse_args()
     rule = uniform() if args.uniform else balanced() if args.balanced else ports()
-    args.output.write_text(json.dumps(report(rule), indent=2, allow_nan=False) + "\n")
+    data = report(rule)
+    if args.validation:
+        data["validation"] = validation(rule)
+    args.output.write_text(json.dumps(data, indent=2, allow_nan=False) + "\n")
 
 
 if __name__ == "__main__":
