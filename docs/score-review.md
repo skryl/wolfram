@@ -116,6 +116,63 @@ Test a fixed second radius range and show where saturation prevents it.
 python -m scripts.spatial_control --output spatial.json
 ```
 
+### What happens outside the fitted radii on actual rules?
+
+The [round 63 radius check](../results/review63/spatial_holdout.json)
+replays the oldest-first trajectory for each of the ten leaders and
+the earlier incumbent. At event 131,072 it uses the original 256
+starting vertices for the fit. It then measures larger balls around
+both those vertices and 256 others selected without replacement.
+The two groups are disjoint. Each history has a single final graph.
+
+Fit the original power law from radii 2–32, anchor its prediction at
+32 and stop at the last radius through 64 where both mean balls cover
+at most 45% of the largest component. Fit the same robust slope to
+radii 33 through that endpoint. At least six new radii are required.
+The volume error below is predicted divided by measured, minus one,
+at the last radius for the original starting vertices.
+
+| Rule | Last radius | v1 slope | Larger radii | New vertices | Volume error | 3D grid at similar fractions |
+|---|---:|---:|---:|---:|---:|---:|
+| `abf97ed911` | 44 | 3.10 | 2.65 | 2.68 | +14.1% | 2.74 |
+| `9088718b5b` | 44 | 3.06 | 2.68 | 2.70 | +11.4% | 2.73 |
+| `f9f73a756c` | 44 | 3.09 | 2.81 | 2.70 | +7.9% | 2.78 |
+| `aaf252cf3b` | 45 | 3.04 | 2.79 | 2.68 | +8.0% | 2.73 |
+| `d23c518239` | 44 | 3.04 | 2.74 | 2.71 | +9.8% | 2.73 |
+| `44efe7de27` | 46 | 2.96 | 2.75 | 2.64 | +6.6% | 2.75 |
+| `0472bcb840` | 44 | 3.04 | 2.73 | 2.76 | +9.4% | 2.71 |
+| `2e262fba30` | 44 | 3.06 | 2.69 | 2.70 | +11.7% | 2.70 |
+| `db2c0e7faa` | 44 | 3.08 | 2.65 | 2.66 | +14.0% | 2.73 |
+| `31bac5519e` | 59 | 3.03 | 4.00 | 4.28 | −41.6% | 2.94 |
+| `2885971a45` | 64 | 1.03 | 1.01 | 1.01 | +1.5% | — |
+
+**The control changes the interpretation.** Take an exact periodic
+cubic grid with side length equal to the rounded cube root of the
+component size. Its balls can reach the same radius while covering a
+much smaller fraction of space. For `abf97ed911`, radii 33–44 cover
+19.7% to 41.8% of the component. The 106³ control gives a slope of
+3.00 over those radii. The closest fractions on the grid occur at
+radii 56–73, where its slope is 2.74. Periodic boundaries already
+matter below 45% coverage.
+
+For the nine rules whose slopes fell, the median absolute difference
+from the grid is 0.268 at equal radii and 0.034 after matching coverage.
+Matching picks the nearest grid fractions at both endpoints, restricted
+to at most 45%. The earlier incumbent has too few matching grid radii.
+The tenth leader accelerates on both sets of vertices. Its larger-radius
+slope exceeds the grid comparison by more than one.
+
+The comparison is exploratory. Matching on observed volume is a
+post-selection diagnostic and cannot independently validate dimension.
+One finite trajectory cannot identify a continuum limit. A useful next
+test is to **predict volume at larger graph sizes** using common physical
+lengths, with a finite-size correction estimated from separate controls.
+Include graphs with known noncubic topology as well as grids.
+
+```bash
+python -m scripts.spatial_holdout --report results/review63/repeatability.json --output spatial_holdout.json
+```
+
 ### Sampling can reverse the curvature ranking
 
 The [transport audit](../results/curvature_control.json) kept the v1
