@@ -1,0 +1,89 @@
+"""A rewrite control with interference and layerwise norm preservation.
+
+This test uses the default loop input and phase law. It is separate from
+the scored search and has no spacetime or field score in this report.
+"""
+
+import argparse
+import json
+from pathlib import Path
+
+from scripts.check_isometry import witness
+from scripts.transfer_check import profile
+from wolfram_explorer import Evaluator, Rule, multiway
+from wolfram_explorer.evaluation import PROTOCOL, STAGES, clean, score
+
+
+def ports():
+    return Rule(
+        [[1, 1, 2, 3, 4, 5, 6], [1, 7, 8, 9, 10], [7, 7, 11, 12, 13, 14, 15]],
+        [
+            [1, 7, 1, 7, 1, 7, 1],
+            [16, 1, 5, 17, 9],
+            [16, 16, 3, 18, 19, 18, 10],
+            [16, 16, 4, 20, 21, 21, 22],
+        ],
+    )
+
+
+def check(rule, depth, *, reference=False):
+    _, seed, _ = Evaluator("validation")._start(rule)
+    graph = multiway.expand(
+        rule, rule.initial(), depth, STAGES["validation"].states, reference=reference
+    )
+    if graph.truncated or len(graph.layers) != depth + 1:
+        raise ValueError("The control must reach the stated horizon")
+    layers = []
+    for i, step in enumerate(profile(graph)):
+        if witness(graph, i) is not None:
+            raise ValueError(f"Non-isometric step {i + 1}")
+        first = graph.layers[i + 1][0]
+        channels = [
+            [[e.target - first, e.repeats % 4] for e in graph.events[k]]
+            for k in graph.layers[i]
+        ]
+        layers.append(dict(step, channels=channels))
+    metrics, details = multiway._measure(graph, seed)
+    if metrics["interference"] < 1 - 1e-10:
+        raise ValueError("No full visibility")
+    return clean(
+        {
+            "depth": depth,
+            "seed": seed,
+            "layers": layers,
+            "metrics": metrics,
+            "interference": score(metrics)["interference"],
+            "phaseControls": details["phase_controls"],
+            "pairs": details["pairs"],
+            "reconverging": details["reconverging_pairs"],
+        }
+    )
+
+
+def report(rule):
+    readings = []
+    for depth in (14, 48):
+        result = check(rule, depth)
+        if result != check(rule, depth, reference=True):
+            raise ValueError("Reference mismatch")
+        readings.append(result)
+    return {
+        "version": PROTOCOL,
+        "id": rule.id,
+        **rule.as_dict(),
+        "initial": rule.initial(),
+        "readings": readings,
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", required=True, type=Path)
+    args = parser.parse_args()
+    args.output.write_text(
+        json.dumps(report(ports()), indent=2, allow_nan=False) + "\n"
+    )
+
+
+if __name__ == "__main__":
+    main()
