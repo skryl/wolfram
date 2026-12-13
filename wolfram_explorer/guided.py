@@ -23,6 +23,7 @@ from . import (
     cycles,
     echoes,
     exchanges,
+    extra_routes,
     feedback,
     horizon,
     junctions,
@@ -95,6 +96,7 @@ POLICIES = {
     "witnesses": witnesses.sample,
     "exchanges": exchanges.sample,
     "spokes": spokes.sample,
+    "extra_routes": extra_routes.sample,
 }
 
 
@@ -162,7 +164,14 @@ def cohort(archive, n, seed, workers, policy):
         "launches",
     ):
         donors = recirculation.parents
-    elif policy in ("mesh_paths", "crosslinks", "returns", "exchanges", "spokes"):
+    elif policy in (
+        "mesh_paths",
+        "crosslinks",
+        "returns",
+        "exchanges",
+        "spokes",
+        "extra_routes",
+    ):
         donors = mesh_paths.parents
     elif policy == "witnesses":
         donors = witnesses.parents
@@ -224,6 +233,7 @@ def cohort(archive, n, seed, workers, policy):
                     "witnesses",
                     "exchanges",
                     "spokes",
+                    "extra_routes",
                 )
                 else 384,
             ),
@@ -367,10 +377,11 @@ def select(archive, stage, n, workers, policy=None):
         "witnesses",
         "exchanges",
         "spokes",
+        "extra_routes",
     ):
         forecast = horizon.long_estimate
     support_target = 22
-    if deep and policy in ("exchanges", "spokes"):
+    if deep and policy in ("exchanges", "spokes", "extra_routes"):
         forecast = horizon.phase_estimate
         support_target = 32
     with ProcessPoolExecutor(workers, initializer=_init_history_worker) as pool:

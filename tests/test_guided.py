@@ -52,6 +52,7 @@ LEADER = Rule(
         "witnesses",
         "exchanges",
         "spokes",
+        "extra_routes",
     ],
 )
 def test_balanced_rules_are_deterministic_across_worker_counts(policy):
@@ -754,3 +755,40 @@ def test_spokes_bind_new_labels_to_waiting_edges():
             assert op.startswith("spokes.")
             assert connected(q.lhs + q.rhs)
             assert len(set(sum(q.rhs, ())) - set(sum(q.lhs, ()))) <= 15
+
+
+def test_extra_routes_exercise_wider_active_products():
+    from wolfram_explorer import extra_routes, orbits
+    from wolfram_explorer.rules import connected
+
+    p = orbits.mesh()
+    for pool in (((p, ()),), ()):
+        args = (119897, pool, 60)
+        records = extra_routes.sample(args)
+        assert len(records) > 5 and records == extra_routes.sample(args)
+        assert {len(r.rhs) for (r, *_), _ in records} == {13, 14, 15}
+        assert len({r.id for (r, *_), _ in records}) == len(records)
+        for (r, src, op, parents), _ in records:
+            assert src == ("leaders" if pool else "new")
+            assert parents == ([p.id] if pool else [])
+            assert op.endswith(str(len(r.rhs)))
+            assert len(r.lhs) == (2 if pool else 3)
+            assert connected(r.lhs + r.rhs)
+            fresh = set(sum(r.rhs, ())) - set(sum(r.lhs, ()))
+            assert len(fresh) <= 15
+            if pool:
+                assert r.lhs == p.lhs
+            else:
+                assert len(fresh) == 9 + (len(r.rhs) - 12)
+                # The three-input stream ties every additional signal to
+                # both the supplying row and one of the delayed carriers.
+                assert (
+                    sum(
+                        1
+                        for e in r.rhs
+                        if e[0] == e[1] == e[5]
+                        and e[0] != e[3]
+                        and e[2] == e[3] == e[4]
+                    )
+                    == 4 + len(r.rhs) - 12
+                )

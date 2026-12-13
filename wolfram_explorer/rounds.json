@@ -56,5 +56,6 @@
   {"policy": "returns", "screening": 1536, "refinement": 176, "validation": 24, "seed": 1793},
   {"policy": "witnesses", "screening": 1920, "refinement": 192, "validation": 28, "seed": 1794},
   {"policy": "exchanges", "screening": 2240, "refinement": 224, "validation": 40, "seed": 1795},
-  {"policy": "spokes", "screening": 1920, "refinement": 208, "validation": 32, "seed": 1796}
+  {"policy": "spokes", "screening": 1920, "refinement": 208, "validation": 32, "seed": 1796},
+  {"policy": "extra_routes", "screening": 1920, "refinement": 192, "validation": 28, "seed": 1797}
 ]

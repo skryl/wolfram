@@ -63,6 +63,13 @@ tests, repeat seeds and combined-score weights have stayed fixed.
 
 ### Larger products
 
+Round 69 (`extra_routes`) tests additional waiting, release and signal
+edges. The two-input variants give an existing release a different
+receiver or carry a new label down a register. The three-input rules
+use earlier positions on the two carriers to supply additional terms
+for the third input. The search uses the five-credit forecast and the
+32-origin support target introduced in round 67.
+
 The native proposal scouts and the browser accept up to 15 output
 edges per event. At depth 14, a two-input, 15-output proposal can leave
 184 edge occurrences, so the multiway scout tracks occurrence indices
