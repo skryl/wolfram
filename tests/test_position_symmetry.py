@@ -122,3 +122,44 @@ def test_reciprocal_seeds_reproduce_eligibility_without_assuming_identical_graph
                     gaps.append(abs(r["scores"]["overall"] - item["overall"]))
     assert counts == [17, 15, 15, 18, 27, 25]
     assert 0.050 < max(gaps) < 0.051
+
+
+def test_six_swaps_preserve_paired_measurements_but_change_native_ones():
+    from hashlib import sha256
+
+    from wolfram_explorer.evaluation import score
+
+    data = json.loads(Path("results/slot_control.json").read_bytes())
+    assert (data["version"], data["stage"], tuple(data["slots"])) == (
+        PROTOCOL,
+        "validation",
+        control.SLOTS,
+    )
+    below = 0
+    counts = []
+    for key, entry in zip(control.KEYS, data["pairs"], strict=True):
+        p, q, ranked = control.read(key)
+        assert (p.id, q.id) == (entry["id"], entry["control"])
+        assert control.same_validation(ranked, entry["paired"])
+        assert [r["initial"] for r in entry["schedules"]] == [
+            "loops",
+            "loops",
+            "perturbed",
+            "mesh",
+        ]
+        assert [r["events"] for r in entry["schedules"]] == [4096] * 4
+        own = entry["ordinary"]
+        assert own["seed"] == int(
+            sha256(f"{PROTOCOL}/0/{q.id}/validation".encode()).hexdigest()[:8], 16
+        )
+        assert ranked["seed"] != own["seed"]
+        assert control.equal_phases(ranked["metrics"], own["metrics"])
+        assert own["scores"] == score(own["metrics"])
+        counts.append(own["observed"]["locality"])
+        value = own["scores"]["overall"]
+        if key == "9088718b5b":
+            assert own["status"] == "partial" and value is None
+        else:
+            assert own["status"] == "complete" and value < ranked["scores"]["overall"]
+            below += value < ranked["lower"]
+    assert counts == [22, 14, 23, 19, 22, 21] and below == 2

@@ -48,3 +48,11 @@ measurements and some share structure. The three initial graph families,
 observation horizons, multiway experiment and scoring assumptions are
 unchanged. Replication here cannot validate those choices or establish
 agreement with experimental physics.
+
+## Reproduction
+
+The [original registration](https://github.com/skryl/wolfram/blob/80a7abb/docs/seed-holdout.md)
+precedes the first run. From the repository root, use
+`python -m scripts.seed_holdout --workers 4 --cache .cache/holdout --output holdout.json`.
+Run the same command to resume. The cache is keyed by the protocol,
+full rule ID and external seed. Each cached result is checked before reuse.

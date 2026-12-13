@@ -896,6 +896,43 @@ For local campaign databases use `--results results` in place of
 `--archive physics.zip`. Replay these six IDs with
 `python -m scripts.position_symmetry --replay results/position_symmetry.json --output pairs.json`.
 
+### How much can the ID alone matter for the leaders?
+
+A [second control](../results/slot_control.json) swaps positions 29 and 31
+(zero-based) in six 32-position rules. Both input positions hold
+single-use variables absent from the output. The simultaneous output
+permutation preserves the incidence and the active variables. For each
+pair we checked all three starts, the event histories and vertex sets of
+every edge over four 4,096-event schedules, and the multiway transfer
+under both phase laws through depth 14.
+
+With the **original internal seed**, each swapped rule reproduced all
+eleven spacetime and field credits exactly. The five interference
+credits agreed within 2 × 10⁻¹⁵ and the scores and interval endpoints
+within 2 × 10⁻¹³. With the **swapped ID's own seed**, one validation
+lost eligibility and the other five scored lower. Two fell below the
+original conditional interval. The controls were never entered as new
+candidates.
+
+| Selected rule | Swapped ID | Paired | Own seed | Histories with locality, paired → own |
+|---|---|---:|---:|---:|
+| `abf97ed911` | `a12b64a80e` | 57.88 | 56.77 | 18 → 22 |
+| `9088718b5b` | `dff776c4ed` | 57.66 | partial | 19 → 14 |
+| `aaf252cf3b` | `248ff4e659` | 57.42 | 56.98 | 19 → 23 |
+| `f9f73a756c` | `9b0623cc95` | 57.62 | 57.11 | 19 → 19 |
+| `d23c518239` | `b3f8e86029` | 57.30 | 56.66 | 21 → 22 |
+| `44efe7de27` | `4390aeec06` | 57.17 | 56.20 | 19 → 21 |
+
+For the first pair the locality credit dropped from 57.7 to 39.4 out of
+100 even as more histories supplied a measurement. The original rules
+were selected for high scores. Regression toward the mean is plausible.
+This design cannot estimate the size or direction of an encoding effect
+on unselected rules. Reproduce with
+`python -m scripts.slot_control --output slots.json`.
+
+A [prospective seed check](seed-holdout.md) specifies the roster,
+threshold, 32 new seeds and reporting criteria before further testing.
+
 ## Which weights actually change the ranking?
 
 The [sensitivity check](../results/sensitivity59.json) holds the 1,305

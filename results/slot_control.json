@@ -1,0 +1,730 @@
+{
+  "version": "1.0",
+  "stage": "validation",
+  "slots": [
+    29,
+    31
+  ],
+  "pairs": [
+    {
+      "id": "abf97ed911651769dc7a7b8978f20d5e8218149c19c55b12d9c534d8c63f8d1d",
+      "control": "a12b64a80e3eeb20ccf78ea8b3645e55efafa8eccf5ece96e1c337c4d5a8c23b",
+      "schedules": [
+        {
+          "initial": "loops",
+          "order": "oldest",
+          "seed": 928831,
+          "events": 4096,
+          "generations": 28
+        },
+        {
+          "initial": "loops",
+          "order": "random",
+          "seed": 928832,
+          "events": 4096,
+          "generations": 28
+        },
+        {
+          "initial": "perturbed",
+          "order": "random",
+          "seed": 928833,
+          "events": 4096,
+          "generations": 28
+        },
+        {
+          "initial": "mesh",
+          "order": "random",
+          "seed": 928834,
+          "events": 4096,
+          "generations": 28
+        }
+      ],
+      "paired": {
+        "seed": 3296983682,
+        "observed": {
+          "spatial": 32,
+          "causal": 32,
+          "invariance": 29,
+          "homogeneity": 32,
+          "locality": 18,
+          "curvature": 32,
+          "stability": 32,
+          "correlation": 32,
+          "spectrum": 32,
+          "entropy": 32,
+          "cutoff": 32
+        },
+        "status": "complete",
+        "scores": {
+          "space": 63.948390378562074,
+          "field": 28.20443446157559,
+          "interference": 97.33333333333327,
+          "overall": 57.88413622302431
+        },
+        "metrics": {
+          "spatial": 0.9321938102927212,
+          "causal": 0.07025860096562533,
+          "invariance": 1.0,
+          "homogeneity": 0.36022675742095894,
+          "locality": 0.5769612646014528,
+          "curvature": 0.5117434972517149,
+          "stability": 0.9984285199144494,
+          "correlation": 7.001399918201214e-10,
+          "spectrum": 0.0917710926304089,
+          "entropy": 0.8751205128024414,
+          "cutoff": 1.0,
+          "norm": 0.9999999999999982,
+          "interference": 1.0,
+          "complementary": 1.0,
+          "inner_product": 1.0,
+          "phase_stability": 0.6666666666666655
+        },
+        "lower": 57.115451971377425,
+        "upper": 58.574897652907794
+      },
+      "ordinary": {
+        "seed": 1162359650,
+        "observed": {
+          "spatial": 32,
+          "causal": 32,
+          "invariance": 29,
+          "homogeneity": 32,
+          "locality": 22,
+          "curvature": 32,
+          "stability": 32,
+          "correlation": 32,
+          "spectrum": 32,
+          "entropy": 32,
+          "cutoff": 32
+        },
+        "status": "complete",
+        "scores": {
+          "space": 61.50602794456876,
+          "field": 28.20443446157559,
+          "interference": 97.33333333333327,
+          "overall": 56.76799934120678
+        },
+        "metrics": {
+          "spatial": 0.9262154988157023,
+          "causal": 0.05870927259855306,
+          "invariance": 1.0,
+          "homogeneity": 0.3560954921305054,
+          "locality": 0.3937891829127278,
+          "curvature": 0.4891952811795864,
+          "stability": 0.997807053689081,
+          "correlation": 7.001399918201214e-10,
+          "spectrum": 0.0917710926304089,
+          "entropy": 0.8751205128024414,
+          "cutoff": 1.0,
+          "norm": 0.9999999999999982,
+          "interference": 1.0,
+          "complementary": 1.0,
+          "inner_product": 1.0,
+          "phase_stability": 0.6666666666666655
+        },
+        "lower": 56.00648641958751,
+        "upper": 57.473048255703894
+      }
+    },
+    {
+      "id": "9088718b5b6e5c86a5a8771aaa25bd2daffcc72928d9c06d406fb8c447307181",
+      "control": "dff776c4ede53bce59e95487ff3f2b54ffc9f2920e9b59e884d34288b3a374ed",
+      "schedules": [
+        {
+          "initial": "loops",
+          "order": "oldest",
+          "seed": 928831,
+          "events": 4096,
+          "generations": 28
+        },
+        {
+          "initial": "loops",
+          "order": "random",
+          "seed": 928832,
+          "events": 4096,
+          "generations": 28
+        },
+        {
+          "initial": "perturbed",
+          "order": "random",
+          "seed": 928833,
+          "events": 4096,
+          "generations": 28
+        },
+        {
+          "initial": "mesh",
+          "order": "random",
+          "seed": 928834,
+          "events": 4096,
+          "generations": 28
+        }
+      ],
+      "paired": {
+        "seed": 617508650,
+        "observed": {
+          "spatial": 32,
+          "causal": 32,
+          "invariance": 29,
+          "homogeneity": 32,
+          "locality": 19,
+          "curvature": 32,
+          "stability": 32,
+          "correlation": 32,
+          "spectrum": 32,
+          "entropy": 32,
+          "cutoff": 32
+        },
+        "status": "complete",
+        "scores": {
+          "space": 63.46274205698734,
+          "field": 28.20443446157559,
+          "interference": 97.33333333333324,
+          "overall": 57.66392028718975
+        },
+        "metrics": {
+          "spatial": 0.9313415727515307,
+          "causal": 0.08287934584788761,
+          "invariance": 1.0,
+          "homogeneity": 0.36429350679764594,
+          "locality": 0.5221833466970834,
+          "curvature": 0.4856824689709364,
+          "stability": 0.9974142093682776,
+          "correlation": 7.001399918201214e-10,
+          "spectrum": 0.0917710926304089,
+          "entropy": 0.8751205128024414,
+          "cutoff": 1.0,
+          "norm": 0.9999999999999978,
+          "interference": 1.0,
+          "complementary": 1.0,
+          "inner_product": 1.0,
+          "phase_stability": 0.6666666666666655
+        },
+        "lower": 56.96999438134213,
+        "upper": 58.243368518072884
+      },
+      "ordinary": {
+        "seed": 235305910,
+        "observed": {
+          "spatial": 32,
+          "causal": 32,
+          "invariance": 29,
+          "homogeneity": 32,
+          "locality": 14,
+          "curvature": 32,
+          "stability": 32,
+          "correlation": 32,
+          "spectrum": 32,
+          "entropy": 32,
+          "cutoff": 32
+        },
+        "status": "partial",
+        "scores": {
+          "space": null,
+          "field": 28.20443446157559,
+          "interference": 97.33333333333324,
+          "overall": null
+        },
+        "metrics": {
+          "spatial": 0.9306897541792813,
+          "causal": 0.05221956325850162,
+          "invariance": 1.0,
+          "homogeneity": 0.36413565198370484,
+          "locality": null,
+          "curvature": 0.4967363265533499,
+          "stability": 0.9982912514339197,
+          "correlation": 7.001399918201214e-10,
+          "spectrum": 0.0917710926304089,
+          "entropy": 0.8751205128024414,
+          "cutoff": 1.0,
+          "norm": 0.9999999999999978,
+          "interference": 1.0,
+          "complementary": 1.0,
+          "inner_product": 1.0,
+          "phase_stability": 0.6666666666666655
+        },
+        "lower": null,
+        "upper": null
+      }
+    },
+    {
+      "id": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+      "control": "248ff4e65948cf1d04bb0b3ac848ed80a7df9320e9eeefe6cee9e833ac886d79",
+      "schedules": [
+        {
+          "initial": "loops",
+          "order": "oldest",
+          "seed": 928831,
+          "events": 4096,
+          "generations": 28
+        },
+        {
+          "initial": "loops",
+          "order": "random",
+          "seed": 928832,
+          "events": 4096,
+          "generations": 28
+        },
+        {
+          "initial": "perturbed",
+          "order": "random",
+          "seed": 928833,
+          "events": 4096,
+          "generations": 28
+        },
+        {
+          "initial": "mesh",
+          "order": "random",
+          "seed": 928834,
+          "events": 4096,
+          "generations": 27
+        }
+      ],
+      "paired": {
+        "seed": 2253823494,
+        "observed": {
+          "spatial": 32,
+          "causal": 32,
+          "invariance": 29,
+          "homogeneity": 32,
+          "locality": 19,
+          "curvature": 32,
+          "stability": 32,
+          "correlation": 32,
+          "spectrum": 32,
+          "entropy": 32,
+          "cutoff": 32
+        },
+        "status": "complete",
+        "scores": {
+          "space": 62.07656429123986,
+          "field": 28.20443446157559,
+          "interference": 99.99999999999993,
+          "overall": 57.417355373247226
+        },
+        "metrics": {
+          "spatial": 0.8987121062000228,
+          "causal": 0.06195174111491929,
+          "invariance": 0.9655172413793104,
+          "homogeneity": 0.3579086732853052,
+          "locality": 0.5822687821865626,
+          "curvature": 0.48519345042531303,
+          "stability": 0.9821023553380178,
+          "correlation": 7.001399918201214e-10,
+          "spectrum": 0.0917710926304089,
+          "entropy": 0.8751205128024414,
+          "cutoff": 1.0,
+          "norm": 0.999999999999998,
+          "interference": 1.0,
+          "complementary": 1.0,
+          "inner_product": 1.0,
+          "phase_stability": 0.999999999999998
+        },
+        "lower": 56.56032592175682,
+        "upper": 58.20786508599008
+      },
+      "ordinary": {
+        "seed": 2675139578,
+        "observed": {
+          "spatial": 32,
+          "causal": 32,
+          "invariance": 29,
+          "homogeneity": 32,
+          "locality": 23,
+          "curvature": 32,
+          "stability": 32,
+          "correlation": 32,
+          "spectrum": 32,
+          "entropy": 32,
+          "cutoff": 32
+        },
+        "status": "complete",
+        "scores": {
+          "space": 61.1238092159346,
+          "field": 28.20443446157559,
+          "interference": 99.99999999999993,
+          "overall": 56.97502897754711
+        },
+        "metrics": {
+          "spatial": 0.8919326445233781,
+          "causal": 0.08295094417961137,
+          "invariance": 0.9655172413793104,
+          "homogeneity": 0.3591531038598576,
+          "locality": 0.44504291723669726,
+          "curvature": 0.504732475424169,
+          "stability": 0.9812004779633715,
+          "correlation": 7.001399918201214e-10,
+          "spectrum": 0.0917710926304089,
+          "entropy": 0.8751205128024414,
+          "cutoff": 1.0,
+          "norm": 0.999999999999998,
+          "interference": 1.0,
+          "complementary": 1.0,
+          "inner_product": 1.0,
+          "phase_stability": 0.999999999999998
+        },
+        "lower": 56.013564122631784,
+        "upper": 57.80549113193997
+      }
+    },
+    {
+      "id": "f9f73a756cd6786fbc58ac97eed6e47bf95ad424466b49dc03b5c5cb26202155",
+      "control": "9b0623cc95cc05baed7bea4e69415ec0720aca2051dabda89a5579e543384228",
+      "schedules": [
+        {
+          "initial": "loops",
+          "order": "oldest",
+          "seed": 928831,
+          "events": 4096,
+          "generations": 28
+        },
+        {
+          "initial": "loops",
+          "order": "random",
+          "seed": 928832,
+          "events": 4096,
+          "generations": 28
+        },
+        {
+          "initial": "perturbed",
+          "order": "random",
+          "seed": 928833,
+          "events": 4096,
+          "generations": 28
+        },
+        {
+          "initial": "mesh",
+          "order": "random",
+          "seed": 928834,
+          "events": 4096,
+          "generations": 28
+        }
+      ],
+      "paired": {
+        "seed": 265090241,
+        "observed": {
+          "spatial": 32,
+          "causal": 32,
+          "invariance": 29,
+          "homogeneity": 32,
+          "locality": 19,
+          "curvature": 32,
+          "stability": 32,
+          "correlation": 32,
+          "spectrum": 32,
+          "entropy": 32,
+          "cutoff": 32
+        },
+        "status": "complete",
+        "scores": {
+          "space": 62.510286225104046,
+          "field": 28.20443446157559,
+          "interference": 99.99999999999993,
+          "overall": 57.61759051103631
+        },
+        "metrics": {
+          "spatial": 0.9248309536931367,
+          "causal": 0.07796307558619955,
+          "invariance": 1.0,
+          "homogeneity": 0.37389084250499466,
+          "locality": 0.44371399265794836,
+          "curvature": 0.48098768655935503,
+          "stability": 0.9983350295630514,
+          "correlation": 7.001399918201214e-10,
+          "spectrum": 0.0917710926304089,
+          "entropy": 0.8751205128024414,
+          "cutoff": 1.0,
+          "norm": 0.999999999999998,
+          "interference": 1.0,
+          "complementary": 1.0,
+          "inner_product": 1.0,
+          "phase_stability": 0.9999999999999978
+        },
+        "lower": 57.10360038757787,
+        "upper": 58.06022418970862
+      },
+      "ordinary": {
+        "seed": 3998238211,
+        "observed": {
+          "spatial": 32,
+          "causal": 32,
+          "invariance": 29,
+          "homogeneity": 32,
+          "locality": 19,
+          "curvature": 32,
+          "stability": 32,
+          "correlation": 32,
+          "spectrum": 32,
+          "entropy": 32,
+          "cutoff": 32
+        },
+        "status": "complete",
+        "scores": {
+          "space": 61.40499122933474,
+          "field": 28.20443446157559,
+          "interference": 99.99999999999993,
+          "overall": 57.10592699910388
+        },
+        "metrics": {
+          "spatial": 0.9243261880258656,
+          "causal": 0.06407664702360014,
+          "invariance": 1.0,
+          "homogeneity": 0.37916219146531877,
+          "locality": 0.3809040450804191,
+          "curvature": 0.45058345686399187,
+          "stability": 0.9975975372942013,
+          "correlation": 7.001399918201214e-10,
+          "spectrum": 0.0917710926304089,
+          "entropy": 0.8751205128024414,
+          "cutoff": 1.0,
+          "norm": 0.999999999999998,
+          "interference": 1.0,
+          "complementary": 1.0,
+          "inner_product": 1.0,
+          "phase_stability": 0.9999999999999978
+        },
+        "lower": 56.48680485457448,
+        "upper": 57.76006307496049
+      }
+    },
+    {
+      "id": "d23c51823979cbc43e087390a4208f041af008a85fdba3648b9e8e1e6f195782",
+      "control": "b3f8e86029fd46c88c3d066834b92710b464d8884bba0c20826e2c2d49875b39",
+      "schedules": [
+        {
+          "initial": "loops",
+          "order": "oldest",
+          "seed": 928831,
+          "events": 4096,
+          "generations": 28
+        },
+        {
+          "initial": "loops",
+          "order": "random",
+          "seed": 928832,
+          "events": 4096,
+          "generations": 28
+        },
+        {
+          "initial": "perturbed",
+          "order": "random",
+          "seed": 928833,
+          "events": 4096,
+          "generations": 28
+        },
+        {
+          "initial": "mesh",
+          "order": "random",
+          "seed": 928834,
+          "events": 4096,
+          "generations": 27
+        }
+      ],
+      "paired": {
+        "seed": 2232734363,
+        "observed": {
+          "spatial": 32,
+          "causal": 32,
+          "invariance": 29,
+          "homogeneity": 32,
+          "locality": 21,
+          "curvature": 32,
+          "stability": 32,
+          "correlation": 32,
+          "spectrum": 32,
+          "entropy": 32,
+          "cutoff": 32
+        },
+        "status": "complete",
+        "scores": {
+          "space": 61.813510529277785,
+          "field": 28.20443446157559,
+          "interference": 99.99999999999993,
+          "overall": 57.295571199112125
+        },
+        "metrics": {
+          "spatial": 0.8968236966963878,
+          "causal": 0.08934650886058934,
+          "invariance": 1.0,
+          "homogeneity": 0.34891417425523175,
+          "locality": 0.4573691907801413,
+          "curvature": 0.4898924312789492,
+          "stability": 0.9823010182256905,
+          "correlation": 7.001399918201214e-10,
+          "spectrum": 0.0917710926304089,
+          "entropy": 0.8751205128024414,
+          "cutoff": 1.0,
+          "norm": 0.9999999999999982,
+          "interference": 1.0,
+          "complementary": 1.0,
+          "inner_product": 1.0,
+          "phase_stability": 0.9999999999999981
+        },
+        "lower": 56.60704975340143,
+        "upper": 57.92722180366506
+      },
+      "ordinary": {
+        "seed": 2190168525,
+        "observed": {
+          "spatial": 32,
+          "causal": 32,
+          "invariance": 29,
+          "homogeneity": 32,
+          "locality": 22,
+          "curvature": 32,
+          "stability": 32,
+          "correlation": 32,
+          "spectrum": 32,
+          "entropy": 32,
+          "cutoff": 32
+        },
+        "status": "complete",
+        "scores": {
+          "space": 60.44199435231322,
+          "field": 28.20443446157559,
+          "interference": 99.99999999999993,
+          "overall": 56.65636952117389
+        },
+        "metrics": {
+          "spatial": 0.910306415569679,
+          "causal": 0.10138549500183222,
+          "invariance": 0.896551724137931,
+          "homogeneity": 0.34772427574586656,
+          "locality": 0.42658642537718716,
+          "curvature": 0.48343525345903404,
+          "stability": 0.9916065302002847,
+          "correlation": 7.001399918201214e-10,
+          "spectrum": 0.0917710926304089,
+          "entropy": 0.8751205128024414,
+          "cutoff": 1.0,
+          "norm": 0.9999999999999982,
+          "interference": 1.0,
+          "complementary": 1.0,
+          "inner_product": 1.0,
+          "phase_stability": 0.9999999999999981
+        },
+        "lower": 55.53672030834972,
+        "upper": 57.66021109576751
+      }
+    },
+    {
+      "id": "44efe7de279bfb1f8c971c32baf03962db19068ca284985097b1bfa942158a37",
+      "control": "4390aeec06cf601fbfb0ed2a1fe4b077428694c4521a100d444726a51eb2c35d",
+      "schedules": [
+        {
+          "initial": "loops",
+          "order": "oldest",
+          "seed": 928831,
+          "events": 4096,
+          "generations": 28
+        },
+        {
+          "initial": "loops",
+          "order": "random",
+          "seed": 928832,
+          "events": 4096,
+          "generations": 28
+        },
+        {
+          "initial": "perturbed",
+          "order": "random",
+          "seed": 928833,
+          "events": 4096,
+          "generations": 28
+        },
+        {
+          "initial": "mesh",
+          "order": "random",
+          "seed": 928834,
+          "events": 4096,
+          "generations": 27
+        }
+      ],
+      "paired": {
+        "seed": 3214648263,
+        "observed": {
+          "spatial": 32,
+          "causal": 32,
+          "invariance": 29,
+          "homogeneity": 32,
+          "locality": 19,
+          "curvature": 32,
+          "stability": 32,
+          "correlation": 32,
+          "spectrum": 32,
+          "entropy": 32,
+          "cutoff": 32
+        },
+        "status": "complete",
+        "scores": {
+          "space": 61.5471516266606,
+          "field": 28.20443446157559,
+          "interference": 99.99999999999993,
+          "overall": 57.17199254094643
+        },
+        "metrics": {
+          "spatial": 0.8818431890072237,
+          "causal": 0.0732743398689274,
+          "invariance": 0.9655172413793104,
+          "homogeneity": 0.3170413183579799,
+          "locality": 0.6059221639449907,
+          "curvature": 0.4701433415214425,
+          "stability": 0.9844288239122513,
+          "correlation": 7.001399918201214e-10,
+          "spectrum": 0.0917710926304089,
+          "entropy": 0.8751205128024414,
+          "cutoff": 1.0,
+          "norm": 0.999999999999998,
+          "interference": 1.0,
+          "complementary": 1.0,
+          "inner_product": 1.0,
+          "phase_stability": 0.9999999999999981
+        },
+        "lower": 56.43706266740003,
+        "upper": 57.809521377517164
+      },
+      "ordinary": {
+        "seed": 2642231358,
+        "observed": {
+          "spatial": 32,
+          "causal": 32,
+          "invariance": 29,
+          "homogeneity": 32,
+          "locality": 21,
+          "curvature": 32,
+          "stability": 32,
+          "correlation": 32,
+          "spectrum": 32,
+          "entropy": 32,
+          "cutoff": 32
+        },
+        "status": "complete",
+        "scores": {
+          "space": 59.481015983227735,
+          "field": 28.20443446157559,
+          "interference": 99.99999999999993,
+          "overall": 56.2041699060122
+        },
+        "metrics": {
+          "spatial": 0.878453230916211,
+          "causal": 0.07443273687100169,
+          "invariance": 0.896551724137931,
+          "homogeneity": 0.30835721077897216,
+          "locality": 0.5036171462034611,
+          "curvature": 0.4973312648000862,
+          "stability": 0.9849548007828778,
+          "correlation": 7.001399918201214e-10,
+          "spectrum": 0.0917710926304089,
+          "entropy": 0.8751205128024414,
+          "cutoff": 1.0,
+          "norm": 0.999999999999998,
+          "interference": 1.0,
+          "complementary": 1.0,
+          "inner_product": 1.0,
+          "phase_stability": 0.9999999999999981
+        },
+        "lower": 55.207051604422695,
+        "upper": 57.179336129180825
+      }
+    }
+  ]
+}
