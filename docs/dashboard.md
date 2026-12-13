@@ -25,7 +25,11 @@ requires the original and three independent validations to meet every
 board is empty, it shows how many candidates met individual conditions.
 The [control comparison](v2-controls.md) tests the method separately.
 The [whole-history check](v2-sampling.md) explains why flat controls
-can have missing field observations. Use **Repeat median** to compare
+can have missing field observations. Open **Compare field samplers**
+to see what happens when you allow earlier events or raise the search
+budget. This [separate study](v2-observer.md) uses 64 fresh histories per
+model and stage. Its observations do not change the rankings.
+Use **Repeat median** to compare
 the ten independently retested leaders. The [finalist comparison](v2-comparison.md)
 gives their original ranks and all repeat ranges.
 

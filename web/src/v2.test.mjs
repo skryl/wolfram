@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
-import { board, mergeStudy, rank, validStudy, validEvidence } from './v2.ts'
+import { board, mergeStudy, rank, validStudy, validEvidence, validObserver } from './v2.ts'
 
 const ids = ['a'.repeat(64), 'b'.repeat(64), 'c'.repeat(64)]
 function study() {
@@ -130,6 +130,36 @@ test('comparison detail cannot be borrowed from another rule or stage', () => {
 const root = new URL('../public/data/v2/', import.meta.url)
 const file = (name) => new URL(name, root)
 const read = (name) => JSON.parse(gunzipSync(readFileSync(file(name))))
+test(
+  'the supplementary control experiment is separate and internally consistent',
+  {
+    skip: !existsSync(file('index.bin')),
+  },
+  () => {
+    const d = read('index.bin')
+    if (!d.observer) return
+    assert.ok(validObserver(d))
+    const before = board(d, 'validation').map((r) => r.rule.id)
+    const primary = d.observer.stages.validation.models.flat4
+    assert.equal(primary.registered.pairs, 3)
+    assert.equal(primary.proposed.pairs, 32)
+    assert.equal(primary.proposed.blocks, 8)
+    const damaged = structuredClone(d.observer)
+    primary.registered.shared = 1
+    assert.equal(validObserver(d), false)
+    d.observer = damaged
+    damaged.stages.validation.change.change = 1
+    assert.equal(validObserver(d), false)
+    assert.ok(validStudy(d))
+    delete d.observer
+    assert.equal(validObserver(d), false)
+    assert.deepEqual(
+      board(d, 'validation').map((r) => r.rule.id),
+      before,
+    )
+  },
+)
+
 test(
   'every built diagnostic shard matches the catalog and repeat roster',
   { skip: !existsSync(file('index.bin')) },

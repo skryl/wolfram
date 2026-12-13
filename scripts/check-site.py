@@ -403,6 +403,17 @@ def comparison(page: Page, published: bool):
         expect(page.locator(".v2-controls .v2-observer")).to_contain_text(
             "128-event evidence in none"
         )
+        sampler = page.locator(".v2-sampler")
+        sampler.locator("summary").click()
+        pairs = sampler.locator(".v2-num")
+        expect(pairs).to_have_text(["3 / 32", "18 / 32", "32 / 32"])
+        sampler.get_by_label("History size").select_option("screening")
+        expect(pairs).to_have_text(["0 / 32"] * 3)
+        sampler.get_by_label("History size").select_option("validation")
+        sampler.get_by_label("Control model").select_option("boosted4")
+        expect(pairs.first).to_have_text("27 / 32")
+        expect(pairs.last).to_have_text("32 / 32")
+        sampler.locator("summary").click()
         offline = download(page, page.get_by_role("link", name="Offline report"))
         assert report["validation"]["best"].encode() in offline
         offline_page = page.context.new_page()

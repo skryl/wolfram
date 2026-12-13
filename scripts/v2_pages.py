@@ -307,9 +307,58 @@ def _assemble(source, report, decision, data):
     return index, shards
 
 
+def _observer(folder, fingerprint):
+    """Include the separate sampling experiment without modifying any ranks."""
+    raw = folder / "tip_controls.json.gz"
+    summary = folder / "tip_summary.json"
+    if not (raw.exists() or summary.exists()):
+        return None
+    from scripts import v2_observer_study as study
+
+    report = read(summary)
+    if (
+        report["protocol"] != fingerprint
+        or report["namespace"] != study.NAMESPACE
+        or digest(study.summarize(read(raw), report["prior_check"])) != digest(report)
+    ):
+        raise ValueError("Unreproducible observer study")
+    results = {}
+    for stage, values in report["stages"].items():
+        models = {}
+        for model in study.MODELS:
+            methods = {}
+            for method in study.obs.PROCEDURES:
+                r = values[method][model]
+                scale = r["scales"]["128"]
+                methods[method] = {
+                    "pairs": r["joint_field_pairs"],
+                    "blocks": r["passing_blocks"],
+                    "field": r["field"],
+                    "sampled": scale["sampled"],
+                    "crossed": scale["boundaries_crossed"],
+                    "shared": max(
+                        (
+                            o["maximum_shared"]
+                            for o in scale["overlap"]
+                            if o["observed"]
+                        ),
+                        default=None,
+                    ),
+                }
+            models[model] = methods
+        results[stage] = {"change": values["change"], "models": models}
+    return {
+        "protocol": report["protocol"],
+        "draws": report["draws"],
+        "stages": results,
+    }
+
+
 def build(folder, source, *, check=False):
     report, decision, data = sources(folder)
     index, shards = _assemble(source, report, decision, data)
+    if observer := _observer(folder, report["manifest"]["fingerprint"]):
+        index["observer"] = observer
     target = source / "v2"
     version = index["version"]
     if not check:

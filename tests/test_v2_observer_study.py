@@ -1,10 +1,37 @@
 import copy
+import json
+from pathlib import Path
+from shutil import copyfile
 
 import numpy as np
 import pytest
 
 from scripts import v2_observer_study as study
 from scripts.v2_tip_observer import Diamond
+
+
+def test_dashboard_recomputes_supplementary_data_without_changing_release(tmp_path):
+    from scripts.v2_pages import _observer
+
+    assert _observer(tmp_path, "unrelated") is None
+    source = Path(__file__).resolve().parents[1] / "results" / "v2"
+    copyfile(source / "tip_controls.json.gz", tmp_path / "tip_controls.json.gz")
+    path = tmp_path / "tip_summary.json"
+    copyfile(source / path.name, path)
+    saved = json.loads(path.read_bytes())
+    key = saved["protocol"]
+    report = _observer(tmp_path, key)
+    outcomes = report["stages"]["validation"]["models"]["flat4"]
+    assert outcomes["registered"]["pairs"] == 3
+    assert outcomes["proposed"]["pairs"] == 32
+    assert outcomes["proposed"]["shared"] == 10
+    assert outcomes["proposed"]["crossed"] == 110
+    with pytest.raises(ValueError, match="Unreproducible"):
+        _observer(tmp_path, "unrelated")
+    saved["stages"]["validation"]["proposed"]["flat4"]["field"] = 100.0
+    path.write_text(json.dumps(saved))
+    with pytest.raises(ValueError, match="Unreproducible"):
+        _observer(tmp_path, key)
 
 
 def region(shift, ok=True):

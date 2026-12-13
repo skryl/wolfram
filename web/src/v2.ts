@@ -76,6 +76,28 @@ type Controls = {
   release: { passed: boolean; tests: Record<string, boolean> }
   sensitivity: Record<string, Record<'flat' | 'balanced' | 'serial', { v1: number; v2: number }>>
 }
+export const observerMethods = ['registered', 'earlier_past', 'proposed'] as const
+export const observerModels = ['flat4', 'boosted4', 'flat3', 'flat5', 'chain', 'parallel'] as const
+export type ObserverModel = (typeof observerModels)[number]
+type SampleTotals = {
+  pairs: number
+  blocks: number
+  field: number
+  sampled: number
+  crossed: number
+  shared: number | null
+}
+export type ObserverData = {
+  protocol: string
+  draws: number
+  stages: Record<
+    Stage,
+    {
+      change: { pairs: number; change: number; interval: Interval }
+      models: Record<ObserverModel, Record<(typeof observerMethods)[number], SampleTotals>>
+    }
+  >
+}
 export type Study = {
   format: 1
   version: string
@@ -83,6 +105,7 @@ export type Study = {
   rules: Rule[]
   rows: Record<string, Entry>
   controls: Controls
+  observer?: ObserverData
   report: {
     manifest: {
       count: number
@@ -257,6 +280,47 @@ const checkRule = (item: Summary, stage: TestStage) => {
         validScore(item.verified) &&
         close(item.verified, (s.space * s.space * s.field * s.interference) ** 0.25)))
   )
+}
+
+// A follow-up does not participate in v2 rankings or block the primary release.
+export function validObserver(study: Study): study is Study & { observer: ObserverData } {
+  const data = study.observer
+  if (!data || data.protocol !== study.report.manifest.fingerprint || data.draws !== 64) return false
+  const within = (x: number, max: number) => Number.isInteger(x) && x >= 0 && x <= max
+  try {
+    return (['screening', 'refinement', 'validation'] as const).every((stage) => {
+      const { change, models } = data.stages[stage]
+      return (
+        change.pairs === data.draws / 2 &&
+        close(change.change, (models.flat4.proposed.pairs - models.flat4.registered.pairs) / change.pairs) &&
+        Array.isArray(change.interval) &&
+        change.interval.length === 2 &&
+        change.interval.every(Number.isFinite) &&
+        change.interval[0] >= -1 &&
+        change.interval[1] <= 1 &&
+        change.interval[0] <= change.change &&
+        change.change <= change.interval[1] &&
+        observerModels.every((k) =>
+          observerMethods.every((method) => {
+            const t = models[k][method]
+            return (
+              validScore(t.field) &&
+              within(t.pairs, data.draws / 2) &&
+              within(t.blocks, data.draws / 8) &&
+              t.blocks * 3 <= t.pairs &&
+              within(t.sampled, data.draws * 3) &&
+              t.sampled >= t.pairs * 4 &&
+              within(t.crossed, t.sampled) &&
+              (t.shared === null ? !t.pairs : within(t.shared, 128) && t.sampled >= 2) &&
+              (method !== 'registered' || (t.crossed === 0 && !t.shared))
+            )
+          }),
+        )
+      )
+    })
+  } catch {
+    return false
+  }
 }
 
 // Keep the catalog usable when a cached report and updated data disagree.

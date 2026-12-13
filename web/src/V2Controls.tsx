@@ -1,16 +1,16 @@
 import { useState } from 'react'
 import { count, number } from './diagnostics'
-import { axes, axisLabels, type Study } from './v2'
+import { axes, axisLabels, validObserver, type Study } from './v2'
+import V2Observer from './V2Observer'
 
 const reference = 'https://github.com/skryl/wolfram/blob/main/docs/'
 
 export function ObserverNote() {
   return (
     <p className="v2-observer">
-      <strong>Field sampling limit.</strong> In a separate test on 32 flat spacetimes, the validation
-      sampler recovered 64-event evidence in all 16 pairs and 128-event evidence in none. Low field
-      scores can reflect missed intervals.{' '}
-      <a href={reference + 'v2-sampling.md'}>See the whole-history test</a>
+      <strong>Field sampling limit.</strong> In a separate test on 32 flat spacetimes, the validation sampler
+      recovered 64-event evidence in all 16 pairs and 128-event evidence in none. Low field scores can reflect
+      missed intervals. <a href={reference + 'v2-sampling.md'}>See the whole-history test</a>
     </p>
   )
 }
@@ -75,6 +75,7 @@ export default function V2Controls({ study }: { study: Study }) {
         universe.
       </p>
       <ObserverNote />
+      {validObserver(study) && <V2Observer data={study.observer} />}
       <button className="dash-btn" aria-expanded={more} onClick={() => toggle(!more)}>
         {more ? 'Hide control details' : 'Inspect controls and weaknesses'}
       </button>

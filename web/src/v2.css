@@ -459,6 +459,40 @@
 .v2-observer strong {
   color: #efc683;
 }
+.v2-sampler {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+}
+.v2-sampler summary {
+  color: var(--accent-v);
+  font-size: 14px;
+  cursor: pointer;
+}
+.v2-sampler .dash-row {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.v2-sampler label {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.v2-sampler .dash-btn {
+  max-width: 100%;
+}
+.v2-sampler .v2-num {
+  position: relative;
+}
+.v2-sampler .v2-num i {
+  background: currentColor;
+  height: 2px;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+}
 .v2-links a,
 .v2-observer a {
   color: var(--accent-v);
@@ -475,6 +509,44 @@
   }
 }
 @media (max-width: 790px) {
+  .v2-sampler thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .v2-sampler tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-bottom: 12px;
+  }
+  .v2-sampler td {
+    white-space: normal;
+  }
+  .v2-sampler td:first-child {
+    background: #172630;
+    text-align: left;
+    grid-column: 1 / -1;
+  }
+  .v2-sampler td[data-label] {
+    padding: 7px 10px;
+    text-align: left;
+  }
+  .v2-sampler td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--dim);
+    font-size: 11px;
+    margin-bottom: 3px;
+  }
+  .v2-sampler .v2-num {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    grid-column: 1 / -1;
+  }
   .v2-visual,
   .v2-limitations {
     grid-template-columns: minmax(0, 1fr);
