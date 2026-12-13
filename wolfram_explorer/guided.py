@@ -12,6 +12,7 @@ from concurrent.futures import ProcessPoolExecutor
 from itertools import chain
 
 from . import (
+    bindings,
     braids,
     bridges,
     cascades,
@@ -101,6 +102,7 @@ POLICIES = {
     "extra_routes": extra_routes.sample,
     "offsets": offsets.sample,
     "side_edges": side_edges.sample,
+    "bindings": bindings.sample,
 }
 
 
@@ -177,6 +179,7 @@ def cohort(archive, n, seed, workers, policy):
         "extra_routes",
         "offsets",
         "side_edges",
+        "bindings",
     ):
         donors = mesh_paths.parents
     elif policy == "witnesses":
@@ -242,6 +245,7 @@ def cohort(archive, n, seed, workers, policy):
                     "extra_routes",
                     "offsets",
                     "side_edges",
+                    "bindings",
                 )
                 else 384,
             ),
@@ -276,8 +280,8 @@ def _forecast(row, prediction, deep, *, support_target=22):
             # 22 eligible origins give roughly 50% coverage for 64 draws
             # from the 2,048-event pilot window. Later cohorts use 32
             # (about 64% coverage) to reduce the risk of partial repeats.
-            space, origins = geometry
-            s = (0.4 * s + 0.6 * space) * (0.9 + 0.1 * min(origins / support_target, 1))
+            space, support = geometry
+            s = (0.4 * s + 0.6 * space) * (0.9 + 0.1 * min(support / support_target, 1))
         f = 0.85 * expected + 0.15 * f
     else:
         events, width, q, _, _ = prediction
@@ -388,6 +392,7 @@ def select(archive, stage, n, workers, policy=None):
         "extra_routes",
         "offsets",
         "side_edges",
+        "bindings",
     ):
         forecast = horizon.long_estimate
     support_target = 22
@@ -397,11 +402,16 @@ def select(archive, stage, n, workers, policy=None):
         "extra_routes",
         "offsets",
         "side_edges",
+        "bindings",
     ):
         forecast = horizon.phase_estimate
         support_target = 32
     if deep and policy in ("offsets", "side_edges"):
         forecast = horizon.resampled_estimate
+    if deep and policy == "bindings":
+        forecast = horizon.stratified_estimate
+        # The stratified pilot reports expected supported histories.
+        support_target = 20
     with ProcessPoolExecutor(workers, initializer=_init_history_worker) as pool:
         predictions = pool.map(
             forecast, (r["rule"] for r in candidates), chunksize=3 if deep else 8

@@ -111,6 +111,32 @@ change with the rule ID, edge ordering and scheduling. These proposals test
 the response to spatial connectivity. They cannot establish that improved
 spatial growth implies an improved causal dimension.
 
+### Testing all three starting graphs in the pilot
+
+Round 72 (`bindings`) changes the value carried between two firings.
+The leader stream puts a marker on a continuing edge and the previous
+value of the same slot on a waiting edge. The other stream changes which
+binding survives a three-input merge.
+
+The original pilot started only from loops. For example, the 2,048-event
+prefix of `43c2901ca1` had **10** usable origins from loops, **52** on
+the perturbed start and **53** on the mesh with the pilot schedules
+203131, 203133 and 203134, respectively. To reproduce those counts,
+use `_state(rule, "validation", i)` for indices 0, 2 and 3. Run the
+oldest match first for index 0 and random scheduling otherwise. Count
+all origins with twelve forward shells.
+
+The promotion forecast for round 72 uses a long **random** history on
+each starting graph, with seeds 203131, 203141 and 203151. Each history
+gets eight field draws beginning at its simulation seed. Average the
+three forecasts with weights 1/2, 1/4 and 1/4. The pilot estimates the
+probability of drawing at least one usable origin from each prefix,
+without replacement. If the weighted expectation is below 20 of 32
+histories, the forecast discounts space by up to 10%. This estimate
+assumes the prefix fallback and ignores spatial censoring. Only the
+official measurements decide qualification. Neither the screening nor
+the validation formula changes.
+
 ## Measured gains in the first ten batches
 
 The 50,000 new proposals increased coverage at all three stages. At validation, the primary objective, the increase was **0.73303 percentage points** or **33.98% relative to baseline**. The best combined score rose by 3.05 points using unrounded values.

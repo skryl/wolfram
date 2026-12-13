@@ -1,7 +1,8 @@
 """Search altered information paths in rules with sustained causal growth.
 
-A deliberately separate proposal pilot follows a single loop history at a
-fixed seed. It never reuses that history, or any projection, in a score.
+Proposal pilots use independent fixed seeds. Some policies sample only a
+loop history. The stratified pilot also includes perturbed and mesh starts.
+These histories and projections are used only to allocate search budgets.
 """
 
 from __future__ import annotations
@@ -211,6 +212,71 @@ def phase_estimate(rule):
 def resampled_estimate(rule):
     """Eight field draws on the same simulation. Only for candidate selection."""
     return _with_phases(rule, _estimate(rule, spatial=True, draws=8))
+
+
+def _other_start(rule, index, seed):
+    """Another independent forecast on a different starting graph."""
+    from . import _native, geometry
+    from .evaluation import _state
+
+    b = STAGES["validation"]
+    state, _ = _state(rule, "validation", index)
+    history = _metric_history(rule, state, seed, b.events)
+    if history.status != "limit":
+        return None
+    parents = history.parent_rows
+    total = 0.0
+    for j in range(8):
+        probe = _field_probe(parents, b.interval, seed + j)
+        if probe is None:
+            return None
+        total += probe[0]
+    values, _ = geometry.evaluate(history, 64, seed, parents=parents)
+    values.update(stability=0.9, invariance=0.95)
+    prefix = _native.CausalClosure(parents[:2048], 2047, "auto")
+    origins = len(prefix.fronts(list(range(2048))))
+    return round(total / 8, 5), round(score(values, fill=0.5)["space"], 5), origins
+
+
+def _front_chance(k):
+    """Probability of at least one eligible origin if the prefix is used."""
+    from math import comb
+
+    if not 0 <= k <= 2048:
+        raise ValueError("Invalid prefix support")
+    return 1 - comb(2048 - k, 64) / comb(2048, 64)
+
+
+def stratified_estimate(rule):
+    """Estimate all three starts with their validation frequencies.
+
+    The last value is expected histories with a nonempty set of fronts.
+    This assumes the 2,048-event prefix is used and ignores spatial
+    censoring. It never decides eligibility for the official score.
+    """
+    initial = resampled_estimate(rule)
+    if initial is None:
+        return None
+    rows = [(initial[3], initial[5], initial[6])]
+    for index, seed in ((2, 203141), (3, 203151)):
+        more = _other_start(rule, index, seed)
+        if more is None:
+            return None
+        rows.append(more)
+
+    def blend(values):
+        a, b, c = values
+        return (2 * a + b + c) * 0.25
+
+    field_score, space_score, counts = zip(*rows, strict=True)
+    support = STAGES["validation"].histories * blend([_front_chance(k) for k in counts])
+    return (
+        *initial[:3],
+        round(blend(field_score), 5),
+        initial[4],
+        round(blend(space_score), 5),
+        round(support, 5),
+    )
 
 
 def _with_phases(rule, estimate):

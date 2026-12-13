@@ -55,6 +55,7 @@ LEADER = Rule(
         "extra_routes",
         "offsets",
         "side_edges",
+        "bindings",
     ],
 )
 def test_balanced_rules_are_deterministic_across_worker_counts(policy):
@@ -903,3 +904,75 @@ def test_side_edges_require_novelty_and_exclude_both_patterns():
             assert len(inert) >= len(p.rhs) - 12
             assert sum(e[j] not in a + b for e in inert) >= len(p.rhs) - 12
             assert len({v for e in p.rhs for v in e} - set(a + b)) <= 15
+
+
+def test_bindings_add_a_return_channel_to_both_streams():
+    from wolfram_explorer import bindings, orbits
+    from wolfram_explorer.rules import connected
+
+    parent = orbits.mesh()
+    assert bindings.make().id.startswith("5677075b17")
+    for args in ({"source": 8}, {"target": 6}, {"via": -1}, {"mask": 16}):
+        with pytest.raises(ValueError, match="binding"):
+            bindings.make(**args)
+    for pool in (((parent, ()),), ()):
+        args = 880213, pool, 80
+        rows = bindings.sample(args)
+        assert len(rows) > 4 and rows == bindings.sample(args)
+        assert len({p for (p, *_), _ in rows}) == len(rows)
+        for (p, stream, op, lineage), _ in rows:
+            assert stream == ("leaders" if pool else "new")
+            assert len(p.lhs) == (2 if pool else 3)
+            assert op.startswith("bindings.") and len(p.rhs) == 12
+            assert lineage == ([parent.id] if pool else [])
+            assert p != parent and connected(p.lhs + p.rhs)
+            assert (
+                len({t for r in p.rhs for t in r} - {v for e in p.lhs for v in e}) <= 15
+            )
+
+
+def test_stratified_estimate_uses_all_three_starts_and_separate_seed_ranges(
+    monkeypatch,
+):
+    from wolfram_explorer import bindings, horizon
+    from wolfram_explorer.evaluation import _state
+
+    p = bindings.make()
+    monkeypatch.setattr(
+        horizon, "resampled_estimate", lambda q: (42, 5, 98, 24, 16, 62, 10)
+    )
+    initial = horizon._other_start
+    calls = []
+
+    def probe(q, index, seed):
+        assert q == p
+        calls.append((index, seed))
+        return {2: (28, 50, 50), 3: (12, 58, 60)}[index]
+
+    monkeypatch.setattr(horizon, "_other_start", probe)
+    expected = round(8 * sum(horizon._front_chance(k) for k in [10, 10, 50, 60]), 5)
+    assert horizon.stratified_estimate(p) == (42, 5, 98, 22, 16, 58, expected)
+    assert calls == [(2, 203141), (3, 203151)]
+    assert horizon._front_chance(0) == 0
+    assert horizon._front_chance(1) == 64 / 2048
+    assert horizon._front_chance(2048) == 1
+    with pytest.raises(ValueError, match="prefix"):
+        horizon._front_chance(-1)
+    monkeypatch.setattr(horizon, "_other_start", lambda *args: None)
+    assert horizon.stratified_estimate(p) is None
+
+    samples = []
+    real = horizon._metric_history
+
+    def history(q, state, seed, events):
+        assert state == _state(q, "validation", 3)[0] and events == 131072
+        return real(q, state, seed, 2048)
+
+    def field(parents, maximum, seed):
+        samples.append(seed)
+        return seed - 203151, 16
+
+    monkeypatch.setattr(horizon, "_metric_history", history)
+    monkeypatch.setattr(horizon, "_field_probe", field)
+    assert initial(p, 3, 203151)[0] == 3.5
+    assert samples == list(range(203151, 203159))
