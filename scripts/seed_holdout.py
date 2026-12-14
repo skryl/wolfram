@@ -124,7 +124,10 @@ def summarize(rows, original):
 
 
 def record(rule, seed, compressed):
-    row = json.loads(zlib.decompress(compressed))
+    return checked_trial(rule, seed, json.loads(zlib.decompress(compressed)))
+
+
+def checked_trial(rule, seed, row):
     _check_repeat(row, rule, seed)
     item = _brief(row, seed)
     item["stream"] = row["details"]["seed"]

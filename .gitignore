@@ -7,6 +7,7 @@ __pycache__/
 *.sqlite*
 results/*
 !results/*.json
+!results/*_holdout.json.gz
 !results/review[0-9]*/
 *.egg-info/
 

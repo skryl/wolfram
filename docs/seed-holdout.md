@@ -1,5 +1,7 @@
 # A prospective seed check for five selected rules
 
+See the separate [v1 seed results](seed-results.md) for completed studies.
+
 ## Plan fixed before the new runs
 
 The comparison asks how often a selected rule completes a fresh v1
