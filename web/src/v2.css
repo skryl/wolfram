@@ -459,17 +459,20 @@
 .v2-observer strong {
   color: #efc683;
 }
-.v2-sampler {
+.v2-sampler,
+.v2-field-followup {
   border-bottom: 1px solid var(--line);
   padding-bottom: 16px;
   margin-bottom: 16px;
 }
-.v2-sampler summary {
+.v2-sampler summary,
+.v2-field-followup summary {
   color: var(--accent-v);
   font-size: 14px;
   cursor: pointer;
 }
-.v2-sampler .dash-row {
+.v2-sampler .dash-row,
+.v2-field-followup .dash-row {
   flex-wrap: wrap;
   justify-content: flex-start;
   gap: 10px;
@@ -492,6 +495,58 @@
   position: absolute;
   bottom: 0;
   left: 0;
+}
+.v2-field-followup {
+  font-size: 13px;
+  min-width: 0;
+}
+.v2-detail .v2-field-followup {
+  margin-top: 16px;
+}
+.v2 .v2-field-followup p {
+  margin: 14px 0;
+}
+.v2-field-followup .dash-btn {
+  max-width: 100%;
+}
+.v2-followup-row,
+.v2-followup-laws {
+  display: flex;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+  color: #cddae7;
+}
+.v2-followup-laws b {
+  display: inline-block;
+  margin-right: 5px;
+  font-weight: 500;
+  color: var(--dim);
+}
+.v2-field-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(156px, 1fr));
+  gap: 16px 24px;
+  margin: 20px 0;
+  color: var(--dim);
+}
+.v2-field-groups b {
+  float: right;
+  color: var(--text);
+  font: 13px var(--mono);
+}
+.v2-field-groups > div > div {
+  display: flex;
+  gap: 4px;
+  margin-top: 7px;
+}
+.v2-field-groups i {
+  flex: 1;
+  background: #2a3c4c;
+  height: 6px;
+  border-radius: 1px;
+}
+.v2-field-groups i.filled {
+  background: var(--accent-v);
 }
 .v2-links a,
 .v2-observer a {

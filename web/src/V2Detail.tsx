@@ -21,6 +21,7 @@ import {
 } from './v2'
 import { V2Tag } from './V2Chart'
 import { ObserverNote } from './V2Controls'
+import V2FieldFollowup from './V2FieldFollowup'
 import './v2.css'
 
 const percent = (n?: number | null) => (n == null ? '—' : number(n * 100, 1) + '%')
@@ -486,6 +487,7 @@ function Inspect({
         </p>
       </details>
       <Versions entry={record} id={rule.id} compared={peer} />
+      <V2FieldFollowup study={study} id={rule.id} key={rule.id} />
       {peer && !peer.entry && <p>The pinned rule has no v2 measurements.</p>}
       <p>
         The original v1 validation and v2 discovery scores use different scales and tests. The v2 interval

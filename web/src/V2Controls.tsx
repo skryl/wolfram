@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { count, number } from './diagnostics'
 import { axes, axisLabels, validObserver, type Study } from './v2'
 import V2Observer from './V2Observer'
+import V2FieldFollowup from './V2FieldFollowup'
 
 const reference = 'https://github.com/skryl/wolfram/blob/main/docs/'
 
@@ -76,6 +77,7 @@ export default function V2Controls({ study }: { study: Study }) {
       </p>
       <ObserverNote />
       {validObserver(study) && <V2Observer data={study.observer} />}
+      <V2FieldFollowup study={study} />
       <button className="dash-btn" aria-expanded={more} onClick={() => toggle(!more)}>
         {more ? 'Hide control details' : 'Inspect controls and weaknesses'}
       </button>

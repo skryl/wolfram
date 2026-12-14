@@ -38,6 +38,32 @@ In these seven validations the three per-size counts at 32, 64 and
 sample. The [summary](../results/v2/coverage_summary.json) keeps each
 size and each intersection separate.
 
+## What the sampler could have found
+
+Across these seven original validations, the fixed sampler supported
+**48 of 112 schedule pairs**. A separate replay of their 224 histories
+found an upper bound of **65 of 112**. For 47 pairs the required
+observations were impossible within the same time bands. For 17 more
+the needed pair types existed but the recorded samples missed them.
+
+| Rule | Observed / 16 | Possible / 16 | Possible by start, in the order above |
+|---|---:|---:|---|
+| `0edabeab72` | 0 | 5 | 0, 0, 2, 3 |
+| `741ed3ca28` | 7 | 10 | 0, 2, 4, 4 |
+| `7dc3eb2946` | 7 | 10 | 0, 2, 4, 4 |
+| `9a9e9f5397` | 9 | 9 | 0, 1, 4, 4 |
+| `a0abbc7d1d` | 7 | 10 | 0, 2, 4, 4 |
+| `ce83b60e00` | 6 | 9 | 0, 1, 4, 4 |
+| `d2200a1797` | 12 | 12 | 0, 4, 4, 4 |
+
+The [diagnostic](../scripts/v2_support.py) asks whether *any* choice of
+two endpoints and thinning can supply the three required pair types at
+128 events in each necessary band. A chain of three supplies a
+non-link timelike pair, and two incomparable events supply a spacelike
+pair. The same witnesses fit at 64 events. The bound ignores the
+observer's limited sampling effort. It gives no field credit and says
+nothing about agreement with a free field.
+
 ## What the scores say
 
 | Rule | Status | Space | Field | Repeated positions | Degree | Discovery |
@@ -114,6 +140,9 @@ The [observations](../results/v2/coverage_followup.json.gz) include
 the three independent runs under `details.independent` on the chosen
 rule. The [checkpoints](../results/v2/field_probes/) record each
 successful coverage observation before attaching repeat summaries.
+The [Pages download](https://skryl.github.io/wolfram/data/v2/coverage.zip)
+bundles those files with the summary and proof receipt. It is separate
+from the [registered evidence](https://skryl.github.io/wolfram/data/v2/evidence.zip).
 
 ```sh
 python -m scripts.v2_coverage_followup --verify
@@ -126,3 +155,22 @@ measurements, phase matrices, repeat decision and all published
 summaries. The second requires the [Lean setup](../formal/README.md)
 and checks the [proof receipt](../results/v2/field_chains.json).
 The last command regenerates the simulations separately.
+
+For the downloaded ZIPs, extract the registered evidence into
+`primary/` and the follow-up into `extra/`. Run the following checks
+from the same source installation.
+
+```sh
+python -m scripts.v2_coverage_followup --verify --source primary --output extra
+python -m scripts.verify_v2_field_proofs --verify --folder extra
+```
+
+The separate [capacity replay](../results/v2/coverage_support.json.gz)
+and [bounds](../results/v2/coverage_bounds.json) cover only the seven
+original validations. Use this command to check the aggregate or
+replace `--verify` with `--workers 4` to regenerate the histories.
+
+```sh
+python -m scripts.v2_support --verify --validation results/v2/coverage_followup.json.gz \
+    --output results/v2/coverage_support.json.gz --summary results/v2/coverage_bounds.json
+```

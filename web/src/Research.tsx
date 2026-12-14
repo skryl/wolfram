@@ -102,10 +102,10 @@ export default function Research({ rules, onDetails, onSelect }: PageProps) {
             <h2>Discovery and verification</h2>
             <p>
               We screened all {count(study.report.screening.count)} previous v1 finalists through round{' '}
-              {study.report.manifest.through}. Of those, {study.report.validation.count} received deeper
-              tests. Discovery awards up to 50 points for spacetime, 25 for a free scalar field and 25 for the
-              weaker of two quantum phase laws. Missing measurements earn zero. Visual complexity and proof
-              status are separate.
+              {study.report.manifest.through}. The registered comparison included{' '}
+              {study.report.validation.count} deeper tests. Discovery awards up to 50 points for spacetime, 25
+              for a free scalar field and 25 for the weaker of two quantum phase laws. Missing measurements
+              earn zero. Visual complexity and proof status are separate.
             </p>
             <p>
               Verification requires consistent dimensions, schedule agreement and local propagation, field

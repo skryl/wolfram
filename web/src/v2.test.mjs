@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
 import { board, mergeStudy, rank, validStudy, validEvidence, validObserver } from './v2.ts'
+import { fieldFollowup } from './v2Followup.ts'
 
 const ids = ['a'.repeat(64), 'b'.repeat(64), 'c'.repeat(64)]
 function study() {
@@ -130,6 +131,55 @@ test('comparison detail cannot be borrowed from another rule or stage', () => {
 const root = new URL('../public/data/v2/', import.meta.url)
 const file = (name) => new URL(name, root)
 const read = (name) => JSON.parse(gunzipSync(readFileSync(file(name))))
+test('the seven follow-ups remain outside the primary board and need matching support counts', () => {
+  const coverage = JSON.parse(
+    readFileSync(new URL('../../results/v2/coverage_summary.json', import.meta.url)),
+  )
+  const d = study()
+  d.coverage = coverage
+  d.report.manifest.fingerprint = coverage.fingerprint
+  d.report.validation.discovery = coverage.registered_maximum
+  d.report.manifest.repeat_seeds = coverage.independent.map((r) => r.seed)
+  d.rows = Object.fromEntries(coverage.validation.map((v) => [v.id, { screening: {} }]))
+  assert.equal(fieldFollowup(d), coverage)
+  assert.equal(coverage.supported_rules, 6)
+  for (const alter of [
+    (x) => {
+      x.coverage.independent[0].groups.loops.both = 1
+    },
+    (x) => {
+      x.coverage.independent[1].seed = 0
+    },
+    (x) => {
+      x.coverage.validation[1].verified = 3
+    },
+    (x) => {
+      x.coverage.validation[2].joint = 1
+    },
+    (x) => {
+      x.coverage.validation[3].laws.repeats.score = 0
+    },
+    (x) => {
+      x.coverage.validation[4].groups.perturbed[64] = 5
+    },
+    (x) => {
+      x.rows[x.coverage.validation[0].id].validation = {}
+    },
+    (x) => {
+      x.coverage.targets = []
+    },
+    (x) => {
+      x.coverage.fingerprint = 'old'
+    },
+    (x) => {
+      delete x.coverage
+    },
+  ]) {
+    const damaged = structuredClone(d)
+    alter(damaged)
+    assert.equal(fieldFollowup(damaged), null)
+  }
+})
 test(
   'the supplementary control experiment is separate and internally consistent',
   {

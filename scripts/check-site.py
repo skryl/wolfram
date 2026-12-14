@@ -430,6 +430,30 @@ def comparison(page: Page, published: bool):
         expect(pairs.first).to_have_text("27 / 32")
         expect(pairs.last).to_have_text("32 / 32")
         sampler.locator("summary").click()
+        followup = page.locator(".v2-controls .v2-field-followup")
+        followup.locator("summary").click()
+        expect(followup).to_contain_text("12 of 16 schedule pairs")
+        expect(followup.locator(".v2-field-groups b")).to_have_text(
+            ["0 / 4", "4 / 4", "4 / 4", "4 / 4"]
+        )
+        followup.get_by_label("Field follow-up seed").select_option("4091700195")
+        expect(followup).to_contain_text("Discovery 14.75")
+        followup.get_by_label("Field follow-up rule").select_option(index=6)
+        expect(followup).to_contain_text("0 of 16 schedule pairs")
+        expect(followup.get_by_label("Field follow-up seed")).to_have_count(0)
+        study_zip = download(
+            page, followup.get_by_role("link", name="Field evidence and proof receipt")
+        )
+        with zipfile.ZipFile(io.BytesIO(study_zip)) as study:
+            for name in study.namelist():
+                assert name in {
+                    "coverage_summary.json",
+                    "coverage_followup.json.gz",
+                    "field_chains.json",
+                } or re.fullmatch(r"field_probes/[0-9a-f]{64}-[0-9]+\.json", name)
+                assert study.read(name) == (Path("results/v2") / name).read_bytes()
+            assert len(study.namelist()) == 12
+        followup.locator("summary").click()
         offline = download(page, page.get_by_role("link", name="Offline report"))
         assert report["validation"]["best"].encode() in offline
         offline_page = page.context.new_page()

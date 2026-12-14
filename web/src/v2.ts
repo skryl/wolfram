@@ -1,4 +1,5 @@
 import type { Rule, Stage } from './types'
+import type { Followup } from './v2Followup'
 
 export type TestStage = Exclude<Stage, 'refinement'>
 export type View = TestStage | 'v1'
@@ -106,6 +107,7 @@ export type Study = {
   rows: Record<string, Entry>
   controls: Controls
   observer?: ObserverData
+  coverage?: Followup
   report: {
     manifest: {
       count: number

@@ -102,6 +102,11 @@ def verify(folder):
         test = Path(temp) / "FieldProofs.lean"
         test.write_text(source + "\n" + obligations_text)
         log = lake("env", "lean", "-j1", "-DwarningAsError=true", str(test))
+    return receipt(rows, report, log)
+
+
+def receipt(rows, report, log):
+    """Bind kernel output to the proof sources, exact rules and observed orders."""
     ids = [r["id"] for r in rows]
     check_axioms(log, set(ids))
     return {
@@ -109,11 +114,11 @@ def verify(folder):
         "lean": "4.36.0",
         "protocol": report["fingerprint"],
         "rules": ids,
-        "source": sha256(source.encode()).hexdigest(),
+        "source": sha256(THEORY.read_bytes()).hexdigest(),
         "base": sha256(
             (FORMAL / "WolframProofs" / "Base.lean").read_bytes()
         ).hexdigest(),
-        "obligations": sha256(obligations_text.encode()).hexdigest(),
+        "obligations": sha256(obligations(rows).encode()).hexdigest(),
         "evidence": report["evidence"],
         "axiom_audit": log.splitlines(),
         "finite_check": observations(rows),

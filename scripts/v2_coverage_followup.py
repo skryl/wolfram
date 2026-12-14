@@ -88,8 +88,15 @@ def summary(row):
 def cohort(source):
     comparison = publication.read(source / "comparison.json")
     publication.check_inputs(source, comparison)
+    return select(
+        comparison,
+        publication.read(source / publication.EVIDENCE["screening"]),
+        publication.read(source / publication.EVIDENCE["validation"]),
+    )
+
+
+def select(comparison, screens, validations):
     filename = publication.EVIDENCE["screening"]
-    screens = publication.read(source / filename)
     if (
         comparison["manifest"]["fingerprint"] != config()["fingerprint"]
         or comparison["evidence"][filename] != PRIMARY
@@ -105,7 +112,6 @@ def cohort(source):
         set(group).intersection(selected) for group in comparison["selection"].values()
     ):
         raise ValueError("Unexpected follow-up roster")
-    validations = publication.read(source / publication.EVIDENCE["validation"])
     if (
         digest(validations)
         != comparison["evidence"][publication.EVIDENCE["validation"]]

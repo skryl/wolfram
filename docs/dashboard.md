@@ -29,6 +29,15 @@ can have missing field observations. Open **Compare field samplers**
 to see what happens when you allow earlier events or raise the search
 budget. This [separate study](v2-observer.md) uses 64 fresh histories per
 model and stage. Its observations do not change the rankings.
+
+**Field follow-up** lists seven rules with a supported schedule pair
+at screening depth that fell outside the registered deep comparison.
+Choose a rule to see how much coverage survived on each starting graph,
+or change the seed for `d2200a1797`. The bars count schedule pairs at
+both 64 and 128 events. The panel links to a [Lean proof](../formal/FieldSupport.lean)
+and a separate archive. Playing the rule opens its original screen.
+Its diagnostics include the separate validation in an expandable section.
+
 Open **Compare independent repeats** below the validation graph.
 The orange ring shows the original validation, and the green dot and
 line give the median and range of the three new validations. Switch

@@ -12,6 +12,8 @@ import zipfile
 from collections import defaultdict
 from pathlib import Path
 
+from threadpoolctl import threadpool_limits
+
 from wolfram_explorer.complexity import states
 from wolfram_explorer.search import encoded
 from wolfram_explorer.v2.protocol import REFERENCE, digest
@@ -354,11 +356,61 @@ def _observer(folder, fingerprint):
     }
 
 
+def _field_followup(folder, report, data):
+    """Expose the later seven-rule study without adding to the original rows."""
+    from scripts import v2_coverage_followup as follow
+    from scripts import verify_v2_field_proofs as proofs
+
+    raw = folder / follow.RAW
+    if not raw.exists() and not (folder / follow.SUMMARY).exists():
+        return None
+    trials = read(raw)
+    selected, high = follow.select(report, data["screening"], data["validation"])
+    with threadpool_limits(limits=1):
+        summary = follow.report(selected, high, trials)
+    if digest(summary) != digest(read(folder / follow.SUMMARY)):
+        raise ValueError("Incorrect field follow-up")
+    probes = folder / "field_probes"
+    follow.checkpoints(trials, high, probes, verify=True)
+    proof = read(folder / proofs.RECEIPT)
+    log = "\n".join(proof["axiom_audit"])
+    if proof != proofs.receipt(trials, summary, log):
+        raise ValueError("Stale loop proof receipt")
+    archive = io.BytesIO()
+    with zipfile.ZipFile(archive, "w") as z:
+        files = [
+            raw,
+            folder / follow.SUMMARY,
+            folder / proofs.RECEIPT,
+            *sorted(probes.glob("*.json")),
+        ]
+        for source in files:
+            info = zipfile.ZipInfo(source.relative_to(folder).as_posix())
+            info.compress_type = (
+                zipfile.ZIP_STORED if source == raw else zipfile.ZIP_DEFLATED
+            )
+            z.writestr(info, source.read_bytes())
+    return {
+        key: summary[key]
+        for key in (
+            "fingerprint",
+            "registered_maximum",
+            "supported_rules",
+            "targets",
+            "validation",
+            "independent",
+        )
+    }, archive.getvalue()
+
+
 def build(folder, source, *, check=False):
     report, decision, data = sources(folder)
     index, shards = _assemble(source, report, decision, data)
     if observer := _observer(folder, report["manifest"]["fingerprint"]):
         index["observer"] = observer
+    supplement = _field_followup(folder, report, data)
+    if supplement:
+        index["coverage"] = supplement[0]
     target = source / "v2"
     version = index["version"]
     if not check:
@@ -375,6 +427,8 @@ def build(folder, source, *, check=False):
             path.write_bytes(raw)
 
     output("index.bin", _pack(index))
+    if supplement:
+        output("coverage.zip", supplement[1])
     # The standalone report has no CDN, server or local-file dependencies.
     # Build it before turning the simulation seeds into browser-safe strings.
     output(
