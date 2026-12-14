@@ -269,7 +269,11 @@ def _options():
         action="store_true",
         help="Only independently verified v2 validations",
     )
-    board.add_argument("--provisional", action="store_true")
+    board.add_argument(
+        "--provisional",
+        action="store_true",
+        help="Unverified Discovery rows in v2, provisional incomplete results in v1",
+    )
     report = cmd.add_parser("report", parents=[use_db])
     report.add_argument("--output", default="results.html")
     export = cmd.add_parser("export", parents=[use_db])

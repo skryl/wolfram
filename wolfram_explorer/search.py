@@ -17,6 +17,40 @@ from threadpoolctl import threadpool_limits
 from .evaluation import CONFIG, STAGES, Evaluator, _init_history_worker, score
 from .rules import SIGNATURES, Rule, enumerate_rules, mutations, sample_rules
 
+_V1_CANDIDATES = """
+    SELECT ratings.*,jobs.rule FROM ratings JOIN jobs USING(name,stage,id)
+    WHERE ratings.status='complete' ORDER BY name,stage,lower DESC,overall DESC,id
+"""
+
+
+def _candidate_views(db, protocol):
+    """Give SQL readers the same default ranking as Search.leaderboard."""
+    if protocol == "v1":
+        db.execute("CREATE VIEW IF NOT EXISTS best_candidates AS " + _V1_CANDIDATES)
+        return
+    db.execute("""
+        CREATE VIEW IF NOT EXISTS verified_candidates AS
+        SELECT d.*,v.verified FROM discovery_candidates d
+        JOIN verification v USING(name,stage,id)
+        WHERE d.stage='validation' ORDER BY d.name,v.verified DESC,d.id
+    """)
+    # The first v2 release inherited the v1 view. Upgrade only that known
+    # definition. Keep application-defined views and all measured data intact.
+    prior = db.execute(
+        "SELECT sql FROM sqlite_master WHERE type='view' AND name='best_candidates'"
+    ).fetchone()
+    target = """
+        CREATE VIEW IF NOT EXISTS best_candidates AS
+        SELECT * FROM discovery_candidates ORDER BY name,stage,overall DESC,id
+    """
+    if prior is None:
+        db.execute(target)
+    elif prior[0].split() == ("CREATE VIEW best_candidates AS " + _V1_CANDIDATES).split():
+        with db:
+            db.execute("BEGIN IMMEDIATE")
+            db.execute("DROP VIEW IF EXISTS best_candidates")
+            db.execute(target)
+
 
 def encoded(x):
     return json.dumps(x, separators=(",", ":"), sort_keys=True, allow_nan=False)
@@ -210,9 +244,6 @@ class Search:
         CREATE INDEX IF NOT EXISTS best ON ratings(name,stage,status,lower DESC,overall DESC,id);
         CREATE TRIGGER IF NOT EXISTS invalidate_rating AFTER UPDATE OF result ON jobs
           BEGIN DELETE FROM ratings WHERE name=new.name AND stage=new.stage AND id=new.id; END;
-        CREATE VIEW IF NOT EXISTS best_candidates AS
-          SELECT ratings.*,jobs.rule FROM ratings JOIN jobs USING(name,stage,id)
-          WHERE ratings.status='complete' ORDER BY name,stage,lower DESC,overall DESC,id;
         """)
         if protocol == "v2":
             self.db.executescript("""
@@ -233,6 +264,7 @@ class Search:
                 except Exception:
                     self.close()
                     raise
+        _candidate_views(self.db, protocol)
 
     def _index(self):
         """Recover missing summary rows after an interruption or importing shards."""

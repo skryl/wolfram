@@ -346,6 +346,24 @@ nonempty verified score belongs on the verified board. A low D can
 reflect missing evidence, disagreement or both. Inspect the field sizes,
 group coverage and exact failures before drawing conclusions.
 
+In a v2 database, `best_candidates` and `discovery_candidates` include
+every scored observation. `verified_candidates` requires the independent
+checks and orders by the verified score. Opening an older v2 campaign
+with `Search` updates the old complete-only view. It leaves scores and
+v1 campaigns intact. For a validation leaderboard use
+
+```sql
+SELECT id, status, overall FROM best_candidates
+WHERE name='reference' AND stage='validation' ORDER BY overall DESC, id;
+SELECT id, verified FROM verified_candidates
+WHERE name='reference' ORDER BY verified DESC, id;
+```
+
+The inherited CLI filter `--provisional` selects unverified Discovery
+entries in v2. These can include failed checks. The narrower flag
+`details.verification.provisional` in a result reports whether its
+original validation passed before independent repeats.
+
 ## Running and auditing
 
 Follow the [installation instructions](../README.md). The public Python
