@@ -212,11 +212,21 @@ export type Observation = Case & {
         } | null)[]
         regions: {
           range: Interval
-          causal: { mm: number; midpoint: number; size: number } | null
+          orders: Record<string, string>
+          causal: {
+            mm: number
+            midpoint: number
+            size: number
+            endpoints: Interval
+            population: number
+          } | null
           scales: Record<
             string,
             {
               status: string
+              counts?: [number, number, number]
+              endpoints?: Interval
+              population?: number
               spectrum: number | null
               correlation: number | null
               effective_rank?: number | null

@@ -510,6 +510,13 @@ def comparison(page: Page, published: bool):
     detail = page.locator("dialog .v2-detail")
     expect(detail).to_be_visible()
     expect(detail.get_by_text("Exact failure at step 15", exact=False)).to_have_count(2)
+    orders = detail.locator(".v2-orders")
+    orders.locator("summary").click()
+    expect(orders).to_contain_text("32 of 32 measured regions had a total order")
+    orders.get_by_label("Causal interval size").select_option("16")
+    expect(orders.locator("dd")).to_have_text(["15", "105", "0"])
+    orders.get_by_role("slider", name="Sample event").press("Home")
+    expect(orders).to_contain_text("0 before · 15 after · 0 unrelated")
     page.get_by_label("V2 diagnostics stage").select_option("screening")
     expect(detail.locator(".v2-kicker")).to_contain_text(
         re.compile("screening", re.IGNORECASE)

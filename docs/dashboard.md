@@ -19,6 +19,22 @@ rules, compare the original score with the independent median and
 range. A zero for an unresolved measurement means the experiment
 could not award credit. Read the support counts alongside the scores.
 
+**Inspect sampled causal orders** opens the actual event pairs from a
+stored observation. Select a schedule and time region, then a sample
+size. Its largest size was used for causal dimension. Smaller orders
+can come from different intervals or different random samples. Select
+a row of the matrix or use the slider to count the selected event’s
+past, future and unrelated events. Colors distinguish links, longer
+relations and spacelike pairs. A link has no intervening event in the
+sample. Omitted events may intervene in the full history.
+
+For example, compare `a4ea982c14` and `46b78f99e0` on the validation
+board. The first has no spacelike pair in its 32 largest measured
+samples. The second has both forks and joins in its first 128-event
+sample. Use **First fork or join** to locate a branched sample when
+one is available. The [triple study](v2-triples.md) explains why these
+additional counts are diagnostic only.
+
 **[Verified · V2](https://skryl.github.io/wolfram/#/leaderboards/verified)**
 requires the original and three independent validations to meet every
 [verification criterion](protocol-v2.md#when-a-rule-qualifies). If the

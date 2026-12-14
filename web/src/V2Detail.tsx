@@ -22,6 +22,7 @@ import {
 import { V2Tag } from './V2Chart'
 import { ObserverNote } from './V2Controls'
 import V2FieldFollowup from './V2FieldFollowup'
+import V2Orders from './V2Orders'
 import './v2.css'
 
 const percent = (n?: number | null) => (n == null ? '—' : number(n * 100, 1) + '%')
@@ -392,6 +393,7 @@ function Explain({ data, primary }: { data: Observation; primary: boolean }) {
       </div>
       <StartGroups row={data} />
       <SizeEvidence row={data} />
+      <V2Orders row={data} />
       <section className="v2-phases">
         <h3>Interference · {number(data.scores.interference, 2)}</h3>
         <p>
