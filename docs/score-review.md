@@ -1206,6 +1206,18 @@ Increasing the draw to 128 predicts 43.9985 passes in expectation on these
 fixed histories. This calculation concerns the availability of observations
 alone. It makes no prediction about the resulting scores.
 
+The [round 72 roster](../results/review72/repeatability.json) shared
+four rules with round 63. Nine of the eleven completed all three new
+attempts. The original leader `73811b7310` scored 58.10. Its repeats
+gave 57.68, 58.30 and 57.49. All 1,408 [replayed histories](../results/review72/evidence.json)
+again used the early fallback and [16-event field chains](../results/review72/field_samples.json).
+Only 724 had all eleven measurements. Of the 804 with locality
+observations, 523 relied on a single origin. The [origin census](../results/review72/propagation_sampling.json)
+found 10 to 42 eligible origins per prefix. Of the 44 trials, 40 met
+the locality threshold. The newer [v2 comparison](v2-comparison.md)
+checks different scales and requires distinct pair types for a
+resolved field measurement.
+
 At the observed field score of 28.20, **even 100 on both other families
 would give just 72.88 overall**. This bound applies only while the field
 score stays fixed. It is a reason to search for different causal orders.
