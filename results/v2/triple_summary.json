@@ -1,0 +1,1641 @@
+{
+  "study": "causal-triples-1",
+  "protocol": "69bfb6350c9744fd33e3890c3563848fb74ff954c4a59cd7771c1487e6129424",
+  "blocks": 256,
+  "resamples": 8192,
+  "input": "7634d42026b2a9a8b40f58fdc04692594db9ef348066db3bf330376e10c87ac1",
+  "by_size": {
+    "16": {
+      "two_layer_caps": 0,
+      "positive_half_credit": [
+        0.9609375,
+        0.96875
+      ],
+      "contrasts": {
+        "flat_2d": {
+          "v2": 99.21875,
+          "diagnostic": 96.875,
+          "change": -2.34375,
+          "interval": [
+            -4.296875,
+            -0.78125
+          ]
+        },
+        "flat_3d": {
+          "v2": 89.0625,
+          "diagnostic": 86.71875,
+          "change": -2.34375,
+          "interval": [
+            -5.2734375,
+            0.5859375
+          ]
+        },
+        "flat_5d": {
+          "v2": 51.171875,
+          "diagnostic": 53.515625,
+          "change": 2.34375,
+          "interval": [
+            0.0,
+            4.6875
+          ]
+        },
+        "flat_6d": {
+          "v2": 67.3828125,
+          "diagnostic": 71.2890625,
+          "change": 3.90625,
+          "interval": [
+            0.9765625,
+            7.03125
+          ]
+        },
+        "chain": {
+          "v2": 99.21875,
+          "diagnostic": 99.21875,
+          "change": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "parallel_chains": {
+          "v2": 50.78125,
+          "diagnostic": 97.265625,
+          "change": 46.484375,
+          "interval": [
+            41.015625,
+            51.953125
+          ]
+        },
+        "packed_chain": {
+          "v2": 96.2890625,
+          "diagnostic": 98.046875,
+          "change": 1.7578125,
+          "interval": [
+            0.390625,
+            3.3203125
+          ]
+        },
+        "two_layers": {
+          "v2": 25.0,
+          "diagnostic": 26.171875,
+          "change": 1.171875,
+          "interval": [
+            0.0,
+            2.34375
+          ]
+        }
+      }
+    },
+    "32": {
+      "two_layer_caps": 0,
+      "positive_half_credit": [
+        0.97265625,
+        0.9765625
+      ],
+      "contrasts": {
+        "flat_2d": {
+          "v2": 100.0,
+          "diagnostic": 100.0,
+          "change": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "flat_3d": {
+          "v2": 91.6015625,
+          "diagnostic": 96.09375,
+          "change": 4.4921875,
+          "interval": [
+            1.5625,
+            7.421875
+          ]
+        },
+        "flat_5d": {
+          "v2": 82.2265625,
+          "diagnostic": 82.6171875,
+          "change": 0.390625,
+          "interval": [
+            -1.953125,
+            2.734375
+          ]
+        },
+        "flat_6d": {
+          "v2": 97.265625,
+          "diagnostic": 97.65625,
+          "change": 0.390625,
+          "interval": [
+            0.0,
+            1.171875
+          ]
+        },
+        "chain": {
+          "v2": 100.0,
+          "diagnostic": 100.0,
+          "change": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "parallel_chains": {
+          "v2": 36.71875,
+          "diagnostic": 100.0,
+          "change": 63.28125,
+          "interval": [
+            57.6171875,
+            68.9453125
+          ]
+        },
+        "packed_chain": {
+          "v2": 97.8515625,
+          "diagnostic": 100.0,
+          "change": 2.1484375,
+          "interval": [
+            0.5859375,
+            4.1015625
+          ]
+        },
+        "two_layers": {
+          "v2": 91.40625,
+          "diagnostic": 91.796875,
+          "change": 0.390625,
+          "interval": [
+            -2.34375,
+            3.125
+          ]
+        }
+      }
+    },
+    "64": {
+      "two_layer_caps": 0,
+      "positive_half_credit": [
+        0.9140625,
+        0.921875
+      ],
+      "contrasts": {
+        "flat_2d": {
+          "v2": 100.0,
+          "diagnostic": 100.0,
+          "change": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "flat_3d": {
+          "v2": 95.703125,
+          "diagnostic": 99.609375,
+          "change": 3.90625,
+          "interval": [
+            1.5625,
+            6.25
+          ]
+        },
+        "flat_5d": {
+          "v2": 94.140625,
+          "diagnostic": 94.53125,
+          "change": 0.390625,
+          "interval": [
+            -0.78125,
+            1.953125
+          ]
+        },
+        "flat_6d": {
+          "v2": 99.609375,
+          "diagnostic": 99.609375,
+          "change": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "chain": {
+          "v2": 100.0,
+          "diagnostic": 100.0,
+          "change": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "parallel_chains": {
+          "v2": 38.8671875,
+          "diagnostic": 100.0,
+          "change": 61.1328125,
+          "interval": [
+            55.2734375,
+            66.796875
+          ]
+        },
+        "packed_chain": {
+          "v2": 98.046875,
+          "diagnostic": 100.0,
+          "change": 1.953125,
+          "interval": [
+            0.390625,
+            3.90625
+          ]
+        },
+        "two_layers": {
+          "v2": 100.0,
+          "diagnostic": 100.0,
+          "change": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "128": {
+      "two_layer_caps": 0,
+      "positive_half_credit": [
+        0.90625,
+        0.921875
+      ],
+      "contrasts": {
+        "flat_2d": {
+          "v2": 100.0,
+          "diagnostic": 100.0,
+          "change": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "flat_3d": {
+          "v2": 100.0,
+          "diagnostic": 100.0,
+          "change": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "flat_5d": {
+          "v2": 99.21875,
+          "diagnostic": 99.21875,
+          "change": 0.0,
+          "interval": [
+            -1.171875,
+            1.171875
+          ]
+        },
+        "flat_6d": {
+          "v2": 100.0,
+          "diagnostic": 100.0,
+          "change": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "chain": {
+          "v2": 100.0,
+          "diagnostic": 100.0,
+          "change": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "parallel_chains": {
+          "v2": 42.7734375,
+          "diagnostic": 100.0,
+          "change": 57.2265625,
+          "interval": [
+            51.171875,
+            63.12988281249989
+          ]
+        },
+        "packed_chain": {
+          "v2": 100.0,
+          "diagnostic": 100.0,
+          "change": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "two_layers": {
+          "v2": 100.0,
+          "diagnostic": 100.0,
+          "change": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "overall": {
+    "v2": 85.736083984375,
+    "diagnostic": 93.44482421875,
+    "change": 7.708740234375,
+    "interval": [
+      7.183837890625,
+      8.23974609375
+    ]
+  },
+  "contrasts": {
+    "flat_2d": {
+      "v2": 99.8046875,
+      "diagnostic": 99.21875,
+      "change": -0.5859375,
+      "interval": [
+        -1.07421875,
+        -0.1953125
+      ]
+    },
+    "flat_3d": {
+      "v2": 94.091796875,
+      "diagnostic": 95.60546875,
+      "change": 1.513671875,
+      "interval": [
+        0.29296875,
+        2.783203125
+      ]
+    },
+    "flat_5d": {
+      "v2": 81.689453125,
+      "diagnostic": 82.470703125,
+      "change": 0.78125,
+      "interval": [
+        -0.09765625,
+        1.7578125
+      ]
+    },
+    "flat_6d": {
+      "v2": 91.064453125,
+      "diagnostic": 92.138671875,
+      "change": 1.07421875,
+      "interval": [
+        0.341796875,
+        1.85546875
+      ]
+    },
+    "chain": {
+      "v2": 99.8046875,
+      "diagnostic": 99.8046875,
+      "change": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "parallel_chains": {
+      "v2": 42.28515625,
+      "diagnostic": 99.31640625,
+      "change": 57.03125,
+      "interval": [
+        53.90625,
+        60.107421875
+      ]
+    },
+    "packed_chain": {
+      "v2": 98.046875,
+      "diagnostic": 99.51171875,
+      "change": 1.46484375,
+      "interval": [
+        0.830078125,
+        2.197265625
+      ]
+    },
+    "two_layers": {
+      "v2": 79.1015625,
+      "diagnostic": 79.4921875,
+      "change": 0.390625,
+      "interval": [
+        -0.341796875,
+        1.123046875
+      ]
+    }
+  },
+  "tests": {
+    "primary_gain": true,
+    "primary_confidence": true,
+    "average": true,
+    "dimensions": true
+  },
+  "validation": {
+    "input": "38fd50f68f91887d51312e4e892f6f06f18a0da05acc458493a092804c14d5c0",
+    "totals": {
+      "size_32": 611,
+      "measured": 3563,
+      "no_connected_triples": 0,
+      "total_order": 2857,
+      "branched": 706,
+      "chain_triples": 3563,
+      "both": 706,
+      "no_interval": 6037,
+      "size_16": 2176,
+      "size_128": 524,
+      "size_64": 252
+    },
+    "rules": [
+      {
+        "id": "07368c68b4a6f751100c45c6791a86c7c69e54e71a5fb5dfbcd863f545d1ce4d",
+        "size_32": 16,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64,
+        "size_16": 16
+      },
+      {
+        "id": "0c3c85203fe8494f37f4dc78606a22e666b6cf12c7e55d617b80c6f747f75507",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "0cefd6c50d27d8931beaa1f10f79e2254d1fe78465b8c3abc23ff8a42c0da0f9",
+        "size_128": 96,
+        "measured": 96,
+        "no_connected_triples": 0,
+        "total_order": 96,
+        "branched": 0,
+        "chain_triples": 96,
+        "both": 0
+      },
+      {
+        "id": "0e5c3d73cdf3bcb77a4618040cede65313adc0930895fdb0326761ff370b10c6",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "0fb7f287cabfcf51ce71d37e592a5a359fe01768b710dae60536f9f9e8919e88",
+        "size_32": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "10ccf9df8e40d989f8f2eeae18f74efd9aa57a92d0ac71fbb21cf710f7eecb4c",
+        "size_32": 31,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 1,
+        "branched": 31,
+        "chain_triples": 32,
+        "both": 31,
+        "no_interval": 64,
+        "size_16": 1
+      },
+      {
+        "id": "10f58fd4c4ea11c127e8b292a272230f2d7bf7974e35f8f2e37ed1578ae9b521",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "1eb030490081ece5d9f71d7dcf346331149aeb1348fbf43c1fd83837086af696",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 16,
+        "branched": 16,
+        "chain_triples": 32,
+        "both": 16,
+        "no_interval": 64
+      },
+      {
+        "id": "1ff9ee2d730aedfc831a9616e7a6450b6c9e18c63d5741bb35c9b82065ca33c1",
+        "size_32": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "254da899b23d0b56bded4681b82577e5ff29791910fe5340400d402623bc077b",
+        "size_128": 32,
+        "measured": 72,
+        "no_connected_triples": 0,
+        "total_order": 4,
+        "branched": 68,
+        "chain_triples": 72,
+        "both": 68,
+        "size_16": 32,
+        "no_interval": 24,
+        "size_32": 8
+      },
+      {
+        "id": "264940dcd91bebf49d75fd6749d1c6beeba370450bba08991018252d3ba65798",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "26b651484b668cef0314f8e984cedb483207348e2db3632c12e128d6d9c50fd5",
+        "size_32": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "28c1db1241ed36423d26be2ca85dd9c99af32e5aa57c5d562f923a221321fe34",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "2b6b4959c9f08d17da1e9166045a16861a4313215669b6c3092008cc96dcc23d",
+        "size_32": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "2e3cafd47089ca5f218be9ef262fa14278f6877e280a2e155213c4670db7ca19",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "2fa40b204409c2b376d7f181987d6950db7334cd395d42f9f89f695d959d55fe",
+        "size_128": 14,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 0,
+        "branched": 32,
+        "chain_triples": 32,
+        "both": 32,
+        "no_interval": 64,
+        "size_64": 18
+      },
+      {
+        "id": "30bb8570b5ce30bdd618b3da32c5586e29ff2711d72a395e3defabdde4b03b09",
+        "size_128": 96,
+        "measured": 96,
+        "no_connected_triples": 0,
+        "total_order": 96,
+        "branched": 0,
+        "chain_triples": 96,
+        "both": 0
+      },
+      {
+        "id": "3480392d9da5eb801110347c78d992e05e36237f298113a7051cd52021e47d2a",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "3fe4920386c0ca5dc6be4ab62c08ed8fc17a2f58b6fafbe0556778457ef78bc2",
+        "size_32": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "40596b6224ce34713005e27f14a6da108dd52a64b7020dd54b545de2908b027c",
+        "size_32": 16,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64,
+        "size_16": 16
+      },
+      {
+        "id": "42581be51f512a707a426f74b258ab4ab697f0a9fe973e794afa6dae194ac162",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "43c2901ca10d1154e3a65f70b5806680b300f054a4ddad64ffd9edc3e967d7d0",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 5,
+        "branched": 27,
+        "chain_triples": 32,
+        "both": 27,
+        "no_interval": 64
+      },
+      {
+        "id": "46b78f99e0ac7cc16208f6ced9f2d5d0cd1dc59b1b0c56dfec3be585789f396d",
+        "size_128": 32,
+        "measured": 59,
+        "no_connected_triples": 0,
+        "total_order": 0,
+        "branched": 59,
+        "chain_triples": 59,
+        "both": 59,
+        "size_16": 27,
+        "no_interval": 37
+      },
+      {
+        "id": "47cbbf614dd479611aaa08a416313e120a152954669e60de54f4ecd5c96ff004",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "4800bbe848e80c4d864715e1de8a80f35331aef116d4fb3e1cac9694a341bb5f",
+        "size_32": 16,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64,
+        "size_16": 16
+      },
+      {
+        "id": "49d9403590f42ac3e64379654ef71d66bb97f91e44f013edbb8181b3f29a1e9f",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "4ba5a7e4fc6c8cce01aec7bbb98cc20bb8f1dcbe4e4e525c6b1012f6603fea82",
+        "size_64": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "4e92ba6d928fe68c054cb6d90c4295b362c439f63e7e15605e0ba1bae2c56ced",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "4f8b8f8f378a4bc831e67de89ee3251403963b9309119ecd2ec733a238bfa2e4",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "51f4bc89ce29408e0e0a788f63d172b8074f305321e152e050b1c8c10ba616b9",
+        "size_128": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 0,
+        "branched": 32,
+        "chain_triples": 32,
+        "both": 32,
+        "no_interval": 64
+      },
+      {
+        "id": "5704190808f9febf2ec5e6e9727ef1645ad7e4c0fdd87e99f051e921510db730",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 1,
+        "branched": 31,
+        "chain_triples": 32,
+        "both": 31,
+        "no_interval": 64
+      },
+      {
+        "id": "57317df6bdb6ed4d759c10883f35fe81726f5c475996c0847c05e9321b6507ce",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "57d5c5358ed20b48f21d2ff1d01939e531f883e99f29cd46d5f0778119725080",
+        "size_32": 27,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 0,
+        "branched": 32,
+        "chain_triples": 32,
+        "both": 32,
+        "no_interval": 64,
+        "size_16": 5
+      },
+      {
+        "id": "5a643ac1d951a6d1beaba806fe21e24972b90fbcccc90611008fe42b2858e3f9",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "5c47a2ae1ede3f97956e227bbb9c8e24f03ebcf444c51c5402fffcc8149c1067",
+        "size_32": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "5da3fdf71e47fa49328ea1c4db6ad48593ea5061bc74d715321de6c1866e2f44",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "5f786d82cff7095c4cf401f2ebdb131ebcc071f9c3a26f28670af8e2d9239c20",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "5fc6bc6c401765503e32a6164b19bacd3f3d7474a7e91af94568396142d71824",
+        "size_128": 17,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 0,
+        "branched": 32,
+        "chain_triples": 32,
+        "both": 32,
+        "no_interval": 64,
+        "size_64": 15
+      },
+      {
+        "id": "614f5a0f461438f7d5ccfd131edabb7cdc492cdb07a9094b27be22bbc4e54289",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "6d5bc268ee13745e75deebc6cd9b1b054a892f27502c82d6235a5e95f3147ee7",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "6ea078cc4d50d2b19109ca02a58c230fde136ad4b283b416e63fa7933c512b11",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "705653cd58e998cea0d39305e187850bd64ad6f9f9d010c079f5c13e26a04223",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "707a31b2091e2fae47c6df19bfbf4a5fc97bbb16b3373335dcdb5025bbbf3435",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 21,
+        "branched": 11,
+        "chain_triples": 32,
+        "both": 11,
+        "no_interval": 64
+      },
+      {
+        "id": "70dc71d14dffe7c555a3467365c215de9c03b1c6454a2c9f44e0ca81d118618f",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 8,
+        "branched": 24,
+        "chain_triples": 32,
+        "both": 24,
+        "no_interval": 64
+      },
+      {
+        "id": "7215752abf9357028ec4f3cc179938ab98a0a366f0a2403a35deb9f13f20be03",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "73811b7310b3dfb9ff6170f97164b2f2705783e3fe0b7a22ab53c3db8e3a8382",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "74526c3ecb620512026fbfa525e1e8583413dc15fb32bf319ffe39560684ed79",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "751c15f2e19e64406e785e90c59d0587c1c0182f5915b7577cf52f6e4d0505c5",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "75cc9b11c299cebb2cbd1316495a5caa92df09435c834a0c9b11af2035681c6d",
+        "size_64": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "76e5ffe9785da39ba6d0d5ece428e7ee4fabc6762fdc55d4ec26b9c5f75b1251",
+        "size_128": 64,
+        "measured": 96,
+        "no_connected_triples": 0,
+        "total_order": 66,
+        "branched": 30,
+        "chain_triples": 96,
+        "both": 30,
+        "size_64": 14,
+        "size_32": 17,
+        "size_16": 1
+      },
+      {
+        "id": "7bc487a78265f953e9321e4637f13874d45a36a44b72ce3f0eee10117c8667dd",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "7ed3ad01bc13667ec11d5c9fc0432347da4da3cb932dc852fdbb69592a56c0cb",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "7fc94d59cf9503430ad45a62fb31a369fc85394a7c81d990bed3027d5cf84d24",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "8099994dac18346a200f0b685582edb43d32a863772afabe764d888bec33cfba",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 19,
+        "branched": 13,
+        "chain_triples": 32,
+        "both": 13,
+        "no_interval": 64
+      },
+      {
+        "id": "857a03320d7cd10c37474c37055a1e9d4c31c183694a3134b851132676d070e0",
+        "size_32": 16,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64,
+        "size_16": 16
+      },
+      {
+        "id": "87d0385cc1e41256e04ef0745672e92fe8d98abfbb4ff458126cbc5f4503ea3a",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 19,
+        "branched": 13,
+        "chain_triples": 32,
+        "both": 13,
+        "no_interval": 64
+      },
+      {
+        "id": "8faa0b459a8a3a8fd1f57b6a87e8a8e48e4d24cf59d3863daf08dbacb3a0dad7",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "8ffe750158c036affa6626fbcd3bdde3198ab7a84d29ac60a54f7654d87efe8d",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "9088718b5b6e5c86a5a8771aaa25bd2daffcc72928d9c06d406fb8c447307181",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "9441ddf7f51d79ebff2cee4db3709db79e2b5b59d12d0f593c0b69910fd62ee9",
+        "size_32": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 30,
+        "branched": 2,
+        "chain_triples": 32,
+        "both": 2,
+        "no_interval": 64
+      },
+      {
+        "id": "95885fcb18dfdc6ae5eedcb2b3c26dfb3d9c6127a100713fb75ed633a6e8025c",
+        "size_32": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "98eaf4d96695f9cfafe58526f884857a6bdf815ae66032bf4d9f62386adc8815",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "9990d7a569f232ae8124f1bdd9294caa2955a45802d9dbfb26a05f6bbb9f2c55",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "9aa59996919a0b73fd2adecb64c845350997cb440df74d2d2923695ab180b008",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "9bdf3c66dee9dc7155261094775e77874ba2a35f265aac6629aceeb882b27844",
+        "size_64": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "9c693d91eec65c25f8a574345253ca0c81d1d95cd1ab0b8b21f9069a840b7ded",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 19,
+        "branched": 13,
+        "chain_triples": 32,
+        "both": 13,
+        "no_interval": 64
+      },
+      {
+        "id": "a1e6d05afff5a7ffa5fbad893fd4af47ed6b381fc0e579e118ec50161e767e3f",
+        "size_128": 1,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 0,
+        "branched": 32,
+        "chain_triples": 32,
+        "both": 32,
+        "no_interval": 64,
+        "size_64": 23,
+        "size_32": 8
+      },
+      {
+        "id": "a26712300c19109d78ff3570c4e94288edecf330c7d1805ab8b976bc8f9db21a",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 19,
+        "branched": 13,
+        "chain_triples": 32,
+        "both": 13,
+        "no_interval": 64
+      },
+      {
+        "id": "a2e5d60e562d673d8dec7d072d3fb396d9e8f3e6460e00b5b3b7218d70f03516",
+        "size_32": 16,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64,
+        "size_16": 16
+      },
+      {
+        "id": "a4ea982c147aeab948d7411e6c9b52e749efb340e058c3e43cb35491fd1f422b",
+        "size_64": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "a648d87445eafbd2929849dd2ea960de81d42b4c57c245077ed9da0b95e213dc",
+        "size_128": 32,
+        "measured": 40,
+        "no_connected_triples": 0,
+        "total_order": 0,
+        "branched": 40,
+        "chain_triples": 40,
+        "both": 40,
+        "no_interval": 56,
+        "size_16": 8
+      },
+      {
+        "id": "aaf252cf3b77a943c4998fb0ae20cdbbeb222f974ae2fc0d85104cfa0e0baa11",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "ab3b5b58933c2710eaf154d895c185652e72e13639d7d6e466c122977bea018b",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "abf97ed911651769dc7a7b8978f20d5e8218149c19c55b12d9c534d8c63f8d1d",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "aea189b8693006073bb7f6ed328025bbcfdc10869ccae32bbfaa001bb3783209",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "aeba0c9f63487f010419b825d3f406360e96c05b5f0581425d0e4a72f6b52d3c",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 2,
+        "branched": 30,
+        "chain_triples": 32,
+        "both": 30,
+        "no_interval": 64
+      },
+      {
+        "id": "b196a1184cded27683cbdd8cc85be8547c57acf15cd658b57b200cb98bf894dd",
+        "size_64": 2,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64,
+        "size_32": 30
+      },
+      {
+        "id": "b9f39b089e0701c7a52abf9d258b61746ed198efb36c493ed71e96ad2bb22a7a",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "bc540471ddc61e4d30b49696a4c81027a84c3de2c4a20130e624d8b29574050c",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 17,
+        "branched": 15,
+        "chain_triples": 32,
+        "both": 15,
+        "no_interval": 64
+      },
+      {
+        "id": "be6625e824193cf2479f19bbd5cd211dc3f486656dc1d049cbfbf5f940086824",
+        "size_64": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "c1d34e5703253cc479c7611f5f399f52ee60533f3f653ea6882cd061aba9f2d4",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "c88025eb7f879f3b5519482d369f9f6d0b1d707e216caa1a15033773ab267930",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "ca9c43db873a8b99b14c98bae6bf4e583671fe7f2241397e265b94ca0eb57f10",
+        "size_32": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "cc501316d894684df93fa302501bfe27a483e741764c5746d9a258c87694464a",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 24,
+        "branched": 8,
+        "chain_triples": 32,
+        "both": 8,
+        "no_interval": 64
+      },
+      {
+        "id": "d01aa54e48e90fcc161f65ae221444c25c600c701cd5ef72d5253dfab88d1172",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "d0c0e0afb27edf7805148ae00eb00bc3236171c0fb1ffd64551f60a49ccf6a14",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 2,
+        "branched": 30,
+        "chain_triples": 32,
+        "both": 30,
+        "no_interval": 64
+      },
+      {
+        "id": "d23c51823979cbc43e087390a4208f041af008a85fdba3648b9e8e1e6f195782",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "d2fa48642cddf61df38892bb8494ad88166db5947af0106eb99990f5bcc7961d",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "d42d4f1073c9b89f666bc4ec5212947da3f914d5e575efe62fbe8e06577e91b7",
+        "size_32": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "dcce4171cf3c3042219b5440a003b732e4ba1b3c4b2713188ba1df017d9b69f4",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 24,
+        "branched": 8,
+        "chain_triples": 32,
+        "both": 8,
+        "no_interval": 64
+      },
+      {
+        "id": "dd73756e2467eb4dde078601745fd338f70cd1d5684aea4a388d28b668f5e9b5",
+        "size_32": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "de6dcadd4a738147127330e419cba7f440c15531b5f17dc63eb99f3e54601920",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "e06f1133db36e0cdd3fcd369fd0a0a8936ab77f5cb98268b45b902f2c66ec398",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "f35ff80770b9646b86908e103f9ce4462c401c4904bfc593625fe3225fffee1c",
+        "size_32": 16,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64,
+        "size_16": 16
+      },
+      {
+        "id": "f5bde26124195be2644ee98082cdefa47f2ced87ede310a8047b8aff6928c1c1",
+        "size_128": 32,
+        "measured": 64,
+        "no_connected_triples": 0,
+        "total_order": 0,
+        "branched": 64,
+        "chain_triples": 64,
+        "both": 64,
+        "size_32": 10,
+        "no_interval": 32,
+        "size_16": 22
+      },
+      {
+        "id": "f5fa1103faa51dd48203b1a340ef1f89da3a641315a26d3dfcf8a35fce106ae8",
+        "size_128": 76,
+        "measured": 96,
+        "no_connected_triples": 0,
+        "total_order": 96,
+        "branched": 0,
+        "chain_triples": 96,
+        "both": 0,
+        "size_64": 20
+      },
+      {
+        "id": "f9f73a756cd6786fbc58ac97eed6e47bf95ad424466b49dc03b5c5cb26202155",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "fae16e782d03de4b6c39ba48df2ba1f953fd8a5d9cbfd35580844b35e5f98da9",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "fb855e95b53acdbde6f3df0adfeae2b19d70bc5552fb42be5a8d4b7f9b626c65",
+        "size_16": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      },
+      {
+        "id": "fe5ff3ee688f2261b15ca2461ae0ad9d255d959de4d9addef55f33742df09f4f",
+        "size_32": 32,
+        "measured": 32,
+        "no_connected_triples": 0,
+        "total_order": 32,
+        "branched": 0,
+        "chain_triples": 32,
+        "both": 0,
+        "no_interval": 64
+      }
+    ]
+  },
+  "calibration": {
+    "16": {
+      "center": [
+        4.103221459619859,
+        3.169925001442312,
+        1.0
+      ],
+      "scale": [
+        3.125968027003442,
+        0.7323058980936539,
+        0.3419416017411229
+      ],
+      "radius": 1.9669644714488295,
+      "fit": 384,
+      "calibration": 192,
+      "blocks": [
+        1,
+        1,
+        1
+      ]
+    },
+    "32": {
+      "center": [
+        4.038935469024761,
+        3.5025003405291835,
+        0.9545184227537169
+      ],
+      "scale": [
+        0.8333072685318912,
+        0.5989147233095254,
+        0.04790482062809322
+      ],
+      "radius": 1.9640587375297895,
+      "fit": 384,
+      "calibration": 192,
+      "blocks": [
+        1,
+        1,
+        1
+      ]
+    },
+    "64": {
+      "center": [
+        3.9685792697578908,
+        3.722466024471091,
+        0.9491426922478177
+      ],
+      "scale": [
+        0.5333225766716796,
+        0.5081396487478982,
+        0.028002205242002455
+      ],
+      "radius": 1.7012055977124916,
+      "fit": 384,
+      "calibration": 192,
+      "blocks": [
+        1,
+        1,
+        1
+      ]
+    },
+    "128": {
+      "center": [
+        4.005567346537445,
+        4.022367813028454,
+        0.948890361722657
+      ],
+      "scale": [
+        0.35703913908027823,
+        0.4979765341149561,
+        0.016456985794291362
+      ],
+      "radius": 1.6754831584694834,
+      "fit": 384,
+      "calibration": 192,
+      "blocks": [
+        1,
+        1,
+        1
+      ]
+    }
+  }
+}

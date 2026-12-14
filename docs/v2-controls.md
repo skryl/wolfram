@@ -86,9 +86,13 @@ at fixed sample size over 64 further draws per size.
 
 These examples have no unique physical labeling and were kept outside
 the release gate. Several observation scales expose the dependence.
-They cannot tell us which events should carry a physical field. A future
-independent panel should test richer partial-order statistics and a
-physically motivated choice of visible events before making stronger claims.
+They cannot tell us which events should carry a physical field.
+
+In a separate [fresh panel](v2-triples.md), adding one branching
+statistic improved discrimination against parallel chains by 57.03
+points. At 16 events the diagnostic still struggled to distinguish
+4D from 5D and two-layer orders. The v2.0 score is unchanged.
+A physically motivated choice of visible events remains open.
 
 ## Reproduce
 

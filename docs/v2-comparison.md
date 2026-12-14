@@ -17,6 +17,8 @@ The paired 95% bootstrap interval for the improvement was **13.14 to
 selected synthetic examples. The field controls provided orders of a
 specified size, bypassing the search for measurable intervals.
 The [control report](v2-controls.md) includes unfavorable cases.
+In a separate [count of causal triples](v2-triples.md), all 448
+measured intervals on the original top ten were total orders.
 
 ## Frozen sample
 
