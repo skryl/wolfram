@@ -19,10 +19,26 @@ the original conditional interval and five fell below it.
 * [Registered seeds, scores and summary](../results/record68_holdout.json)
 * [Trial diagnostics](../results/record68_holdout.json.gz)
 
+## Round 70 three-repeat median leader
+
+`0e5c3d73cd` originally scored 57.82. **27 of 32** further attempts
+completed, and every completed attempt reached 57. Both rates were
+84.4% (95% interval 68.2–93.1%). The other five missed the locality
+threshold. The completed runs had a median of 57.81 and a range of
+57.24–58.48. All 27 were inside the original interval.
+
+The two leaders were chosen at different times and evaluated on
+different seeds. The higher hit count for `0e5c3d73cd` is descriptive.
+It does not establish a difference in their underlying rates.
+
+* [Registered seeds, scores and summary](../results/median70_holdout.json)
+* [Trial diagnostics](../results/median70_holdout.json.gz)
+
 ## Recheck
 
 From a source installation use
-`python -m scripts.verify_seed_holdout --study record68`.
+`python -m scripts.verify_seed_holdout --study record68` or
+`python -m scripts.verify_seed_holdout --study median70`.
 The verifier checks rule identities, original scores, disjoint history
 streams, starting graphs, event counts and metric coverage. It recovers
 the invariance and stability terms from the histories, recomputes each

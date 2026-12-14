@@ -50,3 +50,14 @@ def test_cross_checks_coverage_and_each_history():
         bad["details"]["histories"][0][key] = value
         with pytest.raises(ValueError, match=message):
             check.check_run(rule, seed, bad)
+
+
+def test_median_leader_uses_separately_registered_seeds():
+    assert check.verify(trial.ROOT, "median70") == 32
+    report = json.loads((trial.ROOT / "median70_holdout.json").read_bytes())
+    assert tuple(report["seeds"]) == trial.MEDIAN_SEEDS
+    (row,) = report["rows"]
+    assert row["id"].startswith(trial.MEDIAN)
+    assert row["summary"]["completion"] == row["summary"]["atLeast57"]
+    assert row["summary"]["completion"]["hits"] == 27
+    assert row["summary"]["completedOnly"]["insideOriginalInterval"] == 27

@@ -1062,6 +1062,9 @@ on unselected rules. Reproduce with
 
 A [prospective seed check](seed-holdout.md) specifies the roster,
 threshold, 32 new seeds and reporting criteria before further testing.
+Two [separately registered follow-ups](seed-results.md) found 22 of
+32 and 27 of 32 attempts reached 57. Both counts include incomplete
+attempts in their denominators.
 
 ## Which weights actually change the ranking?
 
